@@ -58,7 +58,22 @@ The capture patch records the inputs to attention after the target's stream mixi
 
 For an anchor at position *a*, the draft receives the known token at *a* and may read target features at positions strictly before *a*. Prediction starts at *a + 1*. We perturb target features starting at the anchor to test for future leakage and separately remove the visible prefix to check that the draft uses it. Each replay entry binds the complete token stream, prompt boundary, absolute positions, teacher revision, tap order and numerical capture configuration. A suffix cut from a long replay still encodes the earlier prefix. We capture short examples independently.
 
-The [SpecForge objective](https://sgl-project.github.io/SpecForge/draft_training.html) trains token prediction through cross-entropy and applies a selector loss where the reference occurs in the retained candidate set. D-PACE weights prediction positions along an anchor's path. We accumulate loss numerators across memory-limited microbatches and normalize once per optimizer update. Gradient clipping operates on the resulting joint gradient. The two embedding and output tables remain frozen and are omitted from the released draft.
+The [SpecForge objective](https://sgl-project.github.io/SpecForge/draft_training.html) trains token prediction through cross-entropy and applies a selector loss where the reference occurs in the retained candidate set. D-PACE weights prediction positions along an anchor's path. We accumulate loss numerators across memory-limited microbatches and normalize once per optimizer update. Gradient clipping operates on the resulting joint gradient. The embedding and output tables remain frozen and are omitted from the released draft.
+
+The sampler controls the share of response tokens visited. The optimizer also accounts for which anchors and slots have valid labels. In particular, D-PACE normalizes over valid anchors within a sequence. A short sequence can therefore contribute more weight per token than a longer one. We report sequence visits, response tokens, anchors and prediction slots separately.
+
+### Measuring the cost of a complete prefix
+
+We ran ten optimizer steps on 16 examples and checked the exported tensors at steps 5 and 10. The [device log](https://github.com/anionex/qwen4-dflash2-cjk/tree/main/evidence/preflight) records 1,920 training anchors and 13,083 supervised positions including reuse. We reloaded the final export into SGLang and generated 32 tokens per request. The original four-row verifier and target-only decoding agreed on the first token on all 16 prompts, but matched for the entire response on just two. This early diagnostic motivated the separate verifier checks below. The smoke checkpoint did not enter model selection.
+
+Next we generated 112 tokens after a 32,636-token prompt. The same sequence passed through one full prefill and a replay split into seven chunks of 4,096 and one of 4,076 tokens. The token IDs, absolute positions and response masks agreed. The [captured feature values](https://github.com/anionex/qwen4-dflash2-cjk/blob/main/evidence/preflight/compare32.json) differed substantially, even when comparing only the response positions.
+
+| Tap index | 19 | 23 | 27 | 31 | 35 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Mean cosine, all positions | 0.968 | 0.961 | 0.949 | 0.950 | 0.957 |
+| Mean cosine, response | 0.946 | 0.931 | 0.932 | 0.931 | 0.916 |
+
+Full replay took 1.82 s and chunked replay took 4.03 s, excluding startup. The corresponding processes peaked at 55.77 and 47.01 GiB of device memory. The first process also performed generation. A separate two-update training probe peaked at 12.59 GiB. We sampled the whole GPU with NVML every 200 ms. These are individual resource measurements on one 96 GB GPU. We used full prefill for the training bank and included the capture settings in the cache identity.
 
 ### Controlled comparisons
 
@@ -78,7 +93,13 @@ For each language or task group, we divide its pooled proxy by that of the uncha
 
 ## Evaluation
 
-End-to-end throughput is the total number of output tokens divided by the sum of request times. Acceptance length (AL) measures output tokens per verification step. The target-only baseline has no verification steps, so its AL is undefined.
+We time a single blocking call around generation with already-tokenized input. This includes prompt processing, decoding, verification and host overhead. We exclude model load, explicit warm-up, input tokenization and network transport. End-to-end throughput is the total number of output tokens divided by the sum of request times. A terminating EOS counts as an emitted token. We also report latency because different decoding paths can produce different response lengths.
+
+On the server, acceptance length (AL) is the ratio of total visible output tokens to total verification steps among requests with at least one verification. The numerator includes the first token emitted by prefill. The ledger also reports the ratio after removing that token. We check proposal counts, accepted-prefix histograms, visible length and any discarded suffix at the output boundary. The target-only baseline has no verification steps, so its AL is undefined.
+
+The [pinned SGLang verifier](https://github.com/sgl-project/sglang/blob/3d4f0658d19e0db14c20b03f120ba74be814f361/python/sglang/srt/layers/attention/qwen_sparse_attn_backend.py#L415-L431) limits speculative verification to four rows. The sparse indexer compresses keys in groups of four. With three keys pending, an eight-row step can require eleven live keys before compression. We applied the six runtime changes from [SGLang PR 55678](https://github.com/sgl-project/sglang/pull/55678) in an isolated evaluation checkout. The expanded ring holds sixteen keys at width eight. We also installed the [DMTP compatibility changes](https://github.com/anionex/qwen4-dflash2-cjk/blob/main/patches/dmtp-55468.md) in that checkout so all server modes use identical source files.
+
+Two TileLang indexer kernels produced static write-conflict warnings. We compared their outputs at 2,427,411 valid positions in seven cases against a separate PyTorch calculation. The largest absolute error was 2.86 × 10⁻⁶. All five repetitions agreed bitwise in each case. The [probe](https://github.com/anionex/qwen4-dflash2-cjk/blob/main/evidence/preflight/qsa-probe.json) checks specific scoring shapes. Cache updates, rejection handling and the distribution of sampled outputs require separate measurements.
 
 ## Limitations
 
