@@ -1,0 +1,28 @@
+{
+  "format": "qwen4-selector-export/v1",
+  "split": "validation",
+  "key": "candidate_selector.hidden_projection.weight",
+  "scale": 0.75,
+  "arithmetic": "FP32 product of original BF16 projection and scale, rounded once to BF16",
+  "source": {
+    "weights_sha256": "af7ece881e63a99ec125815170f287154613c25abdeeeb5caa1ad15e442528f8",
+    "config_sha256": "4dd6495fc03966f9696b1fbeefe54be7e34273cd7bf558cff2eea3953c534d74"
+  },
+  "candidate_sha256": "6a8ebfc08c9b8f754ff4cbba0defcdbb2917466d1ff5ac133c954b62b0062c61",
+  "config_sha256": "4dd6495fc03966f9696b1fbeefe54be7e34273cd7bf558cff2eea3953c534d74",
+  "roundtrip_sha256": "504e076a270b9dc1f8b35a322afb48ce47c1e58df564a8cff4272d35d8209146",
+  "source_projection_sha256": "0e657e9a5b05508d512c08b727dcac29b1b3bccc1d148300446d0c94fd6ee5b4",
+  "projection_sha256": "047a9b7220468e3a99f620e843e0f8d979e861d86894720bc85ea8e3b6d1b175",
+  "changed_elements": 524288,
+  "sweep_sha256": "8e52dd143ba250ac9329bd95d190949d5d1b2f96f126a0d69826567cfe1214dd",
+  "report_sha256": "679965e59602d81fe15b2e915de7fb5b5212cc4cf254e70ab44246b46c05bf09",
+  "trace_sha256": "a192d618576e2c28ee0830fb75e0d7ecd8516caf49726be47d14459793472086",
+  "validation_sha256": "54b95fb04fb92ab1d1f83578ec3b4550918b3011c63c1fd99b26b71a54e3842e",
+  "bindings_sha256": "86105f5ae1d542232444f42e3f45e75a705643c535207522b62461dca759a2db",
+  "script_sha256": "ea2aa390020db7a810dd063d20a6a530137051a2e6c3caf220f8c0cb03d0a7a4",
+  "teacher_revision": "b5e5f103d0413640b83981af5b9cb932fd0e6d53",
+  "weighted_ratios": {
+    "128": 1.0030287536578544,
+    "192": 1.0029724627099599
+  }
+}

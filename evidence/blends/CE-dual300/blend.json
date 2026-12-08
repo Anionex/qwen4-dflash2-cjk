@@ -1,0 +1,82 @@
+{
+  "format": "qwen4-dflash2-cjk/blend-v1",
+  "initialization": {
+    "kind": "initialization",
+    "alias": "incoai",
+    "repo": "incoai/Qwen4-35B-A3B-DFlash2",
+    "revision": "c5a9152602aa9af9165e518f1df3aa09688217fe",
+    "model_sha256": "9b707b7f542bedc150929ccaa303f1d9a86214d9ea8dabdb24f09189373881a1",
+    "config_sha256": "62812584d0cb5a1824a8141d7996cd546a97df952fe785a8e6e0c07e96a0801f",
+    "tensors": 81,
+    "elements": 395158784,
+    "tensor_sha256": "1a7be8faabd7999f650f9ba28d6c0ba2485c639a1a921991add70349144dbd69"
+  },
+  "left": {
+    "kind": "checkpoint",
+    "step": 400,
+    "arm": "C",
+    "run_sha256": "705a5987089ab5d03753d0311812c4c5479a633cdc1aa8d3d9114d65f3e16741",
+    "roundtrip_sha256": "9a4bc6c09a7bd3e62cb678c957fec6ec3869e59ded720b974ab33bfff7f56709",
+    "model_sha256": "433d2f7d6477f9b33535f2873867dad93c2dbc4d2b4c0421f93a68f0a98d9443",
+    "config_sha256": "4dd6495fc03966f9696b1fbeefe54be7e34273cd7bf558cff2eea3953c534d74",
+    "inputs_sha256": {
+      "bindings": "86105f5ae1d542232444f42e3f45e75a705643c535207522b62461dca759a2db",
+      "base": "50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d",
+      "config": "bf8135b31baa09dd2614d2e8a9fc31b10234627124a82cb89611a355a0eb5f7a",
+      "train": "0ed7db760423973439c892dfc149b95b1e47bc64e1297119a2a17115473fe6c1",
+      "val": "b8bf4854d2266cada36d2a58a6945794413172452d42c87d84fb81774a2c1749",
+      "init": "9b707b7f542bedc150929ccaa303f1d9a86214d9ea8dabdb24f09189373881a1"
+    },
+    "tensors": 81,
+    "elements": 395158784,
+    "tensor_sha256": "a189f666831e0498852fa7ad7c91bce6475cf78bc672fb6dc7b4a12e841315a4",
+    "schedule_sha256": "df7f2dc9fdfdb5c6c5868cac0a341cfea16b64258e13d6408bfac00e7c9d7c64",
+    "schedule_verified": true,
+    "validation_sha256": "54b95fb04fb92ab1d1f83578ec3b4550918b3011c63c1fd99b26b71a54e3842e",
+    "control_sha256": "be0ae4494cc4bd90ea64fa7462a0cb064362ab8c8b2bed157f704d2a30b2df97"
+  },
+  "right": {
+    "kind": "checkpoint",
+    "step": 300,
+    "arm": "C",
+    "run_sha256": "4b14ab2cb961b9a40e8c6a31cf321fb6174cb76c8f4c051f80e0936de9baaca1",
+    "roundtrip_sha256": "508e67e1b2dcf57dc2dfc7c12ddd70984895720062eb83f7cbf2f39d91aef4ad",
+    "model_sha256": "ec0d51c171663bd3192fd39e1802c31d06319d8f8ae2c9287c185683595ef26b",
+    "config_sha256": "4dd6495fc03966f9696b1fbeefe54be7e34273cd7bf558cff2eea3953c534d74",
+    "inputs_sha256": {
+      "bindings": "86105f5ae1d542232444f42e3f45e75a705643c535207522b62461dca759a2db",
+      "base": "50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d",
+      "config": "bf8135b31baa09dd2614d2e8a9fc31b10234627124a82cb89611a355a0eb5f7a",
+      "train": "0ed7db760423973439c892dfc149b95b1e47bc64e1297119a2a17115473fe6c1",
+      "val": "b8bf4854d2266cada36d2a58a6945794413172452d42c87d84fb81774a2c1749",
+      "init": "9b707b7f542bedc150929ccaa303f1d9a86214d9ea8dabdb24f09189373881a1"
+    },
+    "tensors": 81,
+    "elements": 395158784,
+    "tensor_sha256": "cbd48e083fa1485423b3ec3a2d12d8a2f896783a4c58af7930067225c7654f6c",
+    "schedule_sha256": "df7f2dc9fdfdb5c6c5868cac0a341cfea16b64258e13d6408bfac00e7c9d7c64",
+    "schedule_verified": true,
+    "validation_sha256": "54b95fb04fb92ab1d1f83578ec3b4550918b3011c63c1fd99b26b71a54e3842e",
+    "control_sha256": "db5095454de06d1f410854d4c300de61e15e54b9cec44efa986812869cf0cb8d"
+  },
+  "left_weight": 0.5,
+  "right_weight": 0.5,
+  "arithmetic": "FP32 products and sum, one BF16 conversion",
+  "finite": true,
+  "torch": "2.14.1+cu130",
+  "safetensors": "0.8.0",
+  "script_sha256": "7604b462463aa067f5266f9a547ce43d9339c73def813994c22c896888245dff",
+  "teacher_revision": "b5e5f103d0413640b83981af5b9cb932fd0e6d53",
+  "candidate_sha256": "f303673a065fc49a221f23c80cab98b0e1c6d83317d1410d7ad1e19d5df5334f",
+  "config_sha256": "62812584d0cb5a1824a8141d7996cd546a97df952fe785a8e6e0c07e96a0801f",
+  "roundtrip_sha256": "be0c8a293477c11ece30f0f940f746da774c37b92a7d81575bc01c72dc2be0ce",
+  "reload": {
+    "tensors": 81,
+    "elements": 395158784,
+    "config_differences": {},
+    "bitwise_equal": true,
+    "export_sha256": "f303673a065fc49a221f23c80cab98b0e1c6d83317d1410d7ad1e19d5df5334f",
+    "initial_tensor_sha256": "1a7be8faabd7999f650f9ba28d6c0ba2485c639a1a921991add70349144dbd69",
+    "blended_tensor_sha256": "c1559d6a060ea8c9ef46cbea7da37a5eb65b61f3d676c180a5e54b24a28c0843"
+  }
+}
