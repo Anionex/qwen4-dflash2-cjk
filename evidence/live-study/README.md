@@ -1,6 +1,6 @@
 # Training with target states captured during verification
 
-The [capture ledger](capture/summary.json) covers 1,020 ordered training prompts. The [recipe](capture/recipe.json) fixes the target, the draft that generated the paths, the ordered prompt hashes, the sampling policy and the engine. [Resolved settings](capture/resolved.json) record the effective configuration. Training consumed 187,140 aligned positions before language and duplicate screening. The untouched responses and tensors remain outside the distribution.
+The [capture ledger](capture/summary.json) covers 1,020 ordered training prompts. The [recipe](capture/recipe.json) fixes the target, the draft that generated the paths, the ordered prompt hashes, the sampling policy and the engine. [Resolved settings](capture/resolved.json) record the effective configuration. Capture produced 187,140 aligned answer positions before language and duplicate screening. The untouched responses and tensors remain outside the distribution.
 
 ## Six runs
 
