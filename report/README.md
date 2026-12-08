@@ -63,6 +63,8 @@ uv pip check --python "$PY"
 
 Run `"$PY" report/screening.py` to regenerate the two-panel screening figure from [the paired pilot estimates](../evidence/pilot/rank-early.json) and [the per-position replay](../evidence/vprefix/report-96-128-192.json). The figure records each source hash and all plotted counts in `figures/screening.values.json`. The `--clean` flag removes only its matching outputs after checksum verification.
 
+Run `"$PY" report/replay.py` to regenerate the comparison of [captured and recomputed states](../evidence/live-val128/README.md). The script pairs the requests, checks counts and replays 10,000 stratified bootstrap draws. The interval concerns the difference in mismatch rates, in percentage points. Run `"$PY" report/finalists.py evidence/online/selection.json` for the [online validation rule](../scripts/select_online.py). Both scripts accept `--clean` and verify their generated files before removal.
+
 [plot.py](plot.py) accepts the JSON output of the [server reducer](../scripts/bench_report.py) or the [Mac reducer](../scripts/mac_report.py). Set `SERVER` or `MAC` to the corresponding timing summary. Choose modes present in that summary. Process each platform, sampling policy and context profile separately.
 
 ```sh

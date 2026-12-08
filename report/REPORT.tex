@@ -225,6 +225,21 @@ We checked every scored emission in two replays per mode and one fresh prefill o
 
 We also captured an initial proposal block and the block after a two-token commit. Replaying the observed prefix features through SpecForge reproduced all fourteen proposal IDs. Final hidden-state cosines were 0.999915 and 0.999956. Some candidates near the top-16 boundary changed. These two blocks check the position convention at a partial commit but give limited coverage of the verifier's state transitions.
 
+\subsection{What does offline replay miss?}
+
+We traced all 98 validation prompts with the unmodified Inco AI draft. We recorded each proposal path, the committed tokens and the target features that the draft received. Of 11,657 emitted tokens, 31 at the ends of replies had no corresponding target input. We retained the remaining 11,626 tokens and all their prompt positions. We then ran the same offline draft twice. One pass used the captured states. The other used states recomputed by the target on each complete sequence.
+
+At each live verification point we counted consecutive correct proposals up to the first error, clipping all paths to the available continuation. Of 3,516 verification calls, 3,508 had a comparable successor. With captured states, the offline count differed from the live count at 58 positions. Recomputing the states raised this number to 493 (Figure~\ref{fig:replay}). Full replay disagreed more often on 92 prompts, less often on one and equally often on five.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/replay.png}
+\caption{Acceptance-length mismatches at the same live verification points. The difference in pooled rates is in percentage points. We resampled prompts 10,000 times within each language or task group, keeping each prompt's verification points together.}
+\label{fig:replay}
+\end{figure}
+
+Allowing each replay to advance by its own acceptance decisions largely concealed the difference. On the aligned prefixes, live AL was 3.314, captured-state replay gave 3.310 and full replay gave 3.301. Even the sign of a small validation gain could change. At a cap of 128, the early-anchor draft at step 100 scored 1.0031 relative to Inco AI on recomputed states and 0.9970 on captured states. We therefore used direct generation to choose the release. This comparison holds the continuation fixed. It does not identify how much of the gap comes from batching, quantization or the choice of kernels.
+
 \section{Limitations}
 
 The constructed long documents measure specific retrieval and transformation workloads. A public benchmark prompt used for timing says little about the correctness of the answer. Script detection can miss mixed-language artifacts even when it identifies the dominant language correctly. Finally, the server and Apple Silicon deployments use different target quantization and runtime implementations. Every comparison is local to its deployment.

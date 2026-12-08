@@ -1,0 +1,108 @@
+{
+  "tool": "qwen4-dflash2-cjk/report",
+  "split": "validation",
+  "recorded_blocks": 3516,
+  "overall": {
+    "prompts": 98,
+    "checks": 3508,
+    "live_mismatches": 58,
+    "replay_mismatches": 493,
+    "live_pct": 1.653363740022805,
+    "replay_pct": 14.053591790193842,
+    "difference_pp": 12.400228050171037,
+    "more_on_replay": 92,
+    "fewer_on_replay": 1,
+    "equal_counts": 5,
+    "paired_95_pp": [
+      10.852941176470589,
+      14.065449968533668
+    ]
+  },
+  "groups": {
+    "zh": {
+      "prompts": 29,
+      "checks": 1081,
+      "live_mismatches": 12,
+      "replay_mismatches": 132,
+      "live_pct": 1.1100832562442182,
+      "replay_pct": 12.210915818686402,
+      "difference_pp": 11.100832562442184,
+      "more_on_replay": 27,
+      "fewer_on_replay": 0,
+      "equal_counts": 2
+    },
+    "ja": {
+      "prompts": 17,
+      "checks": 698,
+      "live_mismatches": 13,
+      "replay_mismatches": 90,
+      "live_pct": 1.8624641833810889,
+      "replay_pct": 12.893982808022923,
+      "difference_pp": 11.031518624641834,
+      "more_on_replay": 15,
+      "fewer_on_replay": 1,
+      "equal_counts": 1
+    },
+    "ko": {
+      "prompts": 17,
+      "checks": 700,
+      "live_mismatches": 9,
+      "replay_mismatches": 98,
+      "live_pct": 1.2857142857142858,
+      "replay_pct": 14.0,
+      "difference_pp": 12.714285714285714,
+      "more_on_replay": 16,
+      "fewer_on_replay": 0,
+      "equal_counts": 1
+    },
+    "en": {
+      "prompts": 18,
+      "checks": 584,
+      "live_mismatches": 14,
+      "replay_mismatches": 109,
+      "live_pct": 2.3972602739726026,
+      "replay_pct": 18.664383561643834,
+      "difference_pp": 16.267123287671232,
+      "more_on_replay": 18,
+      "fewer_on_replay": 0,
+      "equal_counts": 0
+    },
+    "code": {
+      "prompts": 17,
+      "checks": 445,
+      "live_mismatches": 10,
+      "replay_mismatches": 64,
+      "live_pct": 2.247191011235955,
+      "replay_pct": 14.382022471910112,
+      "difference_pp": 12.134831460674157,
+      "more_on_replay": 16,
+      "fewer_on_replay": 0,
+      "equal_counts": 1
+    }
+  },
+  "unit": "Acceptance-length mismatches per comparable live verification, expressed as a percent.",
+  "contrast": "Full-sequence replay minus live capture, in percentage points.",
+  "bootstrap": {
+    "draws": 10000,
+    "seed": 42,
+    "strata": [
+      "zh",
+      "ja",
+      "ko",
+      "en",
+      "code"
+    ],
+    "method": "Within each group, sample paired prompts with replacement in sorted ID order. Pool their counts, then divide by the resampled total checks.",
+    "quantiles": "Sorted differences at zero-based floor((draws - 1) × p), p = 0.025 and 0.975."
+  },
+  "sources": {
+    "comparison.json": "846f4dc201419909b0adfe4563146eb7407f6e5a27d8b6c9ef83e2e608e118e4",
+    "summary.json": "52731e8660226b8ed424a2f6b42c507c4da515f17841642d75f916f30db8c2ca"
+  },
+  "script_sha256": "0262b9b2fd72effc0c3c5389aea0c05bb04aa35f34f4faead128a5e55b30e8da",
+  "artifacts_sha256": "12c05334367cb55d0f31c17ff0ff9635ab66dff8a6c728ef04b0c9d7b804175a",
+  "files": {
+    "replay.png": "ea289bee7922448c35db208a330879089cc1381c4123bf3b79c01958ab9e28aa",
+    "replay.svg": "f21fc0a303be86f04e8eef8a1ef5f748c27756915fc33d610d6ee8973b16dc0b"
+  }
+}
