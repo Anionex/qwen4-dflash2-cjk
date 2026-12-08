@@ -1,5 +1,8 @@
 Qwen4 DFlash2 CJK
 
+Paths below are relative to the source repository or the
+qwen4-dflash2-cjk/ directory inside reproduction.zip.
+
 The draft model is derived from the following Apache-2.0 checkpoints.
 RadixArk/Qwen4-35B-A3B-Dflash2, copyright 2026 RadixArk
 incoai/Qwen4-35B-A3B-DFlash2, fine-tuned by Inco AI from RadixArk
@@ -17,6 +20,8 @@ patches incorporate changes from upstream PRs 55681, 55468 and 55678. The local
 tensor writer and the port of PR 55468 to this engine revision are
 project-specific modifications.
 
-Dataset licenses and source revisions are listed in data/sources.json and
-data/public_sources.json. The repository license does not replace the terms
-of the original datasets, target model or any third-party runtime.
+The upstream dataset license labels and revisions are in data/sources.json
+and data/public_sources.json. See data/README.md for attribution, prompt
+transformations and the fields retained in public benchmark records.
+The repository license does not replace the terms of the original datasets,
+target model or any third-party runtime.

@@ -32,11 +32,11 @@ uv pip install --python "$PY" pyarrow==26.0.1 opencc-python-reimplemented==0.1.7
 "$PY" -m unittest discover -s tests -p 'test_data*.py' -v
 ```
 
-[重建入口](../scripts/data_reproduce.py)读取发行包中的原创题库 `data/test.jsonl` 和公开题号 `data/public_ids.json`，按固定提交和文件 SHA-256 下载或复用缓存。`.run/data/reproduced/` 保存训练、验证和探针，`.run/data/reproduced/sealed/` 单独保存测试和题号。程序将重新核对全部题面、分词、长度、来源索引和清单，只在全部匹配后输出 `verified.json`。`--test` 和 `--ids` 可指向单独保存的原始题库与题号。
+[重建入口](../scripts/data_reproduce.py)需要发行包中的原创短测试题 `data/test.jsonl` 和公开基准题号 `data/public_ids.json`。开发快照缺少这两份文件时，可用 `--test` 和 `--ids` 指向单独保存的原件。按固定提交和文件 SHA-256 下载或复用缓存后，程序在 `.run/data/reproduced/` 保存训练、验证和探针，在其 `sealed/` 子目录单独保存测试和题号。题面、分词、长度、来源索引和清单全部匹配后才写入 `verified.json`。训练端只需[七份非测试输入](../docs/reproduce.md#4-从固定来源重建提示)。
 
 ## 短训练提示的来源
 
-[固定来源](sources.json)记录各文件的提交、路径、字节数、SHA-256 和许可。[构建清单](manifest.json)记录保留与拒收统计。公开记录的 `source_row` 为对应 Parquet 文件中从 0 开始的行号。仅保留用户提示，剥离首尾空白，中文用 OpenCC `t2s` 转简体，代码提示追加完整实现和仅输出源码的要求。原数据集的参考回答不进入训练。
+[固定来源](sources.json)记录各文件的提交、路径、字节数、SHA-256 和许可。[构建清单](manifest.json)记录保留与拒收统计。重建后的第三方训练提示中，`source_row` 为对应 Parquet 文件中从 0 开始的行号。仅保留用户提示，剥离首尾空白，中文用 OpenCC `t2s` 转简体，代码提示追加完整实现和仅输出源码的要求。原数据集的参考回答不进入训练。
 
 | 来源和贡献者 | 条数 | 上游标注许可 | 取样规则 |
 | --- | ---: | --- | --- |
@@ -57,9 +57,9 @@ uv pip install --python "$PY" pyarrow==26.0.1 opencc-python-reimplemented==0.1.7
 
 ## 公开测速子集
 
-[基准锁文件](public_sources.json)固定七个来源共 17 个文件，[清单](public_manifest.json)列出各组数量和题面哈希。[选题脚本](../scripts/data_public.py)按固定种子和题号的 SHA-256 在预定分层内排序，经内容筛查、去重和输入长度检查后取足配额。只在本地生成公开题面。发布内容保留来源、题号、重建代码与计时记录，尤其不分发加了答题指令的 KMMLU 题面。
+[基准锁文件](public_sources.json)固定七个来源共 17 个文件，[清单](public_manifest.json)列出各组数量和题面哈希。[选题脚本](../scripts/data_public.py)按固定种子和题号的 SHA-256 在预定分层内排序，经内容筛查、去重和输入长度检查后取足配额。第三方题面只在本地重建。发行包提供来源、题号、重建代码与计时记录。`work/acceptance/test.jsonl` 是包含改写后 KMMLU 题面的 200 题组合文件，请勿用它替换发行包的 100 题原创文件 `data/test.jsonl`。
 
-| 上游来源 | 许可 | 验证 | 封存测试 |
+| 上游来源 | 上游标注许可 | 验证 | 封存测试 |
 | --- | --- | --- | --- |
 | [MGSM，Shi 等，juletxara 整理](https://huggingface.co/datasets/juletxara/mgsm) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | train 中 7 中、5 日 | test 中 18 中、10 日 |
 | [GSM8K，OpenAI](https://huggingface.co/datasets/openai/gsm8k) | MIT | main/train 中 6 英 | main/test 中 8 英 |
@@ -73,16 +73,20 @@ MGSM 按英文原题对应到 GSM8K，选英文题时排除同分区 MGSM 的英
 
 数学题额外要求用相应语言简要解释计算并给出答案，编程题要求返回 Python 源码，MT-Bench 只取首轮。计时使用自定义零样本子集，按实际输出长度统计，允许提前 EOS。结果只适用于所测任务与运行配置。该协议不计算官方准确率、通过率或多轮偏好分。
 
+[服务端导出](../scripts/bench_report.py)移除 `input_ids`，保留可解码的 `output_ids`。回答可能复述题面。发布前用 [echo_audit.py](../scripts/echo_audit.py) 的 `--public-only` 检查私有原始记录，按来源许可复核命中片段。默认阈值为连续 16 个 token，短片段和改写可能漏检。
+
+[Mac 预检](../evidence/mac-preflight/)保留[五道预检题](../scripts/mac_pilot.jsonl)的输入和输出 token 序列。[Mac 正式验收包](../scripts/mac_release.md)保留计时、计数、摘要和差异记录，省略输入及输出 token 序列。
+
 ## 教师输出审计与抽取
 
-教师原始记录逐条保留 `id,lang,scenario,prompt,prompt_ids,output_ids,text` 等字段。以下示例选择最多 100,000 个有效监督 token。每个 `--prompts` 指定一份允许进入本次抽取的训练提示，验证和封存文件须分别处理。
+教师原始记录逐条保留 `id,lang,scenario,prompt,prompt_ids,output_ids,text` 等字段，单独保存。完成[首轮生成](../docs/reproduce.md#5-生成审计和采集)后，以下命令从训练回答中选择最多 100,000 个有效监督 token。每个 `--prompts` 指定一份允许进入本次抽取的训练提示，验证和封存文件须分别处理。
 
 ```sh
-D=.run/data/reproduced
-.venv/bin/python scripts/data_audit.py work/short.raw.jsonl work/medium.raw.jsonl work/long.raw.jsonl \
-  --prompts "$D/train.jsonl" --prompts "$D/train_medium.jsonl" --prompts "$D/train_long.jsonl" \
+PY=${PY:-env/train/bin/python}
+"$PY" scripts/data_audit.py work/pilot/generated/raw.jsonl \
+  --prompts work/pilot/prompts/training.jsonl \
   --teacher models/teacher --tokens 100000 --mix 60,10,10,10,10 --bucket-mix 60,25,15 \
-  --out work/audit-c
+  --out work/recheck/audit-c
 ```
 
 - `--teacher` 使用锁定分词器重算输入 token，核对生成 token 解码文本及记录中的教师版本。省略时使用标准库检查字段、分区、词表和可用的输入指纹。`--audit-only` 只写审计记录与汇总。
