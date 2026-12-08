@@ -41,6 +41,26 @@ python scripts/live_capture.py verify --out "$bank"
 
 QA 的语言标记仅作描述。训练配比和筛选另按 [data_audit.py](data_audit.py) 执行。原始回答可直接接受 `continuation_audit.py` 和 `data_audit.py --audit-only` 检查。若用 `pools.py prepare` 和 `partition` 重建索引，给它传 `aligned.jsonl` 或其经过审计的子集。训练和验证必须保持分离。此采集器只提供现有 CE 训练需要的特征，不生成 KL 目标头状态。
 
+## 补充试验可保留全部合格回答
+
+[live_select.py](live_select.py) 默认按 15 格共同预算选样。显式传入 `--all-eligible` 时，保留通过原有回执、特征、拆分、去重、最短长度和语言检查的每条完整回答，沿用采集顺序。15 格都要有样本。这个选项与 `--tokens` 互斥，适合少数格子的稀缺样本会大幅压缩其他格子时使用。C 组的 `controlled_visits` 仍按有监督的回答 token 数调度，长度目标为 60%、25%、15%，每档中、日、韩、英、代码目标为 60%、10%、10%、10%、10%。
+
+```bash
+source scripts/env.sh
+study=work/live-all
+val=work/pilot/indices/val.jsonl
+python scripts/live_select.py --bank work/live-train --out "$study/indices" \
+  --prompts work/pilot/prompts/training.jsonl --val "$val" --all-eligible --anchor-budget 38400
+python scripts/train.py --arm C --base models/original --init models/incoai \
+  --bindings work/bindings.safetensors --train "$study/indices/C.jsonl" \
+  --val "$val" --defer-validation --out "$study/runs/C" --anchor-budget 38400 \
+  --anchors 48 --batch 4 --seed 42 --chunk 32 --lr 1e-5 --checkpoint-loss --save-every 100
+python scripts/live_select.py check --out "$study/indices" --run "$study/runs/C" \
+  --report "$study/exposure.json"
+```
+
+`indices/summary.json` 的 `selection.pool` 统计整个合格池的构成，`planned.usage` 统计排程预计访问量。训练后 `check` 复核选样账本、索引、排程和已执行日志。`exposure.json` 中 `usage.with_reuse` 给出含复用的实际监督比例，`usage.distinct_visited` 按实际访问过的不同回答去重，`usage.cells` 列出每格未访问量、锚点和不同预测位置。上限较小时，合格池中的部分样本可能没有被使用。加 `--step 100` 并更换报告文件名可复核中间检查点。更多用量定义见[在线选样说明](../docs/live-select.md)。
+
 ## 在完全相同的监督序列上比较两条路径
 
 先完成上述单题或批量采集。以下命令重算同一份 IncoAI 草稿在实时特征上的 selector 命中掩码，以及相同输入经教师完整重放之后的掩码。重放库和两个 trace 目录都应使用独立新路径。两个离线进程使用相同的绑定、后端、分块和草稿，采集和重放各自卸载教师后再运行离线评估。

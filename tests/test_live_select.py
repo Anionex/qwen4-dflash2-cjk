@@ -1,4 +1,7 @@
 """A tiny live bank with real receipts, tap digests and no validation tensors."""
+from contextlib import redirect_stderr
+import copy
+import io
 import json
 from pathlib import Path
 import sys
@@ -189,9 +192,15 @@ class TestLiveSelect(unittest.TestCase):
             feature.write_bytes(data)
 
     def test_executed_exposure_and_tamper(self):
-        a = self.args("study")
+        self.execution("study")
+
+    def test_all_eligible_execution_and_tamper(self):
+        self.execution("full-study", "--all-eligible")
+
+    def execution(self, name, *flags):
+        a = self.args(name, *flags)
         summary = ls.build(a)
-        run = self.root/"run"
+        run = self.root/(name + "-run")
         run.mkdir()
         forecast = summary["planned"]
         options = forecast["options"]
@@ -221,8 +230,40 @@ class TestLiveSelect(unittest.TestCase):
         self.assertFalse(result["validation_tensors_read"])
         self.assertEqual(result["groups"]["all"]["anchors"], 97)
         self.assertLessEqual(result["groups"]["all"]["unique_anchors"], 97)
+        if a.all_eligible:
+            self.assertEqual(summary["selection"]["selected"], 15)
+            self.assertEqual(summary["selection"]["tokens"], 240)
+            self.assertEqual(summary["selection"]["eligible_tokens"], 240)
+            self.assertEqual(summary["selection"]["rejected_reasons"]["duplicate_text"], 1)
+            self.assertEqual(result["usage"]["with_reuse"], forecast["usage"]["with_reuse"])
+            self.assertEqual(result["usage"]["with_reuse"]["tokens"], sum(e["assistant_tokens"] for e in events))
+            self.assertEqual(result["usage"]["cells"], forecast["usage"]["cells"])
+            self.assertEqual(len(result["usage"]["cells"]), 15)
+            self.assertEqual(result["usage"]["totals"]["unused_samples"] +
+                             result["usage"]["totals"]["unique_samples"], 15)
+            self.assertEqual(result["usage"]["totals"]["unused_response_tokens"] +
+                             result["usage"]["distinct_visited"]["tokens"], 240)
+            self.assertNotEqual(summary["selection"]["pool"]["language_share"],
+                                result["usage"]["with_reuse"]["language_share"])
+            ledger = a.out/"audit.jsonl"
+            previous = ledger.read_bytes()
+            try:
+                ledger.write_bytes(previous + b"\n")
+                with self.assertRaisesRegex(ValueError, "changed selection audit"):
+                    ls.check(check)
+            finally:
+                ledger.write_bytes(previous)
+        else:
+            self.assertNotIn("policy", summary["selection"])
+            self.assertNotIn("usage", forecast)
+            self.assertNotIn("usage", result)
         check.step = 2
-        self.assertEqual(ls.check(check)["groups"]["all"]["anchors"], 12)
+        partial = ls.check(check)
+        self.assertEqual(partial["groups"]["all"]["anchors"], 12)
+        if a.all_eligible:
+            self.assertGreater(partial["usage"]["totals"]["unused_samples"], 0)
+            self.assertEqual(partial["usage"]["with_reuse"]["tokens"],
+                             sum(e["assistant_tokens"] for e in events[:2]))
         events[0]["anchors"] += 1
         ls.audit.write_jsonl(run/"progress.jsonl", events)
         with self.assertRaisesRegex(ValueError, "training trace"):
@@ -231,6 +272,33 @@ class TestLiveSelect(unittest.TestCase):
         atomic_json(run/"run.json", identity)
         with self.assertRaisesRegex(ValueError, "fingerprints"):
             ls.check(check)
+
+    def test_all_eligible_skew_and_missing_cells(self):
+        full = self.args("full-skew", "--all-eligible")
+        limited = self.args("small-skew", "--tokens", "240")
+        _, _, info, _ = ls.verify_bank(full)
+        rows, pools = ls.audit.audit([full.bank/"aligned.jsonl"], full.prompts, full.min_tokens)
+        # Length-16 synthetic rows. Add a surplus of already-approved short Chinese
+        # answers after the audit, leaving only one long English record available.
+        for n in range(20):
+            key = f"extra-{n}"
+            info[key] = dict(info["prompt-0"], id=key)
+            rows.append(dict(rows[0], id=key))
+            pools["zh"].append(dict(pools["zh"][0], id=key))
+        with patch.object(ls.audit, "audit", side_effect=lambda *_: copy.deepcopy((rows, pools))):
+            quota, _, _ = ls.select(limited, info)
+            ids, report, stats = ls.select(full, info)
+            self.assertEqual(len(quota), 15)
+            self.assertEqual(ids, [r["id"] for r in report if not r["rejected"]])
+            self.assertEqual((len(ids), stats["tokens"]), (35, 560))
+            self.assertEqual(stats["pool"]["language_tokens"]["zh"], 23*16)
+            self.assertEqual(stats["cells"]["long/en"]["records"], 1)
+            self.assertNotIn("realized_mix", stats)
+            info["prompt-13"]["raw_response_lang"] = "unknown"
+            with self.assertRaisesRegex(ValueError, "long/en"):
+                ls.select(full, info)
+        with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            self.args("contradiction", "--all-eligible", "--tokens", "100000")
 
     def test_true_length_boundaries(self):
         self.assertEqual([bucket(n) for n in (4096, 4097, 16384, 16385, 32768)],
