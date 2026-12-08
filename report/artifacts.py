@@ -19,6 +19,12 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def save_svg(fig, path):
+    """Keep Matplotlib's multiline path data stable under text-file checks."""
+    fig.savefig(path, metadata={"Date": None, "Creator": "Qwen4 DFlash2 CJK"})
+    path.write_bytes(re.sub(rb"[ \t]+\n", b"\n", path.read_bytes()))
+
+
 def safe_text(s):
     if re.search(r"(?i)/(?:Users|home|root|private|tmp)/|(?:^|\s)\.run/|"
                  r"(?:hf_|sk-|gh[pousr]_|github_pat_)[\w-]{16,}|"

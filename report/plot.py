@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 import statistics
 
-from artifacts import clean, safe_text, sha, staging, write_outputs
+from artifacts import clean, safe_text, save_svg, sha, staging, write_outputs
 
 LANGS = {"zh": "Chinese", "ja": "Japanese", "ko": "Korean", "en": "English", "code": "Code", "all": "Overall"}
 MODES = {"ar": "No draft", "mtp": "MTP", "dmtp": "DMTP", "original": "RadixArk", "incoai": "IncoAI",
@@ -171,7 +171,7 @@ def render(spec, dest):
             continue
         if box.x0 < 0 or box.y0 < 0 or box.x1 > fig.bbox.x1 or box.y1 > fig.bbox.y1:
             raise ValueError("chart text exceeds bounds, shorten labels or split the plot")
-    fig.savefig(dest.with_suffix(".svg"), metadata={"Date": None, "Creator": "Qwen4 DFlash2 CJK"})
+    save_svg(fig, dest.with_suffix(".svg"))
     fig.savefig(dest.with_suffix(".png"), dpi=220, metadata={"Software": "Qwen4 DFlash2 CJK"})
     plt.close(fig)
 

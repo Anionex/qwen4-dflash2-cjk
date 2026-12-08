@@ -97,6 +97,12 @@ Arms A and B start from RadixArk and Inco AI, respectively. They share short-con
 
 We use token cross-entropy with D-PACE position weighting~\cite{dpace} and a selector loss where the reference is among the retained candidates. We sum loss numerators across microbatches and normalize once per optimizer update. D-PACE normalizes valid anchors within a sequence. A short response can therefore contribute more weight per token than a long one. We distinguish tokens in the selected pool, response tokens actually visited, valid anchors and individual prediction slots.
 
+\subsection{Supervision from the frozen output head}
+
+The sampled token tells the draft which word occurred. It discards the probability assigned to other plausible words. We therefore compare token cross-entropy with forward KL divergence from the teacher distribution to the draft. A separate ablation replaces the selector's cross-entropy with forward KL over its 16 candidates. In that comparison we renormalize the teacher logits within the draft's candidate set and keep the same reference-coverage mask. Neither loss changes the draft architecture at inference.
+
+For a sequence of length $L$ with $P$ prompt tokens, we store the teacher's pre-projection states at positions $P-1$ through $L-2$. The projection at position $i$ predicts $x_{i+1}$. We restore the states at their original positions because SpecForge already subtracts one from the label index. Each supervised token requires 4,096 bytes for the extra BF16 state, compared with 496,640 bytes for the full BF16 logit vector. Projection in chunks preserves the full vocabulary while bounding peak memory.
+
 \section{Selection and measurement}
 
 \subsection{Offline screening}
@@ -169,6 +175,19 @@ We restarted C from Inco AI twice, with 200 updates and the same 38,400 anchors 
 
 The higher learning rate improved the long-document proxy by 2.74\%, compared with 1.69\% at the lower rate. Chinese moved in the opposite direction, losing 0.13\% at the higher rate and gaining 0.39\% at the lower one. We therefore prioritized the lower rate for the next comparison. Both schedules made 271,670 response-token visits to the same pool of 97,546 tokens. Additional steps increased reuse without adding new prompts.
 
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/screening.png}
+\caption{Pilot selection and failure analysis on 98 validation prompts. Left, the change in the weighted walk score relative to Inco AI. The numbers denote optimizer updates. All paired 95\% intervals include zero. Right, the fraction of blocks that first miss at a position, conditional on reaching it, for the original Inco AI draft at an output cap of 128. Only 589 blocks reach the seventh proposal, compared with 3,587 at the first.}
+\label{fig:screening}
+\end{figure*}
+
+\subsection{Where the draft first fails}
+
+We sampled anchors from the first 128 eligible response positions, keeping the full target prefix and all available successor labels. This run visited exactly the same sequence IDs at every update as C. Its score reached 1.0048 at step 100, then fell to 1.0029 at step 200. The long-context ratio rose from 1.0216 to 1.0286 over the same interval. The early advantage was small relative to the uncertainty across prompts (Figure~\ref{fig:screening}).
+
+Of 3,038 first misses by Inco AI in the 128-token replay, 962 occurred because the correct token was absent from the top 16. In the remaining 2,076 cases the correct token was present and the selector chose a different candidate. Chinese accounted for 961 misses, including 685 within the candidate set. Later positions have lower conditional miss rates because only blocks with a correct prefix reach them. We used this breakdown to motivate the selector loss experiment.
+
 \subsection{Teacher generation policy}
 
 We regenerated responses to the same 800 short prompts using greedy decoding. One pair had exactly the same output IDs. On these prompts the sampled and greedy streams contained 268,212 and 267,181 output tokens, respectively. A cross-script heuristic flagged 67 sampled answers and 22 greedy answers. Of the 79 Korean prompts, 65 and 20 triggered that heuristic. It counts four or more Han characters outside code spans in a Korean response, which can include legitimate names and citations.
@@ -176,6 +195,14 @@ We regenerated responses to the same 800 short prompts using greedy decoding. On
 Greedy generation also produced two responses ending in a short repeating cycle. The longest cycle spanned 275 tokens and occurred in a Korean request whose response failed the language filter. A single aggregate language label would miss the diversity of these failure modes.
 
 The greedy responses yielded 752 eligible records. We selected 317 of them, totaling 99,929 response tokens. We repeated arm B with 9,600 anchors, the same learning rate and the same validation continuations. The step-50 score was 0.9991, compared with 0.9996 for sampled training. The Chinese ratios were both 0.9974. Different response lengths and filtering change which prompts enter the optimizer, so this measures the effect of the full generation and selection policy. The result gave us little reason to replace sampling in the larger mixed-context run.
+
+\subsection{Greedy disagreements in the runtime}
+
+We compared Inco AI with target-only generation on 30 validation prompts using the W4A4 expert path, a 96-token cap and a single request at a time. Only one completion matched exactly. Four prompts differed at the first token, all with more than 4,096 input tokens. Even within the target-only mode, two scored replays produced different completions for 27 of the 29 disputed prompts.
+
+We checked every scored emission in two replays per mode and one fresh prefill of each common prefix. Across 5,504 target-only and 5,456 draft-assisted tokens, no emission fell more than $10^{-5}$ in log probability below the highest score in its own target pass. At the original disagreement, seven cases reproduced opposite target rankings on the same prefix. Sixteen failed to reproduce the disagreement and six diverged earlier. This evidence supports local greedy selection while leaving cross-path output equality unresolved.
+
+We also captured an initial proposal block and the block after a two-token commit. Replaying the observed prefix features through SpecForge reproduced all fourteen proposal IDs. Final hidden-state cosines were 0.999915 and 0.999956. Some candidates near the top-16 boundary changed. These two blocks check the position convention at a partial commit but give limited coverage of the verifier's state transitions.
 
 \section{Limitations}
 

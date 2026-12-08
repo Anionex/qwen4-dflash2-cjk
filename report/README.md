@@ -57,6 +57,8 @@ uv pip sync --python "$PY" report/requirements.txt
 uv pip check --python "$PY"
 ```
 
+Run `"$PY" report/screening.py` to regenerate the two-panel screening figure from [the paired pilot estimates](../evidence/pilot/rank-early.json) and [the per-position replay](../evidence/vprefix/report-96-128-192.json). The figure records each source hash and all plotted counts in `figures/screening.values.json`. The `--clean` flag removes only its matching outputs after checksum verification.
+
 [plot.py](plot.py) accepts the JSON output of the [server reducer](../scripts/bench_report.py) or the [Mac reducer](../scripts/mac_report.py). Set `SERVER` or `MAC` to the corresponding timing summary. Choose modes present in that summary. Process each platform, sampling policy and context profile separately.
 
 ```sh

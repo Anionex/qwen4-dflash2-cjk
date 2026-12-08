@@ -1,0 +1,115 @@
+{
+  "tool": "qwen4-dflash2-cjk/report",
+  "checkpoints": [
+    {
+      "key": "A@50",
+      "label": "A · 50",
+      "score": 0.9958469723753495,
+      "lo": 0.9887102431690679,
+      "hi": 1.0027079179977272
+    },
+    {
+      "key": "B@50",
+      "label": "B · 50",
+      "score": 0.9995606434358184,
+      "lo": 0.9968786075386934,
+      "hi": 1.0021108252797777
+    },
+    {
+      "key": "C@50",
+      "label": "C · 50",
+      "score": 1.00045027755257,
+      "lo": 0.9958888063762515,
+      "hi": 1.0044156434799276
+    },
+    {
+      "key": "C1@100",
+      "label": "C · 100",
+      "score": 1.0040873620174326,
+      "lo": 0.9980146469985477,
+      "hi": 1.0100005897716056
+    },
+    {
+      "key": "C1@200",
+      "label": "C · 200",
+      "score": 1.004542693540423,
+      "lo": 0.9980396079623938,
+      "hi": 1.0111554726821421
+    },
+    {
+      "key": "C3@200",
+      "label": "C · 200, high LR",
+      "score": 1.0019584406149922,
+      "lo": 0.9924513080563245,
+      "hi": 1.0121088236262108
+    },
+    {
+      "key": "Early@100",
+      "label": "Early · 100",
+      "score": 1.0048267845154113,
+      "lo": 0.9994343684935014,
+      "hi": 1.0100650749701225
+    },
+    {
+      "key": "greedyB@50",
+      "label": "Greedy B · 50",
+      "score": 0.9990540143087857,
+      "lo": 0.9955642956473182,
+      "hi": 1.0025092711053845
+    }
+  ],
+  "slots": [
+    {
+      "slot": 1,
+      "reached": 3587,
+      "ranking_miss": 795,
+      "coverage_miss": 360
+    },
+    {
+      "slot": 2,
+      "reached": 2416,
+      "ranking_miss": 452,
+      "coverage_miss": 241
+    },
+    {
+      "slot": 3,
+      "reached": 1714,
+      "ranking_miss": 273,
+      "coverage_miss": 145
+    },
+    {
+      "slot": 4,
+      "reached": 1287,
+      "ranking_miss": 212,
+      "coverage_miss": 93
+    },
+    {
+      "slot": 5,
+      "reached": 971,
+      "ranking_miss": 158,
+      "coverage_miss": 55
+    },
+    {
+      "slot": 6,
+      "reached": 750,
+      "ranking_miss": 111,
+      "coverage_miss": 37
+    },
+    {
+      "slot": 7,
+      "reached": 589,
+      "ranking_miss": 75,
+      "coverage_miss": 31
+    }
+  ],
+  "sources": {
+    "pilot/rank-early.json": "4d1f0c7a661a16dcf717fa999cdda04ffd2216557e3061ca7b2065125afae7b2",
+    "vprefix/report-96-128-192.json": "851a795179440260ae23e83fdd3174faff7376191324ad21f9a67bb6dcbc4884"
+  },
+  "script_sha256": "43e9280e4ca84f734bd44ffe1a0d659a1a50c0cb5facb00feb01d546939257b9",
+  "artifacts_sha256": "12c05334367cb55d0f31c17ff0ff9635ab66dff8a6c728ef04b0c9d7b804175a",
+  "files": {
+    "screening.png": "5e93a663abd93cb2eae4d104ffe535954eb5ce14b87a58f772ef8f2a8e373ef3",
+    "screening.svg": "499c677a22b4f075aceb0638ec3273f89152c63b0e47dda2392ee01af6f1893a"
+  }
+}
