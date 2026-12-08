@@ -22,7 +22,7 @@ if [[ -n "${IDS:-}" ]]; then extra+=(--ids "@$IDS"); fi
 if [[ -n "${SAMPLE_IDS:-}" ]]; then extra+=(--sample-ids "@$SAMPLE_IDS"); fi
 python scripts/patch_dmtp.py "$SGLANG_SRC" --verify
 mkdir -p "$out"/{servers,measure}
-python scripts/servers.py --out "$out/servers" --candidate "$candidate"
+python scripts/servers.py --out "$out/servers" --candidate "$candidate" --width "${WIDTH:-4}"
 failure=0
 for mode in "$@"; do
   echo "$(date -Is) starting $mode"

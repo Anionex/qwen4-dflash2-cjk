@@ -146,6 +146,18 @@ class BenchTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "simulated"):
                 bench.configure(self.args("ar"), None)
 
+    def test_requested_verification_width(self):
+        for n in (4, 8):
+            for request in (dict(speculative_dflash_block_size=n), dict(speculative_num_draft_tokens=n),
+                            dict(speculative_dflash_block_size=n, speculative_num_draft_tokens=n)):
+                self.assertEqual(bench.inspect_engine(FakeEngine(n), request, "DFLASH")[1], n)
+                with self.assertRaisesRegex(RuntimeError, "verification width"):
+                    bench.inspect_engine(FakeEngine(12-n), request, "DFLASH")
+        with self.assertRaisesRegex(ValueError, "matching requested width"):
+            bench.dflash_width(dict(speculative_dflash_block_size=4, speculative_num_draft_tokens=8))
+        with self.assertRaisesRegex(ValueError, "matching requested width"):
+            bench.dflash_width(dict(speculative_num_draft_tokens=3))
+
     def test_batched_counter_probe(self):
         for width in (0, 4, 8):
             proof = {}

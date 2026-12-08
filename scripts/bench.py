@@ -143,6 +143,14 @@ def algorithm(value):
     return "EAGLE" if name == "NEXTN" else name
 
 
+def dflash_width(server):
+    widths = [int(server[key]) for key in ("speculative_dflash_block_size", "speculative_num_draft_tokens")
+              if server.get(key) is not None]
+    if len(set(widths)) > 1 or (widths and widths[0] not in (4, 8)):
+        raise ValueError("DFlash needs a single matching requested width of 4 or 8")
+    return widths[0] if widths else 8
+
+
 def locked_draft(label):
     """Match a single serving directory, including releases stored below the repo root."""
     files = LOCK[label].get("files", {})
@@ -184,7 +192,7 @@ def configure(a, freeze):
     if kind == "DFLASH":
         if not digest:
             raise ValueError("DFLASH requires a local draft path")
-        server.setdefault("speculative_dflash_block_size", 8)
+        server["speculative_dflash_block_size"] = dflash_width(server)
         server.setdefault("speculative_draft_kv_cache_dtype", "bf16")
     if kind in ("DFLASH", "EAGLE"):
         server.setdefault("speculative_use_block_verification", True)
@@ -221,9 +229,13 @@ def inspect_engine(engine, server, kind):
     width = int(info.get("speculative_num_draft_tokens") or 0) if kind != "AR" else 0
     if kind != "AR" and width < 2:
         raise RuntimeError("speculative mode has no proposal slots")
-    if kind == "DFLASH" and (width != 8 or info.get("speculative_draft_kv_cache_dtype") not in
-                             ("bf16", "bfloat16")):
-        raise RuntimeError("expected eight DFlash2 slots and a BF16 draft cache")
+    if kind == "DFLASH":
+        if width != dflash_width(server) or info.get("speculative_dflash_block_size") not in (None, width):
+            raise RuntimeError("DFlash verification width differs from server request")
+        if info.get("speculative_draft_kv_cache_dtype") not in ("bf16", "bfloat16"):
+            raise RuntimeError("expected a BF16 draft cache")
+    if kind == "EAGLE" and server.get("speculative_num_draft_tokens") not in (None, width):
+        raise RuntimeError("MTP verification width differs from server request")
     if (server.get("speculative_draft_attention_backend") and
             server["speculative_draft_attention_backend"] != info.get("speculative_draft_attention_backend")):
         raise RuntimeError("draft attention backend was silently changed")

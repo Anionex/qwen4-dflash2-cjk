@@ -34,7 +34,7 @@ The collector supports `generate`, `audit` and `capture` as separate phases. The
 
 ## Serving comparisons
 
-Keep the capture tree intact. Install the [DMTP compatibility patch](../patches/dmtp-55468.md) in a second SGLang tree and run every head-to-head mode from that same copy. The evaluation command checks the patched source hashes, the requested and resolved engine configuration, and speculative counters. Use an isolated GPU with no concurrent workloads.
+The exported draft has eight slots. At the pinned SGLang revision, the [QSA verifier](https://github.com/sgl-project/sglang/blob/3d4f0658d19e0db14c20b03f120ba74be814f361/python/sglang/srt/layers/attention/qwen_sparse_attn_backend.py#L415-L430) stores only one four-position group of pending keys. The stock verifier rejects width eight. The default server generator therefore requests four slots at inference, retaining the eight-slot weights and configuration. Keep the capture tree intact. Install the [DMTP compatibility patch](../patches/dmtp-55468.md) in a second SGLang tree and run every head-to-head mode from that same copy. The evaluation command checks the patched source hashes, the requested and resolved engine configuration, and speculative counters. Use an isolated GPU with no concurrent workloads.
 
 ```bash
 bash scripts/prepare_eval.sh
