@@ -4,6 +4,9 @@ cd "$PROJECT_ROOT"
 export CUDA_HOME="${CUDA_HOME:-/usr/local/cuda}"
 export PATH="$PWD/env/train/bin:$CUDA_HOME/bin:$PATH"
 export PYTHONPATH="$PWD/scripts:${SGLANG_SRC:-$PWD/src/sglang}/python:$PWD/src/SpecForge"
+if [[ -d "$PWD/env/sm120/flashinfer_jit_cache/providers/sm120f" ]]; then
+  export PYTHONPATH="$PWD/env/sm120:$PYTHONPATH"
+fi
 export HF_HOME="$PWD/.hf" HF_HUB_OFFLINE=1 UV_CACHE_DIR="$PWD/.uv-cache"
 export TMPDIR="$PWD/tmp" XDG_CACHE_HOME="$PWD/.cache" PYTHONUNBUFFERED=1
 export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=2

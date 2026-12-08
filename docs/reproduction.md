@@ -13,6 +13,8 @@ bash scripts/smoke.sh
 bash scripts/profile.sh
 ```
 
+Setup fetches only the target and the two initializations. Optional SM120 kernels for CUDA 13.0 can be installed separately with `bash scripts/install_cache.sh` before starting a new process. The default path uses FlashInfer’s runtime compilation.
+
 The 32K probe compares one full prefill to a chunked replay of the exact same sequence. Check `work/compare32.json`, `work/train32/profile.json` and `work/measure/`. Device memory readings include the entire physical GPU. Training also records CUDA allocator peaks and event timings per update. The profile is a resource check and its weights are discarded.
 
 ## Teacher responses and controlled screening
@@ -48,6 +50,7 @@ The example is a smoke comparison, independent of the selected checkpoint. The f
 Follow the [freeze protocol](freeze.md) to commit the selected export and validation evidence before assembling held-out prompts. For test runs the script reads `freeze.json` next to the assembled prompts. Set `IDS` and `SAMPLE_IDS` to previously committed subset files when using a subset. The following commands illustrate a full sweep.
 
 ```bash
+python scripts/fetch.py tc onpolicy be dmtp
 modes=(ar mtp original incoai candidate tc onpolicy be dmtp)
 bash scripts/compare.sh test work/test work/acceptance/test.jsonl work/frozen "${modes[@]}"
 python scripts/bench_report.py --root work/test --phase all --modes "${modes[@]}" \
