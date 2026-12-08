@@ -1,0 +1,10 @@
+{
+  "base": "RadixArk/Qwen4-35B-A3B-Dflash2",
+  "revision": "162f0a55c9d0649a91eaf7d4514df15f6c5c95c8",
+  "input_sha256": "50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d",
+  "tensors": 81,
+  "elements": 395158784,
+  "config_differences": {},
+  "bitwise_equal": true,
+  "export_sha256": "50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d"
+}

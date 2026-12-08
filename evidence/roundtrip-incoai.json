@@ -1,0 +1,10 @@
+{
+  "base": "incoai/Qwen4-35B-A3B-DFlash2",
+  "revision": "c5a9152602aa9af9165e518f1df3aa09688217fe",
+  "input_sha256": "9b707b7f542bedc150929ccaa303f1d9a86214d9ea8dabdb24f09189373881a1",
+  "tensors": 81,
+  "elements": 395158784,
+  "config_differences": {},
+  "bitwise_equal": true,
+  "export_sha256": "e8df63336380da420c8d1418836e53eb7148d3b660388c79d802f76c56a958ec"
+}

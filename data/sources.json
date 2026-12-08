@@ -1,0 +1,42 @@
+{
+  "aya": {
+    "repo": "CohereLabs/aya_dataset",
+    "revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+    "file": "data/train-00000-of-00001.parquet",
+    "bytes": 137195800,
+    "sha256": "51baa85043b569ba117f41516b32d1b0e4e2647fb203a08933f98a556fb1fb06",
+    "license": "apache-2.0"
+  },
+  "oasst": {
+    "repo": "OpenAssistant/oasst2",
+    "revision": "179dd21fc55192153d94adb0e0ce8f69e222bf75",
+    "file": "data/train-00000-of-00001-88ba0162028a73fc.parquet",
+    "bytes": 63494018,
+    "sha256": "9638227b41b0a4fb69afa5d5c4b52e3fb6abfd56c9870d81bae32c9981e769b1",
+    "license": "apache-2.0"
+  },
+  "open_code": {
+    "repo": "nvidia/OpenCodeInstruct",
+    "revision": "8f3ba5bafe4d6e8db46082cf7ae6741bc370604d",
+    "file": "data/train-00000-of-00050.parquet",
+    "bytes": 133476478,
+    "sha256": "342757e0c6b706c8f68cf0a867ead5c417d0273726453dbcfc934f5c3c6ca891",
+    "license": "cc-by-4.0"
+  },
+  "kovast": {
+    "repo": "maywell/koVast",
+    "revision": "b0704da17669a3f32b5f11bb11c5b27620d27677",
+    "file": "data/train-00000-of-00003-e6c7f144913cac49.parquet",
+    "bytes": 171224463,
+    "sha256": "9f8075207362725b2fa2dad8149f715b1546500ea87eb3ca124309f7e7fedeb3",
+    "license": "mit"
+  },
+  "twllm": {
+    "repo": "yentinglin/twllm-data",
+    "revision": "027f9f20c0d80d3695e1477c874ca9f102eccb68",
+    "file": "20250216/train-00000-of-00001-5fcf805680823132.parquet",
+    "bytes": 69760700,
+    "sha256": "cb8ff7afd47296657f3392506c004a04f7695477ebd7d4b6eedc326b586b9170",
+    "license": "apache-2.0"
+  }
+}

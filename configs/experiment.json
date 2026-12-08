@@ -1,0 +1,27 @@
+{
+  "freeze_by": "2026-12-09T10:00:00+08:00",
+  "deadline": "2026-12-09T12:00:00+08:00",
+  "teacher": "teacher",
+  "model_manifest": "models.lock.json",
+  "language_weights": {"zh": 60, "ja": 10, "ko": 10, "en": 10, "code": 10},
+  "length_upper_bounds": [4096, 16384, 32768],
+  "length_measure": "prompt and assistant tokens together, including the chat template",
+  "mix_measure": "supervised assistant tokens only",
+  "pilots": {
+    "A": {"init": "original", "length_weights": [100, 0, 0]},
+    "B": {"init": "incoai", "length_weights": [100, 0, 0]},
+    "C": {"init": "incoai", "length_weights": [60, 25, 15]}
+  },
+  "controls": {
+    "learning_rate": 0.00001, "anchors_per_sequence": 48, "batch_size": 4,
+    "target_effective_anchors": 9600, "same_schedule": ["A", "B"]
+  },
+  "gates": [
+    "Bitwise import, official SpecForge export and reload for both base drafts",
+    "Five ordered teacher inputs, vocabulary and position alignment on a causal prefix",
+    "Sixteen training examples, ten actual updates and exported-model reload",
+    "Single real 32K generation, replay and train profile before expanding the long arm",
+    "Use validation only for selection. Freeze model hash before unsealing final prompts"
+  ],
+  "baselines": ["ar", "mtp", "original", "incoai", "dmtp"]
+}

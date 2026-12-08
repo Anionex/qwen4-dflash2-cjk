@@ -1,0 +1,108 @@
+{
+  "document_count": 399310,
+  "required_output_room": 512,
+  "revision": "b5e5f103d0413640b83981af5b9cb932fd0e6d53",
+  "seed": "cjk-long-4",
+  "splits": {
+    "test_long": {
+      "by_bucket_language": {
+        "long/code": 2,
+        "long/en": 2,
+        "long/ja": 2,
+        "long/ko": 2,
+        "long/zh": 2,
+        "medium/code": 2,
+        "medium/en": 2,
+        "medium/ja": 2,
+        "medium/ko": 2,
+        "medium/zh": 2
+      },
+      "bytes": 897048,
+      "max": 25534,
+      "min": 6629,
+      "rows": 20,
+      "scenarios": {
+        "coding": 4,
+        "reasoning": 8,
+        "writing": 8
+      },
+      "sha256": "7c15c8d8f4fe86729425dd73b9134d5683552adb93d181c8806b86d62e202b66",
+      "tokens": 318525
+    },
+    "train_long": {
+      "by_bucket_language": {
+        "long/code": 50,
+        "long/en": 50,
+        "long/ja": 50,
+        "long/ko": 50,
+        "long/zh": 300
+      },
+      "bytes": 31651417,
+      "max": 26606,
+      "min": 18684,
+      "rows": 500,
+      "scenarios": {
+        "analysis": 75,
+        "coding": 50,
+        "planning": 76,
+        "reasoning": 74,
+        "retrieval": 73,
+        "structured": 76,
+        "writing": 76
+      },
+      "sha256": "ff70a043558a9bff6eaf8fa26e64a81811820f2cc1de6a47d06829a36462a4c9",
+      "tokens": 11256501
+    },
+    "train_medium": {
+      "by_bucket_language": {
+        "medium/code": 80,
+        "medium/en": 80,
+        "medium/ja": 80,
+        "medium/ko": 80,
+        "medium/zh": 480
+      },
+      "bytes": 20589333,
+      "max": 12150,
+      "min": 6438,
+      "rows": 800,
+      "scenarios": {
+        "analysis": 121,
+        "coding": 80,
+        "planning": 119,
+        "reasoning": 118,
+        "retrieval": 120,
+        "structured": 121,
+        "writing": 121
+      },
+      "sha256": "2cc6a483bdee15a90ce42240cf6baffdf79a7237a0b8f1a1d80fcce80afeb183",
+      "tokens": 7342762
+    },
+    "validation_long": {
+      "by_bucket_language": {
+        "long/code": 2,
+        "long/en": 2,
+        "long/ja": 2,
+        "long/ko": 2,
+        "long/zh": 2,
+        "medium/code": 2,
+        "medium/en": 2,
+        "medium/ja": 2,
+        "medium/ko": 2,
+        "medium/zh": 2
+      },
+      "bytes": 979531,
+      "max": 25527,
+      "min": 6816,
+      "rows": 20,
+      "scenarios": {
+        "analysis": 8,
+        "coding": 4,
+        "structured": 8
+      },
+      "sha256": "2ad733bee3bfe575dd4f24b86c0d9fc7ae570cb2dfb2a0632ce7d40e4e9a347d",
+      "tokens": 293027
+    }
+  },
+  "unique_documents": 379686,
+  "unique_prompts": 1340
+}

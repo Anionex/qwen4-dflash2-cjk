@@ -1,0 +1,22 @@
+Qwen4 DFlash2 CJK
+
+The draft model is derived from the following Apache-2.0 checkpoints.
+RadixArk/Qwen4-35B-A3B-Dflash2, copyright 2026 RadixArk
+incoai/Qwen4-35B-A3B-DFlash2, fine-tuned by Inco AI from RadixArk
+Their architecture, selector design and starting weights are upstream work.
+This project supplies Chinese-first additional training, conversion, data
+preparation and comparative measurement. Each released model card identifies
+the actual starting revision.
+
+The target model belongs to its respective authors. Qwen/Qwen4-35B-A3B
+and RadixArk/Qwen4-35B-A3B-NVFP4 are downloaded separately.
+SpecForge is distributed under the MIT License, copyright 2025 sgl-project.
+SGLang is distributed under Apache-2.0, copyright 2023-2024 SGLang Team.
+See patches/LICENSE.specforge and patches/LICENSE.sglang. The SGLang
+patches incorporate changes from upstream PRs 55681 and 55468. The local
+tensor writer and the port of the latter to this engine revision are
+project-specific modifications.
+
+Dataset licenses and source revisions are listed in data/sources.json and
+data/public_sources.json. The repository license does not replace the terms
+of the original datasets, target model or any third-party runtime.

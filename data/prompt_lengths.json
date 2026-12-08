@@ -1,0 +1,34 @@
+{
+  "train.jsonl": {
+    "rows": 10154,
+    "min": 27,
+    "max": 721,
+    "sum": 1023386,
+    "samples_over_500": 9,
+    "sha256": "9ad571ecf45207a70763cb84fb97ca99f96fc96ea1402ba7b34a3de2f0ee9f42"
+  },
+  "validation.jsonl": {
+    "rows": 50,
+    "min": 48,
+    "max": 1158,
+    "sum": 6597,
+    "samples_over_500": 4,
+    "sha256": "0440fa6d06db10ca76b5ff8661bff03805849b4e8dade5539e2555d9eb787c83"
+  },
+  "test.jsonl": {
+    "rows": 100,
+    "min": 47,
+    "max": 1978,
+    "sum": 19000,
+    "samples_over_500": 11,
+    "sha256": "ce05e08abb15e9d533096846f216737268b308302c2fd13eeadcf37e8bbcd90c"
+  },
+  "smoke.jsonl": {
+    "rows": 16,
+    "min": 56,
+    "max": 88,
+    "sum": 1083,
+    "samples_over_500": 0,
+    "sha256": "1dd28ba2206871b1079035131a8ce535a35579ea2ca37b06f7a5b7fca45aeb81"
+  }
+}

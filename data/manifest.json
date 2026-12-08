@@ -1,0 +1,136 @@
+{
+  "dedup": {
+    "character_ngram": 4,
+    "containment": 0.86,
+    "jaccard": 0.6,
+    "min_containment_shingles": 16,
+    "normalization": "NFKC, casefold, decimal runs to 0, alphanumeric only"
+  },
+  "filtered": {
+    "aya": {
+      "common_prefix": 1187,
+      "domain_or_language": 7100,
+      "exact": 61,
+      "near": 142
+    },
+    "kovast": {
+      "domain_or_language": 2847,
+      "exact": 1,
+      "near": 6
+    },
+    "oasst": {
+      "domain_or_language": 400
+    },
+    "open_code": {
+      "domain_or_language": 1100,
+      "near": 423
+    },
+    "twllm": {
+      "domain_or_language": 5722
+    }
+  },
+  "sources_sha256": "3868bc0fa9764f1d91f1ab913cef6860789ba89cdd2a4a6f3051da182fd5621b",
+  "splits": {
+    "smoke": {
+      "languages": {
+        "code": 2,
+        "en": 1,
+        "ja": 2,
+        "ko": 2,
+        "zh": 9
+      },
+      "rows": 16,
+      "scenarios": {
+        "analysis": 1,
+        "coding": 2,
+        "dialogue": 3,
+        "explanation": 2,
+        "planning": 2,
+        "reasoning": 2,
+        "structured": 1,
+        "writing": 3
+      },
+      "sha256": "1dd28ba2206871b1079035131a8ce535a35579ea2ca37b06f7a5b7fca45aeb81",
+      "sources": {
+        "original/smoke": 16
+      }
+    },
+    "test": {
+      "languages": {
+        "code": 15,
+        "en": 15,
+        "ja": 15,
+        "ko": 15,
+        "zh": 40
+      },
+      "rows": 100,
+      "scenarios": {
+        "analysis": 14,
+        "coding": 15,
+        "dialogue": 11,
+        "explanation": 11,
+        "planning": 12,
+        "reasoning": 12,
+        "structured": 13,
+        "writing": 12
+      },
+      "sha256": "ce05e08abb15e9d533096846f216737268b308302c2fd13eeadcf37e8bbcd90c",
+      "sources": {
+        "original/test": 100
+      }
+    },
+    "train": {
+      "languages": {
+        "code": 1452,
+        "en": 787,
+        "ja": 1355,
+        "ko": 1457,
+        "zh": 5103
+      },
+      "rows": 10154,
+      "scenarios": {
+        "analysis": 771,
+        "coding": 1452,
+        "dialogue": 1525,
+        "explanation": 3614,
+        "planning": 1317,
+        "reasoning": 287,
+        "structured": 75,
+        "writing": 1113
+      },
+      "sha256": "9ad571ecf45207a70763cb84fb97ca99f96fc96ea1402ba7b34a3de2f0ee9f42",
+      "sources": {
+        "aya": 2685,
+        "kovast": 1400,
+        "oasst": 354,
+        "open_code": 1450,
+        "original/smoke": 16,
+        "twllm": 4249
+      }
+    },
+    "validation": {
+      "languages": {
+        "code": 8,
+        "en": 8,
+        "ja": 8,
+        "ko": 8,
+        "zh": 18
+      },
+      "rows": 50,
+      "scenarios": {
+        "analysis": 9,
+        "coding": 8,
+        "dialogue": 6,
+        "explanation": 5,
+        "planning": 5,
+        "reasoning": 6,
+        "structured": 5,
+        "writing": 6
+      },
+      "sha256": "0440fa6d06db10ca76b5ff8661bff03805849b4e8dade5539e2555d9eb787c83",
+      "sources": {
+        "original/validation": 50
+      }
+    }
+  }
+}

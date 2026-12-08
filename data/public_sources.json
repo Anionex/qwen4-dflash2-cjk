@@ -1,0 +1,119 @@
+{
+  "mgsm": {
+    "repo": "juletxara/mgsm",
+    "revision": "b2f13d426afe3be8d69a7e739b36724db8b66bbc",
+    "license": "cc-by-sa-4.0",
+    "files": {
+      "en/test-00000-of-00001.parquet": {
+        "bytes": 39072,
+        "sha256": "3d0e84285dfb00d40e73d264628b0b0c65ca42e7112ff115b65787b20e1214dd"
+      },
+      "en/train-00000-of-00001.parquet": {
+        "bytes": 4973,
+        "sha256": "ed173bd2f56cc1e490516fca21e4c807053b9900858abe787ceb5f5fefc4c0a4"
+      },
+      "ja/test-00000-of-00001.parquet": {
+        "bytes": 46069,
+        "sha256": "9f8868e9245f99454171fca529d9c5ab5c77f2b70c0297379a67eec4464e7aea"
+      },
+      "ja/train-00000-of-00001.parquet": {
+        "bytes": 5729,
+        "sha256": "eff3111bb371ee8748406995264230280ea314c5254c3811b793f439a821a3c8"
+      },
+      "zh/test-00000-of-00001.parquet": {
+        "bytes": 39827,
+        "sha256": "3d5bab964d0991527391ddcb1862f587cc9baf918ba682e6faa080ff87b95bdf"
+      },
+      "zh/train-00000-of-00001.parquet": {
+        "bytes": 4942,
+        "sha256": "b69d5be18f92a3e0c844f6de6abcb4b69396b76a3853a3a979d21f99d0c34248"
+      }
+    }
+  },
+  "mmmlu": {
+    "repo": "openai/MMMLU",
+    "revision": "325a01dc3e173cac1578df94120499aaca2e2504",
+    "license": "mit",
+    "files": {
+      "test/mmlu_JA-JP.csv": {
+        "bytes": 8019567,
+        "sha256": "b2daf62034489b88411af91ad955e8ec513bd7d3129c9eb0319036160bd18032"
+      },
+      "test/mmlu_KO-KR.csv": {
+        "bytes": 7666949,
+        "sha256": "432e06531c26ca68374ba3fc460e5889e5add58341d179bc19ea6cb46b14aaa5"
+      },
+      "test/mmlu_ZH-CN.csv": {
+        "bytes": 5582888,
+        "sha256": "cb4354776463e0414597a4685588d72eb5cb6a1d79caf3efa0c9e0c2764786f1"
+      }
+    }
+  },
+  "kmmlu": {
+    "repo": "HAERAE-HUB/KMMLU",
+    "revision": "d61b3f19e552c576bf5960dd24289763edc36a88",
+    "license": "cc-by-nd-4.0",
+    "files": {
+      "data/math-dev.csv": {
+        "bytes": 944,
+        "sha256": "a6d224a32b25ca22bc354a032ba42a9effb34a47063983cd21203c93e82e1099"
+      },
+      "data/math-test.csv": {
+        "bytes": 52713,
+        "sha256": "11ac1c99414f4b583f611e849df4842f1a61a212b2525b79dd9c355294850fd4"
+      },
+      "data/math-train.csv": {
+        "bytes": 13585,
+        "sha256": "59c8c0f7c88f8d43d340f36fd1d23cc2537d8e56ea66ada104556882946288e1"
+      }
+    }
+  },
+  "gsm8k": {
+    "repo": "openai/gsm8k",
+    "revision": "740312add88f781978c0658806c59bc2815b9866",
+    "license": "mit",
+    "files": {
+      "main/test-00000-of-00001.parquet": {
+        "bytes": 419088,
+        "sha256": "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59"
+      },
+      "main/train-00000-of-00001.parquet": {
+        "bytes": 2306545,
+        "sha256": "ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d"
+      }
+    }
+  },
+  "humaneval": {
+    "repo": "openai/openai_humaneval",
+    "revision": "7dce6050a7d6d172f3cc5c32aa97f52fa1a2e544",
+    "license": "mit",
+    "files": {
+      "openai_humaneval/test-00000-of-00001.parquet": {
+        "bytes": 83920,
+        "sha256": "2f2871a15fbc95b6c683043359f4ed8e144c5a1c4f24f25f66bc51f598dfcfb6"
+      }
+    }
+  },
+  "mbpp": {
+    "repo": "google-research-datasets/mbpp",
+    "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+    "license": "cc-by-4.0",
+    "files": {
+      "full/validation-00000-of-00001.parquet": {
+        "bytes": 25144,
+        "sha256": "3f0ec060987432d99fe8fb409d31e6c67445b208a01741c5583517c80a10fe80"
+      }
+    }
+  },
+  "mtbench": {
+    "repo": "HuggingFaceH4/mt_bench_prompts",
+    "revision": "e3a795c5e9a82ee40611c416b8a7786c73198991",
+    "license": "apache-2.0",
+    "files": {
+      "raw/question.jsonl": {
+        "bytes": 49673,
+        "sha256": "420ae1d63cbf0f499d8afc3b28d86714e77f13e44c133eedf942ed16c544dd34"
+      }
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "ids_sha256": "b7e6f7e4b27fc42ddc17444cf3ca3e64fd5b80b16fc86db70a2de472d23757e6",
+  "revision": "b5e5f103d0413640b83981af5b9cb932fd0e6d53",
+  "screened_sha256": {
+    "probe32k": "d5528f73244cc1d1f462ec35c70e90217aeda691443129e13faca411708a8d1b",
+    "probe32k_safe": "93f5a8d621025888e439c51c2431e384080cb0964a38fbcdc8bb34abee81c035",
+    "test": "ce05e08abb15e9d533096846f216737268b308302c2fd13eeadcf37e8bbcd90c",
+    "test_long": "7c15c8d8f4fe86729425dd73b9134d5683552adb93d181c8806b86d62e202b66",
+    "train": "9ad571ecf45207a70763cb84fb97ca99f96fc96ea1402ba7b34a3de2f0ee9f42",
+    "train_long": "ff70a043558a9bff6eaf8fa26e64a81811820f2cc1de6a47d06829a36462a4c9",
+    "train_medium": "2cc6a483bdee15a90ce42240cf6baffdf79a7237a0b8f1a1d80fcce80afeb183",
+    "validation": "0440fa6d06db10ca76b5ff8661bff03805849b4e8dade5539e2555d9eb787c83",
+    "validation_long": "2ad733bee3bfe575dd4f24b86c0d9fc7ae570cb2dfb2a0632ce7d40e4e9a347d"
+  },
+  "seed": "cjk-public-v1",
+  "sources_sha256": "44c21bc4de492d65b8f7a840f056929f322a7f4f3ed5b7513ac1936aaa4ae348",
+  "splits": {
+    "test_public": {
+      "by_language_benchmark": {
+        "code/HumanEval": 12,
+        "en/GSM8K": 8,
+        "en/MT-Bench": 4,
+        "ja/MGSM": 10,
+        "ja/MMMLU": 4,
+        "ko/KMMLU": 6,
+        "ko/MMMLU": 8,
+        "zh/MGSM": 18,
+        "zh/MMMLU": 10
+      },
+      "groups": 80,
+      "languages": {
+        "code": 12,
+        "en": 12,
+        "ja": 14,
+        "ko": 14,
+        "zh": 28
+      },
+      "max": 326,
+      "min": 45,
+      "rows": 80,
+      "scenarios": {
+        "coding": 12,
+        "multiple_choice": 28,
+        "reasoning": 36,
+        "writing": 4
+      },
+      "sha256": "3359be5025f75b1350e311cb39bd0151b44f2782f50944609ea5a7b263951d1c",
+      "sources": {
+        "gsm8k": 8,
+        "humaneval": 12,
+        "kmmlu": 6,
+        "mgsm": 28,
+        "mmmlu": 22,
+        "mtbench": 4
+      },
+      "tokens": 9863
+    },
+    "validation_public": {
+      "by_language_benchmark": {
+        "code/MBPP": 5,
+        "en/GSM8K": 6,
+        "ja/MGSM": 5,
+        "ko/KMMLU": 5,
+        "zh/MGSM": 7
+      },
+      "groups": 24,
+      "languages": {
+        "code": 5,
+        "en": 6,
+        "ja": 5,
+        "ko": 5,
+        "zh": 7
+      },
+      "max": 151,
+      "min": 50,
+      "rows": 28,
+      "scenarios": {
+        "coding": 5,
+        "multiple_choice": 5,
+        "reasoning": 18
+      },
+      "sha256": "762ef8e4917a1e7f9b9c41246e42c9e51104542e420e8a2b8ba18c0164101c5e",
+      "sources": {
+        "gsm8k": 6,
+        "kmmlu": 5,
+        "mbpp": 5,
+        "mgsm": 12
+      },
+      "tokens": 2477
+    }
+  }
+}
