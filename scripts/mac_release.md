@@ -17,28 +17,34 @@
 
 以原始精度合计后再取一位小数。估算按每批墙钟时间减去各请求 `e2e_s` 之和得到启动与预热开销。第一列再按每模式平均请求耗时乘正式题数。第二列计时组把每个请求的解码时间按 `127 / (output - 1)` 放大，预填充用原值。审计固定用原来五题。较长输入、候选实际命中率、热降频、目标分片核验、分词和回传都会影响总时间，第二列也可能被超过。正式题目开始前选定补充组规模，不根据补充组分数改题。
 
-本机已有 11 个目标分片，共约 34.17 GiB。各批只建链接。额外一份冻结 BF16 草稿约需 0.74 GiB，日志、计数和脱敏包另预留 0.25 GiB。这里不含云端训练特征、优化器状态或多份候选。启动前再用 `df -h .` 查询本地可用空间。监视器在独立子进程组中运行，要求启动时内存压力正常且空闲与可回收内存合计至少 8 GiB。预检组峰值约 12.7 GiB。
+本机已有 11 个目标分片，共约 34.17 GiB。各批只建链接。审计、主组与补充组在各自的目录首次运行时分别校验全部分片。额外一份冻结 BF16 草稿约需 0.74 GiB，日志、计数和脱敏包另预留 0.25 GiB。这里不含云端训练特征、优化器状态或多份候选。启动前再用 `df -h .` 查询本地可用空间。
+
+每批开始时内存压力等级须为 1，空闲与可回收内存合计至少 8 GiB。预检子进程组峰值约 12.7 GiB。运行中若压力等级高于 1、空闲与可回收内存低于 4 GiB、交换空间用量较该批启动时增加超过 512 MiB，或该进程组占用超过 26 GiB，监视器会停止这一批。每批默认超时为 1500 秒。
 
 ## 启动与恢复
 
-先按[冻结流程](../docs/freeze.md)生成含 `model.safetensors`、`config.json` 和 `candidate.lock.json` 的独立目录。以 `FROZEN` 指向该目录。共享项目中的本地启动器已绑定实际 Q4、分词器、MLX 环境和基线位置，仅限原机器使用。按主协议搭建其他机器时，使用该协议的 `mac_run` 函数和补充组命令，并将三个输出目录依次指定为 `$RUN/final-audit`、`$RUN/final` 和 `$RUN/public`。补充组同时传入 TC-v1 和 OnPolicy Distill。外部复现者也可使用下文打包命令。
+先按[冻结流程](../docs/freeze.md)生成含 `model.safetensors`、`config.json` 和 `candidate.lock.json` 的独立目录。以 `FROZEN` 指向该目录。本地启动器已绑定原机的 Q4、分词器、MLX 环境和基线位置，固定从 `.run/data/sealed/` 读取 `test.jsonl` 与 `test_public.jsonl`。手工命令的 `SEALED` 和 `PUBLIC_TEST` 变量不会改变启动器的输入路径。其他机器使用主协议的 `mac_run` 函数和补充组命令，并将三个输出目录依次指定为 `$RUN/final-audit`、`$RUN/final` 和 `$RUN/public`。补充组同时传入 TC-v1 和 OnPolicy Distill。外部复现者也可使用下文打包命令。
 
-原机器使用独立 screen 会话串行运行，不占用原来的 API 服务。可将 `MAC_FREEZE_JSON` 设置为已组装的 `freeze.json` 绝对路径，启动器也会核对它与候选锁的一致性。以下命令会启动推理，只在候选冻结并授权解封后运行。
+原机器使用独立 screen 会话串行运行，直接加载本地权重，与 API 服务共享统一内存。启动器默认读取候选目录内的 `candidate.lock.json`。如已完成组装，可将 `MAC_FREEZE_JSON` 设置为 `freeze.json` 的绝对路径，启动器会额外核对它与候选锁的一致性。精简收据 `seal.receipt.json` 仅用于取得 `LOCK_SHA`，不能作为这个环境变量的值。以下命令先对照独立保存的收据，再启动推理。只在候选冻结并授权解封后运行。
 
 ```bash
 export RUN="$PWD/.run/mac"
+(
+set -eu
+test "$(shasum -a 256 "$FROZEN/candidate.lock.json" | awk '{print $1}')" = "${LOCK_SHA:?}"
 screen -dmS q4-mac /usr/bin/caffeinate -is "$RUN/accept.sh" "$FROZEN" 4
 screen -ls
-ls -lt "$RUN"/logs/{accept,final,public}-* | head
+ls -lt "$RUN/logs" | sed -n '1,12p'
+)
 ```
 
-同一候选、同一补充题数复用原命令即可续跑。各轮每模式完成后原子写入，未完成的一批会重跑。启动器的排他锁会拒绝并发重复启动。核对最新的 `accept-*.exit` 内容为 0，并按下文重新生成和验证证据。仅看到 screen 已启动或主组完成不能确认补充组成功。
+同一候选、补充题数和运行计划复用原命令即可续跑。各轮每模式完成后原子写入，未完成的一批会重跑。启动器的排他锁会拒绝并发重复启动。`logs/accept-*.log` 记录冻结校验和中间导出，`logs/final-*.log` 依次记录 5 批小样审计与 15 批主组计时，`logs/public-*.log` 记录 21 批补充组计时。若失败，按最后一条 `starting NN-mode` 到对应组的 `NN-mode-*/trial.log` 定位。核对本次 `accept-*.log` 出现 `Complete` 且同名 `.exit` 为 0，再按下文生成和验证证据。跨模式输出或分数差异会记入报告，退出码为 0 时仍须检查这些差异。
 
 Mac 配方从锁定提交 `c63af32d569bd939d978d2099561d096672ef228` 单独展开。归档目录执行 `git rev-parse` 可能得到父项目的提交，核对时应对照该提交的逐文件内容。预检对照 101 个归档文件均相同。Splash 另有独立完整检出，使用提交 `150a5c52b1a89f6ed398ca2079a477daf7ca993f` 加主协议列出的补丁。当前本机复用只读的 mlx-vlm 0.8.2 包，1858 个 Python 源文件均与安装包 RECORD 摘要一致。工作进程使用 Python 3.12.13、mlx 0.32.5、numpy 2.5.1、transformers 5.14.1，项目分词进程使用 transformers 5.19.0、tiktoken 0.14.0、xgrammar 0.2.9。其他机器可直接在隔离环境内安装对应版本，无需复用本机目录链接。
 
 ## 生成、验证与发布
 
-在项目根目录对已完成的原始记录执行。输出必须是新目录，避免覆盖已有证据。脚本只读取候选、公开版本锁和已完成的结果文件，不读取测试题面，不调用分词器、模型或云端服务。
+在项目根目录对已完成的原始记录执行。`--root` 指向三个私有结果目录的共同父目录。启动器生成的 `accept-release/` 和补充组的 `public/release/` 都是本机中间产物。打包输出必须是新目录。复算还需保留同版本的模型锁、[数据承诺](../data/verified.json)、[审计小样](mac_pilot.jsonl) 及[预检计划](../evidence/mac-preflight/linear/public-draft-audit/plan.json)。打包和复算均不读取封存题面，不调用分词器、模型或云端服务。
 
 ```bash
 .venv/bin/python -B scripts/mac_release.py pack \

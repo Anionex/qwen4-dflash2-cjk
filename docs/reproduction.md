@@ -184,14 +184,78 @@ To compare multiple checkpoints, append arguments such as `B50=work/pilot/runs/B
 
 The example is a smoke comparison, independent of the selected checkpoint. The full command also supports `tc`, `onpolicy`, `be`, `dmtp` and the [additional transfer probes](comparison.md). Fetch any optional draft before testing, for example `python scripts/fetch.py loop eight`. Set `PHASE=all` to include both a stochastic pass and independent short distribution trials. The default greedy request limit is 128 new tokens with natural EOS, three repeats, one active request and a cold prefix cache. The runner writes every completed request separately before building a checksummed ledger. Repeating an interrupted run checks the saved manifest and advances the seeded sampler through completed draws.
 
-Follow the [freeze protocol](freeze.md) to commit the selected export and validation evidence before assembling held-out prompts. For test runs the script reads `freeze.json` next to the assembled prompts. Set `IDS` and `SAMPLE_IDS` to previously committed subset files when using a subset. The following commands illustrate a full sweep.
+### Repeating online selection
+
+The [shortlist](../configs/finalists.json) gives the path, training step and first evaluation stage of every candidate. The [covered-selector experiment](reachable.md) supplies `Covered`. The following commands supply `Cal075` and the four [equal-weight averages](../scripts/blend.md). They require the earlier CE and KL checkpoints, the early-anchor run, and both validation feature banks. For an audit of the published ranking alone, skip all GPU steps and run `python3 scripts/check_selection.py` in the release checkout.
 
 ```bash
-python scripts/fetch.py tc onpolicy be dmtp
-modes=(ar mtp original incoai candidate tc onpolicy be dmtp)
+export SGLANG_SRC="$PWD/src/sglang-eval"
+source scripts/env.sh
+src=work/pilot/longer-1e-5/C/step-000200/serving
+val=work/pilot/indices/val.jsonl
+python scripts/validation_prefix.py --out work/trace-C200 --val "$val" \
+  --bindings work/bindings.safetensors --draft "C200=$src" --chunk 32
+python scripts/selector_scale.py sweep --source "$src" \
+  --reference work/trace-C200/C200.trace.json --val "$val" \
+  --bindings work/bindings.safetensors --out work/selector-C200
+python scripts/selector_scale.py export --source "$src" --sweep work/selector-C200 \
+  --scale 0.75 --out work/calibrated-C200
+bash scripts/mix_grid.sh
+```
+
+The study added candidates in eight stages. With all exports available, the following Bash commands evaluate the same cases in one pass. Repeated runs can produce different tokens and timings. Select the winner of the new run using its own ledgers.
+
+```bash
+set -euo pipefail
+python scripts/fetch.py tc onpolicy be dmtp heretic dmtpft
+mapfile -t drafts < <(python - <<'PY'
+import json
+for row in json.load(open("configs/finalists.json")):
+    print(row["alias"] + "=work/" + row["checkpoint"] + "/serving")
+PY
+)
+test "${#drafts[@]}" = 23
+labels=("${drafts[@]%%=*}")
+refs=(ar mtp original incoai tc onpolicy be dmtp heretic dmtpft)
+out=work/finalists
+PHASE=greedy REPEATS=3 CAP=128 WIDTH=8 PREFILL=-1 DRAFT_BACKEND=flashinfer MOE=auto \
+  bash scripts/compare.sh validation "$out" work/pilot/prompts/validation.jsonl \
+  "${drafts[0]#*=}" "${refs[@]}" "${drafts[@]}"
+python scripts/select_online.py --root "$out" --candidates "${labels[@]}" --out work/selection.json
+winner=$(python -c 'import json; print(json.load(open("work/selection.json"))["winner"])')
+python scripts/echo_audit.py "$out" --public-only --min-span 16 --out work/echo-val.json
+python scripts/bench_report.py --root "$out" --phase greedy --modes "${refs[@]}" "${labels[@]}" \
+  --candidate "$winner" --iterations 2000 --public-out work/finalists-public
+python scripts/select_online.py --root work/finalists-public --candidates "${labels[@]}" \
+  --out work/public-selection.json
+cmp work/selection.json work/public-selection.json
+```
+
+The checksummed public logs omit prompt IDs at the token level. They retain the per-prompt identifier, input count and input hash. Inspect the [echo audit](../scripts/echo_audit.py) before distributing model output. For the untimed score probe, run the following commands in the same shell.
+
+```bash
+for mode in ar "$winner"; do
+  python scripts/parity_probe.py run --root "$out" --out work/parity-winner \
+    --modes ar "$winner" --mode "$mode" --limit 30 --repeats 2
+done
+python scripts/parity_probe.py report --out work/parity-winner --modes ar "$winner"
+```
+
+### Sealed acceptance
+
+Follow the [freeze protocol](freeze.md) to commit the selected export and validation evidence before assembling held-out prompts. Use the winning row of the shortlist for the candidate directory and step, and `work/selection.json` for the decision. For test runs the script reads `freeze.json` next to the assembled prompts. The greedy test uses the complete suite. The stochastic test draws from the committed 20-prompt subset. Distribution probes use independent inputs.
+
+```bash
+python scripts/fetch.py tc onpolicy be dmtp heretic dmtpft
+modes=(ar mtp original incoai candidate tc onpolicy be dmtp heretic dmtpft)
+unset IDS
+export PHASE=all REPEATS=3 SAMPLE_REPEATS=2 DRAWS=128 CAP=128 WIDTH=8
+export PREFILL=-1 DRAFT_BACKEND=flashinfer MOE=auto DETERMINISTIC=0
+export SAMPLE_IDS=work/acceptance/ids/sample.txt
 bash scripts/compare.sh test work/test work/acceptance/test.jsonl work/frozen "${modes[@]}"
 python scripts/bench_report.py --root work/test --phase all --modes "${modes[@]}" \
-  --public-out work/test-public
+  --iterations 2000 --public-out work/test-public
+python scripts/echo_audit.py work/test --public-only --min-span 16 --out work/echo.json
 ```
 
 Recompute a public report by passing the public directory as `--root` without `--public-out`. The public records retain the generated IDs, input length, input digest, timings and counters. Source-specific prompt text is reconstructed separately. See the [Mac protocol](../scripts/mac_protocol.md) for the independent Hybrid Q4 experiment.

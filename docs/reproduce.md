@@ -46,7 +46,7 @@ cmp "$R/runtime-auto/report-greedy.json" evidence/runtime-auto/report-greedy.jso
 
 ## 2. 准备训练环境和权重
 
-实测环境见 [runtime.json](../evidence/preflight/runtime.json)。主流程使用 Linux x86-64、单张 RTX PRO 6000 Blackwell、CUDA 13.0、Python 3.12、PyTorch 2.14.1+cu130。主机需先提供兼容的 NVIDIA 驱动、NVML、CUDA 编译工具链、Bash、Git、curl 和 uv。安装和首次下载需要访问 Python 包源、GitHub 和 Hugging Face。
+实测环境见 [runtime.json](../evidence/preflight/runtime.json)。主流程使用 Linux x86-64、单张 RTX PRO 6000 Blackwell、CUDA 13.0、Python 3.12、PyTorch 2.14.1+cu130。主机需先提供兼容的 NVIDIA 驱动、NVML、CUDA 编译工具链、Bash、Git、GNU patch、curl 和 uv。安装和首次下载需要访问 Python 包源、GitHub 和 Hugging Face。
 
 [模型锁](../configs/models.lock.json)固定教师 `teacher` 和两套初始化 `original`、`incoai` 的版本、文件大小及摘要。三套文件合计约 45.2 GiB。首轮[完整前缀采集](../evidence/pilot/capture/summary.json)的五路 BF16 特征按每个位置 5 × 2,048 × 2 字节估算，约占 37 GiB。另留出运行环境、下载缓存、原始记录、冻结投影表、优化器和导出权重的空间。扩大长文池前按实际的输入加回答总长度重算磁盘需求。
 
@@ -58,7 +58,7 @@ uv pip install --python env/train/bin/python opencc-python-reimplemented==0.1.7
 uv pip check --python env/train/bin/python
 ```
 
-[安装脚本](../scripts/setup.sh)检出固定提交的 SpecForge 和 SGLang，在 `env/train` 安装 [Linux 依赖](../configs/requirements-linux.txt)，给 `src/sglang` 应用采集补丁，核验 `models/{teacher,original,incoai}`，并写入 `work/runtime.json`。每次重新打开 Bash 都要在根目录执行 `source scripts/env.sh`。这里沿用安装脚本的解释器，数据说明中的 `.venv/bin/python` 可换成 `env/train/bin/python`。依赖清单已包含 PyArrow 26.0.1，OpenCC 需单独补装。安装脚本会检查实际 GPU，不能在纯 CPU 主机上完整通过。
+[安装脚本](../scripts/setup.sh)检出固定提交的 SpecForge 和 SGLang，在 `env/train` 安装 [Linux 依赖](../configs/requirements-linux.txt)，给 `src/sglang` 应用采集补丁，核验 `models/{teacher,original,incoai}`，并写入 `work/runtime.json`。每次重新打开 Bash 都要在根目录执行 `source scripts/env.sh`。这里沿用安装脚本的解释器，数据脚本同样使用 `env/train/bin/python`。依赖清单已包含 PyArrow 26.0.1，OpenCC 需单独补装。安装脚本会检查实际 GPU，不能在纯 CPU 主机上完整通过。
 
 下载器按 SHA-256 或 Git blob 摘要复核文件。[分词器](../scripts/common.py)会加载已锁定的本地自定义代码。先审阅模型代码及[补丁](../patches/)。环境脚本设置 `HF_HUB_OFFLINE=1`，模型与数据下载脚本仍会用 curl 获取本地缺少的文件。依赖清单固定了 Python 包版本，未打包系统驱动、编译器和全部 wheel。对照实验应保留本次运行的 `runtime.json` 与引擎配置。
 
@@ -132,10 +132,29 @@ python scripts/supervision.py --run work/pilot/runs/C --step 50 \
 
 [训练入口](../scripts/pilot.sh)把训练参数、调度、逐步日志和完成审计写到 `work/pilot/runs/<组名>/`。第 25 和 50 步各有 `validation.json`、`roundtrip.json` 和 `serving/`。`last.pt` 用于同一运行续训。改变学习率、锚点预算或损失时，指定新的 `RUNS`，避免混用优化器状态。初筛按语言加权后与未微调 IncoAI 比较，保留逐题配对区间。[指标定义](experiment.md#初筛指标)说明了这种固定续写估计的限制。
 
-进一步实验按[学习率、贪心数据和前段锚点对照](reproduction.md#learning-rate-and-generation-controls)、[全词表蒸馏](reproduction.md#controlled-full-vocabulary-distillation)与[教师输出头核验](../scripts/soft_taps.md)操作。发表的 `evidence/` 保留运行参数、摘要、逐题验证分数、调度与审计，原始教师续写、完整特征库、优化器和全部中间权重另行保存。重新生成时，采样和 GPU 数值路径可能改变续写。需要复核历史数字时，应优先使用第一节的原始记录和第四节的排序命令。
+进一步实验按[学习率、贪心数据和前段锚点对照](reproduction.md#learning-rate-and-generation-controls)、[全词表蒸馏](reproduction.md#controlled-full-vocabulary-distillation)与[教师输出头核验](../scripts/soft_taps.md)操作。发表的 `evidence/` 保留运行参数、摘要、逐题验证分数、调度与审计，原始教师续写单独归档。特征库、优化器状态及中间权重不随发行包分发。重新生成时，采样和 GPU 数值路径可能改变续写。需要复核历史数字时，应优先使用第一节的原始记录和第四节的排序命令。
 
 ## 7. 线上对照和验收
 
-- 服务端按[引擎准备与对照命令](reproduction.md#serving-comparisons)、[可比草稿范围](comparison.md)和[线上验证选型](experiment.md#线上验证选型)执行。在线验证读取 `work/pilot/prompts/validation.jsonl`，这是合并后的 98 题。正式八位置对照与预检的四位置路径分开。
+- 服务端按[引擎准备与对照命令](reproduction.md#serving-comparisons)、[可比草稿范围](comparison.md)和[线上验证选型](experiment.md#线上验证选型)执行。在线验证读取 `work/pilot/prompts/validation.jsonl`，这是合并后的 98 题。[完整选型复现](reproduction.md#repeating-online-selection)按清单列出 23 份候选及 10 份固定对照。正式八位置对照与预检的四位置路径分开。
 - 候选锁定和验收按[冻结协议](freeze.md)进行。私有完整计时记录可用 [echo_audit.py](../scripts/echo_audit.py) 检查回答中的题面回显，再按服务端协议导出公开记录。
 - Apple Silicon 单独使用 [Mac Hybrid Q4 协议](../scripts/mac_protocol.md)、[公开基准补充协议](../scripts/mac_public_protocol.md)和[复测与证据核验](../scripts/mac_release.md)。Mac 模型、运行时和构建环境需另行准备。
+
+## 8. 在本地核对发行结果
+
+从完整发行包的根目录运行。以下命令只需 Python 3.12 标准库。第一次复算会读取每种模式的请求日志，并重新执行配对重采样和分布检验。输出单独保存在 `work/recheck-release/`。
+
+```bash
+set -euo pipefail
+R=work/recheck-release
+mkdir -p "$R"
+python3 scripts/check_selection.py
+python3 scripts/mac_release.py verify --root evidence/mac
+python3 scripts/chinese_speed.py --out "$R/chinese_speed.json"
+cmp "$R/chinese_speed.json" evidence/summary/chinese_speed.json
+for script in results paired_results; do
+  python3 "scripts/$script.py" --server evidence/server --mac evidence/mac --out "$R"
+done
+```
+
+`scripts/check_selection.py` 从验证请求重算排序，逐个核对导出、权重平均的两端及最终冻结收据。`chinese_speed.py` 单独重算[中文主比较](experiment.md#封存集上的主比较)。`results.py` 汇总两端的独立实验，`paired_results.py` 按对照补充逐题配对区间。复算目录不同会改变表内的相对链接，引用的源文件摘要及数值应相同。

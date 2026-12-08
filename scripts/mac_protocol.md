@@ -1,6 +1,6 @@
 # Mac Hybrid Q4 复测协议
 
-本协议于 2026-12-09 北京时间候选冻结前确定。[原始登记](mac_protocol_initial.md) 的 SHA-256 为 `24072d31a0b2906d1c8ac9741e7cc9adfba388e788b7623d91b69cdaa1fbc9df`。抽样只依据数据组提供的文件校验值、语言及场景分布，尚未读取封存题面或输出。Mac 表与云端 NVFP4 表分别报告。
+本协议于 2026-12-09 北京时间候选冻结前确定。[原始登记](mac_protocol_initial.md) 的 SHA-256 为 `24072d31a0b2906d1c8ac9741e7cc9adfba388e788b7623d91b69cdaa1fbc9df`。登记抽样规则时只依据数据组提供的文件校验值、语言及场景分布，未读取封存题面或输出。Mac 表与云端 NVFP4 表分别报告。
 
 ## 预检后修订
 
@@ -24,7 +24,7 @@
 
 ## 复现
 
-使用带 Metal 工具链的 Apple Silicon Mac 和 Python 3.12。项目分词环境实测为 transformers 5.19.0、xgrammar 0.2.9、tiktoken 0.14.0，MLX 子进程实测为 mlx 0.32.5、mlx-vlm 0.8.2。仅在隔离的新目录构建，使用完整 Git 检出，源码压缩包会缺少 `dev/benchmarks`。
+使用 macOS 26.4 或更高版本的 Apple Silicon Mac、Xcode、Metal 工具链和 Python 3.12。项目分词环境实测为 transformers 5.19.0、xgrammar 0.2.9、tiktoken 0.14.0，MLX 子进程实测为 mlx 0.32.5、mlx-vlm 0.8.2。仅在隔离的新目录构建，使用完整 Git 检出，源码压缩包会缺少 `dev/benchmarks`。
 
 ```sh
 export RECIPE="$PWD/.run/mac/recipe"
@@ -44,15 +44,26 @@ uv pip install --python "$MLXPY" -r "$RECIPE/requirements-mac.txt"
 export RECIPE="$RECIPE/linear"
 ```
 
-设置 `Q4` 为上述 Hybrid Q4 的目录，`TEACHER` 为锁定的 RadixArk 教师分词目录，`ORIGINAL` 和 `INCOAI` 为各自的 BF16 草稿目录。`CJK` 指向[冻结流程](../docs/freeze.md)生成的候选目录，须含 `model.safetensors`、`config.json` 和 `candidate.lock.json`。`SEALED` 指向解封后主组原始的 100 题 JSONL。项目 Python 负责分词与编排，Metal 和 MLX 使用 `MLXPY`。
+设置 `Q4` 为上述 Hybrid Q4 的目录，`TEACHER` 为锁定的 RadixArk 教师分词目录，`ORIGINAL` 和 `INCOAI` 为各自的 BF16 草稿目录。`CJK` 指向[冻结流程](../docs/freeze.md)生成的候选目录，须含 `model.safetensors`、`config.json` 和 `candidate.lock.json`。沿用冻结流程中的 `SEALED` 源目录与收据中的 `LOCK_SHA`。Mac 主组读取该目录原始的 100 题文件，独立抽样。云端组装的 200 题文件和选题列表仅供服务器使用。项目 Python 负责分词与编排，Metal 和 MLX 使用 `MLXPY`。
+
+直接调用 `mac_bench.py` 时，`--final` 校验题集摘要和运行参数。以下命令先单独核对候选锁、权重和配置。只在冻结完成并获准解封后运行。
 
 ```sh
 mac_run() {
   .venv/bin/python -B scripts/mac_bench.py --recipe "$RECIPE" --worker-python "$MLXPY" \
     --weights "$Q4" --teacher "$TEACHER" --original "$ORIGINAL" --incoai "$INCOAI" "$@"
 }
+(
+set -eu
+PYTHONPATH=scripts .venv/bin/python -B - "$CJK" "$LOCK_SHA" <<'PY'
+from pathlib import Path
+import freeze
+import sys
+freeze.read_seal(Path(sys.argv[1]), expected=sys.argv[2])
+PY
 mac_run --input scripts/mac_pilot.jsonl --candidate "$CJK" --audit --repeats 1 --tokens 128 --out .run/mac/final-audit
-mac_run --input "$SEALED" --candidate "$CJK" --per-lang 12 --final --out .run/mac/final
+mac_run --input "$SEALED/test.jsonl" --candidate "$CJK" --per-lang 12 --final --out .run/mac/final
+)
 ```
 
 进度按轮次与模式分别原子落盘。相同命令续跑时核对运行计划，仅复用已完成的整批。系统内存预警会中止本次独立进程组，正常后可以沿用原命令。
