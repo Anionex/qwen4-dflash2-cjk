@@ -1,0 +1,15 @@
+{
+  "unique_samples": 808,
+  "unique_anchors": 38400,
+  "unique_input_tokens": 4559624,
+  "backbone_calls": 1605,
+  "backbone_input_tokens": 9101951,
+  "unique_slots": 268101,
+  "unique_covered": 196000,
+  "cache_bytes": 1158259200,
+  "sha256": "d9a542d71e63ce34b28edb75d05718b2d4cf577c68b4a2d5d18db0797c0b8f30",
+  "seconds": 86.98939361050725,
+  "cuda_event_seconds": 86.995796875,
+  "peak_bytes": 5373500416,
+  "peak_reserved_bytes": 6723469312
+}

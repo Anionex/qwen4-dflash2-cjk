@@ -1,0 +1,51 @@
+{
+  "options": {
+    "arm": "C",
+    "masks": [
+      "covered"
+    ],
+    "anchor_budget": 38400,
+    "anchors": 48,
+    "batch": 4,
+    "chunk": 32,
+    "save_every": 50,
+    "seed": 42,
+    "lr": 0.0001,
+    "warmup": 0.05,
+    "clip": 1.0,
+    "device": "cuda",
+    "backend": "sdpa",
+    "anchor_prefix": 128,
+    "steps": 200,
+    "weighting": "dpace",
+    "alpha": 0.5,
+    "selector_objective": "ce",
+    "selector_only": true,
+    "mask": "covered"
+  },
+  "sha256": {
+    "base": "50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d",
+    "source": "433d2f7d6477f9b33535f2873867dad93c2dbc4d2b4c0421f93a68f0a98d9443",
+    "source_config": "4dd6495fc03966f9696b1fbeefe54be7e34273cd7bf558cff2eea3953c534d74",
+    "config": "bf8135b31baa09dd2614d2e8a9fc31b10234627124a82cb89611a355a0eb5f7a",
+    "bindings": "86105f5ae1d542232444f42e3f45e75a705643c535207522b62461dca759a2db",
+    "train": "0ed7db760423973439c892dfc149b95b1e47bc64e1297119a2a17115473fe6c1",
+    "val": "b8bf4854d2266cada36d2a58a6945794413172452d42c87d84fb81774a2c1749",
+    "implementation": "21e76443b7290720a294fa9e6f585ae9f2d60c71a06c9d8b1f54674203fd3e7f",
+    "init": "9b707b7f542bedc150929ccaa303f1d9a86214d9ea8dabdb24f09189373881a1",
+    "source_run": "705a5987089ab5d03753d0311812c4c5479a633cdc1aa8d3d9114d65f3e16741",
+    "source_roundtrip": "9a4bc6c09a7bd3e62cb678c957fec6ec3869e59ded720b974ab33bfff7f56709"
+  },
+  "source": {
+    "kind": "C",
+    "step": 400
+  },
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "schedule_sha256": "fbabfcd4f79ea4d6ccb920584e62439a8434b1c8744f753b57b9652d28c108ca",
+  "train_rows": 1778,
+  "val_rows": 98,
+  "validation_sha256": "54b95fb04fb92ab1d1f83578ec3b4550918b3011c63c1fd99b26b71a54e3842e",
+  "initial_tensor_sha256": "a189f666831e0498852fa7ad7c91bce6475cf78bc672fb6dc7b4a12e841315a4",
+  "cache_sha256": "d9a542d71e63ce34b28edb75d05718b2d4cf577c68b4a2d5d18db0797c0b8f30"
+}

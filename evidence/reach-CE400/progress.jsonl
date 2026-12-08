@@ -1,0 +1,17 @@
+{"event": "cache_progress", "rows": 50, "unique_anchors": 2352}
+{"event": "cache_progress", "rows": 100, "unique_anchors": 4704}
+{"event": "cache_progress", "rows": 150, "unique_anchors": 7104}
+{"event": "cache_progress", "rows": 200, "unique_anchors": 9408}
+{"event": "cache_progress", "rows": 250, "unique_anchors": 11760}
+{"event": "cache_progress", "rows": 300, "unique_anchors": 14160}
+{"event": "cache_progress", "rows": 350, "unique_anchors": 16560}
+{"event": "cache_progress", "rows": 400, "unique_anchors": 18912}
+{"event": "cache_progress", "rows": 450, "unique_anchors": 21312}
+{"event": "cache_progress", "rows": 500, "unique_anchors": 23712}
+{"event": "cache_progress", "rows": 550, "unique_anchors": 26112}
+{"event": "cache_progress", "rows": 600, "unique_anchors": 28512}
+{"event": "cache_progress", "rows": 650, "unique_anchors": 30912}
+{"event": "cache_progress", "rows": 700, "unique_anchors": 33264}
+{"event": "cache_progress", "rows": 750, "unique_anchors": 35616}
+{"event": "cache_progress", "rows": 800, "unique_anchors": 38016}
+{"event": "cache", "unique_samples": 808, "unique_anchors": 38400, "unique_input_tokens": 4559624, "backbone_calls": 1605, "backbone_input_tokens": 9101951, "unique_slots": 268101, "unique_covered": 196000, "cache_bytes": 1158259200, "sha256": "d9a542d71e63ce34b28edb75d05718b2d4cf577c68b4a2d5d18db0797c0b8f30", "seconds": 86.98939361050725, "cuda_event_seconds": 86.995796875, "peak_bytes": 5373500416, "peak_reserved_bytes": 6723469312}

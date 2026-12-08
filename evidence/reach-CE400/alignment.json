@@ -1,0 +1,16 @@
+{
+  "id": "005f544f622de016b28a",
+  "anchor": 99,
+  "visible_context_end_exclusive": 99,
+  "target_layer_ids": [
+    19,
+    23,
+    27,
+    31,
+    35
+  ],
+  "slots": 8,
+  "supervised_slots": 7,
+  "future_max_abs_diff": 0.0,
+  "prefix_max_abs_diff": 116.3125
+}
