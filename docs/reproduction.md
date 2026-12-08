@@ -58,7 +58,7 @@ Use `ANCHOR_PREFIX=128` on a separate training run to restrict the starting posi
 
 ### Controlled full-vocabulary distillation
 
-The larger replay bank stores the five tap streams and a compact BF16 slice of target hidden states at the LM-head input. [Capture details](../scripts/soft_taps.md) include the canary, the native projection, tensor checksums and positional convention. Use the original validation features for both runs, even though a separate copy of the validation sequences is replayed as a capture check. Only the token loss changes. The selector still learns from covered gold tokens with cross-entropy.
+The larger replay bank stores the five tap streams and a compact BF16 slice of target hidden states at the LM-head input. [Capture details](../scripts/soft_taps.md) include the canary, the native projection, tensor checksums and positional convention. Use the original validation features for all runs. A separate replay of the validation sequences checks capture. The first KL arm changes only the token loss. The dual arm also trains the candidate selector on the teacher distribution within the top 16.
 
 ```bash
 RUNS=work/pilot/early-128 BUDGET=38400 INTERVAL=100 LR=1e-5 ANCHOR_PREFIX=128 \
@@ -72,11 +72,47 @@ SOFT_TARGETS=1 BANK=work/features-soft bash scripts/collect.sh capture
 export VAL_INDEX=work/pilot/indices/val.jsonl LR=1e-5 BUDGET=96000 INTERVAL=100
 bash scripts/pilot.sh C
 RUNS=work/scale/kl OBJECTIVE=kl bash scripts/pilot.sh C
-cmp work/scale/{runs,kl}/C/schedule.json
+RUNS=work/scale/dual OBJECTIVE=kl SELECTOR_OBJECTIVE=kl bash scripts/pilot.sh C
+RUNS=work/scale/sharp OBJECTIVE=kl TEACHER_TEMPERATURE=0.5 bash scripts/pilot.sh C
+for variant in kl dual sharp; do
+  cmp work/scale/runs/C/schedule.json "work/scale/$variant/C/schedule.json"
+done
+RUNS=work/scale/zh70 LANGUAGE_MIX=70,10,10,5,5 bash scripts/pilot.sh C
+RUNS=work/scale/prefix ANCHOR_PREFIX=128 bash scripts/pilot.sh C
+RUNS=work/scale/deep ANCHOR_PREFIX=128 BUDGET=192000 INTERVAL=200 bash scripts/pilot.sh C
 unset STUDY VAL_INDEX LR BUDGET INTERVAL
 ```
 
 The smoke test consumes 16 training sequences and exports a reloaded draft at step 10. Allow each process to exit before starting the next one. The target model is absent during optimization. The [selector sweep](selector_scale.md) and [committed-row capture](../scripts/live_capture.md) are independent diagnostics.
+
+The Chinese-heavy arm changes the language distribution in every length bucket. The prefix arm keeps the original language mix and limits the start of each sampled block to the first 128 eligible answer positions. A block may extend beyond that window. The longer run starts again at the locked IncoAI parameters with a 1,000-update cosine schedule. See [the scaling records](../evidence/scale/README.md) for observed counts and validation outputs.
+
+### Training on states captured during generation
+
+Start with the pilot prompt file and an IncoAI server configuration from the same full-prefill evaluation checkout used for validation. Use the original holdout ledger from the pilot. These steps write a new training bank and preserve the original live responses. Do not enable measurement during capture.
+
+```bash
+export SGLANG_SRC="$PWD/src/sglang-eval"
+source scripts/env.sh
+python scripts/servers.py --out work/live-servers --candidate models/incoai \
+  --context 32768 --width 8 --prefill -1 --moe auto --draft-backend flashinfer
+python scripts/live_capture.py capture --server work/live-servers/incoai.json \
+  --prompts work/pilot/prompts/training.jsonl --split train \
+  --out work/live-train --max-tokens 192 --timeout 180
+python scripts/live_capture.py verify --out work/live-train
+python scripts/live_select.py --bank work/live-train \
+  --prompts work/pilot/prompts/training.jsonl --val work/pilot/indices/val.jsonl \
+  --out work/live-study/indices --tokens 100000 --anchor-budget 38400
+STUDY=work/live-study VAL_INDEX=work/pilot/indices/val.jsonl DEFER_VALIDATION=1 \
+  BUDGET=38400 INTERVAL=100 LR=1e-5 bash scripts/pilot.sh C
+python scripts/live_select.py check --out work/live-study/indices \
+  --run work/live-study/runs/C --report work/live-study/runs/C/live-exposure.json --hash-features
+python scripts/measure.py work/measure/live-anchors.json python scripts/live_anchors.py \
+  --bank work/live-train --indices work/live-study/indices \
+  --val work/pilot/indices/val.jsonl --out work/live-anchors
+```
+
+The [selection audit](live-select.md) counts only answer tokens with aligned target states. The [paired experiment](live-anchors.md) compares positions visited by the live verifier with random eligible positions. Both paired arms share the per-visit anchor limit imposed by the observed trace. This limit can increase visits relative to ordinary training.
 
 ### Training on a second host
 
