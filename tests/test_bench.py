@@ -119,6 +119,29 @@ class BenchTest(unittest.TestCase):
             if mode not in ("ar", "mtp"):
                 self.assertEqual(cfg["speculative_draft_attention_backend"], "flashinfer")
 
+    def test_resume_after_complete_sample_advances_shared_stream(self):
+        kwargs = ("--phase", "all")
+        first = FakeEngine(8)
+        self.phase("candidate", "sample", first, *kwargs)
+        count = first.calls
+        self.assertGreater(count, 0)
+        ledger = self.root/"candidate/sample/raw.jsonl"
+        sha = bench.sha(ledger)
+        first.crash = count + 5
+        with self.assertRaisesRegex(RuntimeError, "interruption"):
+            self.phase("candidate", "distribution", first, *kwargs)
+        resumed = FakeEngine(8)
+        self.phase("candidate", "sample", resumed, *kwargs)
+        self.assertEqual(resumed.calls, count)
+        self.assertEqual(bench.sha(ledger), sha)
+        self.phase("candidate", "distribution", resumed, *kwargs)
+        rows = [json.loads(s) for s in (self.root/"candidate/distribution/raw.jsonl").read_text().splitlines()]
+        self.assertEqual(resumed.calls, count + len(rows))
+        self.assertEqual([int(r["meta"]["id"]) for r in rows], list(range(count+1, resumed.calls+1)))
+        finished = FakeEngine(8)
+        self.phase("candidate", "sample", finished, *kwargs)
+        self.assertEqual(finished.calls, 0)
+
     def test_restart_and_summaries(self):
         for phase in bench.PHASES:
             self.phase("ar", phase, FakeEngine(0))

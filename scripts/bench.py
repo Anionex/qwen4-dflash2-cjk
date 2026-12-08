@@ -492,6 +492,10 @@ def run_phase(a, phase, engine, tok, identity, witness_path=None):
     session = uuid.uuid4().hex
     paths = [raw / f"{i:06d}.json" for i in range(len(schedule))]
     missing = [i for i, path in enumerate(paths) if not path.exists()]
+    # The sample and distribution phases share a seeded engine in an all-phase
+    # invocation. Revisit the entire sampling prefix when resuming the latter.
+    replay_prefix = (phase == "sample" and a.phase == "all" and
+                     not (folder.parent/"distribution"/"complete.json").exists())
     rows = []
     replayed = 0
     if (a.mode.lower() == "dmtp" and not missing and not (folder/"complete.json").exists()
@@ -506,7 +510,7 @@ def run_phase(a, phase, engine, tok, identity, witness_path=None):
             row = load(file)
             if any(row.get(k) != v for k, v in job.items()) or row["audit"] != check_counts(row, width):
                 raise ValueError(f"corrupt saved record: {file}")
-            if missing and (phase != "greedy" or job["role"] == "warmup"):
+            if replay_prefix or (missing and (phase != "greedy" or job["role"] == "warmup")):
                 # Restarting a seeded process also restarts its stochastic stream.
                 # Advance it through completed random requests; never count them twice.
                 check_counts(generate(engine, job, a.timeout, session), width)

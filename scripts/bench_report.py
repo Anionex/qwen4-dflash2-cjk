@@ -316,7 +316,8 @@ def publish(root, out, modes, phases, baseline, candidate, iterations):
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root", type=Path, required=True)
-    p.add_argument("--modes", nargs="+", default=["ar", "mtp", "original", "incoai", "dmtp", "candidate"])
+    p.add_argument("--modes", nargs="+", default=[
+        "ar", "mtp", "original", "incoai", "candidate", "tc", "onpolicy", "be", "dmtp"])
     p.add_argument("--baseline", default="ar")
     p.add_argument("--candidate", default="candidate")
     p.add_argument("--phase", default="greedy", choices=(*PHASES, "all"))
