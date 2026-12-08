@@ -88,6 +88,31 @@ class BenchTest(unittest.TestCase):
                     freeze=None, target="revision", hardware={}, resolved=bench.FIXED)
         bench.run_phase(a, phase, engine, Tokenizer(), meta)
 
+    def test_named_drafts(self):
+        from servers import named_drafts, server
+        draft = self.root/"export"
+        draft.mkdir()
+        spec = f"B50={draft}"
+        with self.assertRaisesRegex(ValueError, "missing"):
+            named_drafts([spec])
+        for name in ("model.safetensors", "config.json"):
+            (draft/name).touch()
+        self.assertEqual(named_drafts([spec]), [("B50", draft)])
+        self.assertEqual(server("candidate", draft, width=8)["speculative_dflash_block_size"], 8)
+        for label in ("ar", "InCoai", "../foo", "candidate", "b50"):
+            with self.assertRaisesRegex(ValueError, "reserved"):
+                named_drafts([spec, f"{label}={draft}"])
+
+    def test_common_full_prefill(self):
+        from servers import server
+        for mode in ("ar", "mtp", "incoai", "candidate", "dmtp"):
+            cfg = server(mode, "export", width=8, prefill=-1, moe="marlin", draft_backend="flashinfer")
+            self.assertEqual(cfg["chunked_prefill_size"], -1)
+            self.assertEqual(cfg["max_prefill_tokens"], cfg["context_length"])
+            self.assertEqual(cfg["moe_runner_backend"], "marlin")
+            if mode not in ("ar", "mtp"):
+                self.assertEqual(cfg["speculative_draft_attention_backend"], "flashinfer")
+
     def test_restart_and_summaries(self):
         for phase in bench.PHASES:
             self.phase("ar", phase, FakeEngine(0))
@@ -323,6 +348,9 @@ class BenchTest(unittest.TestCase):
                     self.assertEqual(len(row["prompt_sha256"]), 64)
         result = bench.load(out/"report-greedy.json")
         groups = result["groups"]
+        self.assertEqual(groups["cjk"]["metrics"]["ar"]["prompts"], 3)
+        self.assertEqual(groups["cjk/public"]["metrics"]["ar"]["prompts"], 2)
+        self.assertEqual(groups["cjk/context:le4096"]["metrics"]["ar"]["prompts"], 3)
         self.assertEqual(groups["public"]["metrics"]["ar"]["prompts"], 2)
         self.assertEqual(groups["private"]["metrics"]["candidate"]["prompts"], 3)
         self.assertEqual(groups["benchmark:MGSM"]["metrics"]["candidate"]["prompts"], 2)

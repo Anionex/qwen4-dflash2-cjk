@@ -7,6 +7,11 @@ out="${STUDY:-work/pilot}"
 bank="${BANK:-work/features}"
 raw="$out/generated"
 prompts="$out/prompts"
+case "${POOLS:-both}" in
+  both) arms=(AB C);;
+  AB|C) arms=("$POOLS");;
+  *) echo 'POOLS expects AB, C or both' >&2; exit 2;;
+esac
 run() {
   local name=$1
   shift
@@ -15,24 +20,34 @@ run() {
 if [[ "$phase" == all || "$phase" == generate ]]; then
   python scripts/pools.py prompts --data "${DATA:-data}" --out "$prompts" \
     --short "${SHORT:-800}" --medium "${MEDIUM:-140}" --long "${LONG:-80}"
+  generation=()
+  reuse=()
+  case "${TRAIN_SAMPLING:-sample}" in
+    sample) reuse+=(--training);;
+    greedy) generation+=(--greedy);;
+    *) echo 'TRAIN_SAMPLING expects sample or greedy' >&2; exit 2;;
+  esac
+  if [[ -n "${SOURCE_STUDY:-}" ]]; then
+    python scripts/pools.py reuse --source "$SOURCE_STUDY" --out "$out" "${reuse[@]}"
+  fi
   run generate scripts/teacher.py --stage generate --server "${GEN_CONFIG:-configs/teacher-generate.json}" \
     --prompts "$prompts/training.jsonl" --validation "$prompts/validation.jsonl" \
     --out "$raw" --max-tokens "${TRAIN_CAP:-384}" --validation-tokens "${VAL_CAP:-192}" \
-    --batch "${GEN_BATCH:-32}" --batch-tokens "${GEN_BATCH_TOKENS:-57344}"
+    --batch "${GEN_BATCH:-32}" --batch-tokens "${GEN_BATCH_TOKENS:-57344}" "${generation[@]}"
 fi
 if [[ "$phase" == all || "$phase" == audit ]]; then
   python scripts/data_audit.py "$raw/validation.jsonl" --prompts "$prompts/validation.jsonl" \
     --teacher models/teacher --out "$out/audit-val" --audit-only
-  for arm in AB C; do
+  feeds=(--pool "val=$raw/validation.jsonl")
+  for arm in "${arms[@]}"; do
     weights=100,0,0
     if [[ "$arm" == C ]];then weights=60,25,15;fi
     python scripts/data_audit.py "$raw/raw.jsonl" --prompts "$prompts/training.jsonl" \
       --teacher models/teacher --out "$out/audit-$arm" --tokens "${QUOTA:-100000}" \
       --bucket-mix "$weights" --mix 60,10,10,10,10
+    feeds+=(--pool "$arm=$out/audit-$arm/selected.jsonl")
   done
-  python scripts/pools.py prepare --out "$out/indices" \
-    --pool "val=$raw/validation.jsonl" --pool "AB=$out/audit-AB/selected.jsonl" \
-    --pool "C=$out/audit-C/selected.jsonl"
+  python scripts/pools.py prepare --out "$out/indices" "${feeds[@]}"
 fi
 if [[ "$phase" == all || "$phase" == capture ]]; then
   run replay scripts/teacher.py --server "${CAPTURE_CONFIG:-configs/teacher-capture.json}" \

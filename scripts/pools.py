@@ -86,6 +86,52 @@ def census(files):
     return pools
 
 
+def reuse(a):
+    """Seed a new study with the exact validation stream and optional matching training rows."""
+    if a.source.resolve() == a.out.resolve():
+        raise ValueError("use a different study for an extension")
+    src, dst = a.source/"generated", a.out/"generated"
+    recipe = json.loads((src/"recipe.json").read_bytes())
+    signature = hashlib.sha256(json.dumps(recipe["fields"], sort_keys=True).encode()).hexdigest()
+    if signature != recipe["sha256"] or recipe["fields"]["teacher"] != LOCK["teacher"]["revision"]:
+        raise ValueError("unrecognized generation recipe")
+    dst.mkdir(parents=True, exist_ok=True)
+    manifest = dst/"recipe.json"
+    if manifest.exists() and json.loads(manifest.read_bytes()) != recipe:
+        raise ValueError("different generation recipe in destination")
+    streams = [("validation", "validation")]
+    if a.training:
+        streams.append(("training", "raw"))
+    summary = {"recipe": signature}
+    for prompts_name, raw_name in streams:
+        prompts = list(read_rows(a.out/"prompts"/(prompts_name+".jsonl")))
+        permitted = {r["id"]: r for r in prompts}
+        raw = raw_name + ".jsonl"
+        selected = [row for row in read_rows(src/raw) if row["id"] in permitted]
+        keys = {r["id"] for r in selected}
+        if (len(selected) != len(keys) or len(permitted) != len(prompts)
+                or (raw_name == "validation" and keys != permitted.keys())):
+            raise ValueError("incomplete validation or duplicate source IDs")
+        for row in selected:
+            if (row["teacher_revision"] != LOCK["teacher"]["revision"]
+                    or any(row.get(k) != v for k, v in permitted[row["id"]].items())):
+                raise ValueError("different source row " + row["id"])
+        path = dst/raw
+        if path.exists():
+            # A resumed generation may already contain additional rows.
+            existing = list(read_rows(path))
+            previous = {r["id"]: r for r in existing}
+            if (len(previous) != len(existing) or previous.keys() - permitted.keys()
+                    or any(previous.get(r["id"]) != r for r in selected)):
+                raise ValueError("inconsistent generated stream in destination")
+        elif selected:
+            write(path, selected)
+        summary[raw_name] = stats(selected)
+    atomic_json(manifest, recipe)
+    atomic_json(a.out/"reused.json", summary)
+    print(json.dumps(summary))
+
+
 def combine(pools):
     ids,seqs,roles = {},{},{}
     for key,pool in pools.items():
@@ -142,7 +188,7 @@ def partition(a):
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     sub=p.add_subparsers(required=True)
-    for name,fn in [("prompts",prompts),("prepare",prepare),("partition",partition)]:
+    for name,fn in [("prompts",prompts),("reuse",reuse),("prepare",prepare),("partition",partition)]:
         child=sub.add_parser(name)
         child.set_defaults(fn=fn)
         child.add_argument("--out",type=Path,required=True)
@@ -151,6 +197,9 @@ if __name__=="__main__":
             child.add_argument("--short",type=int,default=800)
             child.add_argument("--medium",type=int,default=140)
             child.add_argument("--long",type=int,default=80)
+        elif name=="reuse":
+            child.add_argument("--source",type=Path,required=True)
+            child.add_argument("--training",action="store_true")
         elif name=="prepare":
             child.add_argument("--pool",action="append",required=True,help="NAME=path/to/raw-or-selected.jsonl")
         else:

@@ -30,6 +30,8 @@ python scripts/rank_validation.py --runs work/pilot/runs --data work/prompts \
 
 The collector supports `generate`, `audit` and `capture` as separate phases. The unmodified ID streams and decoded text remain in `work/pilot/generated`. Inspect each language audit before extending the pool. The replay bank can share an entry only for the same tokens, positions, prompt boundary and capture recipe. Extending the sample pool preserves completed generations and checks their sampling settings. If the model, precision, tap layers or chunking changes, use a new bank.
 
+For a follow-up study, set `SOURCE_STUDY=work/pilot` and give `STUDY` a fresh directory. The default sampled extension copies matching raw training records and the exact validation stream. `TRAIN_SAMPLING=greedy` copies only the validation stream and generates new training responses. Use `POOLS=AB` for short inputs only, `POOLS=C` for the mixed context pool or `POOLS=both` for the controlled comparison. Keep the original raw output and selection logs for every study.
+
 `STUDY` changes the prompt and index root, `BANK` the feature directory, and `QUOTA` the requested supervised response tokens per pool. The sampler can shrink that budget when a stratum runs short. The realized schedule in each run reports the sampled supervision, anchor count, padded inputs and reuse. Set `RUNS` to a fresh directory for a new learning rate or budget. For an interrupted run use the same options and directory. Only a matching optimizer checkpoint can resume. The original initialization and IncoAI initialization use the same short data for A and B. C adds the two longer strata to B. Screening metrics are offline estimates. The [experiment protocol](experiment.md) defines their interpretation.
 
 ## Serving comparisons
@@ -44,6 +46,8 @@ PHASE=greedy REPEATS=1 bash scripts/compare.sh validation work/screen \
 python scripts/bench_report.py --root work/screen --phase greedy \
   --modes ar mtp original incoai candidate
 ```
+
+To compare multiple checkpoints, append arguments such as `B50=work/pilot/runs/B/step-000050/serving` to the validation command. Include the label `B50` in the report's mode list. These aliases are restricted to validation. Each checkpoint gets its own weight digest, request log and timing record.
 
 The example is a smoke comparison, independent of the selected checkpoint. The full command also supports `tc`, `onpolicy`, `be`, `dmtp` and the [additional transfer probes](comparison.md). Fetch any optional draft before testing, for example `python scripts/fetch.py loop eight`. Set `PHASE=all` to include both a stochastic pass and independent short distribution trials. The default greedy request limit is 128 new tokens with natural EOS, three repeats, one active request and a cold prefix cache. The runner writes every completed request separately before building a checksummed ledger. Repeating an interrupted run checks the saved manifest and advances the seeded sampler through completed draws.
 

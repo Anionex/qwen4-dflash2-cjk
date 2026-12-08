@@ -79,6 +79,10 @@ def group_keys(rows):
         source = "public" if benchmark or suite == "public" else "private"
         names = list(strata(lang, row["scenario"], length))
         names.extend([source, lang + "/" + source, "suite:" + suite, lang + "/suite:" + suite])
+        if lang in ("zh", "ja", "ko"):
+            names.extend(["cjk", "cjk/" + source])
+            names.extend("cjk/" + name for name in strata(lang, row["scenario"], length)
+                         if name.startswith("context:"))
         if benchmark:
             names.extend(["benchmark:" + benchmark, lang + "/benchmark:" + benchmark])
         for group in dict.fromkeys(names):

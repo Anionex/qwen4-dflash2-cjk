@@ -35,6 +35,9 @@ FIXED = dict(context_length=4096, max_running_requests=1, disable_radix_cache=Tr
              random_seed=42, tp_size=1)
 FIELDS = tuple(FIXED) + (
     "version", "dtype", "quantization", "kv_cache_dtype", "attention_backend",
+    "max_total_tokens", "chunked_prefill_size", "max_prefill_tokens", "json_model_override_args",
+    "qsa_indexer_dtype", "disable_prefill_cuda_graph",
+    "moe_runner_backend", "linear_attn_prefill_backend", "linear_attn_decode_backend", "mamba_ssm_dtype",
     "prefill_attention_backend", "decode_attention_backend", "sampling_backend",
     "enable_deterministic_inference", "skip_tokenizer_init", "enable_metrics",
     "disable_cuda_graph", "disable_overlap_schedule", "speculative_algorithm",
@@ -231,6 +234,9 @@ def inspect_engine(engine, server, kind):
         raise RuntimeError(f"resolved settings changed: { {k: info.get(k) for k in FIXED} }")
     if algorithm(info.get("speculative_algorithm")) != kind:
         raise RuntimeError("speculative algorithm was changed or silently disabled")
+    for field in ("moe_runner_backend", "chunked_prefill_size", "qsa_indexer_dtype"):
+        if field in server and info.get(field) != server[field]:
+            raise RuntimeError(f"resolved {field} differs from request: {info.get(field)!r}")
     for k in ("model_path", "speculative_draft_model_path"):
         if server.get(k) and Path(server[k]).resolve() != Path(info.get(k) or "").resolve():
             raise RuntimeError(f"loaded {k} disagrees with the requested path")

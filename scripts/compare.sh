@@ -23,9 +23,19 @@ if [[ -n "${SAMPLE_IDS:-}" ]]; then extra+=(--sample-ids "@$SAMPLE_IDS"); fi
 python scripts/patch_dmtp.py "$SGLANG_SRC" --verify
 python scripts/patch_qsa.py "$SGLANG_SRC" --verify
 mkdir -p "$out"/{servers,measure}
-python scripts/servers.py --out "$out/servers" --candidate "$candidate" --width "${WIDTH:-8}"
+modes=()
+drafts=()
+for spec in "$@"; do
+  if [[ "$spec" == *=* ]]; then
+    [[ "$split" == validation ]] || { echo 'sweep aliases are validation only' >&2; exit 2; }
+    drafts+=(--draft "$spec")
+  fi
+  modes+=("${spec%%=*}")
+done
+python scripts/servers.py --out "$out/servers" --candidate "$candidate" --width "${WIDTH:-8}" \
+  --prefill "${PREFILL:--1}" --moe "${MOE:-auto}" --draft-backend "${DRAFT_BACKEND:-flashinfer}" "${drafts[@]}"
 failure=0
-for mode in "$@"; do
+for mode in "${modes[@]}"; do
   echo "$(date -Is) starting $mode"
   cfg="$out/servers/$mode.json"
   if [[ ! -s "$cfg" ]]; then echo "Unknown mode $mode" >&2; exit 2; fi
