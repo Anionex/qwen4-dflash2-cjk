@@ -1,0 +1,75 @@
+{
+  "engine": "Splash",
+  "splash": "150a5c52b1a89f6ed398ca2079a477daf7ca993f",
+  "recipe": "c63af32d569bd939d978d2099561d096672ef228",
+  "binary_sha256": "7d1ae0e9bc9f945992a3155243be190fc0f1b5b273c6e092b09ac0e8f50e13fc",
+  "metal_sha256": "577fddbb344d1de80f2147422a33c9169c63be69774680ac682225bbb096a424",
+  "hardware": "Apple M5 Pro",
+  "os_version": "26.6",
+  "target_sha256": {
+    "body-model-00001-of-00007.safetensors": "43697d03b2a851bf2ac7d29b9b2dda3794dd3de614162cb64e96156c0b6e5606",
+    "body-model-00003-of-00007.safetensors": "f5e7e46fb8ee24ef6ac424166ac275fd24a6d4f6c4f96ebde5531c5491bc0d3f",
+    "body-model-00004-of-00007.safetensors": "4677deea85a68ea1165ffd6d41a2ae34b5f410ff16f3706f4c9ba9c9dad3d006",
+    "body-model-00005-of-00007.safetensors": "d7379d0f9437f54166f0c4e4cdd2e178270294ce30f1de84ec7fde107fb301a6",
+    "body-model-00006-of-00007.safetensors": "62d9fbe9eb326bc8c04bc0086cee3c9e568ac6bb10deaa5fd8da102f9f44f30e",
+    "body-model-00007-of-00007.safetensors": "c00baec3cd1d3987a777ed38490dd8b1a106f3f2b9da3526464d3ea12507bc19",
+    "aux-model-00001-of-00007.safetensors": "4790c5d65b516d5ae8a0644f7bcb288ec69c8c32b94c1f7418af7ff1bd1fa90c",
+    "aux-model-00002-of-00007.safetensors": "4dda5d818dd8a0a7223635ad38bf17499af147a03a39091b797881a3a537114e",
+    "aux-model-00003-of-00007.safetensors": "e1fdaf165fb0e304b748e2f31fa2485a575bf69e41915eb4a153fc9ef0b179fb",
+    "aux-model-00004-of-00007.safetensors": "775520b73feff2fca7dc585f7d44cc362ce67ce807ed5eed660f0a52eb4c59ce",
+    "aux-model-00007-of-00007.safetensors": "66e4b0ab88b13d66ef18ef11e26229b99bbf6dfe409df7860932397c62a54a1d"
+  },
+  "target_config_sha256": "d7662a7a8359017ccba79d33df99578a7891cf09d74927828526d472cccd6648",
+  "tokenizer_revision": "b5e5f103d0413640b83981af5b9cb932fd0e6d53",
+  "reasoning_effort": "off",
+  "tokenizer": {
+    "tokenization_qwen4.py": "ce4252e2cbc736892abbb28b20270c3aa72246c42699367d926de1128e6eaa18",
+    "encoding_qwen4.py": "65b904c1196040fce39387469b9c94a80d005a031eef441fdcdc282f2ee50ad7",
+    "tokenizer_config.json": "905ca410d792e6ac350c8b3047f49ea51ab5e9a2e83f054226a68cf458112d15",
+    "tiktoken.model": "0962a705e31bbe4a227efd28017240ad97378a5aeb16ea0fa0b818048dda7315"
+  },
+  "drafts": {
+    "original": "50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d",
+    "incoai": "9b707b7f542bedc150929ccaa303f1d9a86214d9ea8dabdb24f09189373881a1"
+  },
+  "draft_config_sha256": {
+    "original": "62812584d0cb5a1824a8141d7996cd546a97df952fe785a8e6e0c07e96a0801f",
+    "incoai": "62812584d0cb5a1824a8141d7996cd546a97df952fe785a8e6e0c07e96a0801f"
+  },
+  "target": "Qwen4-35B-A3B-Hybrid-Q4-MLX",
+  "draft_loading": "BF16 checkpoint with Q8_0 projected weights",
+  "temperature": 0,
+  "thinking": false,
+  "concurrency": 1,
+  "context": 4096,
+  "kv": "int8",
+  "state": "fp32",
+  "expert_memory": "6G",
+  "ple_memory": "32M",
+  "repeats": 2,
+  "max_tokens": 128,
+  "per_lang": 0,
+  "audit": false,
+  "modes": [
+    "ar",
+    "mtp",
+    "original",
+    "incoai"
+  ],
+  "mtp_depth": 2,
+  "verify_rows": "all",
+  "final": false,
+  "input_sha256": "75f48fca7c0e2527266f8423bf3e2993624b53644023ad6f71df24b919ff1279",
+  "prompt_hashes": [
+    "8f2b5c2c638a866cec2e3ce97b773c1a5f5dac5bbfa0a21b411aafc2392387e2",
+    "158d94933f35adda2559649e90faf26040525595a298cec2b20abfede318ed7b",
+    "1b697fcf2f7e6eb296ba787aa78cee8d80c4aae178b1447738acef7ff7b7b71c",
+    "1d48fe97c6e7d1c0fb6f368e96e5b4abf61098bfac7bd825a7dc9905c3702a18",
+    "a6957615efce1f41a5a0acc8c4478e6b2bd3719050d25215d8d90321d6925e46",
+    "5d17380fbf1b6767aaa2698a34ff6037775f22d855a5efed446afb888c8b885e"
+  ],
+  "runner_sha256": "f76507d85a8f359a35db42fbbb5928e09d3b9a4397b8746876fcd95e1a8511c8",
+  "build_sha256": "50981159e1d82babff3ca3a998f5caa7f33f3ab432b6ebc7a2eba14adf113ede",
+  "head_sha256": "3981766a6bbf89e5c2a4e6bd18c603c2874c19131fe14ee2d340afc69917a6e6",
+  "common_sha256": "e60dc1ab34730110584fc45ba0eb07973fc5658cc45054190c58b35c28e64d87"
+}

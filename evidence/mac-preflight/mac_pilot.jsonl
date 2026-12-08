@@ -1,0 +1,5 @@
+{"id":"probe1","lang":"zh","scenario":"explanation","prompt":"列举五种常见的水果，简要说明各自的特点。"}
+{"id":"probe2","lang":"en","scenario":"creative","prompt":"Write a brief poem about the moon."}
+{"id":"probe3","lang":"ja","scenario":"writing","prompt":"雨の日に家でできる読書会の案内を二文で書いてください。"}
+{"id":"probe4","lang":"ko","scenario":"explanation","prompt":"초등학생에게 무지개가 생기는 원리를 쉽게 설명해 주세요."}
+{"id":"probe5","lang":"code","scenario":"coding","prompt":"Write a short Python function to count the occurrences of each vowel. Include one test."}

@@ -1,0 +1,13 @@
+Compact draft head: 56505 rows
+request=0
+Active draft vocabulary: 248320 rows
+audit pos=40 id=15303 score=20.134661 runner=15685 runner_score=16.262175
+audit pos=41 id=171374 score=16.466555 runner=215742 runner_score=15.935198
+audit pos=42 id=5205 score=16.060211 runner=150452 runner_score=15.89891
+audit pos=43 id=187836 score=16.659079 runner=246855 runner_score=15.36487
+audit pos=44 id=150452 score=20.012203 runner=95879 runner_score=18.902411
+audit pos=45 id=98079 score=22.893515 runner=203997 runner_score=20.183851
+audit pos=46 id=19054 score=20.674473 runner=95825 runner_score=20.243433
+audit pos=47 id=99069 score=21.372808 runner=98445 runner_score=19.173483
+device Apple M5 Pro, int8 KV, fp32 state, 39 ids
+e2e_s=1.272769542 prompt=39 output=9 cycles=5 proposed=25 accepted=3 head_prefill_s=0.000000 prefill_s=0.745585 prefill_tps=52.31 decode_s=0.525009 decode_tps=15.24

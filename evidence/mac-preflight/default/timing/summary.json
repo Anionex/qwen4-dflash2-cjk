@@ -1,0 +1,4105 @@
+{
+  "groups": {
+    "all": {
+      "ar": {
+        "runs": [
+          {
+            "calls": 5,
+            "output": 456,
+            "cycles": 451,
+            "proposed": 0,
+            "accepted": 0,
+            "e2e_s": 15.847878335,
+            "e2e_tps": 28.77356768905306,
+            "decode_tps": 34.03363383296368,
+            "al": null,
+            "acceptance": null
+          },
+          {
+            "calls": 5,
+            "output": 456,
+            "cycles": 451,
+            "proposed": 0,
+            "accepted": 0,
+            "e2e_s": 16.307078208,
+            "e2e_tps": 27.96331716716079,
+            "decode_tps": 33.07534563736191,
+            "al": null,
+            "acceptance": null
+          }
+        ],
+        "pooled": {
+          "calls": 10,
+          "output": 912,
+          "cycles": 902,
+          "proposed": 0,
+          "accepted": 0,
+          "e2e_s": 32.154956543,
+          "e2e_tps": 28.362656898024596,
+          "decode_tps": 33.547647757583356,
+          "al": null,
+          "acceptance": null
+        },
+        "outputs_equal_to_ar": 10,
+        "repeats_equal_to_first": 5,
+        "repeat_comparisons": 5,
+        "e2e_tps": {
+          "mean": 28.368442428106924,
+          "min": 27.96331716716079,
+          "max": 28.77356768905306,
+          "sd": 0.5729336384899644,
+          "delta_vs_original_pct": -6.860950824256373
+        },
+        "decode_tps": {
+          "mean": 33.5544897351628,
+          "min": 33.07534563736191,
+          "max": 34.03363383296368,
+          "sd": 0.6776120814410302
+        }
+      },
+      "incoai": {
+        "runs": [
+          {
+            "calls": 5,
+            "output": 493,
+            "cycles": 197,
+            "proposed": 1351,
+            "accepted": 294,
+            "e2e_s": 15.028481249,
+            "e2e_tps": 32.80437935355606,
+            "decode_tps": 38.687752654610094,
+            "al": 2.50253807106599,
+            "acceptance": 0.21761658031088082
+          },
+          {
+            "calls": 5,
+            "output": 493,
+            "cycles": 197,
+            "proposed": 1351,
+            "accepted": 294,
+            "e2e_s": 15.736816874999999,
+            "e2e_tps": 31.327809423975395,
+            "decode_tps": 36.82115429640621,
+            "al": 2.50253807106599,
+            "acceptance": 0.21761658031088082
+          }
+        ],
+        "pooled": {
+          "calls": 10,
+          "output": 986,
+          "cycles": 394,
+          "proposed": 2702,
+          "accepted": 588,
+          "e2e_s": 30.765298124,
+          "e2e_tps": 32.04909622607628,
+          "decode_tps": 37.73138209511386,
+          "al": 2.50253807106599,
+          "acceptance": 0.21761658031088082
+        },
+        "outputs_equal_to_ar": 0,
+        "repeats_equal_to_first": 5,
+        "repeat_comparisons": 5,
+        "e2e_tps": {
+          "mean": 32.06609438876573,
+          "min": 31.327809423975395,
+          "max": 32.80437935355606,
+          "sd": 1.0440926101026295,
+          "delta_vs_original_pct": 5.244806936495405
+        },
+        "decode_tps": {
+          "mean": 37.75445347550816,
+          "min": 36.82115429640621,
+          "max": 38.687752654610094,
+          "sd": 1.3198843568376402
+        },
+        "al": {
+          "mean": 2.50253807106599,
+          "min": 2.50253807106599,
+          "max": 2.50253807106599,
+          "sd": 0.0,
+          "delta_vs_original_pct": -3.249608051660424
+        }
+      },
+      "mtp": {
+        "runs": [
+          {
+            "calls": 5,
+            "output": 480,
+            "cycles": 233,
+            "proposed": 465,
+            "accepted": 244,
+            "e2e_s": 14.942580374,
+            "e2e_tps": 32.12296591258074,
+            "decode_tps": 38.41537469022044,
+            "al": 2.060085836909871,
+            "acceptance": 0.524731182795699
+          },
+          {
+            "calls": 5,
+            "output": 480,
+            "cycles": 233,
+            "proposed": 465,
+            "accepted": 244,
+            "e2e_s": 16.018904876,
+            "e2e_tps": 29.964595190221164,
+            "decode_tps": 35.5261201497871,
+            "al": 2.060085836909871,
+            "acceptance": 0.524731182795699
+          }
+        ],
+        "pooled": {
+          "calls": 10,
+          "output": 960,
+          "cycles": 466,
+          "proposed": 930,
+          "accepted": 488,
+          "e2e_s": 30.96148525,
+          "e2e_tps": 31.0062644685303,
+          "decode_tps": 36.91429879249443,
+          "al": 2.060085836909871,
+          "acceptance": 0.524731182795699
+        },
+        "outputs_equal_to_ar": 0,
+        "repeats_equal_to_first": 5,
+        "repeat_comparisons": 5,
+        "e2e_tps": {
+          "mean": 31.04378055140095,
+          "min": 29.964595190221164,
+          "max": 32.12296591258074,
+          "sd": 1.5261985740949622,
+          "delta_vs_original_pct": 1.820291430161891
+        },
+        "decode_tps": {
+          "mean": 36.97074742000377,
+          "min": 35.5261201497871,
+          "max": 38.41537469022044,
+          "sd": 2.043011478114438
+        },
+        "al": {
+          "mean": 2.060085836909871,
+          "min": 2.060085836909871,
+          "max": 2.060085836909871,
+          "sd": 0.0,
+          "delta_vs_original_pct": -20.355212784693965
+        }
+      },
+      "original": {
+        "runs": [
+          {
+            "calls": 5,
+            "output": 463,
+            "cycles": 179,
+            "proposed": 1240,
+            "accepted": 282,
+            "e2e_s": 14.321171875000001,
+            "e2e_tps": 32.32975653397777,
+            "decode_tps": 38.39236256875418,
+            "al": 2.5865921787709496,
+            "acceptance": 0.22741935483870968
+          },
+          {
+            "calls": 5,
+            "output": 463,
+            "cycles": 179,
+            "proposed": 1240,
+            "accepted": 282,
+            "e2e_s": 16.087389582,
+            "e2e_tps": 28.78030631632403,
+            "decode_tps": 34.20416541014902,
+            "al": 2.5865921787709496,
+            "acceptance": 0.22741935483870968
+          }
+        ],
+        "pooled": {
+          "calls": 10,
+          "output": 926,
+          "cycles": 358,
+          "proposed": 2480,
+          "accepted": 564,
+          "e2e_s": 30.408561457,
+          "e2e_tps": 30.451950228209046,
+          "decode_tps": 36.17745245804857,
+          "al": 2.5865921787709496,
+          "acceptance": 0.22741935483870968
+        },
+        "outputs_equal_to_ar": 2,
+        "repeats_equal_to_first": 5,
+        "repeat_comparisons": 5,
+        "e2e_tps": {
+          "mean": 30.5550314251509,
+          "min": 28.78030631632403,
+          "max": 32.32975653397777,
+          "sd": 2.5098403183870284,
+          "delta_vs_original_pct": 0.0
+        },
+        "decode_tps": {
+          "mean": 36.2982639894516,
+          "min": 34.20416541014902,
+          "max": 38.39236256875418,
+          "sd": 2.9615026117959413
+        },
+        "al": {
+          "mean": 2.5865921787709496,
+          "min": 2.5865921787709496,
+          "max": 2.5865921787709496,
+          "sd": 0.0,
+          "delta_vs_original_pct": 0.0
+        }
+      }
+    },
+    "code/coding": {
+      "ar": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 127,
+            "proposed": 0,
+            "accepted": 0,
+            "e2e_s": 5.004885959,
+            "e2e_tps": 25.575008311592978,
+            "decode_tps": 29.078453438412637,
+            "al": null,
+            "acceptance": null
+          },
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 127,
+            "proposed": 0,
+            "accepted": 0,
+            "e2e_s": 5.16362475,
+            "e2e_tps": 24.78878814731841,
+            "decode_tps": 28.133713559364462,
+            "al": null,
+            "acceptance": null
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 256,
+          "cycles": 254,
+          "proposed": 0,
+          "accepted": 0,
+          "e2e_s": 10.168510709,
+          "e2e_tps": 25.175761458697995,
+          "decode_tps": 28.598283292342465,
+          "al": null,
+          "acceptance": null
+        },
+        "outputs_equal_to_ar": 2,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 25.181898229455694,
+          "min": 24.78878814731841,
+          "max": 25.575008311592978,
+          "sd": 0.555941609664148,
+          "delta_vs_original_pct": -32.32481599385804
+        },
+        "decode_tps": {
+          "mean": 28.60608349888855,
+          "min": 28.133713559364462,
+          "max": 29.078453438412637,
+          "sd": 0.6680319749323232
+        }
+      },
+      "incoai": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 30,
+            "proposed": 205,
+            "accepted": 98,
+            "e2e_s": 3.710287834,
+            "e2e_tps": 34.49867118853831,
+            "decode_tps": 40.78236634703353,
+            "al": 4.266666666666667,
+            "acceptance": 0.47804878048780486
+          },
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 30,
+            "proposed": 205,
+            "accepted": 98,
+            "e2e_s": 3.902817333,
+            "e2e_tps": 32.796820624348705,
+            "decode_tps": 38.898516526968926,
+            "al": 4.266666666666667,
+            "acceptance": 0.47804878048780486
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 256,
+          "cycles": 60,
+          "proposed": 410,
+          "accepted": 196,
+          "e2e_s": 7.6131051670000005,
+          "e2e_tps": 33.62622666893733,
+          "decode_tps": 39.81817204178024,
+          "al": 4.266666666666667,
+          "acceptance": 0.47804878048780486
+        },
+        "outputs_equal_to_ar": 0,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 33.647745906443504,
+          "min": 32.796820624348705,
+          "max": 34.49867118853831,
+          "sd": 1.2033900745046218,
+          "delta_vs_original_pct": -9.609046741807603
+        },
+        "decode_tps": {
+          "mean": 39.84044143700123,
+          "min": 38.898516526968926,
+          "max": 40.78236634703353,
+          "sd": 1.332082982504739
+        },
+        "al": {
+          "mean": 4.266666666666667,
+          "min": 4.266666666666667,
+          "max": 4.266666666666667,
+          "sd": 0.0,
+          "delta_vs_original_pct": -13.333333333333341
+        }
+      },
+      "mtp": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 51,
+            "proposed": 102,
+            "accepted": 76,
+            "e2e_s": 3.940188708,
+            "e2e_tps": 32.48575372547867,
+            "decode_tps": 38.33439180525404,
+            "al": 2.5098039215686274,
+            "acceptance": 0.7450980392156863
+          },
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 51,
+            "proposed": 102,
+            "accepted": 76,
+            "e2e_s": 4.101322708,
+            "e2e_tps": 31.209443663217346,
+            "decode_tps": 36.77563935317731,
+            "al": 2.5098039215686274,
+            "acceptance": 0.7450980392156863
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 256,
+          "cycles": 102,
+          "proposed": 204,
+          "accepted": 152,
+          "e2e_s": 8.041511415999999,
+          "e2e_tps": 31.834811487134502,
+          "decode_tps": 37.53884124691025,
+          "al": 2.5098039215686274,
+          "acceptance": 0.7450980392156863
+        },
+        "outputs_equal_to_ar": 0,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 31.847598694348008,
+          "min": 31.209443663217346,
+          "max": 32.48575372547867,
+          "sd": 0.9024874999216091,
+          "delta_vs_original_pct": -14.424565520009935
+        },
+        "decode_tps": {
+          "mean": 37.55501557921568,
+          "min": 36.77563935317731,
+          "max": 38.33439180525404,
+          "sd": 1.102204429054616
+        },
+        "al": {
+          "mean": 2.5098039215686274,
+          "min": 2.5098039215686274,
+          "max": 2.5098039215686274,
+          "sd": 0.0,
+          "delta_vs_original_pct": -49.01960784313726
+        }
+      },
+      "original": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 26,
+            "proposed": 180,
+            "accepted": 102,
+            "e2e_s": 3.278983875,
+            "e2e_tps": 39.03648352037108,
+            "decode_tps": 47.289774610231724,
+            "al": 4.923076923076923,
+            "acceptance": 0.5666666666666667
+          },
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 26,
+            "proposed": 180,
+            "accepted": 102,
+            "e2e_s": 3.602574458,
+            "e2e_tps": 35.53014698024043,
+            "decode_tps": 42.77147001501043,
+            "al": 4.923076923076923,
+            "acceptance": 0.5666666666666667
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 256,
+          "cycles": 52,
+          "proposed": 360,
+          "accepted": 204,
+          "e2e_s": 6.881558333,
+          "e2e_tps": 37.20087625681687,
+          "decode_tps": 44.91728234879897,
+          "al": 4.923076923076923,
+          "acceptance": 0.5666666666666667
+        },
+        "outputs_equal_to_ar": 0,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 37.283315250305755,
+          "min": 35.53014698024043,
+          "max": 39.03648352037108,
+          "sd": 2.4793543446485575,
+          "delta_vs_original_pct": 0.0
+        },
+        "decode_tps": {
+          "mean": 45.03062231262108,
+          "min": 42.77147001501043,
+          "max": 47.289774610231724,
+          "sd": 3.1949238187473163
+        },
+        "al": {
+          "mean": 4.923076923076923,
+          "min": 4.923076923076923,
+          "max": 4.923076923076923,
+          "sd": 0.0,
+          "delta_vs_original_pct": 0.0
+        }
+      }
+    },
+    "en/creative": {
+      "ar": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 38,
+            "cycles": 37,
+            "proposed": 0,
+            "accepted": 0,
+            "e2e_s": 1.599691834,
+            "e2e_tps": 23.754575220267082,
+            "decode_tps": 32.28393106595433,
+            "al": null,
+            "acceptance": null
+          },
+          {
+            "calls": 1,
+            "output": 38,
+            "cycles": 37,
+            "proposed": 0,
+            "accepted": 0,
+            "e2e_s": 1.522458,
+            "e2e_tps": 24.95963763860809,
+            "decode_tps": 32.80487923814658,
+            "al": null,
+            "acceptance": null
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 76,
+          "cycles": 74,
+          "proposed": 0,
+          "accepted": 0,
+          "e2e_s": 3.122149834,
+          "e2e_tps": 24.34220138071695,
+          "decode_tps": 32.54232040816865,
+          "al": null,
+          "acceptance": null
+        },
+        "outputs_equal_to_ar": 2,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 24.357106429437586,
+          "min": 23.754575220267082,
+          "max": 24.95963763860809,
+          "sd": 0.8521078077619869,
+          "delta_vs_original_pct": 2.2981346769022526
+        },
+        "decode_tps": {
+          "mean": 32.54440515205046,
+          "min": 32.28393106595433,
+          "max": 32.80487923814658,
+          "sd": 0.36836598520388125
+        }
+      },
+      "incoai": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 80,
+            "cycles": 35,
+            "proposed": 245,
+            "accepted": 44,
+            "e2e_s": 2.470564833,
+            "e2e_tps": 32.38125910780339,
+            "decode_tps": 38.092041945606496,
+            "al": 2.2857142857142856,
+            "acceptance": 0.17959183673469387
+          },
+          {
+            "calls": 1,
+            "output": 80,
+            "cycles": 35,
+            "proposed": 245,
+            "accepted": 44,
+            "e2e_s": 2.264089292,
+            "e2e_tps": 35.334295463820425,
+            "decode_tps": 41.3349623145486,
+            "al": 2.2857142857142856,
+            "acceptance": 0.17959183673469387
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 160,
+          "cycles": 70,
+          "proposed": 490,
+          "accepted": 88,
+          "e2e_s": 4.7346541250000005,
+          "e2e_tps": 33.79338717799159,
+          "decode_tps": 39.64729962995017,
+          "al": 2.2857142857142856,
+          "acceptance": 0.17959183673469387
+        },
+        "outputs_equal_to_ar": 0,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 33.857777285811906,
+          "min": 32.38125910780339,
+          "max": 35.334295463820425,
+          "sd": 2.088112032430059,
+          "delta_vs_original_pct": 42.01675594802208
+        },
+        "decode_tps": {
+          "mean": 39.71350213007754,
+          "min": 38.092041945606496,
+          "max": 41.3349623145486,
+          "sd": 2.2930909837269406
+        },
+        "al": {
+          "mean": 2.2857142857142856,
+          "min": 2.2857142857142856,
+          "max": 2.2857142857142856,
+          "sd": 0.0,
+          "delta_vs_original_pct": 2.2556390977443552
+        }
+      },
+      "mtp": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 45,
+            "cycles": 26,
+            "proposed": 52,
+            "accepted": 18,
+            "e2e_s": 1.810298542,
+            "e2e_tps": 24.857778402828764,
+            "decode_tps": 32.14734002679919,
+            "al": 1.7307692307692308,
+            "acceptance": 0.34615384615384615
+          },
+          {
+            "calls": 1,
+            "output": 45,
+            "cycles": 26,
+            "proposed": 52,
+            "accepted": 18,
+            "e2e_s": 1.731306,
+            "e2e_tps": 25.991939033307805,
+            "decode_tps": 32.79296978351423,
+            "al": 1.7307692307692308,
+            "acceptance": 0.34615384615384615
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 90,
+          "cycles": 52,
+          "proposed": 104,
+          "accepted": 36,
+          "e2e_s": 3.541604542,
+          "e2e_tps": 25.412210463558864,
+          "decode_tps": 32.46694551345552,
+          "al": 1.7307692307692308,
+          "acceptance": 0.34615384615384615
+        },
+        "outputs_equal_to_ar": 0,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 25.424858718068286,
+          "min": 24.857778402828764,
+          "max": 25.991939033307805,
+          "sd": 0.80197267276654,
+          "delta_vs_original_pct": 6.7948493145841615
+        },
+        "decode_tps": {
+          "mean": 32.47015490515671,
+          "min": 32.14734002679919,
+          "max": 32.79296978351423,
+          "sd": 0.45652917910902474
+        },
+        "al": {
+          "mean": 1.7307692307692308,
+          "min": 1.7307692307692308,
+          "max": 1.7307692307692308,
+          "sd": 0.0,
+          "delta_vs_original_pct": -22.57085020242915
+        }
+      },
+      "original": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 38,
+            "cycles": 17,
+            "proposed": 119,
+            "accepted": 20,
+            "e2e_s": 1.679350292,
+            "e2e_tps": 22.627798489107594,
+            "decode_tps": 28.969416908274212,
+            "al": 2.235294117647059,
+            "acceptance": 0.16806722689075632
+          },
+          {
+            "calls": 1,
+            "output": 38,
+            "cycles": 17,
+            "proposed": 119,
+            "accepted": 20,
+            "e2e_s": 1.51455075,
+            "e2e_tps": 25.089948289946705,
+            "decode_tps": 32.37627886301509,
+            "al": 2.235294117647059,
+            "acceptance": 0.16806722689075632
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 76,
+          "cycles": 34,
+          "proposed": 238,
+          "accepted": 40,
+          "e2e_s": 3.1939010420000002,
+          "e2e_tps": 23.795352141658494,
+          "decode_tps": 30.578247048269414,
+          "al": 2.235294117647059,
+          "acceptance": 0.16806722689075632
+        },
+        "outputs_equal_to_ar": 2,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 23.858873389527147,
+          "min": 22.627798489107594,
+          "max": 25.089948289946705,
+          "sd": 1.7410028204704426,
+          "delta_vs_original_pct": 0.0
+        },
+        "decode_tps": {
+          "mean": 30.67284788564465,
+          "min": 28.969416908274212,
+          "max": 32.37627886301509,
+          "sd": 2.4090151907637303
+        },
+        "al": {
+          "mean": 2.235294117647059,
+          "min": 2.235294117647059,
+          "max": 2.235294117647059,
+          "sd": 0.0,
+          "delta_vs_original_pct": 0.0
+        }
+      }
+    },
+    "ja/writing": {
+      "ar": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 34,
+            "cycles": 33,
+            "proposed": 0,
+            "accepted": 0,
+            "e2e_s": 1.500756875,
+            "e2e_tps": 22.65523521256566,
+            "decode_tps": 33.70125572921348,
+            "al": null,
+            "acceptance": null
+          },
+          {
+            "calls": 1,
+            "output": 34,
+            "cycles": 33,
+            "proposed": 0,
+            "accepted": 0,
+            "e2e_s": 1.468773792,
+            "e2e_tps": 23.148561191102736,
+            "decode_tps": 35.29849692582181,
+            "al": null,
+            "acceptance": null
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 68,
+          "cycles": 66,
+          "proposed": 0,
+          "accepted": 0,
+          "e2e_s": 2.969530667,
+          "e2e_tps": 22.89924153862931,
+          "decode_tps": 34.4813894537103,
+          "al": null,
+          "acceptance": null
+        },
+        "outputs_equal_to_ar": 2,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 22.9018982018342,
+          "min": 22.65523521256566,
+          "max": 23.148561191102736,
+          "sd": 0.3488341447590555,
+          "delta_vs_original_pct": 18.387603345410852
+        },
+        "decode_tps": {
+          "mean": 34.49987632751764,
+          "min": 33.70125572921348,
+          "max": 35.29849692582181,
+          "sd": 1.1294200813122657
+        }
+      },
+      "incoai": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 29,
+            "cycles": 19,
+            "proposed": 133,
+            "accepted": 9,
+            "e2e_s": 1.66940725,
+            "e2e_tps": 17.371435280396682,
+            "decode_tps": 24.1458617011277,
+            "al": 1.5263157894736843,
+            "acceptance": 0.06766917293233082
+          },
+          {
+            "calls": 1,
+            "output": 29,
+            "cycles": 19,
+            "proposed": 133,
+            "accepted": 9,
+            "e2e_s": 1.580698167,
+            "e2e_tps": 18.346323545777857,
+            "decode_tps": 25.09354065377635,
+            "al": 1.5263157894736843,
+            "acceptance": 0.06766917293233082
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 58,
+          "cycles": 38,
+          "proposed": 266,
+          "accepted": 18,
+          "e2e_s": 3.250105417,
+          "e2e_tps": 17.845575007082918,
+          "decode_tps": 24.61058149530377,
+          "al": 1.5263157894736843,
+          "acceptance": 0.06766917293233082
+        },
+        "outputs_equal_to_ar": 0,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 17.85887941308727,
+          "min": 17.371435280396682,
+          "max": 18.346323545777857,
+          "sd": 0.6893501033502193,
+          "delta_vs_original_pct": -7.7395270124841815
+        },
+        "decode_tps": {
+          "mean": 24.619701177452026,
+          "min": 24.1458617011277,
+          "max": 25.09354065377635,
+          "sd": 0.6701102138056264
+        },
+        "al": {
+          "mean": 1.5263157894736843,
+          "min": 1.5263157894736843,
+          "max": 1.5263157894736843,
+          "sd": 0.0,
+          "delta_vs_original_pct": 4.236200256739431
+        }
+      },
+      "mtp": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 51,
+            "cycles": 28,
+            "proposed": 56,
+            "accepted": 22,
+            "e2e_s": 1.839814875,
+            "e2e_tps": 27.720180270854694,
+            "decode_tps": 38.250659632625364,
+            "al": 1.8214285714285714,
+            "acceptance": 0.39285714285714285
+          },
+          {
+            "calls": 1,
+            "output": 51,
+            "cycles": 28,
+            "proposed": 56,
+            "accepted": 22,
+            "e2e_s": 2.608168334,
+            "e2e_tps": 19.553952609256697,
+            "decode_tps": 24.171474372919445,
+            "al": 1.8214285714285714,
+            "acceptance": 0.39285714285714285
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 102,
+          "cycles": 56,
+          "proposed": 112,
+          "accepted": 44,
+          "e2e_s": 4.447983209,
+          "e2e_tps": 22.93174124255108,
+          "decode_tps": 29.623301214762716,
+          "al": 1.8214285714285714,
+          "acceptance": 0.39285714285714285
+        },
+        "outputs_equal_to_ar": 0,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 23.637066440055698,
+          "min": 19.553952609256697,
+          "max": 27.720180270854694,
+          "sd": 5.774394956229107,
+          "delta_vs_original_pct": 18.555624720714615
+        },
+        "decode_tps": {
+          "mean": 31.211067002772403,
+          "min": 24.171474372919445,
+          "max": 38.250659632625364,
+          "sd": 9.955487370719739
+        },
+        "al": {
+          "mean": 1.8214285714285714,
+          "min": 1.8214285714285714,
+          "max": 1.8214285714285714,
+          "sd": 0.0,
+          "delta_vs_original_pct": 24.390243902439025
+        }
+      },
+      "original": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 41,
+            "cycles": 28,
+            "proposed": 196,
+            "accepted": 12,
+            "e2e_s": 2.020040667,
+            "e2e_tps": 20.29662108777734,
+            "decode_tps": 26.00577328166853,
+            "al": 1.4642857142857142,
+            "acceptance": 0.061224489795918366
+          },
+          {
+            "calls": 1,
+            "output": 41,
+            "cycles": 28,
+            "proposed": 196,
+            "accepted": 12,
+            "e2e_s": 2.2193065,
+            "e2e_tps": 18.474239587907302,
+            "decode_tps": 26.125963721486777,
+            "al": 1.4642857142857142,
+            "acceptance": 0.061224489795918366
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 82,
+          "cycles": 56,
+          "proposed": 392,
+          "accepted": 24,
+          "e2e_s": 4.239347167,
+          "e2e_tps": 19.342600822670487,
+          "decode_tps": 26.06572995121799,
+          "al": 1.4642857142857142,
+          "acceptance": 0.061224489795918366
+        },
+        "outputs_equal_to_ar": 0,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 19.385430337842323,
+          "min": 18.474239587907302,
+          "max": 20.29662108777734,
+          "sd": 1.2886183164670144,
+          "delta_vs_original_pct": 0.0
+        },
+        "decode_tps": {
+          "mean": 26.065868501577654,
+          "min": 26.00577328166853,
+          "max": 26.125963721486777,
+          "sd": 0.08498747502927465
+        },
+        "al": {
+          "mean": 1.4642857142857142,
+          "min": 1.4642857142857142,
+          "max": 1.4642857142857142,
+          "sd": 0.0,
+          "delta_vs_original_pct": 0.0
+        }
+      }
+    },
+    "ko/explanation": {
+      "ar": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 127,
+            "proposed": 0,
+            "accepted": 0,
+            "e2e_s": 3.819846917,
+            "e2e_tps": 33.509196253479075,
+            "decode_tps": 37.960408190959384,
+            "al": null,
+            "acceptance": null
+          },
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 127,
+            "proposed": 0,
+            "accepted": 0,
+            "e2e_s": 4.091107,
+            "e2e_tps": 31.287375275200574,
+            "decode_tps": 36.09217771674631,
+            "al": null,
+            "acceptance": null
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 256,
+          "cycles": 254,
+          "proposed": 0,
+          "accepted": 0,
+          "e2e_s": 7.9109539170000005,
+          "e2e_tps": 32.360193560207286,
+          "decode_tps": 37.002726693053205,
+          "al": null,
+          "acceptance": null
+        },
+        "outputs_equal_to_ar": 2,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 32.398285764339825,
+          "min": 31.287375275200574,
+          "max": 33.509196253479075,
+          "sd": 1.571064680323257,
+          "delta_vs_original_pct": 5.441219055454161
+        },
+        "decode_tps": {
+          "mean": 37.026292953852845,
+          "min": 36.09217771674631,
+          "max": 37.960408190959384,
+          "sd": 1.321038437135422
+        }
+      },
+      "incoai": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 57,
+            "proposed": 386,
+            "accepted": 71,
+            "e2e_s": 3.666240416,
+            "e2e_tps": 34.91314956907616,
+            "decode_tps": 39.349341595662274,
+            "al": 2.245614035087719,
+            "acceptance": 0.18393782383419688
+          },
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 57,
+            "proposed": 386,
+            "accepted": 71,
+            "e2e_s": 4.134330208,
+            "e2e_tps": 30.96027495634427,
+            "decode_tps": 35.092343983445254,
+            "al": 2.245614035087719,
+            "acceptance": 0.18393782383419688
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 256,
+          "cycles": 114,
+          "proposed": 772,
+          "accepted": 142,
+          "e2e_s": 7.800570624,
+          "e2e_tps": 32.81811194842148,
+          "decode_tps": 37.099123160763504,
+          "al": 2.245614035087719,
+          "acceptance": 0.18393782383419688
+        },
+        "outputs_equal_to_ar": 0,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 32.936712262710216,
+          "min": 30.96027495634427,
+          "max": 34.91314956907616,
+          "sd": 2.795104443842867,
+          "delta_vs_original_pct": 6.933282846462707
+        },
+        "decode_tps": {
+          "mean": 37.220842789553764,
+          "min": 35.092343983445254,
+          "max": 39.349341595662274,
+          "sd": 3.0101518790935957
+        },
+        "al": {
+          "mean": 2.245614035087719,
+          "min": 2.245614035087719,
+          "max": 2.245614035087719,
+          "sd": 0.0,
+          "delta_vs_original_pct": -5.263157894736848
+        }
+      },
+      "mtp": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 66,
+            "proposed": 131,
+            "accepted": 62,
+            "e2e_s": 3.810417833,
+            "e2e_tps": 33.59211656303415,
+            "decode_tps": 38.12268299638285,
+            "al": 1.9393939393939394,
+            "acceptance": 0.4732824427480916
+          },
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 66,
+            "proposed": 131,
+            "accepted": 62,
+            "e2e_s": 4.004549542,
+            "e2e_tps": 31.96364501363434,
+            "decode_tps": 36.87291011168427,
+            "al": 1.9393939393939394,
+            "acceptance": 0.4732824427480916
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 256,
+          "cycles": 132,
+          "proposed": 262,
+          "accepted": 124,
+          "e2e_s": 7.814967375,
+          "e2e_tps": 32.757654346573645,
+          "decode_tps": 37.48738306039616,
+          "al": 1.9393939393939394,
+          "acceptance": 0.4732824427480916
+        },
+        "outputs_equal_to_ar": 0,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 32.777880788334244,
+          "min": 31.96364501363434,
+          "max": 33.59211656303415,
+          "sd": 1.151503275549971,
+          "delta_vs_original_pct": 6.736290105113851
+        },
+        "decode_tps": {
+          "mean": 37.497796554033556,
+          "min": 36.87291011168427,
+          "max": 38.12268299638285,
+          "sd": 0.8837228817134387
+        },
+        "al": {
+          "mean": 1.9393939393939394,
+          "min": 1.9393939393939394,
+          "max": 1.9393939393939394,
+          "sd": 0.0,
+          "delta_vs_original_pct": -18.181818181818176
+        }
+      },
+      "original": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 54,
+            "proposed": 370,
+            "accepted": 74,
+            "e2e_s": 3.492110958,
+            "e2e_tps": 36.65404723374199,
+            "decode_tps": 41.56527630271958,
+            "al": 2.3703703703703702,
+            "acceptance": 0.2
+          },
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 54,
+            "proposed": 370,
+            "accepted": 74,
+            "e2e_s": 4.849295291,
+            "e2e_tps": 26.39558787800782,
+            "decode_tps": 29.34512992151911,
+            "al": 2.3703703703703702,
+            "acceptance": 0.2
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 256,
+          "cycles": 108,
+          "proposed": 740,
+          "accepted": 148,
+          "e2e_s": 8.341406249,
+          "e2e_tps": 30.690268805777233,
+          "decode_tps": 34.402240750673144,
+          "al": 2.3703703703703702,
+          "acceptance": 0.2
+        },
+        "outputs_equal_to_ar": 0,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 31.524817555874904,
+          "min": 26.39558787800782,
+          "max": 36.65404723374199,
+          "sd": 7.253826174966214,
+          "delta_vs_original_pct": 0.0
+        },
+        "decode_tps": {
+          "mean": 35.45520311211935,
+          "min": 29.34512992151911,
+          "max": 41.56527630271958,
+          "sd": 8.640948373239103
+        },
+        "al": {
+          "mean": 2.3703703703703702,
+          "min": 2.3703703703703702,
+          "max": 2.3703703703703702,
+          "sd": 0.0,
+          "delta_vs_original_pct": 0.0
+        }
+      }
+    },
+    "lang/code": {
+      "ar": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 127,
+            "proposed": 0,
+            "accepted": 0,
+            "e2e_s": 5.004885959,
+            "e2e_tps": 25.575008311592978,
+            "decode_tps": 29.078453438412637,
+            "al": null,
+            "acceptance": null
+          },
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 127,
+            "proposed": 0,
+            "accepted": 0,
+            "e2e_s": 5.16362475,
+            "e2e_tps": 24.78878814731841,
+            "decode_tps": 28.133713559364462,
+            "al": null,
+            "acceptance": null
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 256,
+          "cycles": 254,
+          "proposed": 0,
+          "accepted": 0,
+          "e2e_s": 10.168510709,
+          "e2e_tps": 25.175761458697995,
+          "decode_tps": 28.598283292342465,
+          "al": null,
+          "acceptance": null
+        },
+        "outputs_equal_to_ar": 2,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 25.181898229455694,
+          "min": 24.78878814731841,
+          "max": 25.575008311592978,
+          "sd": 0.555941609664148,
+          "delta_vs_original_pct": -32.32481599385804
+        },
+        "decode_tps": {
+          "mean": 28.60608349888855,
+          "min": 28.133713559364462,
+          "max": 29.078453438412637,
+          "sd": 0.6680319749323232
+        }
+      },
+      "incoai": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 30,
+            "proposed": 205,
+            "accepted": 98,
+            "e2e_s": 3.710287834,
+            "e2e_tps": 34.49867118853831,
+            "decode_tps": 40.78236634703353,
+            "al": 4.266666666666667,
+            "acceptance": 0.47804878048780486
+          },
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 30,
+            "proposed": 205,
+            "accepted": 98,
+            "e2e_s": 3.902817333,
+            "e2e_tps": 32.796820624348705,
+            "decode_tps": 38.898516526968926,
+            "al": 4.266666666666667,
+            "acceptance": 0.47804878048780486
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 256,
+          "cycles": 60,
+          "proposed": 410,
+          "accepted": 196,
+          "e2e_s": 7.6131051670000005,
+          "e2e_tps": 33.62622666893733,
+          "decode_tps": 39.81817204178024,
+          "al": 4.266666666666667,
+          "acceptance": 0.47804878048780486
+        },
+        "outputs_equal_to_ar": 0,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 33.647745906443504,
+          "min": 32.796820624348705,
+          "max": 34.49867118853831,
+          "sd": 1.2033900745046218,
+          "delta_vs_original_pct": -9.609046741807603
+        },
+        "decode_tps": {
+          "mean": 39.84044143700123,
+          "min": 38.898516526968926,
+          "max": 40.78236634703353,
+          "sd": 1.332082982504739
+        },
+        "al": {
+          "mean": 4.266666666666667,
+          "min": 4.266666666666667,
+          "max": 4.266666666666667,
+          "sd": 0.0,
+          "delta_vs_original_pct": -13.333333333333341
+        }
+      },
+      "mtp": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 51,
+            "proposed": 102,
+            "accepted": 76,
+            "e2e_s": 3.940188708,
+            "e2e_tps": 32.48575372547867,
+            "decode_tps": 38.33439180525404,
+            "al": 2.5098039215686274,
+            "acceptance": 0.7450980392156863
+          },
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 51,
+            "proposed": 102,
+            "accepted": 76,
+            "e2e_s": 4.101322708,
+            "e2e_tps": 31.209443663217346,
+            "decode_tps": 36.77563935317731,
+            "al": 2.5098039215686274,
+            "acceptance": 0.7450980392156863
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 256,
+          "cycles": 102,
+          "proposed": 204,
+          "accepted": 152,
+          "e2e_s": 8.041511415999999,
+          "e2e_tps": 31.834811487134502,
+          "decode_tps": 37.53884124691025,
+          "al": 2.5098039215686274,
+          "acceptance": 0.7450980392156863
+        },
+        "outputs_equal_to_ar": 0,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 31.847598694348008,
+          "min": 31.209443663217346,
+          "max": 32.48575372547867,
+          "sd": 0.9024874999216091,
+          "delta_vs_original_pct": -14.424565520009935
+        },
+        "decode_tps": {
+          "mean": 37.55501557921568,
+          "min": 36.77563935317731,
+          "max": 38.33439180525404,
+          "sd": 1.102204429054616
+        },
+        "al": {
+          "mean": 2.5098039215686274,
+          "min": 2.5098039215686274,
+          "max": 2.5098039215686274,
+          "sd": 0.0,
+          "delta_vs_original_pct": -49.01960784313726
+        }
+      },
+      "original": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 26,
+            "proposed": 180,
+            "accepted": 102,
+            "e2e_s": 3.278983875,
+            "e2e_tps": 39.03648352037108,
+            "decode_tps": 47.289774610231724,
+            "al": 4.923076923076923,
+            "acceptance": 0.5666666666666667
+          },
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 26,
+            "proposed": 180,
+            "accepted": 102,
+            "e2e_s": 3.602574458,
+            "e2e_tps": 35.53014698024043,
+            "decode_tps": 42.77147001501043,
+            "al": 4.923076923076923,
+            "acceptance": 0.5666666666666667
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 256,
+          "cycles": 52,
+          "proposed": 360,
+          "accepted": 204,
+          "e2e_s": 6.881558333,
+          "e2e_tps": 37.20087625681687,
+          "decode_tps": 44.91728234879897,
+          "al": 4.923076923076923,
+          "acceptance": 0.5666666666666667
+        },
+        "outputs_equal_to_ar": 0,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 37.283315250305755,
+          "min": 35.53014698024043,
+          "max": 39.03648352037108,
+          "sd": 2.4793543446485575,
+          "delta_vs_original_pct": 0.0
+        },
+        "decode_tps": {
+          "mean": 45.03062231262108,
+          "min": 42.77147001501043,
+          "max": 47.289774610231724,
+          "sd": 3.1949238187473163
+        },
+        "al": {
+          "mean": 4.923076923076923,
+          "min": 4.923076923076923,
+          "max": 4.923076923076923,
+          "sd": 0.0,
+          "delta_vs_original_pct": 0.0
+        }
+      }
+    },
+    "lang/en": {
+      "ar": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 38,
+            "cycles": 37,
+            "proposed": 0,
+            "accepted": 0,
+            "e2e_s": 1.599691834,
+            "e2e_tps": 23.754575220267082,
+            "decode_tps": 32.28393106595433,
+            "al": null,
+            "acceptance": null
+          },
+          {
+            "calls": 1,
+            "output": 38,
+            "cycles": 37,
+            "proposed": 0,
+            "accepted": 0,
+            "e2e_s": 1.522458,
+            "e2e_tps": 24.95963763860809,
+            "decode_tps": 32.80487923814658,
+            "al": null,
+            "acceptance": null
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 76,
+          "cycles": 74,
+          "proposed": 0,
+          "accepted": 0,
+          "e2e_s": 3.122149834,
+          "e2e_tps": 24.34220138071695,
+          "decode_tps": 32.54232040816865,
+          "al": null,
+          "acceptance": null
+        },
+        "outputs_equal_to_ar": 2,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 24.357106429437586,
+          "min": 23.754575220267082,
+          "max": 24.95963763860809,
+          "sd": 0.8521078077619869,
+          "delta_vs_original_pct": 2.2981346769022526
+        },
+        "decode_tps": {
+          "mean": 32.54440515205046,
+          "min": 32.28393106595433,
+          "max": 32.80487923814658,
+          "sd": 0.36836598520388125
+        }
+      },
+      "incoai": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 80,
+            "cycles": 35,
+            "proposed": 245,
+            "accepted": 44,
+            "e2e_s": 2.470564833,
+            "e2e_tps": 32.38125910780339,
+            "decode_tps": 38.092041945606496,
+            "al": 2.2857142857142856,
+            "acceptance": 0.17959183673469387
+          },
+          {
+            "calls": 1,
+            "output": 80,
+            "cycles": 35,
+            "proposed": 245,
+            "accepted": 44,
+            "e2e_s": 2.264089292,
+            "e2e_tps": 35.334295463820425,
+            "decode_tps": 41.3349623145486,
+            "al": 2.2857142857142856,
+            "acceptance": 0.17959183673469387
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 160,
+          "cycles": 70,
+          "proposed": 490,
+          "accepted": 88,
+          "e2e_s": 4.7346541250000005,
+          "e2e_tps": 33.79338717799159,
+          "decode_tps": 39.64729962995017,
+          "al": 2.2857142857142856,
+          "acceptance": 0.17959183673469387
+        },
+        "outputs_equal_to_ar": 0,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 33.857777285811906,
+          "min": 32.38125910780339,
+          "max": 35.334295463820425,
+          "sd": 2.088112032430059,
+          "delta_vs_original_pct": 42.01675594802208
+        },
+        "decode_tps": {
+          "mean": 39.71350213007754,
+          "min": 38.092041945606496,
+          "max": 41.3349623145486,
+          "sd": 2.2930909837269406
+        },
+        "al": {
+          "mean": 2.2857142857142856,
+          "min": 2.2857142857142856,
+          "max": 2.2857142857142856,
+          "sd": 0.0,
+          "delta_vs_original_pct": 2.2556390977443552
+        }
+      },
+      "mtp": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 45,
+            "cycles": 26,
+            "proposed": 52,
+            "accepted": 18,
+            "e2e_s": 1.810298542,
+            "e2e_tps": 24.857778402828764,
+            "decode_tps": 32.14734002679919,
+            "al": 1.7307692307692308,
+            "acceptance": 0.34615384615384615
+          },
+          {
+            "calls": 1,
+            "output": 45,
+            "cycles": 26,
+            "proposed": 52,
+            "accepted": 18,
+            "e2e_s": 1.731306,
+            "e2e_tps": 25.991939033307805,
+            "decode_tps": 32.79296978351423,
+            "al": 1.7307692307692308,
+            "acceptance": 0.34615384615384615
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 90,
+          "cycles": 52,
+          "proposed": 104,
+          "accepted": 36,
+          "e2e_s": 3.541604542,
+          "e2e_tps": 25.412210463558864,
+          "decode_tps": 32.46694551345552,
+          "al": 1.7307692307692308,
+          "acceptance": 0.34615384615384615
+        },
+        "outputs_equal_to_ar": 0,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 25.424858718068286,
+          "min": 24.857778402828764,
+          "max": 25.991939033307805,
+          "sd": 0.80197267276654,
+          "delta_vs_original_pct": 6.7948493145841615
+        },
+        "decode_tps": {
+          "mean": 32.47015490515671,
+          "min": 32.14734002679919,
+          "max": 32.79296978351423,
+          "sd": 0.45652917910902474
+        },
+        "al": {
+          "mean": 1.7307692307692308,
+          "min": 1.7307692307692308,
+          "max": 1.7307692307692308,
+          "sd": 0.0,
+          "delta_vs_original_pct": -22.57085020242915
+        }
+      },
+      "original": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 38,
+            "cycles": 17,
+            "proposed": 119,
+            "accepted": 20,
+            "e2e_s": 1.679350292,
+            "e2e_tps": 22.627798489107594,
+            "decode_tps": 28.969416908274212,
+            "al": 2.235294117647059,
+            "acceptance": 0.16806722689075632
+          },
+          {
+            "calls": 1,
+            "output": 38,
+            "cycles": 17,
+            "proposed": 119,
+            "accepted": 20,
+            "e2e_s": 1.51455075,
+            "e2e_tps": 25.089948289946705,
+            "decode_tps": 32.37627886301509,
+            "al": 2.235294117647059,
+            "acceptance": 0.16806722689075632
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 76,
+          "cycles": 34,
+          "proposed": 238,
+          "accepted": 40,
+          "e2e_s": 3.1939010420000002,
+          "e2e_tps": 23.795352141658494,
+          "decode_tps": 30.578247048269414,
+          "al": 2.235294117647059,
+          "acceptance": 0.16806722689075632
+        },
+        "outputs_equal_to_ar": 2,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 23.858873389527147,
+          "min": 22.627798489107594,
+          "max": 25.089948289946705,
+          "sd": 1.7410028204704426,
+          "delta_vs_original_pct": 0.0
+        },
+        "decode_tps": {
+          "mean": 30.67284788564465,
+          "min": 28.969416908274212,
+          "max": 32.37627886301509,
+          "sd": 2.4090151907637303
+        },
+        "al": {
+          "mean": 2.235294117647059,
+          "min": 2.235294117647059,
+          "max": 2.235294117647059,
+          "sd": 0.0,
+          "delta_vs_original_pct": 0.0
+        }
+      }
+    },
+    "lang/ja": {
+      "ar": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 34,
+            "cycles": 33,
+            "proposed": 0,
+            "accepted": 0,
+            "e2e_s": 1.500756875,
+            "e2e_tps": 22.65523521256566,
+            "decode_tps": 33.70125572921348,
+            "al": null,
+            "acceptance": null
+          },
+          {
+            "calls": 1,
+            "output": 34,
+            "cycles": 33,
+            "proposed": 0,
+            "accepted": 0,
+            "e2e_s": 1.468773792,
+            "e2e_tps": 23.148561191102736,
+            "decode_tps": 35.29849692582181,
+            "al": null,
+            "acceptance": null
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 68,
+          "cycles": 66,
+          "proposed": 0,
+          "accepted": 0,
+          "e2e_s": 2.969530667,
+          "e2e_tps": 22.89924153862931,
+          "decode_tps": 34.4813894537103,
+          "al": null,
+          "acceptance": null
+        },
+        "outputs_equal_to_ar": 2,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 22.9018982018342,
+          "min": 22.65523521256566,
+          "max": 23.148561191102736,
+          "sd": 0.3488341447590555,
+          "delta_vs_original_pct": 18.387603345410852
+        },
+        "decode_tps": {
+          "mean": 34.49987632751764,
+          "min": 33.70125572921348,
+          "max": 35.29849692582181,
+          "sd": 1.1294200813122657
+        }
+      },
+      "incoai": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 29,
+            "cycles": 19,
+            "proposed": 133,
+            "accepted": 9,
+            "e2e_s": 1.66940725,
+            "e2e_tps": 17.371435280396682,
+            "decode_tps": 24.1458617011277,
+            "al": 1.5263157894736843,
+            "acceptance": 0.06766917293233082
+          },
+          {
+            "calls": 1,
+            "output": 29,
+            "cycles": 19,
+            "proposed": 133,
+            "accepted": 9,
+            "e2e_s": 1.580698167,
+            "e2e_tps": 18.346323545777857,
+            "decode_tps": 25.09354065377635,
+            "al": 1.5263157894736843,
+            "acceptance": 0.06766917293233082
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 58,
+          "cycles": 38,
+          "proposed": 266,
+          "accepted": 18,
+          "e2e_s": 3.250105417,
+          "e2e_tps": 17.845575007082918,
+          "decode_tps": 24.61058149530377,
+          "al": 1.5263157894736843,
+          "acceptance": 0.06766917293233082
+        },
+        "outputs_equal_to_ar": 0,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 17.85887941308727,
+          "min": 17.371435280396682,
+          "max": 18.346323545777857,
+          "sd": 0.6893501033502193,
+          "delta_vs_original_pct": -7.7395270124841815
+        },
+        "decode_tps": {
+          "mean": 24.619701177452026,
+          "min": 24.1458617011277,
+          "max": 25.09354065377635,
+          "sd": 0.6701102138056264
+        },
+        "al": {
+          "mean": 1.5263157894736843,
+          "min": 1.5263157894736843,
+          "max": 1.5263157894736843,
+          "sd": 0.0,
+          "delta_vs_original_pct": 4.236200256739431
+        }
+      },
+      "mtp": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 51,
+            "cycles": 28,
+            "proposed": 56,
+            "accepted": 22,
+            "e2e_s": 1.839814875,
+            "e2e_tps": 27.720180270854694,
+            "decode_tps": 38.250659632625364,
+            "al": 1.8214285714285714,
+            "acceptance": 0.39285714285714285
+          },
+          {
+            "calls": 1,
+            "output": 51,
+            "cycles": 28,
+            "proposed": 56,
+            "accepted": 22,
+            "e2e_s": 2.608168334,
+            "e2e_tps": 19.553952609256697,
+            "decode_tps": 24.171474372919445,
+            "al": 1.8214285714285714,
+            "acceptance": 0.39285714285714285
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 102,
+          "cycles": 56,
+          "proposed": 112,
+          "accepted": 44,
+          "e2e_s": 4.447983209,
+          "e2e_tps": 22.93174124255108,
+          "decode_tps": 29.623301214762716,
+          "al": 1.8214285714285714,
+          "acceptance": 0.39285714285714285
+        },
+        "outputs_equal_to_ar": 0,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 23.637066440055698,
+          "min": 19.553952609256697,
+          "max": 27.720180270854694,
+          "sd": 5.774394956229107,
+          "delta_vs_original_pct": 18.555624720714615
+        },
+        "decode_tps": {
+          "mean": 31.211067002772403,
+          "min": 24.171474372919445,
+          "max": 38.250659632625364,
+          "sd": 9.955487370719739
+        },
+        "al": {
+          "mean": 1.8214285714285714,
+          "min": 1.8214285714285714,
+          "max": 1.8214285714285714,
+          "sd": 0.0,
+          "delta_vs_original_pct": 24.390243902439025
+        }
+      },
+      "original": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 41,
+            "cycles": 28,
+            "proposed": 196,
+            "accepted": 12,
+            "e2e_s": 2.020040667,
+            "e2e_tps": 20.29662108777734,
+            "decode_tps": 26.00577328166853,
+            "al": 1.4642857142857142,
+            "acceptance": 0.061224489795918366
+          },
+          {
+            "calls": 1,
+            "output": 41,
+            "cycles": 28,
+            "proposed": 196,
+            "accepted": 12,
+            "e2e_s": 2.2193065,
+            "e2e_tps": 18.474239587907302,
+            "decode_tps": 26.125963721486777,
+            "al": 1.4642857142857142,
+            "acceptance": 0.061224489795918366
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 82,
+          "cycles": 56,
+          "proposed": 392,
+          "accepted": 24,
+          "e2e_s": 4.239347167,
+          "e2e_tps": 19.342600822670487,
+          "decode_tps": 26.06572995121799,
+          "al": 1.4642857142857142,
+          "acceptance": 0.061224489795918366
+        },
+        "outputs_equal_to_ar": 0,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 19.385430337842323,
+          "min": 18.474239587907302,
+          "max": 20.29662108777734,
+          "sd": 1.2886183164670144,
+          "delta_vs_original_pct": 0.0
+        },
+        "decode_tps": {
+          "mean": 26.065868501577654,
+          "min": 26.00577328166853,
+          "max": 26.125963721486777,
+          "sd": 0.08498747502927465
+        },
+        "al": {
+          "mean": 1.4642857142857142,
+          "min": 1.4642857142857142,
+          "max": 1.4642857142857142,
+          "sd": 0.0,
+          "delta_vs_original_pct": 0.0
+        }
+      }
+    },
+    "lang/ko": {
+      "ar": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 127,
+            "proposed": 0,
+            "accepted": 0,
+            "e2e_s": 3.819846917,
+            "e2e_tps": 33.509196253479075,
+            "decode_tps": 37.960408190959384,
+            "al": null,
+            "acceptance": null
+          },
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 127,
+            "proposed": 0,
+            "accepted": 0,
+            "e2e_s": 4.091107,
+            "e2e_tps": 31.287375275200574,
+            "decode_tps": 36.09217771674631,
+            "al": null,
+            "acceptance": null
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 256,
+          "cycles": 254,
+          "proposed": 0,
+          "accepted": 0,
+          "e2e_s": 7.9109539170000005,
+          "e2e_tps": 32.360193560207286,
+          "decode_tps": 37.002726693053205,
+          "al": null,
+          "acceptance": null
+        },
+        "outputs_equal_to_ar": 2,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 32.398285764339825,
+          "min": 31.287375275200574,
+          "max": 33.509196253479075,
+          "sd": 1.571064680323257,
+          "delta_vs_original_pct": 5.441219055454161
+        },
+        "decode_tps": {
+          "mean": 37.026292953852845,
+          "min": 36.09217771674631,
+          "max": 37.960408190959384,
+          "sd": 1.321038437135422
+        }
+      },
+      "incoai": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 57,
+            "proposed": 386,
+            "accepted": 71,
+            "e2e_s": 3.666240416,
+            "e2e_tps": 34.91314956907616,
+            "decode_tps": 39.349341595662274,
+            "al": 2.245614035087719,
+            "acceptance": 0.18393782383419688
+          },
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 57,
+            "proposed": 386,
+            "accepted": 71,
+            "e2e_s": 4.134330208,
+            "e2e_tps": 30.96027495634427,
+            "decode_tps": 35.092343983445254,
+            "al": 2.245614035087719,
+            "acceptance": 0.18393782383419688
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 256,
+          "cycles": 114,
+          "proposed": 772,
+          "accepted": 142,
+          "e2e_s": 7.800570624,
+          "e2e_tps": 32.81811194842148,
+          "decode_tps": 37.099123160763504,
+          "al": 2.245614035087719,
+          "acceptance": 0.18393782383419688
+        },
+        "outputs_equal_to_ar": 0,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 32.936712262710216,
+          "min": 30.96027495634427,
+          "max": 34.91314956907616,
+          "sd": 2.795104443842867,
+          "delta_vs_original_pct": 6.933282846462707
+        },
+        "decode_tps": {
+          "mean": 37.220842789553764,
+          "min": 35.092343983445254,
+          "max": 39.349341595662274,
+          "sd": 3.0101518790935957
+        },
+        "al": {
+          "mean": 2.245614035087719,
+          "min": 2.245614035087719,
+          "max": 2.245614035087719,
+          "sd": 0.0,
+          "delta_vs_original_pct": -5.263157894736848
+        }
+      },
+      "mtp": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 66,
+            "proposed": 131,
+            "accepted": 62,
+            "e2e_s": 3.810417833,
+            "e2e_tps": 33.59211656303415,
+            "decode_tps": 38.12268299638285,
+            "al": 1.9393939393939394,
+            "acceptance": 0.4732824427480916
+          },
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 66,
+            "proposed": 131,
+            "accepted": 62,
+            "e2e_s": 4.004549542,
+            "e2e_tps": 31.96364501363434,
+            "decode_tps": 36.87291011168427,
+            "al": 1.9393939393939394,
+            "acceptance": 0.4732824427480916
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 256,
+          "cycles": 132,
+          "proposed": 262,
+          "accepted": 124,
+          "e2e_s": 7.814967375,
+          "e2e_tps": 32.757654346573645,
+          "decode_tps": 37.48738306039616,
+          "al": 1.9393939393939394,
+          "acceptance": 0.4732824427480916
+        },
+        "outputs_equal_to_ar": 0,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 32.777880788334244,
+          "min": 31.96364501363434,
+          "max": 33.59211656303415,
+          "sd": 1.151503275549971,
+          "delta_vs_original_pct": 6.736290105113851
+        },
+        "decode_tps": {
+          "mean": 37.497796554033556,
+          "min": 36.87291011168427,
+          "max": 38.12268299638285,
+          "sd": 0.8837228817134387
+        },
+        "al": {
+          "mean": 1.9393939393939394,
+          "min": 1.9393939393939394,
+          "max": 1.9393939393939394,
+          "sd": 0.0,
+          "delta_vs_original_pct": -18.181818181818176
+        }
+      },
+      "original": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 54,
+            "proposed": 370,
+            "accepted": 74,
+            "e2e_s": 3.492110958,
+            "e2e_tps": 36.65404723374199,
+            "decode_tps": 41.56527630271958,
+            "al": 2.3703703703703702,
+            "acceptance": 0.2
+          },
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 54,
+            "proposed": 370,
+            "accepted": 74,
+            "e2e_s": 4.849295291,
+            "e2e_tps": 26.39558787800782,
+            "decode_tps": 29.34512992151911,
+            "al": 2.3703703703703702,
+            "acceptance": 0.2
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 256,
+          "cycles": 108,
+          "proposed": 740,
+          "accepted": 148,
+          "e2e_s": 8.341406249,
+          "e2e_tps": 30.690268805777233,
+          "decode_tps": 34.402240750673144,
+          "al": 2.3703703703703702,
+          "acceptance": 0.2
+        },
+        "outputs_equal_to_ar": 0,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 31.524817555874904,
+          "min": 26.39558787800782,
+          "max": 36.65404723374199,
+          "sd": 7.253826174966214,
+          "delta_vs_original_pct": 0.0
+        },
+        "decode_tps": {
+          "mean": 35.45520311211935,
+          "min": 29.34512992151911,
+          "max": 41.56527630271958,
+          "sd": 8.640948373239103
+        },
+        "al": {
+          "mean": 2.3703703703703702,
+          "min": 2.3703703703703702,
+          "max": 2.3703703703703702,
+          "sd": 0.0,
+          "delta_vs_original_pct": 0.0
+        }
+      }
+    },
+    "lang/zh": {
+      "ar": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 127,
+            "proposed": 0,
+            "accepted": 0,
+            "e2e_s": 3.92269675,
+            "e2e_tps": 32.63061311073817,
+            "decode_tps": 37.208070459780416,
+            "al": null,
+            "acceptance": null
+          },
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 127,
+            "proposed": 0,
+            "accepted": 0,
+            "e2e_s": 4.061114666,
+            "e2e_tps": 31.51844026262715,
+            "decode_tps": 35.877287247686624,
+            "al": null,
+            "acceptance": null
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 256,
+          "cycles": 254,
+          "proposed": 0,
+          "accepted": 0,
+          "e2e_s": 7.983811416,
+          "e2e_tps": 32.064885636822765,
+          "decode_tps": 36.53056299350418,
+          "al": null,
+          "acceptance": null
+        },
+        "outputs_equal_to_ar": 2,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 32.07452668668266,
+          "min": 31.51844026262715,
+          "max": 32.63061311073817,
+          "sd": 0.7864249627508576,
+          "delta_vs_original_pct": -2.8991510187243996
+        },
+        "decode_tps": {
+          "mean": 36.54267885373352,
+          "min": 35.877287247686624,
+          "max": 37.208070459780416,
+          "sd": 0.9410058335607356
+        }
+      },
+      "incoai": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 56,
+            "proposed": 382,
+            "accepted": 72,
+            "e2e_s": 3.511980916,
+            "e2e_tps": 36.44666729732309,
+            "decode_tps": 41.79450464791092,
+            "al": 2.2857142857142856,
+            "acceptance": 0.18848167539267016
+          },
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 56,
+            "proposed": 382,
+            "accepted": 72,
+            "e2e_s": 3.854881875,
+            "e2e_tps": 33.20464910484449,
+            "decode_tps": 37.99799059445014,
+            "al": 2.2857142857142856,
+            "acceptance": 0.18848167539267016
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 256,
+          "cycles": 112,
+          "proposed": 764,
+          "accepted": 144,
+          "e2e_s": 7.366862791,
+          "e2e_tps": 34.75020605959322,
+          "decode_tps": 39.80592885802902,
+          "al": 2.2857142857142856,
+          "acceptance": 0.18848167539267016
+        },
+        "outputs_equal_to_ar": 0,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 34.82565820108379,
+          "min": 33.20464910484449,
+          "max": 36.44666729732309,
+          "sd": 2.2924530486317694,
+          "delta_vs_original_pct": 5.232700620825237
+        },
+        "decode_tps": {
+          "mean": 39.89624762118053,
+          "min": 37.99799059445014,
+          "max": 41.79450464791092,
+          "sd": 2.684540832072146
+        },
+        "al": {
+          "mean": 2.2857142857142856,
+          "min": 2.2857142857142856,
+          "max": 2.2857142857142856,
+          "sd": 0.0,
+          "delta_vs_original_pct": -3.57142857142857
+        }
+      },
+      "mtp": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 62,
+            "proposed": 124,
+            "accepted": 66,
+            "e2e_s": 3.541860416,
+            "e2e_tps": 36.13919945059743,
+            "decode_tps": 41.71218330763819,
+            "al": 2.064516129032258,
+            "acceptance": 0.532258064516129
+          },
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 62,
+            "proposed": 124,
+            "accepted": 66,
+            "e2e_s": 3.573558292,
+            "e2e_tps": 35.81864056521734,
+            "decode_tps": 41.469347132068116,
+            "al": 2.064516129032258,
+            "acceptance": 0.532258064516129
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 256,
+          "cycles": 124,
+          "proposed": 248,
+          "accepted": 132,
+          "e2e_s": 7.115418708,
+          "e2e_tps": 35.97820599259666,
+          "decode_tps": 41.5904107577036,
+          "al": 2.064516129032258,
+          "acceptance": 0.532258064516129
+        },
+        "outputs_equal_to_ar": 0,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 35.97892000790739,
+          "min": 35.81864056521734,
+          "max": 36.13919945059743,
+          "sd": 0.22666936162186116,
+          "delta_vs_original_pct": 8.951405168664039
+        },
+        "decode_tps": {
+          "mean": 41.590765219853154,
+          "min": 41.469347132068116,
+          "max": 41.71218330763819,
+          "sd": 0.171711106463008
+        },
+        "al": {
+          "mean": 2.064516129032258,
+          "min": 2.064516129032258,
+          "max": 2.064516129032258,
+          "sd": 0.0,
+          "delta_vs_original_pct": -12.903225806451612
+        }
+      },
+      "original": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 54,
+            "proposed": 375,
+            "accepted": 74,
+            "e2e_s": 3.850686083,
+            "e2e_tps": 33.24082961867344,
+            "decode_tps": 37.65058008574846,
+            "al": 2.3703703703703702,
+            "acceptance": 0.19733333333333333
+          },
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 54,
+            "proposed": 375,
+            "accepted": 74,
+            "e2e_s": 3.901662583,
+            "e2e_tps": 32.806527288574614,
+            "decode_tps": 37.14262651597484,
+            "al": 2.3703703703703702,
+            "acceptance": 0.19733333333333333
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 256,
+          "cycles": 108,
+          "proposed": 750,
+          "accepted": 148,
+          "e2e_s": 7.752348666,
+          "e2e_tps": 33.02225055005027,
+          "decode_tps": 37.394878432783585,
+          "al": 2.3703703703703702,
+          "acceptance": 0.19733333333333333
+        },
+        "outputs_equal_to_ar": 0,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 33.02367845362403,
+          "min": 32.806527288574614,
+          "max": 33.24082961867344,
+          "sd": 0.3070981226979966,
+          "delta_vs_original_pct": 0.0
+        },
+        "decode_tps": {
+          "mean": 37.39660330086165,
+          "min": 37.14262651597484,
+          "max": 37.65058008574846,
+          "sd": 0.35917741371484013
+        },
+        "al": {
+          "mean": 2.3703703703703702,
+          "min": 2.3703703703703702,
+          "max": 2.3703703703703702,
+          "sd": 0.0,
+          "delta_vs_original_pct": 0.0
+        }
+      }
+    },
+    "scenario/coding": {
+      "ar": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 127,
+            "proposed": 0,
+            "accepted": 0,
+            "e2e_s": 5.004885959,
+            "e2e_tps": 25.575008311592978,
+            "decode_tps": 29.078453438412637,
+            "al": null,
+            "acceptance": null
+          },
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 127,
+            "proposed": 0,
+            "accepted": 0,
+            "e2e_s": 5.16362475,
+            "e2e_tps": 24.78878814731841,
+            "decode_tps": 28.133713559364462,
+            "al": null,
+            "acceptance": null
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 256,
+          "cycles": 254,
+          "proposed": 0,
+          "accepted": 0,
+          "e2e_s": 10.168510709,
+          "e2e_tps": 25.175761458697995,
+          "decode_tps": 28.598283292342465,
+          "al": null,
+          "acceptance": null
+        },
+        "outputs_equal_to_ar": 2,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 25.181898229455694,
+          "min": 24.78878814731841,
+          "max": 25.575008311592978,
+          "sd": 0.555941609664148,
+          "delta_vs_original_pct": -32.32481599385804
+        },
+        "decode_tps": {
+          "mean": 28.60608349888855,
+          "min": 28.133713559364462,
+          "max": 29.078453438412637,
+          "sd": 0.6680319749323232
+        }
+      },
+      "incoai": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 30,
+            "proposed": 205,
+            "accepted": 98,
+            "e2e_s": 3.710287834,
+            "e2e_tps": 34.49867118853831,
+            "decode_tps": 40.78236634703353,
+            "al": 4.266666666666667,
+            "acceptance": 0.47804878048780486
+          },
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 30,
+            "proposed": 205,
+            "accepted": 98,
+            "e2e_s": 3.902817333,
+            "e2e_tps": 32.796820624348705,
+            "decode_tps": 38.898516526968926,
+            "al": 4.266666666666667,
+            "acceptance": 0.47804878048780486
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 256,
+          "cycles": 60,
+          "proposed": 410,
+          "accepted": 196,
+          "e2e_s": 7.6131051670000005,
+          "e2e_tps": 33.62622666893733,
+          "decode_tps": 39.81817204178024,
+          "al": 4.266666666666667,
+          "acceptance": 0.47804878048780486
+        },
+        "outputs_equal_to_ar": 0,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 33.647745906443504,
+          "min": 32.796820624348705,
+          "max": 34.49867118853831,
+          "sd": 1.2033900745046218,
+          "delta_vs_original_pct": -9.609046741807603
+        },
+        "decode_tps": {
+          "mean": 39.84044143700123,
+          "min": 38.898516526968926,
+          "max": 40.78236634703353,
+          "sd": 1.332082982504739
+        },
+        "al": {
+          "mean": 4.266666666666667,
+          "min": 4.266666666666667,
+          "max": 4.266666666666667,
+          "sd": 0.0,
+          "delta_vs_original_pct": -13.333333333333341
+        }
+      },
+      "mtp": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 51,
+            "proposed": 102,
+            "accepted": 76,
+            "e2e_s": 3.940188708,
+            "e2e_tps": 32.48575372547867,
+            "decode_tps": 38.33439180525404,
+            "al": 2.5098039215686274,
+            "acceptance": 0.7450980392156863
+          },
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 51,
+            "proposed": 102,
+            "accepted": 76,
+            "e2e_s": 4.101322708,
+            "e2e_tps": 31.209443663217346,
+            "decode_tps": 36.77563935317731,
+            "al": 2.5098039215686274,
+            "acceptance": 0.7450980392156863
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 256,
+          "cycles": 102,
+          "proposed": 204,
+          "accepted": 152,
+          "e2e_s": 8.041511415999999,
+          "e2e_tps": 31.834811487134502,
+          "decode_tps": 37.53884124691025,
+          "al": 2.5098039215686274,
+          "acceptance": 0.7450980392156863
+        },
+        "outputs_equal_to_ar": 0,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 31.847598694348008,
+          "min": 31.209443663217346,
+          "max": 32.48575372547867,
+          "sd": 0.9024874999216091,
+          "delta_vs_original_pct": -14.424565520009935
+        },
+        "decode_tps": {
+          "mean": 37.55501557921568,
+          "min": 36.77563935317731,
+          "max": 38.33439180525404,
+          "sd": 1.102204429054616
+        },
+        "al": {
+          "mean": 2.5098039215686274,
+          "min": 2.5098039215686274,
+          "max": 2.5098039215686274,
+          "sd": 0.0,
+          "delta_vs_original_pct": -49.01960784313726
+        }
+      },
+      "original": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 26,
+            "proposed": 180,
+            "accepted": 102,
+            "e2e_s": 3.278983875,
+            "e2e_tps": 39.03648352037108,
+            "decode_tps": 47.289774610231724,
+            "al": 4.923076923076923,
+            "acceptance": 0.5666666666666667
+          },
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 26,
+            "proposed": 180,
+            "accepted": 102,
+            "e2e_s": 3.602574458,
+            "e2e_tps": 35.53014698024043,
+            "decode_tps": 42.77147001501043,
+            "al": 4.923076923076923,
+            "acceptance": 0.5666666666666667
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 256,
+          "cycles": 52,
+          "proposed": 360,
+          "accepted": 204,
+          "e2e_s": 6.881558333,
+          "e2e_tps": 37.20087625681687,
+          "decode_tps": 44.91728234879897,
+          "al": 4.923076923076923,
+          "acceptance": 0.5666666666666667
+        },
+        "outputs_equal_to_ar": 0,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 37.283315250305755,
+          "min": 35.53014698024043,
+          "max": 39.03648352037108,
+          "sd": 2.4793543446485575,
+          "delta_vs_original_pct": 0.0
+        },
+        "decode_tps": {
+          "mean": 45.03062231262108,
+          "min": 42.77147001501043,
+          "max": 47.289774610231724,
+          "sd": 3.1949238187473163
+        },
+        "al": {
+          "mean": 4.923076923076923,
+          "min": 4.923076923076923,
+          "max": 4.923076923076923,
+          "sd": 0.0,
+          "delta_vs_original_pct": 0.0
+        }
+      }
+    },
+    "scenario/creative": {
+      "ar": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 38,
+            "cycles": 37,
+            "proposed": 0,
+            "accepted": 0,
+            "e2e_s": 1.599691834,
+            "e2e_tps": 23.754575220267082,
+            "decode_tps": 32.28393106595433,
+            "al": null,
+            "acceptance": null
+          },
+          {
+            "calls": 1,
+            "output": 38,
+            "cycles": 37,
+            "proposed": 0,
+            "accepted": 0,
+            "e2e_s": 1.522458,
+            "e2e_tps": 24.95963763860809,
+            "decode_tps": 32.80487923814658,
+            "al": null,
+            "acceptance": null
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 76,
+          "cycles": 74,
+          "proposed": 0,
+          "accepted": 0,
+          "e2e_s": 3.122149834,
+          "e2e_tps": 24.34220138071695,
+          "decode_tps": 32.54232040816865,
+          "al": null,
+          "acceptance": null
+        },
+        "outputs_equal_to_ar": 2,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 24.357106429437586,
+          "min": 23.754575220267082,
+          "max": 24.95963763860809,
+          "sd": 0.8521078077619869,
+          "delta_vs_original_pct": 2.2981346769022526
+        },
+        "decode_tps": {
+          "mean": 32.54440515205046,
+          "min": 32.28393106595433,
+          "max": 32.80487923814658,
+          "sd": 0.36836598520388125
+        }
+      },
+      "incoai": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 80,
+            "cycles": 35,
+            "proposed": 245,
+            "accepted": 44,
+            "e2e_s": 2.470564833,
+            "e2e_tps": 32.38125910780339,
+            "decode_tps": 38.092041945606496,
+            "al": 2.2857142857142856,
+            "acceptance": 0.17959183673469387
+          },
+          {
+            "calls": 1,
+            "output": 80,
+            "cycles": 35,
+            "proposed": 245,
+            "accepted": 44,
+            "e2e_s": 2.264089292,
+            "e2e_tps": 35.334295463820425,
+            "decode_tps": 41.3349623145486,
+            "al": 2.2857142857142856,
+            "acceptance": 0.17959183673469387
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 160,
+          "cycles": 70,
+          "proposed": 490,
+          "accepted": 88,
+          "e2e_s": 4.7346541250000005,
+          "e2e_tps": 33.79338717799159,
+          "decode_tps": 39.64729962995017,
+          "al": 2.2857142857142856,
+          "acceptance": 0.17959183673469387
+        },
+        "outputs_equal_to_ar": 0,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 33.857777285811906,
+          "min": 32.38125910780339,
+          "max": 35.334295463820425,
+          "sd": 2.088112032430059,
+          "delta_vs_original_pct": 42.01675594802208
+        },
+        "decode_tps": {
+          "mean": 39.71350213007754,
+          "min": 38.092041945606496,
+          "max": 41.3349623145486,
+          "sd": 2.2930909837269406
+        },
+        "al": {
+          "mean": 2.2857142857142856,
+          "min": 2.2857142857142856,
+          "max": 2.2857142857142856,
+          "sd": 0.0,
+          "delta_vs_original_pct": 2.2556390977443552
+        }
+      },
+      "mtp": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 45,
+            "cycles": 26,
+            "proposed": 52,
+            "accepted": 18,
+            "e2e_s": 1.810298542,
+            "e2e_tps": 24.857778402828764,
+            "decode_tps": 32.14734002679919,
+            "al": 1.7307692307692308,
+            "acceptance": 0.34615384615384615
+          },
+          {
+            "calls": 1,
+            "output": 45,
+            "cycles": 26,
+            "proposed": 52,
+            "accepted": 18,
+            "e2e_s": 1.731306,
+            "e2e_tps": 25.991939033307805,
+            "decode_tps": 32.79296978351423,
+            "al": 1.7307692307692308,
+            "acceptance": 0.34615384615384615
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 90,
+          "cycles": 52,
+          "proposed": 104,
+          "accepted": 36,
+          "e2e_s": 3.541604542,
+          "e2e_tps": 25.412210463558864,
+          "decode_tps": 32.46694551345552,
+          "al": 1.7307692307692308,
+          "acceptance": 0.34615384615384615
+        },
+        "outputs_equal_to_ar": 0,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 25.424858718068286,
+          "min": 24.857778402828764,
+          "max": 25.991939033307805,
+          "sd": 0.80197267276654,
+          "delta_vs_original_pct": 6.7948493145841615
+        },
+        "decode_tps": {
+          "mean": 32.47015490515671,
+          "min": 32.14734002679919,
+          "max": 32.79296978351423,
+          "sd": 0.45652917910902474
+        },
+        "al": {
+          "mean": 1.7307692307692308,
+          "min": 1.7307692307692308,
+          "max": 1.7307692307692308,
+          "sd": 0.0,
+          "delta_vs_original_pct": -22.57085020242915
+        }
+      },
+      "original": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 38,
+            "cycles": 17,
+            "proposed": 119,
+            "accepted": 20,
+            "e2e_s": 1.679350292,
+            "e2e_tps": 22.627798489107594,
+            "decode_tps": 28.969416908274212,
+            "al": 2.235294117647059,
+            "acceptance": 0.16806722689075632
+          },
+          {
+            "calls": 1,
+            "output": 38,
+            "cycles": 17,
+            "proposed": 119,
+            "accepted": 20,
+            "e2e_s": 1.51455075,
+            "e2e_tps": 25.089948289946705,
+            "decode_tps": 32.37627886301509,
+            "al": 2.235294117647059,
+            "acceptance": 0.16806722689075632
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 76,
+          "cycles": 34,
+          "proposed": 238,
+          "accepted": 40,
+          "e2e_s": 3.1939010420000002,
+          "e2e_tps": 23.795352141658494,
+          "decode_tps": 30.578247048269414,
+          "al": 2.235294117647059,
+          "acceptance": 0.16806722689075632
+        },
+        "outputs_equal_to_ar": 2,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 23.858873389527147,
+          "min": 22.627798489107594,
+          "max": 25.089948289946705,
+          "sd": 1.7410028204704426,
+          "delta_vs_original_pct": 0.0
+        },
+        "decode_tps": {
+          "mean": 30.67284788564465,
+          "min": 28.969416908274212,
+          "max": 32.37627886301509,
+          "sd": 2.4090151907637303
+        },
+        "al": {
+          "mean": 2.235294117647059,
+          "min": 2.235294117647059,
+          "max": 2.235294117647059,
+          "sd": 0.0,
+          "delta_vs_original_pct": 0.0
+        }
+      }
+    },
+    "scenario/explanation": {
+      "ar": {
+        "runs": [
+          {
+            "calls": 2,
+            "output": 256,
+            "cycles": 254,
+            "proposed": 0,
+            "accepted": 0,
+            "e2e_s": 7.742543667,
+            "e2e_tps": 33.064069252991665,
+            "decode_tps": 37.58047436915477,
+            "al": null,
+            "acceptance": null
+          },
+          {
+            "calls": 2,
+            "output": 256,
+            "cycles": 254,
+            "proposed": 0,
+            "accepted": 0,
+            "e2e_s": 8.152221665999999,
+            "e2e_tps": 31.402482720469248,
+            "decode_tps": 35.98441166620293,
+            "al": null,
+            "acceptance": null
+          }
+        ],
+        "pooled": {
+          "calls": 4,
+          "output": 512,
+          "cycles": 508,
+          "proposed": 0,
+          "accepted": 0,
+          "e2e_s": 15.894765333,
+          "e2e_tps": 32.211862790890564,
+          "decode_tps": 36.76512894102461,
+          "al": null,
+          "acceptance": null
+        },
+        "outputs_equal_to_ar": 4,
+        "repeats_equal_to_first": 2,
+        "repeat_comparisons": 2,
+        "e2e_tps": {
+          "mean": 32.233275986730455,
+          "min": 31.402482720469248,
+          "max": 33.064069252991665,
+          "sd": 1.174919104674843,
+          "delta_vs_original_pct": 1.2519189672266728
+        },
+        "decode_tps": {
+          "mean": 36.78244301767885,
+          "min": 35.98441166620293,
+          "max": 37.58047436915477,
+          "sd": 1.1285867604561768
+        }
+      },
+      "incoai": {
+        "runs": [
+          {
+            "calls": 2,
+            "output": 256,
+            "cycles": 113,
+            "proposed": 768,
+            "accepted": 143,
+            "e2e_s": 7.178221332,
+            "e2e_tps": 35.663430836100055,
+            "decode_tps": 40.53508223594705,
+            "al": 2.265486725663717,
+            "acceptance": 0.18619791666666666
+          },
+          {
+            "calls": 2,
+            "output": 256,
+            "cycles": 113,
+            "proposed": 768,
+            "accepted": 143,
+            "e2e_s": 7.989212083,
+            "e2e_tps": 32.043209936150596,
+            "decode_tps": 36.48741148390999,
+            "al": 2.265486725663717,
+            "acceptance": 0.18619791666666666
+          }
+        ],
+        "pooled": {
+          "calls": 4,
+          "output": 512,
+          "cycles": 226,
+          "proposed": 1536,
+          "accepted": 286,
+          "e2e_s": 15.167433415,
+          "e2e_tps": 33.75653520216888,
+          "decode_tps": 38.404890666265885,
+          "al": 2.265486725663717,
+          "acceptance": 0.18619791666666666
+        },
+        "outputs_equal_to_ar": 0,
+        "repeats_equal_to_first": 2,
+        "repeat_comparisons": 2,
+        "e2e_tps": {
+          "mean": 33.853320386125326,
+          "min": 32.043209936150596,
+          "max": 35.663430836100055,
+          "sd": 2.559882747747528,
+          "delta_vs_original_pct": 6.107305531889806
+        },
+        "decode_tps": {
+          "mean": 38.51124685992852,
+          "min": 36.48741148390999,
+          "max": 40.53508223594705,
+          "sd": 2.8621354367758602
+        },
+        "al": {
+          "mean": 2.265486725663717,
+          "min": 2.265486725663717,
+          "max": 2.265486725663717,
+          "sd": 0.0,
+          "delta_vs_original_pct": -4.424778761061942
+        }
+      },
+      "mtp": {
+        "runs": [
+          {
+            "calls": 2,
+            "output": 256,
+            "cycles": 128,
+            "proposed": 255,
+            "accepted": 128,
+            "e2e_s": 7.352278248999999,
+            "e2e_tps": 34.819139228689984,
+            "decode_tps": 39.83673838116042,
+            "al": 2.0,
+            "acceptance": 0.5019607843137255
+          },
+          {
+            "calls": 2,
+            "output": 256,
+            "cycles": 128,
+            "proposed": 255,
+            "accepted": 128,
+            "e2e_s": 7.578107834000001,
+            "e2e_tps": 33.78151982100707,
+            "decode_tps": 39.03628930255061,
+            "al": 2.0,
+            "acceptance": 0.5019607843137255
+          }
+        ],
+        "pooled": {
+          "calls": 4,
+          "output": 512,
+          "cycles": 256,
+          "proposed": 510,
+          "accepted": 256,
+          "e2e_s": 14.930386083,
+          "e2e_tps": 34.29248226762014,
+          "decode_tps": 39.43245213187516,
+          "al": 2.0,
+          "acceptance": 0.5019607843137255
+        },
+        "outputs_equal_to_ar": 0,
+        "repeats_equal_to_first": 2,
+        "repeat_comparisons": 2,
+        "e2e_tps": {
+          "mean": 34.30032952484853,
+          "min": 33.78151982100707,
+          "max": 34.819139228689984,
+          "sd": 0.7337077194633551,
+          "delta_vs_original_pct": 7.79195410977771
+        },
+        "decode_tps": {
+          "mean": 39.436513841855515,
+          "min": 39.03628930255061,
+          "max": 39.83673838116042,
+          "sd": 0.5660029714795247
+        },
+        "al": {
+          "mean": 2.0,
+          "min": 2.0,
+          "max": 2.0,
+          "sd": 0.0,
+          "delta_vs_original_pct": -15.625
+        }
+      },
+      "original": {
+        "runs": [
+          {
+            "calls": 2,
+            "output": 256,
+            "cycles": 108,
+            "proposed": 745,
+            "accepted": 148,
+            "e2e_s": 7.342797041,
+            "e2e_tps": 34.864098594932145,
+            "decode_tps": 39.51119979180398,
+            "al": 2.3703703703703702,
+            "acceptance": 0.19865771812080538
+          },
+          {
+            "calls": 2,
+            "output": 256,
+            "cycles": 108,
+            "proposed": 745,
+            "accepted": 148,
+            "e2e_s": 8.750957874,
+            "e2e_tps": 29.25394038984035,
+            "decode_tps": 32.78664401204225,
+            "al": 2.3703703703703702,
+            "acceptance": 0.19865771812080538
+          }
+        ],
+        "pooled": {
+          "calls": 4,
+          "output": 512,
+          "cycles": 216,
+          "proposed": 1490,
+          "accepted": 296,
+          "e2e_s": 16.093754914999998,
+          "e2e_tps": 31.813582517203386,
+          "decode_tps": 35.8361902348639,
+          "al": 2.3703703703703702,
+          "acceptance": 0.19865771812080538
+        },
+        "outputs_equal_to_ar": 0,
+        "repeats_equal_to_first": 2,
+        "repeat_comparisons": 2,
+        "e2e_tps": {
+          "mean": 32.05901949238625,
+          "min": 29.25394038984035,
+          "max": 34.864098594932145,
+          "sd": 3.966980910349759,
+          "delta_vs_original_pct": 0.0
+        },
+        "decode_tps": {
+          "mean": 36.14892190192312,
+          "min": 32.78664401204225,
+          "max": 39.51119979180398,
+          "sd": 4.754978992336711
+        },
+        "al": {
+          "mean": 2.3703703703703702,
+          "min": 2.3703703703703702,
+          "max": 2.3703703703703702,
+          "sd": 0.0,
+          "delta_vs_original_pct": 0.0
+        }
+      }
+    },
+    "scenario/writing": {
+      "ar": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 34,
+            "cycles": 33,
+            "proposed": 0,
+            "accepted": 0,
+            "e2e_s": 1.500756875,
+            "e2e_tps": 22.65523521256566,
+            "decode_tps": 33.70125572921348,
+            "al": null,
+            "acceptance": null
+          },
+          {
+            "calls": 1,
+            "output": 34,
+            "cycles": 33,
+            "proposed": 0,
+            "accepted": 0,
+            "e2e_s": 1.468773792,
+            "e2e_tps": 23.148561191102736,
+            "decode_tps": 35.29849692582181,
+            "al": null,
+            "acceptance": null
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 68,
+          "cycles": 66,
+          "proposed": 0,
+          "accepted": 0,
+          "e2e_s": 2.969530667,
+          "e2e_tps": 22.89924153862931,
+          "decode_tps": 34.4813894537103,
+          "al": null,
+          "acceptance": null
+        },
+        "outputs_equal_to_ar": 2,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 22.9018982018342,
+          "min": 22.65523521256566,
+          "max": 23.148561191102736,
+          "sd": 0.3488341447590555,
+          "delta_vs_original_pct": 18.387603345410852
+        },
+        "decode_tps": {
+          "mean": 34.49987632751764,
+          "min": 33.70125572921348,
+          "max": 35.29849692582181,
+          "sd": 1.1294200813122657
+        }
+      },
+      "incoai": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 29,
+            "cycles": 19,
+            "proposed": 133,
+            "accepted": 9,
+            "e2e_s": 1.66940725,
+            "e2e_tps": 17.371435280396682,
+            "decode_tps": 24.1458617011277,
+            "al": 1.5263157894736843,
+            "acceptance": 0.06766917293233082
+          },
+          {
+            "calls": 1,
+            "output": 29,
+            "cycles": 19,
+            "proposed": 133,
+            "accepted": 9,
+            "e2e_s": 1.580698167,
+            "e2e_tps": 18.346323545777857,
+            "decode_tps": 25.09354065377635,
+            "al": 1.5263157894736843,
+            "acceptance": 0.06766917293233082
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 58,
+          "cycles": 38,
+          "proposed": 266,
+          "accepted": 18,
+          "e2e_s": 3.250105417,
+          "e2e_tps": 17.845575007082918,
+          "decode_tps": 24.61058149530377,
+          "al": 1.5263157894736843,
+          "acceptance": 0.06766917293233082
+        },
+        "outputs_equal_to_ar": 0,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 17.85887941308727,
+          "min": 17.371435280396682,
+          "max": 18.346323545777857,
+          "sd": 0.6893501033502193,
+          "delta_vs_original_pct": -7.7395270124841815
+        },
+        "decode_tps": {
+          "mean": 24.619701177452026,
+          "min": 24.1458617011277,
+          "max": 25.09354065377635,
+          "sd": 0.6701102138056264
+        },
+        "al": {
+          "mean": 1.5263157894736843,
+          "min": 1.5263157894736843,
+          "max": 1.5263157894736843,
+          "sd": 0.0,
+          "delta_vs_original_pct": 4.236200256739431
+        }
+      },
+      "mtp": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 51,
+            "cycles": 28,
+            "proposed": 56,
+            "accepted": 22,
+            "e2e_s": 1.839814875,
+            "e2e_tps": 27.720180270854694,
+            "decode_tps": 38.250659632625364,
+            "al": 1.8214285714285714,
+            "acceptance": 0.39285714285714285
+          },
+          {
+            "calls": 1,
+            "output": 51,
+            "cycles": 28,
+            "proposed": 56,
+            "accepted": 22,
+            "e2e_s": 2.608168334,
+            "e2e_tps": 19.553952609256697,
+            "decode_tps": 24.171474372919445,
+            "al": 1.8214285714285714,
+            "acceptance": 0.39285714285714285
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 102,
+          "cycles": 56,
+          "proposed": 112,
+          "accepted": 44,
+          "e2e_s": 4.447983209,
+          "e2e_tps": 22.93174124255108,
+          "decode_tps": 29.623301214762716,
+          "al": 1.8214285714285714,
+          "acceptance": 0.39285714285714285
+        },
+        "outputs_equal_to_ar": 0,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 23.637066440055698,
+          "min": 19.553952609256697,
+          "max": 27.720180270854694,
+          "sd": 5.774394956229107,
+          "delta_vs_original_pct": 18.555624720714615
+        },
+        "decode_tps": {
+          "mean": 31.211067002772403,
+          "min": 24.171474372919445,
+          "max": 38.250659632625364,
+          "sd": 9.955487370719739
+        },
+        "al": {
+          "mean": 1.8214285714285714,
+          "min": 1.8214285714285714,
+          "max": 1.8214285714285714,
+          "sd": 0.0,
+          "delta_vs_original_pct": 24.390243902439025
+        }
+      },
+      "original": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 41,
+            "cycles": 28,
+            "proposed": 196,
+            "accepted": 12,
+            "e2e_s": 2.020040667,
+            "e2e_tps": 20.29662108777734,
+            "decode_tps": 26.00577328166853,
+            "al": 1.4642857142857142,
+            "acceptance": 0.061224489795918366
+          },
+          {
+            "calls": 1,
+            "output": 41,
+            "cycles": 28,
+            "proposed": 196,
+            "accepted": 12,
+            "e2e_s": 2.2193065,
+            "e2e_tps": 18.474239587907302,
+            "decode_tps": 26.125963721486777,
+            "al": 1.4642857142857142,
+            "acceptance": 0.061224489795918366
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 82,
+          "cycles": 56,
+          "proposed": 392,
+          "accepted": 24,
+          "e2e_s": 4.239347167,
+          "e2e_tps": 19.342600822670487,
+          "decode_tps": 26.06572995121799,
+          "al": 1.4642857142857142,
+          "acceptance": 0.061224489795918366
+        },
+        "outputs_equal_to_ar": 0,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 19.385430337842323,
+          "min": 18.474239587907302,
+          "max": 20.29662108777734,
+          "sd": 1.2886183164670144,
+          "delta_vs_original_pct": 0.0
+        },
+        "decode_tps": {
+          "mean": 26.065868501577654,
+          "min": 26.00577328166853,
+          "max": 26.125963721486777,
+          "sd": 0.08498747502927465
+        },
+        "al": {
+          "mean": 1.4642857142857142,
+          "min": 1.4642857142857142,
+          "max": 1.4642857142857142,
+          "sd": 0.0,
+          "delta_vs_original_pct": 0.0
+        }
+      }
+    },
+    "zh/explanation": {
+      "ar": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 127,
+            "proposed": 0,
+            "accepted": 0,
+            "e2e_s": 3.92269675,
+            "e2e_tps": 32.63061311073817,
+            "decode_tps": 37.208070459780416,
+            "al": null,
+            "acceptance": null
+          },
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 127,
+            "proposed": 0,
+            "accepted": 0,
+            "e2e_s": 4.061114666,
+            "e2e_tps": 31.51844026262715,
+            "decode_tps": 35.877287247686624,
+            "al": null,
+            "acceptance": null
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 256,
+          "cycles": 254,
+          "proposed": 0,
+          "accepted": 0,
+          "e2e_s": 7.983811416,
+          "e2e_tps": 32.064885636822765,
+          "decode_tps": 36.53056299350418,
+          "al": null,
+          "acceptance": null
+        },
+        "outputs_equal_to_ar": 2,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 32.07452668668266,
+          "min": 31.51844026262715,
+          "max": 32.63061311073817,
+          "sd": 0.7864249627508576,
+          "delta_vs_original_pct": -2.8991510187243996
+        },
+        "decode_tps": {
+          "mean": 36.54267885373352,
+          "min": 35.877287247686624,
+          "max": 37.208070459780416,
+          "sd": 0.9410058335607356
+        }
+      },
+      "incoai": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 56,
+            "proposed": 382,
+            "accepted": 72,
+            "e2e_s": 3.511980916,
+            "e2e_tps": 36.44666729732309,
+            "decode_tps": 41.79450464791092,
+            "al": 2.2857142857142856,
+            "acceptance": 0.18848167539267016
+          },
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 56,
+            "proposed": 382,
+            "accepted": 72,
+            "e2e_s": 3.854881875,
+            "e2e_tps": 33.20464910484449,
+            "decode_tps": 37.99799059445014,
+            "al": 2.2857142857142856,
+            "acceptance": 0.18848167539267016
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 256,
+          "cycles": 112,
+          "proposed": 764,
+          "accepted": 144,
+          "e2e_s": 7.366862791,
+          "e2e_tps": 34.75020605959322,
+          "decode_tps": 39.80592885802902,
+          "al": 2.2857142857142856,
+          "acceptance": 0.18848167539267016
+        },
+        "outputs_equal_to_ar": 0,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 34.82565820108379,
+          "min": 33.20464910484449,
+          "max": 36.44666729732309,
+          "sd": 2.2924530486317694,
+          "delta_vs_original_pct": 5.232700620825237
+        },
+        "decode_tps": {
+          "mean": 39.89624762118053,
+          "min": 37.99799059445014,
+          "max": 41.79450464791092,
+          "sd": 2.684540832072146
+        },
+        "al": {
+          "mean": 2.2857142857142856,
+          "min": 2.2857142857142856,
+          "max": 2.2857142857142856,
+          "sd": 0.0,
+          "delta_vs_original_pct": -3.57142857142857
+        }
+      },
+      "mtp": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 62,
+            "proposed": 124,
+            "accepted": 66,
+            "e2e_s": 3.541860416,
+            "e2e_tps": 36.13919945059743,
+            "decode_tps": 41.71218330763819,
+            "al": 2.064516129032258,
+            "acceptance": 0.532258064516129
+          },
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 62,
+            "proposed": 124,
+            "accepted": 66,
+            "e2e_s": 3.573558292,
+            "e2e_tps": 35.81864056521734,
+            "decode_tps": 41.469347132068116,
+            "al": 2.064516129032258,
+            "acceptance": 0.532258064516129
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 256,
+          "cycles": 124,
+          "proposed": 248,
+          "accepted": 132,
+          "e2e_s": 7.115418708,
+          "e2e_tps": 35.97820599259666,
+          "decode_tps": 41.5904107577036,
+          "al": 2.064516129032258,
+          "acceptance": 0.532258064516129
+        },
+        "outputs_equal_to_ar": 0,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 35.97892000790739,
+          "min": 35.81864056521734,
+          "max": 36.13919945059743,
+          "sd": 0.22666936162186116,
+          "delta_vs_original_pct": 8.951405168664039
+        },
+        "decode_tps": {
+          "mean": 41.590765219853154,
+          "min": 41.469347132068116,
+          "max": 41.71218330763819,
+          "sd": 0.171711106463008
+        },
+        "al": {
+          "mean": 2.064516129032258,
+          "min": 2.064516129032258,
+          "max": 2.064516129032258,
+          "sd": 0.0,
+          "delta_vs_original_pct": -12.903225806451612
+        }
+      },
+      "original": {
+        "runs": [
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 54,
+            "proposed": 375,
+            "accepted": 74,
+            "e2e_s": 3.850686083,
+            "e2e_tps": 33.24082961867344,
+            "decode_tps": 37.65058008574846,
+            "al": 2.3703703703703702,
+            "acceptance": 0.19733333333333333
+          },
+          {
+            "calls": 1,
+            "output": 128,
+            "cycles": 54,
+            "proposed": 375,
+            "accepted": 74,
+            "e2e_s": 3.901662583,
+            "e2e_tps": 32.806527288574614,
+            "decode_tps": 37.14262651597484,
+            "al": 2.3703703703703702,
+            "acceptance": 0.19733333333333333
+          }
+        ],
+        "pooled": {
+          "calls": 2,
+          "output": 256,
+          "cycles": 108,
+          "proposed": 750,
+          "accepted": 148,
+          "e2e_s": 7.752348666,
+          "e2e_tps": 33.02225055005027,
+          "decode_tps": 37.394878432783585,
+          "al": 2.3703703703703702,
+          "acceptance": 0.19733333333333333
+        },
+        "outputs_equal_to_ar": 0,
+        "repeats_equal_to_first": 1,
+        "repeat_comparisons": 1,
+        "e2e_tps": {
+          "mean": 33.02367845362403,
+          "min": 32.806527288574614,
+          "max": 33.24082961867344,
+          "sd": 0.3070981226979966,
+          "delta_vs_original_pct": 0.0
+        },
+        "decode_tps": {
+          "mean": 37.39660330086165,
+          "min": 37.14262651597484,
+          "max": 37.65058008574846,
+          "sd": 0.35917741371484013
+        },
+        "al": {
+          "mean": 2.3703703703703702,
+          "min": 2.3703703703703702,
+          "max": 2.3703703703703702,
+          "sd": 0.0,
+          "delta_vs_original_pct": 0.0
+        }
+      }
+    }
+  },
+  "audit_only": false,
+  "greedy_differences_vs_ar": [
+    {
+      "id": "probe1",
+      "mode": "mtp",
+      "trial": 1,
+      "first_diff": 114,
+      "lang": "zh",
+      "scenario": "explanation",
+      "ar_id": [
+        1710
+      ],
+      "mode_id": [
+        3709
+      ]
+    },
+    {
+      "id": "probe2",
+      "mode": "mtp",
+      "trial": 1,
+      "first_diff": 18,
+      "lang": "en",
+      "scenario": "creative",
+      "ar_id": [
+        1472
+      ],
+      "mode_id": [
+        383
+      ]
+    },
+    {
+      "id": "probe3",
+      "mode": "mtp",
+      "trial": 1,
+      "first_diff": 4,
+      "lang": "ja",
+      "scenario": "writing",
+      "ar_id": [
+        187836
+      ],
+      "mode_id": [
+        246855
+      ]
+    },
+    {
+      "id": "probe4",
+      "mode": "mtp",
+      "trial": 1,
+      "first_diff": 15,
+      "lang": "ko",
+      "scenario": "explanation",
+      "ar_id": [
+        176027
+      ],
+      "mode_id": [
+        24329
+      ]
+    },
+    {
+      "id": "probe5",
+      "mode": "mtp",
+      "trial": 1,
+      "first_diff": 92,
+      "lang": "code",
+      "scenario": "coding",
+      "ar_id": [
+        331
+      ],
+      "mode_id": [
+        727
+      ]
+    },
+    {
+      "id": "probe1",
+      "mode": "original",
+      "trial": 1,
+      "first_diff": 99,
+      "lang": "zh",
+      "scenario": "explanation",
+      "ar_id": [
+        135042
+      ],
+      "mode_id": [
+        108882
+      ]
+    },
+    {
+      "id": "probe3",
+      "mode": "original",
+      "trial": 1,
+      "first_diff": 9,
+      "lang": "ja",
+      "scenario": "writing",
+      "ar_id": [
+        149063
+      ],
+      "mode_id": [
+        199446
+      ]
+    },
+    {
+      "id": "probe4",
+      "mode": "original",
+      "trial": 1,
+      "first_diff": 32,
+      "lang": "ko",
+      "scenario": "explanation",
+      "ar_id": [
+        199629
+      ],
+      "mode_id": [
+        199491
+      ]
+    },
+    {
+      "id": "probe5",
+      "mode": "original",
+      "trial": 1,
+      "first_diff": 28,
+      "lang": "code",
+      "scenario": "coding",
+      "ar_id": [
+        886
+      ],
+      "mode_id": [
+        2574
+      ]
+    },
+    {
+      "id": "probe1",
+      "mode": "incoai",
+      "trial": 1,
+      "first_diff": 114,
+      "lang": "zh",
+      "scenario": "explanation",
+      "ar_id": [
+        1710
+      ],
+      "mode_id": [
+        3709
+      ]
+    },
+    {
+      "id": "probe2",
+      "mode": "incoai",
+      "trial": 1,
+      "first_diff": 18,
+      "lang": "en",
+      "scenario": "creative",
+      "ar_id": [
+        1472
+      ],
+      "mode_id": [
+        383
+      ]
+    },
+    {
+      "id": "probe3",
+      "mode": "incoai",
+      "trial": 1,
+      "first_diff": 7,
+      "lang": "ja",
+      "scenario": "writing",
+      "ar_id": [
+        19054
+      ],
+      "mode_id": [
+        95825
+      ]
+    },
+    {
+      "id": "probe4",
+      "mode": "incoai",
+      "trial": 1,
+      "first_diff": 21,
+      "lang": "ko",
+      "scenario": "explanation",
+      "ar_id": [
+        24329
+      ],
+      "mode_id": [
+        271
+      ]
+    },
+    {
+      "id": "probe5",
+      "mode": "incoai",
+      "trial": 1,
+      "first_diff": 92,
+      "lang": "code",
+      "scenario": "coding",
+      "ar_id": [
+        331
+      ],
+      "mode_id": [
+        1272
+      ]
+    },
+    {
+      "id": "probe5",
+      "mode": "incoai",
+      "trial": 2,
+      "first_diff": 92,
+      "lang": "code",
+      "scenario": "coding",
+      "ar_id": [
+        331
+      ],
+      "mode_id": [
+        1272
+      ]
+    },
+    {
+      "id": "probe4",
+      "mode": "incoai",
+      "trial": 2,
+      "first_diff": 21,
+      "lang": "ko",
+      "scenario": "explanation",
+      "ar_id": [
+        24329
+      ],
+      "mode_id": [
+        271
+      ]
+    },
+    {
+      "id": "probe3",
+      "mode": "incoai",
+      "trial": 2,
+      "first_diff": 7,
+      "lang": "ja",
+      "scenario": "writing",
+      "ar_id": [
+        19054
+      ],
+      "mode_id": [
+        95825
+      ]
+    },
+    {
+      "id": "probe2",
+      "mode": "incoai",
+      "trial": 2,
+      "first_diff": 18,
+      "lang": "en",
+      "scenario": "creative",
+      "ar_id": [
+        1472
+      ],
+      "mode_id": [
+        383
+      ]
+    },
+    {
+      "id": "probe1",
+      "mode": "incoai",
+      "trial": 2,
+      "first_diff": 114,
+      "lang": "zh",
+      "scenario": "explanation",
+      "ar_id": [
+        1710
+      ],
+      "mode_id": [
+        3709
+      ]
+    },
+    {
+      "id": "probe5",
+      "mode": "original",
+      "trial": 2,
+      "first_diff": 28,
+      "lang": "code",
+      "scenario": "coding",
+      "ar_id": [
+        886
+      ],
+      "mode_id": [
+        2574
+      ]
+    },
+    {
+      "id": "probe4",
+      "mode": "original",
+      "trial": 2,
+      "first_diff": 32,
+      "lang": "ko",
+      "scenario": "explanation",
+      "ar_id": [
+        199629
+      ],
+      "mode_id": [
+        199491
+      ]
+    },
+    {
+      "id": "probe3",
+      "mode": "original",
+      "trial": 2,
+      "first_diff": 9,
+      "lang": "ja",
+      "scenario": "writing",
+      "ar_id": [
+        149063
+      ],
+      "mode_id": [
+        199446
+      ]
+    },
+    {
+      "id": "probe1",
+      "mode": "original",
+      "trial": 2,
+      "first_diff": 99,
+      "lang": "zh",
+      "scenario": "explanation",
+      "ar_id": [
+        135042
+      ],
+      "mode_id": [
+        108882
+      ]
+    },
+    {
+      "id": "probe5",
+      "mode": "mtp",
+      "trial": 2,
+      "first_diff": 92,
+      "lang": "code",
+      "scenario": "coding",
+      "ar_id": [
+        331
+      ],
+      "mode_id": [
+        727
+      ]
+    },
+    {
+      "id": "probe4",
+      "mode": "mtp",
+      "trial": 2,
+      "first_diff": 15,
+      "lang": "ko",
+      "scenario": "explanation",
+      "ar_id": [
+        176027
+      ],
+      "mode_id": [
+        24329
+      ]
+    },
+    {
+      "id": "probe3",
+      "mode": "mtp",
+      "trial": 2,
+      "first_diff": 4,
+      "lang": "ja",
+      "scenario": "writing",
+      "ar_id": [
+        187836
+      ],
+      "mode_id": [
+        246855
+      ]
+    },
+    {
+      "id": "probe2",
+      "mode": "mtp",
+      "trial": 2,
+      "first_diff": 18,
+      "lang": "en",
+      "scenario": "creative",
+      "ar_id": [
+        1472
+      ],
+      "mode_id": [
+        383
+      ]
+    },
+    {
+      "id": "probe1",
+      "mode": "mtp",
+      "trial": 2,
+      "first_diff": 114,
+      "lang": "zh",
+      "scenario": "explanation",
+      "ar_id": [
+        1710
+      ],
+      "mode_id": [
+        3709
+      ]
+    }
+  ],
+  "differences_vs_first_trial": []
+}

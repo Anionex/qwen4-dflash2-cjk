@@ -1,0 +1,17 @@
+Compact draft head: 56505 rows
+request=0
+Active draft vocabulary: 56505 rows
+Active draft vocabulary: 248320 rows
+device Apple M5 Pro, int8 KV, fp32 state, 33 ids
+e2e_s=4.052847000 prompt=33 output=128 cycles=70 proposed=473 accepted=57 head_prefill_s=0.000000 prefill_s=0.734717 prefill_tps=44.92 decode_s=3.314702 decode_tps=38.31
+request=1
+e2e_s=4.190914541 prompt=33 output=128 cycles=53 proposed=361 accepted=74 head_prefill_s=0.000000 prefill_s=0.601658 prefill_tps=54.85 decode_s=3.589250 decode_tps=35.38
+request=2
+Active draft vocabulary: 40525 rows
+e2e_s=1.739622333 prompt=31 output=37 cycles=14 proposed=98 accepted=22 head_prefill_s=0.000000 prefill_s=0.459993 prefill_tps=67.39 decode_s=1.279624 decode_tps=28.13
+request=3
+e2e_s=1.893610250 prompt=39 output=36 cycles=23 proposed=161 accepted=12 head_prefill_s=0.000000 prefill_s=0.501547 prefill_tps=77.76 decode_s=1.392057 decode_tps=25.14
+request=4
+e2e_s=3.984304458 prompt=39 output=128 cycles=58 proposed=401 accepted=69 head_prefill_s=0.000000 prefill_s=0.444788 prefill_tps=87.68 decode_s=3.539512 decode_tps=35.88
+request=5
+e2e_s=3.398865750 prompt=40 output=128 cycles=25 proposed=174 accepted=103 head_prefill_s=0.000000 prefill_s=0.603854 prefill_tps=66.24 decode_s=2.795007 decode_tps=45.44

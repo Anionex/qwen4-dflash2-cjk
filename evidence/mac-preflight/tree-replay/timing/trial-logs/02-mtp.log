@@ -1,0 +1,14 @@
+Compact draft head: 56505 rows
+request=0
+device Apple M5 Pro, int8 KV, fp32 state, 33 ids
+e2e_s=3.592092875 prompt=33 output=128 cycles=73 proposed=145 accepted=54 head_prefill_s=0.052035 prefill_s=0.808414 prefill_tps=40.82 decode_s=2.774758 decode_tps=45.77
+request=1
+e2e_s=4.320848584 prompt=40 output=128 cycles=50 proposed=100 accepted=77 head_prefill_s=0.009558 prefill_s=0.651258 prefill_tps=61.42 decode_s=3.669586 decode_tps=34.61
+request=2
+e2e_s=4.051365500 prompt=39 output=128 cycles=69 proposed=138 accepted=58 head_prefill_s=0.009102 prefill_s=0.562261 prefill_tps=69.36 decode_s=3.489100 decode_tps=36.40
+request=3
+e2e_s=1.608620291 prompt=39 output=36 cycles=21 proposed=42 accepted=14 head_prefill_s=0.007574 prefill_s=0.503313 prefill_tps=77.49 decode_s=1.105303 decode_tps=31.67
+request=4
+e2e_s=1.647044750 prompt=31 output=40 cycles=24 proposed=48 accepted=15 head_prefill_s=0.009311 prefill_s=0.402390 prefill_tps=77.04 decode_s=1.244650 decode_tps=31.33
+request=5
+e2e_s=3.614975000 prompt=33 output=128 cycles=65 proposed=129 accepted=62 head_prefill_s=0.007954 prefill_s=0.506146 prefill_tps=65.20 decode_s=3.108824 decode_tps=40.85

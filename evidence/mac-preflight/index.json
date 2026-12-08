@@ -1,0 +1,310 @@
+{
+  "purpose": "Independent synthetic preflight only. No sealed evaluation or CJK candidate.",
+  "settings": "6 GiB experts, 32 MiB PLE, 4096 context, greedy, 128 token cap, concurrency 1.",
+  "results": {
+    "default/audit": {
+      "runner_sha256": "f76507d85a8f359a35db42fbbb5928e09d3b9a4397b8746876fcd95e1a8511c8",
+      "binary_sha256": "7d1ae0e9bc9f945992a3155243be190fc0f1b5b273c6e092b09ac0e8f50e13fc",
+      "calls": 20,
+      "non_ar_pairs": 15,
+      "different_from_ar": 14,
+      "different_from_first_repeat": 0,
+      "retained_rows_checked": 1880,
+      "emitted_decode_tokens_checked": 1872,
+      "equal_prefix_score_pairs": 700,
+      "matching_exported_top_two": 0
+    },
+    "default/timing": {
+      "runner_sha256": "f76507d85a8f359a35db42fbbb5928e09d3b9a4397b8746876fcd95e1a8511c8",
+      "binary_sha256": "7d1ae0e9bc9f945992a3155243be190fc0f1b5b273c6e092b09ac0e8f50e13fc",
+      "calls": 40,
+      "non_ar_pairs": 30,
+      "different_from_ar": 28,
+      "different_from_first_repeat": 0,
+      "pooled": {
+        "ar": {
+          "calls": 10,
+          "output": 912,
+          "cycles": 902,
+          "proposed": 0,
+          "accepted": 0,
+          "e2e_s": 32.154956543,
+          "e2e_tps": 28.362656898024596,
+          "decode_tps": 33.547647757583356,
+          "al": null,
+          "acceptance": null
+        },
+        "incoai": {
+          "calls": 10,
+          "output": 986,
+          "cycles": 394,
+          "proposed": 2702,
+          "accepted": 588,
+          "e2e_s": 30.765298124,
+          "e2e_tps": 32.04909622607628,
+          "decode_tps": 37.73138209511386,
+          "al": 2.50253807106599,
+          "acceptance": 0.21761658031088082
+        },
+        "mtp": {
+          "calls": 10,
+          "output": 960,
+          "cycles": 466,
+          "proposed": 930,
+          "accepted": 488,
+          "e2e_s": 30.96148525,
+          "e2e_tps": 31.0062644685303,
+          "decode_tps": 36.91429879249443,
+          "al": 2.060085836909871,
+          "acceptance": 0.524731182795699
+        },
+        "original": {
+          "calls": 10,
+          "output": 926,
+          "cycles": 358,
+          "proposed": 2480,
+          "accepted": 564,
+          "e2e_s": 30.408561457,
+          "e2e_tps": 30.451950228209046,
+          "decode_tps": 36.17745245804857,
+          "al": 2.5865921787709496,
+          "acceptance": 0.22741935483870968
+        }
+      }
+    },
+    "staged/audit": {
+      "runner_sha256": "f76507d85a8f359a35db42fbbb5928e09d3b9a4397b8746876fcd95e1a8511c8",
+      "binary_sha256": "ed4bb16a293c97dde1135d575ac8edb68037b3162e3aead748c693a0737ee605",
+      "calls": 20,
+      "non_ar_pairs": 15,
+      "different_from_ar": 13,
+      "different_from_first_repeat": 0,
+      "retained_rows_checked": 1845,
+      "emitted_decode_tokens_checked": 1841,
+      "equal_prefix_score_pairs": 524,
+      "matching_exported_top_two": 0
+    },
+    "staged/timing": {
+      "runner_sha256": "f76507d85a8f359a35db42fbbb5928e09d3b9a4397b8746876fcd95e1a8511c8",
+      "binary_sha256": "ed4bb16a293c97dde1135d575ac8edb68037b3162e3aead748c693a0737ee605",
+      "calls": 40,
+      "non_ar_pairs": 30,
+      "different_from_ar": 26,
+      "different_from_first_repeat": 0,
+      "pooled": {
+        "ar": {
+          "calls": 10,
+          "output": 958,
+          "cycles": 948,
+          "proposed": 0,
+          "accepted": 0,
+          "e2e_s": 36.686082293,
+          "e2e_tps": 26.113445211967868,
+          "decode_tps": 30.41562079549361,
+          "al": null,
+          "acceptance": null
+        },
+        "incoai": {
+          "calls": 10,
+          "output": 914,
+          "cycles": 346,
+          "proposed": 2390,
+          "accepted": 560,
+          "e2e_s": 29.365385999,
+          "e2e_tps": 31.125080393328563,
+          "decode_tps": 37.33408838498515,
+          "al": 2.6416184971098264,
+          "acceptance": 0.23430962343096234
+        },
+        "mtp": {
+          "calls": 10,
+          "output": 920,
+          "cycles": 458,
+          "proposed": 914,
+          "accepted": 452,
+          "e2e_s": 31.250796164,
+          "e2e_tps": 29.43924996892761,
+          "decode_tps": 35.26550995535658,
+          "al": 2.0087336244541483,
+          "acceptance": 0.49452954048140046
+        },
+        "original": {
+          "calls": 10,
+          "output": 930,
+          "cycles": 374,
+          "proposed": 2556,
+          "accepted": 552,
+          "e2e_s": 34.383178247000004,
+          "e2e_tps": 27.04811036720098,
+          "decode_tps": 31.992542121137536,
+          "al": 2.486631016042781,
+          "acceptance": 0.215962441314554
+        }
+      }
+    },
+    "linear/audit": {
+      "runner_sha256": "f76507d85a8f359a35db42fbbb5928e09d3b9a4397b8746876fcd95e1a8511c8",
+      "binary_sha256": "6b8a007772f78c0fe7fdef0eac563678fc73cc6744534ff2006bb0b5bb43a26f",
+      "calls": 20,
+      "non_ar_pairs": 15,
+      "different_from_ar": 0,
+      "different_from_first_repeat": 0,
+      "retained_rows_checked": 1822,
+      "emitted_decode_tokens_checked": 1820,
+      "equal_prefix_score_pairs": 1365,
+      "matching_exported_top_two": 1365
+    },
+    "linear/timing": {
+      "runner_sha256": "f76507d85a8f359a35db42fbbb5928e09d3b9a4397b8746876fcd95e1a8511c8",
+      "binary_sha256": "6b8a007772f78c0fe7fdef0eac563678fc73cc6744534ff2006bb0b5bb43a26f",
+      "calls": 40,
+      "non_ar_pairs": 30,
+      "different_from_ar": 0,
+      "different_from_first_repeat": 0,
+      "pooled": {
+        "ar": {
+          "calls": 10,
+          "output": 920,
+          "cycles": 910,
+          "proposed": 0,
+          "accepted": 0,
+          "e2e_s": 32.484654374,
+          "e2e_tps": 28.321064752849814,
+          "decode_tps": 33.43636387552883,
+          "al": null,
+          "acceptance": null
+        },
+        "incoai": {
+          "calls": 10,
+          "output": 920,
+          "cycles": 422,
+          "proposed": 2860,
+          "accepted": 490,
+          "e2e_s": 34.569507708,
+          "e2e_tps": 26.61304892655719,
+          "decode_tps": 30.900764063837585,
+          "al": 2.1800947867298577,
+          "acceptance": 0.17132867132867133
+        },
+        "mtp": {
+          "calls": 10,
+          "output": 920,
+          "cycles": 458,
+          "proposed": 914,
+          "accepted": 452,
+          "e2e_s": 31.845952665,
+          "e2e_tps": 28.88907138931716,
+          "decode_tps": 35.023527728280854,
+          "al": 2.0087336244541483,
+          "acceptance": 0.49452954048140046
+        },
+        "original": {
+          "calls": 10,
+          "output": 920,
+          "cycles": 434,
+          "proposed": 2936,
+          "accepted": 478,
+          "e2e_s": 33.419276333,
+          "e2e_tps": 27.529022197633356,
+          "decode_tps": 32.089285792997664,
+          "al": 2.119815668202765,
+          "acceptance": 0.16280653950953677
+        }
+      }
+    },
+    "linear/public-draft-audit": {
+      "runner_sha256": "81ebc864db89e3f2874b49bb464bff9af24f94b8cedcda85ff2a55cd3bc78b86",
+      "binary_sha256": "6b8a007772f78c0fe7fdef0eac563678fc73cc6744534ff2006bb0b5bb43a26f",
+      "calls": 30,
+      "non_ar_pairs": 25,
+      "different_from_ar": 0,
+      "different_from_first_repeat": 0,
+      "retained_rows_checked": 2734,
+      "emitted_decode_tokens_checked": 2730,
+      "equal_prefix_score_pairs": 2275,
+      "matching_exported_top_two": 2275
+    },
+    "tree-replay/audit": {
+      "runner_sha256": "81ebc864db89e3f2874b49bb464bff9af24f94b8cedcda85ff2a55cd3bc78b86",
+      "binary_sha256": "32b08e8f5ab5d27d9f045f92075cd3f03cd7b4576a93ca53dcde1b744c26ee10",
+      "calls": 20,
+      "non_ar_pairs": 15,
+      "different_from_ar": 4,
+      "different_from_first_repeat": 0,
+      "retained_rows_checked": 1823,
+      "emitted_decode_tokens_checked": 1820,
+      "equal_prefix_score_pairs": 1265,
+      "matching_exported_top_two": 1159
+    },
+    "tree-replay/timing": {
+      "runner_sha256": "81ebc864db89e3f2874b49bb464bff9af24f94b8cedcda85ff2a55cd3bc78b86",
+      "binary_sha256": "32b08e8f5ab5d27d9f045f92075cd3f03cd7b4576a93ca53dcde1b744c26ee10",
+      "calls": 40,
+      "non_ar_pairs": 30,
+      "different_from_ar": 8,
+      "different_from_first_repeat": 0,
+      "pooled": {
+        "ar": {
+          "calls": 10,
+          "output": 920,
+          "cycles": 910,
+          "proposed": 0,
+          "accepted": 0,
+          "e2e_s": 36.142812665,
+          "e2e_tps": 25.454576779269594,
+          "decode_tps": 29.67177635306153,
+          "al": null,
+          "acceptance": null
+        },
+        "incoai": {
+          "calls": 10,
+          "output": 920,
+          "cycles": 390,
+          "proposed": 2680,
+          "accepted": 522,
+          "e2e_s": 30.564860835,
+          "e2e_tps": 30.099924385930873,
+          "decode_tps": 35.60285631935246,
+          "al": 2.358974358974359,
+          "acceptance": 0.1947761194029851
+        },
+        "mtp": {
+          "calls": 10,
+          "output": 920,
+          "cycles": 458,
+          "proposed": 914,
+          "accepted": 452,
+          "e2e_s": 29.634491125,
+          "e2e_tps": 31.044906292447767,
+          "decode_tps": 37.25672433721004,
+          "al": 2.0087336244541483,
+          "acceptance": 0.49452954048140046
+        },
+        "original": {
+          "calls": 10,
+          "output": 920,
+          "cycles": 386,
+          "proposed": 2640,
+          "accepted": 528,
+          "e2e_s": 31.99349346,
+          "e2e_tps": 28.75584690837948,
+          "decode_tps": 33.74221356707665,
+          "al": 2.383419689119171,
+          "acceptance": 0.2
+        }
+      }
+    },
+    "tree-replay/reproduced-audit": {
+      "runner_sha256": "81ebc864db89e3f2874b49bb464bff9af24f94b8cedcda85ff2a55cd3bc78b86",
+      "binary_sha256": "32b08e8f5ab5d27d9f045f92075cd3f03cd7b4576a93ca53dcde1b744c26ee10",
+      "calls": 20,
+      "non_ar_pairs": 15,
+      "different_from_ar": 4,
+      "different_from_first_repeat": 0,
+      "retained_rows_checked": 1823,
+      "emitted_decode_tokens_checked": 1820,
+      "equal_prefix_score_pairs": 1265,
+      "matching_exported_top_two": 1159
+    }
+  }
+}

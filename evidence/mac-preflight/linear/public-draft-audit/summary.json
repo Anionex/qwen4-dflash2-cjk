@@ -1,0 +1,10 @@
+{
+  "audit_only": true,
+  "greedy_differences_vs_ar": [],
+  "differences_vs_first_trial": [],
+  "retained_rows_checked": 2734,
+  "emitted_decode_tokens_checked": 2730,
+  "calls": 30,
+  "equal_prefix_score_pairs": 2275,
+  "matching_exported_top_two": 2275
+}

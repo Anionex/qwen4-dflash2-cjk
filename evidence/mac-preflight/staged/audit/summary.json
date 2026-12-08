@@ -1,0 +1,425 @@
+{
+  "audit_only": true,
+  "greedy_differences_vs_ar": [
+    {
+      "id": "probe1",
+      "mode": "mtp",
+      "trial": 1,
+      "first_diff": 25,
+      "lang": "zh",
+      "scenario": "explanation",
+      "ar_id": [
+        96219
+      ],
+      "mode_id": [
+        97480
+      ],
+      "ar_scores": {
+        "pos": 58,
+        "token": 96219,
+        "score": 25.881218,
+        "runner": 97480,
+        "runner_score": 25.812035,
+        "margin": 0.06918299999999888
+      },
+      "mode_scores": {
+        "pos": 58,
+        "token": 97480,
+        "score": 25.677567,
+        "runner": 96219,
+        "runner_score": 25.452723,
+        "margin": 0.22484400000000093
+      },
+      "swapped_top_two": true,
+      "finding": "different target argmax at equal prefix"
+    },
+    {
+      "id": "probe2",
+      "mode": "mtp",
+      "trial": 1,
+      "first_diff": 30,
+      "lang": "en",
+      "scenario": "creative",
+      "ar_id": [
+        1024
+      ],
+      "mode_id": [
+        1141
+      ],
+      "ar_scores": {
+        "pos": 61,
+        "token": 1024,
+        "score": 21.267454,
+        "runner": 1141,
+        "runner_score": 20.977818,
+        "margin": 0.28963600000000156
+      },
+      "mode_scores": {
+        "pos": 61,
+        "token": 1141,
+        "score": 21.483784,
+        "runner": 279,
+        "runner_score": 20.654608,
+        "margin": 0.8291760000000004
+      },
+      "swapped_top_two": false,
+      "finding": "different target argmax at equal prefix"
+    },
+    {
+      "id": "probe3",
+      "mode": "mtp",
+      "trial": 1,
+      "first_diff": 2,
+      "lang": "ja",
+      "scenario": "writing",
+      "ar_id": [
+        171374
+      ],
+      "mode_id": [
+        215742
+      ],
+      "ar_scores": {
+        "pos": 41,
+        "token": 171374,
+        "score": 16.768408,
+        "runner": 215742,
+        "runner_score": 16.57687,
+        "margin": 0.19153800000000132
+      },
+      "mode_scores": {
+        "pos": 41,
+        "token": 215742,
+        "score": 16.701406,
+        "runner": 171374,
+        "runner_score": 16.460203,
+        "margin": 0.24120299999999872
+      },
+      "swapped_top_two": true,
+      "finding": "different target argmax at equal prefix"
+    },
+    {
+      "id": "probe4",
+      "mode": "mtp",
+      "trial": 1,
+      "first_diff": 6,
+      "lang": "ko",
+      "scenario": "explanation",
+      "ar_id": [
+        57743
+      ],
+      "mode_id": [
+        232117
+      ],
+      "ar_scores": {
+        "pos": 45,
+        "token": 57743,
+        "score": 22.00462,
+        "runner": 232117,
+        "runner_score": 21.738819,
+        "margin": 0.26580099999999973
+      },
+      "mode_scores": {
+        "pos": 45,
+        "token": 232117,
+        "score": 21.886814,
+        "runner": 57743,
+        "runner_score": 21.336506,
+        "margin": 0.5503080000000011
+      },
+      "swapped_top_two": true,
+      "finding": "different target argmax at equal prefix"
+    },
+    {
+      "id": "probe1",
+      "mode": "original",
+      "trial": 1,
+      "first_diff": 25,
+      "lang": "zh",
+      "scenario": "explanation",
+      "ar_id": [
+        96219
+      ],
+      "mode_id": [
+        97480
+      ],
+      "ar_scores": {
+        "pos": 58,
+        "token": 96219,
+        "score": 25.881218,
+        "runner": 97480,
+        "runner_score": 25.812035,
+        "margin": 0.06918299999999888
+      },
+      "mode_scores": {
+        "pos": 58,
+        "token": 97480,
+        "score": 25.729465,
+        "runner": 96219,
+        "runner_score": 25.647156,
+        "margin": 0.08230900000000219
+      },
+      "swapped_top_two": true,
+      "finding": "different target argmax at equal prefix"
+    },
+    {
+      "id": "probe2",
+      "mode": "original",
+      "trial": 1,
+      "first_diff": 26,
+      "lang": "en",
+      "scenario": "creative",
+      "ar_id": [
+        279
+      ],
+      "mode_id": [
+        1292
+      ],
+      "ar_scores": {
+        "pos": 57,
+        "token": 279,
+        "score": 17.678217,
+        "runner": 1292,
+        "runner_score": 17.496881,
+        "margin": 0.18133600000000172
+      },
+      "mode_scores": {
+        "pos": 57,
+        "token": 1292,
+        "score": 17.444048,
+        "runner": 279,
+        "runner_score": 17.340223,
+        "margin": 0.10382499999999695
+      },
+      "swapped_top_two": true,
+      "finding": "different target argmax at equal prefix"
+    },
+    {
+      "id": "probe3",
+      "mode": "original",
+      "trial": 1,
+      "first_diff": 2,
+      "lang": "ja",
+      "scenario": "writing",
+      "ar_id": [
+        171374
+      ],
+      "mode_id": [
+        215742
+      ],
+      "ar_scores": {
+        "pos": 41,
+        "token": 171374,
+        "score": 16.768408,
+        "runner": 215742,
+        "runner_score": 16.57687,
+        "margin": 0.19153800000000132
+      },
+      "mode_scores": {
+        "pos": 41,
+        "token": 215742,
+        "score": 16.767918,
+        "runner": 171374,
+        "runner_score": 16.47521,
+        "margin": 0.2927080000000011
+      },
+      "swapped_top_two": true,
+      "finding": "different target argmax at equal prefix"
+    },
+    {
+      "id": "probe4",
+      "mode": "original",
+      "trial": 1,
+      "first_diff": 21,
+      "lang": "ko",
+      "scenario": "explanation",
+      "ar_id": [
+        24329
+      ],
+      "mode_id": [
+        271
+      ],
+      "ar_scores": {
+        "pos": 60,
+        "token": 24329,
+        "score": 21.638035,
+        "runner": 271,
+        "runner_score": 20.292738,
+        "margin": 1.3452969999999986
+      },
+      "mode_scores": {
+        "pos": 60,
+        "token": 271,
+        "score": 21.879444,
+        "runner": 198,
+        "runner_score": 20.977238,
+        "margin": 0.9022059999999996
+      },
+      "swapped_top_two": false,
+      "finding": "different target argmax at equal prefix"
+    },
+    {
+      "id": "probe1",
+      "mode": "incoai",
+      "trial": 1,
+      "first_diff": 112,
+      "lang": "zh",
+      "scenario": "explanation",
+      "ar_id": [
+        15
+      ],
+      "mode_id": [
+        17
+      ],
+      "ar_scores": {
+        "pos": 145,
+        "token": 15,
+        "score": 28.554962,
+        "runner": 17,
+        "runner_score": 27.448721,
+        "margin": 1.1062410000000007
+      },
+      "mode_scores": {
+        "pos": 145,
+        "token": 17,
+        "score": 28.354086,
+        "runner": 15,
+        "runner_score": 28.300083,
+        "margin": 0.054002999999998025
+      },
+      "swapped_top_two": true,
+      "finding": "different target argmax at equal prefix"
+    },
+    {
+      "id": "probe2",
+      "mode": "incoai",
+      "trial": 1,
+      "first_diff": 9,
+      "lang": "en",
+      "scenario": "creative",
+      "ar_id": [
+        383
+      ],
+      "mode_id": [
+        3808
+      ],
+      "ar_scores": {
+        "pos": 40,
+        "token": 383,
+        "score": 20.478374,
+        "runner": 3808,
+        "runner_score": 19.142519,
+        "margin": 1.3358549999999987
+      },
+      "mode_scores": {
+        "pos": 40,
+        "token": 3808,
+        "score": 19.269838,
+        "runner": 383,
+        "runner_score": 19.037056,
+        "margin": 0.23278200000000027
+      },
+      "swapped_top_two": true,
+      "finding": "different target argmax at equal prefix"
+    },
+    {
+      "id": "probe3",
+      "mode": "incoai",
+      "trial": 1,
+      "first_diff": 2,
+      "lang": "ja",
+      "scenario": "writing",
+      "ar_id": [
+        171374
+      ],
+      "mode_id": [
+        215742
+      ],
+      "ar_scores": {
+        "pos": 41,
+        "token": 171374,
+        "score": 16.768408,
+        "runner": 215742,
+        "runner_score": 16.57687,
+        "margin": 0.19153800000000132
+      },
+      "mode_scores": {
+        "pos": 41,
+        "token": 215742,
+        "score": 16.767918,
+        "runner": 171374,
+        "runner_score": 16.47521,
+        "margin": 0.2927080000000011
+      },
+      "swapped_top_two": true,
+      "finding": "different target argmax at equal prefix"
+    },
+    {
+      "id": "probe4",
+      "mode": "incoai",
+      "trial": 1,
+      "first_diff": 6,
+      "lang": "ko",
+      "scenario": "explanation",
+      "ar_id": [
+        57743
+      ],
+      "mode_id": [
+        232117
+      ],
+      "ar_scores": {
+        "pos": 45,
+        "token": 57743,
+        "score": 22.00462,
+        "runner": 232117,
+        "runner_score": 21.738819,
+        "margin": 0.26580099999999973
+      },
+      "mode_scores": {
+        "pos": 45,
+        "token": 232117,
+        "score": 21.832062,
+        "runner": 57743,
+        "runner_score": 21.368856,
+        "margin": 0.46320599999999956
+      },
+      "swapped_top_two": true,
+      "finding": "different target argmax at equal prefix"
+    },
+    {
+      "id": "probe5",
+      "mode": "incoai",
+      "trial": 1,
+      "first_diff": 4,
+      "lang": "code",
+      "scenario": "coding",
+      "ar_id": [
+        303
+      ],
+      "mode_id": [
+        271
+      ],
+      "ar_scores": {
+        "pos": 44,
+        "token": 303,
+        "score": 27.165928,
+        "runner": 271,
+        "runner_score": 26.803158,
+        "margin": 0.36277000000000115
+      },
+      "mode_scores": {
+        "pos": 44,
+        "token": 271,
+        "score": 27.024586,
+        "runner": 303,
+        "runner_score": 26.834112,
+        "margin": 0.19047399999999826
+      },
+      "swapped_top_two": true,
+      "finding": "different target argmax at equal prefix"
+    }
+  ],
+  "differences_vs_first_trial": [],
+  "retained_rows_checked": 1845,
+  "emitted_decode_tokens_checked": 1841,
+  "calls": 20
+}

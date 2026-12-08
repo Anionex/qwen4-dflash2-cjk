@@ -1,0 +1,464 @@
+{
+  "binary_sha256": "ad3711f4288053d7dd9f67416ef862b79f1f96c8e8e23528aa37e22e97d912e8",
+  "audit_input_sha256": "75f48fca7c0e2527266f8423bf3e2993624b53644023ad6f71df24b919ff1279",
+  "source_sha256": "420ab11da041531d2058e7e13e2ca79c18440937f8362d1b4f5f630cf0c979c3",
+  "records": {
+    "ar": {
+      "probe3": {
+        "ids": [
+          96948,
+          15303,
+          171374,
+          5205,
+          246855,
+          230218,
+          28452,
+          96114,
+          149063
+        ],
+        "trace": [
+          {
+            "pos": 40,
+            "token": 15303,
+            "score": 20.153107,
+            "runner": 15685,
+            "runner_score": 16.288029
+          },
+          {
+            "pos": 41,
+            "token": 171374,
+            "score": 16.768408,
+            "runner": 215742,
+            "runner_score": 16.57687
+          },
+          {
+            "pos": 42,
+            "token": 5205,
+            "score": 17.234713,
+            "runner": 150452,
+            "runner_score": 15.561933
+          },
+          {
+            "pos": 43,
+            "token": 246855,
+            "score": 16.989126,
+            "runner": 187836,
+            "runner_score": 15.231339
+          },
+          {
+            "pos": 44,
+            "token": 230218,
+            "score": 18.853714,
+            "runner": 19054,
+            "runner_score": 15.622209
+          },
+          {
+            "pos": 45,
+            "token": 28452,
+            "score": 19.09959,
+            "runner": 212418,
+            "runner_score": 14.225137
+          },
+          {
+            "pos": 46,
+            "token": 96114,
+            "score": 17.54734,
+            "runner": 101559,
+            "runner_score": 16.898357
+          },
+          {
+            "pos": 47,
+            "token": 149063,
+            "score": 29.041275,
+            "runner": 148859,
+            "runner_score": 17.472574
+          }
+        ],
+        "accepted": 0,
+        "proposed": 0
+      }
+    },
+    "original": {
+      "probe3": {
+        "ids": [
+          96948,
+          15303,
+          215742,
+          116808,
+          160514,
+          101621,
+          5205,
+          187836,
+          18602
+        ],
+        "trace": [
+          {
+            "pos": 40,
+            "token": 15303,
+            "score": 20.122374,
+            "runner": 15685,
+            "runner_score": 16.45801
+          },
+          {
+            "pos": 41,
+            "token": 215742,
+            "score": 16.767918,
+            "runner": 171374,
+            "runner_score": 16.47521
+          },
+          {
+            "pos": 42,
+            "token": 116808,
+            "score": 19.570299,
+            "runner": 96114,
+            "runner_score": 13.858011
+          },
+          {
+            "pos": 43,
+            "token": 160514,
+            "score": 24.839294,
+            "runner": 155272,
+            "runner_score": 24.248852
+          },
+          {
+            "pos": 44,
+            "token": 101621,
+            "score": 17.28475,
+            "runner": 95971,
+            "runner_score": 16.826954
+          },
+          {
+            "pos": 45,
+            "token": 5205,
+            "score": 18.656345,
+            "runner": 48543,
+            "runner_score": 15.286886
+          },
+          {
+            "pos": 46,
+            "token": 187836,
+            "score": 16.118893,
+            "runner": 160144,
+            "runner_score": 15.896674
+          },
+          {
+            "pos": 47,
+            "token": 18602,
+            "score": 20.661322,
+            "runner": 150452,
+            "runner_score": 18.550516
+          },
+          {
+            "pos": 48,
+            "token": 95879,
+            "score": 19.120428,
+            "runner": 150452,
+            "runner_score": 18.741259
+          }
+        ],
+        "accepted": 3,
+        "proposed": 26
+      }
+    },
+    "r3-99821": {
+      "probe3": {
+        "ids": [
+          96948,
+          15303,
+          215742,
+          116808,
+          160514,
+          101621,
+          5205,
+          187836,
+          18602
+        ],
+        "trace": [
+          {
+            "pos": 40,
+            "token": 15303,
+            "score": 20.124506,
+            "runner": 15685,
+            "runner_score": 16.455051
+          },
+          {
+            "pos": 41,
+            "token": 215742,
+            "score": 16.701406,
+            "runner": 171374,
+            "runner_score": 16.460203
+          },
+          {
+            "pos": 42,
+            "token": 116808,
+            "score": 19.59565,
+            "runner": 96114,
+            "runner_score": 13.879037
+          },
+          {
+            "pos": 43,
+            "token": 160514,
+            "score": 24.953711,
+            "runner": 155272,
+            "runner_score": 24.463341
+          },
+          {
+            "pos": 44,
+            "token": 101621,
+            "score": 17.574699,
+            "runner": 48543,
+            "runner_score": 17.308586
+          },
+          {
+            "pos": 45,
+            "token": 5205,
+            "score": 18.86767,
+            "runner": 48543,
+            "runner_score": 15.207006
+          },
+          {
+            "pos": 46,
+            "token": 187836,
+            "score": 16.066656,
+            "runner": 160144,
+            "runner_score": 15.897787
+          },
+          {
+            "pos": 47,
+            "token": 18602,
+            "score": 19.797621,
+            "runner": 172631,
+            "runner_score": 18.518673
+          }
+        ],
+        "accepted": 0,
+        "proposed": 15
+      }
+    },
+    "r3-110983": {
+      "probe3": {
+        "ids": [
+          96948,
+          15303,
+          215742,
+          116808,
+          160514,
+          101621,
+          5205,
+          187836,
+          18602
+        ],
+        "trace": [
+          {
+            "pos": 40,
+            "token": 15303,
+            "score": 20.124506,
+            "runner": 15685,
+            "runner_score": 16.455051
+          },
+          {
+            "pos": 41,
+            "token": 215742,
+            "score": 16.701406,
+            "runner": 171374,
+            "runner_score": 16.460203
+          },
+          {
+            "pos": 42,
+            "token": 116808,
+            "score": 19.59565,
+            "runner": 96114,
+            "runner_score": 13.879037
+          },
+          {
+            "pos": 43,
+            "token": 160514,
+            "score": 24.953711,
+            "runner": 155272,
+            "runner_score": 24.463341
+          },
+          {
+            "pos": 44,
+            "token": 101621,
+            "score": 17.574699,
+            "runner": 48543,
+            "runner_score": 17.308586
+          },
+          {
+            "pos": 45,
+            "token": 5205,
+            "score": 18.86767,
+            "runner": 48543,
+            "runner_score": 15.207006
+          },
+          {
+            "pos": 46,
+            "token": 187836,
+            "score": 16.066656,
+            "runner": 160144,
+            "runner_score": 15.897787
+          },
+          {
+            "pos": 47,
+            "token": 18602,
+            "score": 19.797621,
+            "runner": 172631,
+            "runner_score": 18.518673
+          }
+        ],
+        "accepted": 0,
+        "proposed": 15
+      }
+    },
+    "r8-99821": {
+      "probe3": {
+        "ids": [
+          96948,
+          15303,
+          215742,
+          116808,
+          160514,
+          101621,
+          5205,
+          187836,
+          18602
+        ],
+        "trace": [
+          {
+            "pos": 40,
+            "token": 15303,
+            "score": 20.124506,
+            "runner": 15685,
+            "runner_score": 16.455051
+          },
+          {
+            "pos": 41,
+            "token": 215742,
+            "score": 16.701406,
+            "runner": 171374,
+            "runner_score": 16.460203
+          },
+          {
+            "pos": 42,
+            "token": 116808,
+            "score": 19.59565,
+            "runner": 96114,
+            "runner_score": 13.879037
+          },
+          {
+            "pos": 43,
+            "token": 160514,
+            "score": 24.953711,
+            "runner": 155272,
+            "runner_score": 24.463341
+          },
+          {
+            "pos": 44,
+            "token": 101621,
+            "score": 17.574699,
+            "runner": 48543,
+            "runner_score": 17.308586
+          },
+          {
+            "pos": 45,
+            "token": 5205,
+            "score": 18.86767,
+            "runner": 48543,
+            "runner_score": 15.207006
+          },
+          {
+            "pos": 46,
+            "token": 187836,
+            "score": 16.066656,
+            "runner": 160144,
+            "runner_score": 15.897787
+          },
+          {
+            "pos": 47,
+            "token": 18602,
+            "score": 19.797621,
+            "runner": 172631,
+            "runner_score": 18.518673
+          }
+        ],
+        "accepted": 0,
+        "proposed": 35
+      }
+    },
+    "r8-110983": {
+      "probe3": {
+        "ids": [
+          96948,
+          15303,
+          215742,
+          116808,
+          160514,
+          101621,
+          5205,
+          187836,
+          18602
+        ],
+        "trace": [
+          {
+            "pos": 40,
+            "token": 15303,
+            "score": 20.124506,
+            "runner": 15685,
+            "runner_score": 16.455051
+          },
+          {
+            "pos": 41,
+            "token": 215742,
+            "score": 16.701406,
+            "runner": 171374,
+            "runner_score": 16.460203
+          },
+          {
+            "pos": 42,
+            "token": 116808,
+            "score": 19.59565,
+            "runner": 96114,
+            "runner_score": 13.879037
+          },
+          {
+            "pos": 43,
+            "token": 160514,
+            "score": 24.953711,
+            "runner": 155272,
+            "runner_score": 24.463341
+          },
+          {
+            "pos": 44,
+            "token": 101621,
+            "score": 17.574699,
+            "runner": 48543,
+            "runner_score": 17.308586
+          },
+          {
+            "pos": 45,
+            "token": 5205,
+            "score": 18.86767,
+            "runner": 48543,
+            "runner_score": 15.207006
+          },
+          {
+            "pos": 46,
+            "token": 187836,
+            "score": 16.066656,
+            "runner": 160144,
+            "runner_score": 15.897787
+          },
+          {
+            "pos": 47,
+            "token": 18602,
+            "score": 19.797621,
+            "runner": 172631,
+            "runner_score": 18.518673
+          }
+        ],
+        "accepted": 0,
+        "proposed": 35
+      }
+    }
+  }
+}
