@@ -56,6 +56,28 @@ The greedy experiment reuses the entire validation stream and regenerates the tr
 
 Use `ANCHOR_PREFIX=128` on a separate training run to restrict the starting positions to the first 128 eligible assistant tokens. Every sample cycles through its eligible starts without replacement. The full prefix and any valid successor labels beyond the cutoff are retained. Recount exposure using `python scripts/train_prefix.py RUN --prefix 128` and `python scripts/supervision.py --run RUN --step STEP --out AUDIT.json`.
 
+### Controlled full-vocabulary distillation
+
+The larger replay bank stores the five tap streams and a compact BF16 slice of target hidden states at the LM-head input. [Capture details](../scripts/soft_taps.md) include the canary, the native projection, tensor checksums and positional convention. Use the original validation features for both runs, even though a separate copy of the validation sequences is replayed as a capture check. Only the token loss changes. The selector still learns from covered gold tokens with cross-entropy.
+
+```bash
+RUNS=work/pilot/early-128 BUDGET=38400 INTERVAL=100 LR=1e-5 ANCHOR_PREFIX=128 \
+  bash scripts/pilot.sh C
+export STUDY=work/scale
+DATA=work/prompts TRAIN_SAMPLING=sample SOURCE_STUDY=work/pilot \
+  SHORT=4000 MEDIUM=610 LONG=350 POOLS=both QUOTA=600000 bash scripts/collect.sh generate
+POOLS=both QUOTA=600000 bash scripts/collect.sh audit
+bash scripts/soft_smoke.sh
+SOFT_TARGETS=1 BANK=work/features-soft bash scripts/collect.sh capture
+export VAL_INDEX=work/pilot/indices/val.jsonl LR=1e-5 BUDGET=96000 INTERVAL=100
+bash scripts/pilot.sh C
+RUNS=work/scale/kl OBJECTIVE=kl bash scripts/pilot.sh C
+cmp work/scale/{runs,kl}/C/schedule.json
+unset STUDY VAL_INDEX LR BUDGET INTERVAL
+```
+
+The smoke test consumes 16 training sequences and exports a reloaded draft at step 10. Allow each process to exit before starting the next one. The target model is absent during optimization. The [selector sweep](selector_scale.md) and [committed-row capture](../scripts/live_capture.md) are independent diagnostics.
+
 ## Serving comparisons
 
 The exported draft has eight slots. At the pinned SGLang revision, the [QSA verifier](https://github.com/sgl-project/sglang/blob/3d4f0658d19e0db14c20b03f120ba74be814f361/python/sglang/srt/layers/attention/qwen_sparse_attn_backend.py#L415-L430) stores only one four-position group of pending keys. The stock verifier rejects width eight. The smoke test requests four slots on the original capture tree. For head-to-head comparisons, `prepare_eval.sh` installs the [DMTP compatibility patch](../patches/dmtp-55468.md) and the [upstream QSA ring expansion](../patches/qsa-55678.md) in a second SGLang tree. Every mode uses this evaluation tree. DFlash2 drafts use eight rows and BF16 draft KV. The runner warms nine fixed contexts from 320 to 32,636 tokens before measurement and logs those requests separately. The evaluation command checks the patched source hashes, the requested and resolved engine configuration, and speculative counters. Use an isolated GPU with no concurrent workloads.
