@@ -103,6 +103,27 @@ class BenchTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "reserved"):
                 named_drafts([spec, f"{label}={draft}"])
 
+    def test_single_request_example(self):
+        import infer
+        from servers import server
+        cfg = server("candidate", self.root/"serving", ctx=32768, width=8, prefill=-1,
+                     draft_backend="flashinfer")
+        tok = Tokenizer()
+        tok.decode = lambda ids, skip_special_tokens: str(len(ids)) if skip_special_tokens else None
+        e = FakeEngine(8)
+        e.get_server_info = lambda: dict(cfg, speculative_num_draft_tokens=e.width)
+        job = infer.request(tok, "请介绍潮汐。", 16)
+        message, audit = infer.generate(e, tok, job, cfg)
+        self.assertEqual((message, audit["verify"]), ("16", 5))
+        self.assertEqual(e.calls, 1)
+        self.assertFalse(job["params"]["ignore_eos"])
+        for prompt, limit in [("中文", 32758), ("", 1), ("한글", 0)]:
+            with self.assertRaises(ValueError):
+                infer.request(tok, prompt, limit)
+        e.width = 4
+        with self.assertRaisesRegex(RuntimeError, "width"):
+            infer.generate(e, tok, job, cfg)
+
     def test_common_full_prefill(self):
         from servers import server
         for mode in ("ar", "mtp", "incoai", "candidate", "dmtp"):

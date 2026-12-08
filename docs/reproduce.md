@@ -2,6 +2,19 @@
 
 从仓库根目录或解压后的 `qwen4-dflash2-cjk/` 运行以下 Bash 命令。只核查已发布的验证结果，可直接从第一节开始。自行训练从第二节开始。[研究笔记](research-notes.md)记录各轮选择的依据，[实验约定](experiment.md)定义指标和验收条件。
 
+## 直接生成
+
+在单卡 Linux Blackwell 环境上，先按第二节准备 CUDA、Python 和 uv。下列安装模式只拉取主模型，跳过两个训练起点。模型仓只需草稿、配置和冻结收据。初次使用前，请审阅锁定的主模型分词代码和引擎补丁。
+
+```bash
+bash scripts/setup.sh --inference
+HF_HUB_OFFLINE=0 env/train/bin/hf download Anionex/Qwen4-35B-A3B-DFlash2-CJK \
+  model.safetensors config.json candidate.lock.json --local-dir models/cjk
+bash scripts/infer.sh '请用两句话解释为什么海边每天会有涨潮和退潮。'
+```
+
+已有三个文件时可以跳过下载，用 `--draft /path/to/draft` 指定目录。入口核验冻结收据、权重、配置及主模型文件，检查实际启用的八位置验证器和接受计数。默认贪心、单并发、关闭思考，最多生成 128 个 token。可用 `--max-new-tokens` 调整上限，提示、回答预算和验证块共用 32,768 个位置。首次启动包含内核编译和模型加载。正式速度以独立预热后的逐次计时为准。
+
 ## 1. 用 CPU 复算验证结果
 
 以下三项只用 Python 3.12 标准库和仓库中的 `evidence/`。不需要模型、GPU、题面或网络。计算结果写到 `work/recheck/`，`cmp` 成功时没有输出。建议使用空的复算目录。

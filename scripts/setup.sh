@@ -2,6 +2,11 @@
 # CUDA 13.0, CPython 3.12, x86_64 Linux. Run from the project root.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+inference=0
+if [[ "${1:-}" == --inference ]]; then
+    inference=1
+    shift
+fi
 export UV_CACHE_DIR="$PWD/.uv-cache"
 mkdir -p src env
 checkout() {
@@ -21,5 +26,12 @@ uv pip install --python env/train/bin/python --no-deps -r configs/requirements-l
 uv pip check --python env/train/bin/python
 source scripts/env.sh
 python scripts/patch_sglang.py src/sglang
-python scripts/fetch.py teacher original incoai --workers 6 "$@"
+if (( inference )); then
+    python scripts/fetch.py teacher --workers 6 "$@"
+else
+    python scripts/fetch.py teacher original incoai --workers 6 "$@"
+fi
 python scripts/runtime_check.py work/runtime.json
+if (( inference )); then
+    bash scripts/prepare_eval.sh
+fi
