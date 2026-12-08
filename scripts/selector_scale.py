@@ -24,6 +24,8 @@ import validation_prefix as vp
 
 KEY = "candidate_selector.hidden_projection.weight"
 SCALES = (0.75, 0.875, 1., 1.125, 1.25)
+LOWER = (0.5, 0.625, 0.6875, 0.75, 0.8125, 0.875, 0.9375, 1.)
+ALLOWED = sorted(set(SCALES + LOWER))
 CAPS = (128, 192)
 ROWS = 98
 MODEL, CONFIG = "model.safetensors", "config.json"
@@ -35,12 +37,12 @@ def require(ok, message):
 
 
 def label(scale):
-    require(scale in SCALES, "unsupported scale")
+    require(scale in ALLOWED, "unsupported scale")
     return f"{scale:g}"
 
 
 def scaled(weight, scale):
-    require(weight.dtype == torch.bfloat16 and scale in SCALES, "expected BF16 and a supported scale")
+    require(weight.dtype == torch.bfloat16 and scale in ALLOWED, "expected BF16 and a supported scale")
     result = (weight.detach().float() * scale).bfloat16()
     require(torch.isfinite(result).all(), "nonfinite scaled projection")
     return result
@@ -55,9 +57,10 @@ def identity(source):
 
 
 class SharedDraft:
-    """Expose validation_prefix.trace_row's interface and retain all five paths."""
+    """Expose validation_prefix.trace_row's interface and retain all paths."""
 
-    def __init__(self, model):
+    def __init__(self, model, scales=SCALES):
+        self.scales = scales
         self.model, self.config = model, model.config
         self.compute_logits = model.compute_logits
         self.calls, self.paths = 0, []
@@ -67,7 +70,7 @@ class SharedDraft:
         # Use one arithmetic path on CPU for both replay and serving export.
         original = base.detach().cpu()
         self.selectors, self.hashes = {}, {}
-        for scale in SCALES:
+        for scale in scales:
             weight = scaled(original, scale)
             self.hashes[label(scale)] = tensor_sha(weight)
             if scale == 1:
@@ -92,7 +95,7 @@ class SharedDraft:
         # Same hidden states, top-k values, candidate IDs and anchor token.
         paths = [s.greedy_path(**kwargs) for s in self.selectors.values()]
         self.paths.append(torch.stack(paths, dim=1))
-        return paths[SCALES.index(1.)]
+        return paths[self.scales.index(1.)]
 
     def trace(self, row, batch, chunk, reference):
         self.paths.clear()
@@ -109,7 +112,7 @@ class SharedDraft:
         masks = ((paths == labels[:, None, :]) * flags).sum(-1).byte().cpu().numpy()
         baseline = bytearray.fromhex(original["masks"])
         result = {}
-        for i, scale in enumerate(SCALES):
+        for i, scale in enumerate(self.scales):
             bits = baseline.copy()
             bits[::3] = masks[:, i].tobytes()
             require(scale != 1 or bits == baseline, f"selector mask alignment error for {row.id}")
@@ -140,8 +143,9 @@ def sweep(a, stage):
             "reference and validation streams differ")
     if a.device == "cuda":
         torch.cuda.reset_peak_memory_stats()
-    model = SharedDraft(materialize(a.source, a.bindings, "sdpa", a.device).eval())
-    rows = {label(scale): [] for scale in SCALES}
+    scales = LOWER if a.lower else SCALES
+    model = SharedDraft(materialize(a.source, a.bindings, "sdpa", a.device).eval(), scales)
+    rows = {label(scale): [] for scale in scales}
     for row, reference in zip(records, ref["rows"], strict=True):
         batch = to_device(cpu_batch([row]), a.device)
         for k, trace in model.trace(row, batch, chunk, reference).items():
@@ -159,7 +163,7 @@ def sweep(a, stage):
     atomic_json(stage/"report.json", report)
     files["report.json"] = sha(stage/"report.json")
     manifest = dict(format="qwen4-selector-scale/v1", split="validation", source=source,
-                    key=KEY, scales=SCALES, caps=CAPS, projection_sha256=model.hashes,
+                    key=KEY, scales=scales, caps=CAPS, projection_sha256=model.hashes,
                     reference_sha256=sha(refpath), reference_rows_sha256=ref["rows_sha256"],
                     validation_sha256=signature, bindings_sha256=shared["bindings_sha256"],
                     script_sha256=sha(__file__), replay_sha256=sha(vp.__file__), files=files,
@@ -188,7 +192,9 @@ def export(a, stage):
     require(manifest["format"] == "qwen4-selector-scale/v1" and manifest["split"] == "validation"
             and manifest["unit_scale_exact"] is True and manifest["key"] == KEY
             and manifest["source"] == identity(a.source), "sweep or source mismatch")
-    for name in ["report.json", *(f"{label(scale)}.trace.json" for scale in SCALES)]:
+    scales = tuple(manifest["scales"])
+    require(scales in (SCALES, LOWER) and a.scale in scales, "scale missing from the verified sweep")
+    for name in ["report.json", *(f"{label(scale)}.trace.json" for scale in scales)]:
         require(sha(root/name) == manifest["files"][name], f"changed sweep evidence: {name}")
     report = json.loads((root/"report.json").read_bytes())
     require(report["split"] == "validation" and report["reference"] == "1"
@@ -233,6 +239,7 @@ def main(argv=None):
         cmd.add_argument("--source", type=Path, required=True, help="Original serving directory")
         cmd.add_argument("--out", type=Path, required=True, help="New output directory")
         if action == "sweep":
+            cmd.add_argument("--lower", action="store_true", help="Probe eight scales from 0.5 through 1")
             cmd.add_argument("--reference", type=Path, required=True, help="Source validation_prefix trace")
             cmd.add_argument("--val", type=Path, required=True)
             cmd.add_argument("--bindings", type=Path, required=True)
@@ -241,7 +248,7 @@ def main(argv=None):
             cmd.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
         else:
             cmd.add_argument("--sweep", type=Path, required=True)
-            cmd.add_argument("--scale", type=float, choices=SCALES, required=True)
+            cmd.add_argument("--scale", type=float, choices=ALLOWED, required=True)
     a = parser.parse_args(argv)
     if a.out.exists() or a.out.is_symlink():
         raise FileExistsError(f"use a fresh output directory: {a.out}")

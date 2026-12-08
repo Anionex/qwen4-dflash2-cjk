@@ -91,6 +91,17 @@ class SelectorScaleTests(unittest.TestCase):
                     self.assertEqual(sum(item["first_failure"]),
                                      sum(item["coverage_miss"])+sum(item["ranking_miss"]))
 
+    def test_lower_grid_keeps_the_reference_and_only_exports_measured_scales(self):
+        dest = self.root/"lower"
+        manifest = ss.main([*self.args, "--lower", "--out", str(dest)])
+        self.assertEqual(tuple(manifest["scales"]), ss.LOWER)
+        self.assertEqual(read(dest/"1.trace.json"), read(self.reference))
+        self.assertEqual(read(dest/"0.75.trace.json"), read(self.root/"sweep/0.75.trace.json"))
+        saved = self.export("lower-export", .625, "lower")
+        self.assertEqual(saved["scale"], .625)
+        with self.assertRaisesRegex(ValueError, "missing from"):
+            self.export("lower-missing", 1.125, "lower")
+
     @torch.no_grad()
     def test_shared_storage_and_changed_decisions(self):
         m = convert.from_serving(self.root/"source")

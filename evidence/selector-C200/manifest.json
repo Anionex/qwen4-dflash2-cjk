@@ -1,0 +1,51 @@
+{
+  "format": "qwen4-selector-scale/v1",
+  "split": "validation",
+  "source": {
+    "weights_sha256": "af7ece881e63a99ec125815170f287154613c25abdeeeb5caa1ad15e442528f8",
+    "config_sha256": "4dd6495fc03966f9696b1fbeefe54be7e34273cd7bf558cff2eea3953c534d74"
+  },
+  "key": "candidate_selector.hidden_projection.weight",
+  "scales": [
+    0.75,
+    0.875,
+    1.0,
+    1.125,
+    1.25
+  ],
+  "caps": [
+    128,
+    192
+  ],
+  "projection_sha256": {
+    "0.75": "047a9b7220468e3a99f620e843e0f8d979e861d86894720bc85ea8e3b6d1b175",
+    "0.875": "cfbfdf5fea091373d8b0ad924a1be8eee9a445044fe2a558d226ea9cdb4d9542",
+    "1": "0e657e9a5b05508d512c08b727dcac29b1b3bccc1d148300446d0c94fd6ee5b4",
+    "1.125": "2d0adf1272408cf07a568d27bfd34a858957273bfa87ac9380727baf59761b7a",
+    "1.25": "656a056fb8f5d10dd8a55ad52e95cd06fc2c0ecb94f3bf8129e46f8879cb303a"
+  },
+  "reference_sha256": "4ab5a0c6ab4776b8542a0ee6a5e039989c05d9224f008162401d97c8e049c071",
+  "reference_rows_sha256": "ad42f431e1807dbc51bef4fa4be55f0299b9a917cdfb6bb5af90aa03885c9591",
+  "validation_sha256": "54b95fb04fb92ab1d1f83578ec3b4550918b3011c63c1fd99b26b71a54e3842e",
+  "bindings_sha256": "86105f5ae1d542232444f42e3f45e75a705643c535207522b62461dca759a2db",
+  "script_sha256": "fd107ca47f4878ac12a25a4f34157b88026be14b1fbd70d8498d524d778cd2f7",
+  "replay_sha256": "fbf8947bfa737ffa7e7d376bc4a3eaeee2489ad589b683c9163249b2416ce8e4",
+  "files": {
+    "0.75.trace.json": "a192d618576e2c28ee0830fb75e0d7ecd8516caf49726be47d14459793472086",
+    "0.875.trace.json": "a1c9910bd2cdb6f92252553c352f62b1c988bc25340b2e2b7e378cbac19d5cb8",
+    "1.trace.json": "4ab5a0c6ab4776b8542a0ee6a5e039989c05d9224f008162401d97c8e049c071",
+    "1.125.trace.json": "53ed9ac2837bf81f557c0d5140e226d9a92d59b0f01fc1b12238700a40815697",
+    "1.25.trace.json": "3282f3f42fdedb7d7ec2ac90fbfac9b5df11ba125ac8322dc23322c434509294",
+    "report.json": "679965e59602d81fe15b2e915de7fb5b5212cc4cf254e70ab44246b46c05bf09"
+  },
+  "teacher_revision": "b5e5f103d0413640b83981af5b9cb932fd0e6d53",
+  "unit_scale_exact": true,
+  "rows": 98,
+  "anchors": 16575,
+  "backbone_calls": 535,
+  "chunk": 32,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "peak_allocated_bytes": 3920383488,
+  "elapsed_seconds": 21.3079264909029
+}
