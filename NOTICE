@@ -13,8 +13,8 @@ and RadixArk/Qwen4-35B-A3B-NVFP4 are downloaded separately.
 SpecForge is distributed under the MIT License, copyright 2025 sgl-project.
 SGLang is distributed under Apache-2.0, copyright 2023-2024 SGLang Team.
 See patches/LICENSE.specforge and patches/LICENSE.sglang. The SGLang
-patches incorporate changes from upstream PRs 55681 and 55468. The local
-tensor writer and the port of the latter to this engine revision are
+patches incorporate changes from upstream PRs 55681, 55468 and 55678. The local
+tensor writer and the port of PR 55468 to this engine revision are
 project-specific modifications.
 
 Dataset licenses and source revisions are listed in data/sources.json and
