@@ -139,7 +139,20 @@ T=\frac{\sum_i n_i}{\sum_i t_i},
 \end{equation}
 AL includes the first token emitted by prefill. We also report a version that removes it. Target-only decoding has no verification steps. We retain natural stopping and count a terminating EOS as one emitted token. Different numerical paths can change output length, so we report request latency alongside throughput.
 
-For each speed ratio we resample paired prompt IDs, keeping all repetitions of a prompt together. We report the spread across trials separately. A small confidence interval on one machine does not characterize variation across hardware or serving software.
+The server uses one RTX PRO 6000 Blackwell Server Edition with 96\,GB of memory, BF16 KV storage and the NVFP4 expert path. We process one request at a time, disable prefix reuse and prefill each input in full. The context limit is 32,768. We warm nine context lengths from 320 to 32,636 tokens before measurement. Each mode runs in its own process. The prompt order changes by trial and is shared across modes. Native MTP uses four verification rows. DFlash 2 and the two conditional MTP drafts use eight. For the latter two, we retain the target's native first proposal and apply no external MTP weight overlay.
+
+On an Apple M5 Pro with 48\,GB of unified memory, we use the existing \href{https://huggingface.co/anionex/Qwen4-35B-A3B-Hybrid-Q4-MLX}{Hybrid Q4 target} and \href{https://github.com/incoai/splash/tree/150a5c52b1a89f6ed398ca2079a477daf7ca993f}{Splash}. Expert gate and up projections use four bits, down projections five, and attention projections and the output head eight. Splash requantizes draft projections to eight bits at load time. We use an 8-bit KV cache, a 6\,GiB expert cache and a 4,096-token context. Each request starts with a cold KV cache. Timing spans the engine's request entry and exit. Apple AL divides all visible outputs by all decode cycles, including any prefill-only output in the numerator.
+
+The Apple study samples 12 original prompts per language or task, rotating through scenarios. Each of three trials runs five modes with a different mode order. The second trial reverses prompt order. A separate public benchmark sample adds two independently trained drafts. All Apple timing runs use greedy decoding with a 128-token cap. We keep these results separate from server timings.
+
+\subsection{Uncertainty and comparisons}
+
+After inspecting validation runs and before opening the test set, we specified pooled Chinese greedy throughput on the server as the primary measure. We compare the frozen candidate with all ten controls at once. For control $j$, let $d_j$ be the log throughput ratio of our draft to that control. We resample prompts within each of the three Chinese source groups, preserving all modes and repetitions for each prompt. For each of 20,000 draws we compute
+\begin{equation}
+D^* = \max_j |d_j^* - d_j|.
+\label{eq:simultaneous}
+\end{equation}
+With $c$ the empirical 95th percentile of $D^*$, the approximate simultaneous intervals are $\exp(d_j \pm c)$. We distinguish the highest observed speed from evidence of an advantage over every control. The latter requires every lower bound to exceed one. Other comparisons use pointwise paired prompt intervals. We report trial variation separately. Resampling prompts cannot capture effects of hardware drift or the order in which server modes ran.
 
 \subsection{Verification and sampling}
 
@@ -149,7 +162,7 @@ Two TileLang indexer kernels emitted static write-conflict warnings. We compared
 
 Our early four-row smoke test reproduced the target-only first token on all 16 prompts. Only two of the 16 responses agreed for all 32 tokens. We therefore distinguish agreement across execution paths from the question of whether each verifier emits a maximum-scoring token under its own target evaluation. We trace the first disagreement on paired validation requests and compare target scores on their common prefix. These additional calls are excluded from timing.
 
-For stochastic generation, block verification uses proposal and target probabilities~\cite{block}. We compare the distributions of the first token, the second token and their ordered pair on independent short prompts. We use permutation tests of total variation distance and Holm correction within the family of tests. A small number of draws has limited power to detect rare errors.
+For stochastic generation, block verification uses proposal and target probabilities~\cite{block}. A separate speed experiment uses 20 prompts, two trials, temperature 1, top-$k$ 20 and top-$p$ 0.95. Under the same sampling settings we collect 128 two-token draws per mode on each of two independent probe prompts. We compare the distributions of the first token, the second token and their ordered pair with target-only generation. We use 2,000 label permutations for each total variation test and Holm correction across the 60 tests. Concentration on one outcome limits the power to detect errors.
 
 \section{Results}
 
@@ -259,6 +272,12 @@ We checked every scored emission in two replays per mode and one fresh prefill o
 We also captured an initial proposal block and the block after a two-token commit. Replaying the observed prefix features through SpecForge reproduced all fourteen proposal IDs. Final hidden-state cosines were 0.999915 and 0.999956. Some candidates near the top-16 boundary changed. These two blocks check the position convention at a partial commit but give limited coverage of the verifier's state transitions.
 
 We next asked whether improving repeatability within each path would also improve agreement between paths. Deterministic inference failed at CUDA Graph capture in the pinned engine's top-512 kernel. In a separate checkout we enabled deterministic inference with a stable sort for that operation. Repeated greedy requests then matched on all 30 prompts within each mode, up from one prompt per mode under standard execution. Across modes, all 60 pairs now agreed on the first token, but only two agreed on the full sequence. We excluded this slower diagnostic configuration from the performance comparisons.
+
+\subsection{Rejected proposals and Apple numerics}
+
+On five separate pilot prompts, the default Apple runtime reproduced the full target-only response in one of 15 pairs. In a controlled three-row verification we changed only the last two proposed tokens. Both were rejected in either case. The target score of the same first-row token changed from 20.1023 to 20.1519. The first observed difference was one BF16 unit in a single coordinate at the second expert layer. The implementation selected a different expert kernel depending on how many rows reached an expert.
+
+Forcing the matrix kernel removed the difference in that probe. In the full pilot the change alone yielded agreement in two of 15 pairs. Using the same kernel choices for one through eight rows and replaying the recurrent state on each tree path increased agreement to 11 of 15. A single proposal chain with no history lookup reproduced all 15 pairs. We used this last configuration for Apple measurements. It limits DFlash 2 to seven proposals and native MTP to two. The \href{https://github.com/Anionex/qwen4-dflash2-cjk/blob/main/scripts/mac_numerics.md}{diagnostic logs} distinguish this configuration from the faster default tree path.
 
 \subsection{What does offline replay miss?}
 
