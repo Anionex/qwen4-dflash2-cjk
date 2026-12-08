@@ -1,0 +1,103 @@
+{
+  "public_api_bitwise_equal": true,
+  "layer_ids": [
+    19,
+    23,
+    27,
+    31,
+    35
+  ],
+  "capture_inputs": [
+    20,
+    24,
+    28,
+    32,
+    36
+  ],
+  "mask_id": 248077,
+  "token_ids": [
+    248045,
+    8678,
+    198,
+    24342,
+    286,
+    4879,
+    369,
+    716,
+    310,
+    974,
+    13,
+    248046,
+    198,
+    248045,
+    846,
+    198,
+    146466,
+    99129,
+    220,
+    17,
+    20,
+    220,
+    126176,
+    112254,
+    1710,
+    248046,
+    198,
+    248045,
+    74455,
+    198,
+    248068,
+    248069,
+    121004,
+    1710
+  ],
+  "next_greedy_id": 248046,
+  "prefix_cosines": [
+    1.0000003576278687,
+    1.0000004768371582,
+    1.0000004768371582,
+    1.0000004768371582,
+    1.0000003576278687
+  ],
+  "shape": [
+    34,
+    10240
+  ],
+  "dtype": "torch.bfloat16",
+  "teacher_projection": {
+    "input_sha256": "792fbd03b3fc3a4694fbed5540ccc26c7902c8dec9d7e426116d2574a5031b79",
+    "positions": "P-1..L-2",
+    "recipe": "7c9e3ec5dbc33abe20645b9d178559a2369d940f67054560b8f5f8fcbfde7dce",
+    "prompt_length": 32,
+    "length": 34,
+    "binding_bitwise_equal": true,
+    "states_bitwise_equal": true,
+    "logit_scale": null,
+    "softcap": null,
+    "assistant": {
+      "rows": 2,
+      "vocabulary": 248320,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "native_sha256": "6326f6f99f2729f4b0bd7b20ef3f6e5b82d82440b69ea944167107dc6c6aa046",
+      "projected_sha256": "6326f6f99f2729f4b0bd7b20ef3f6e5b82d82440b69ea944167107dc6c6aa046",
+      "argmax_ids": [
+        121004,
+        248046
+      ],
+      "topk_equal": true
+    },
+    "actual_next_token": {
+      "rows": 1,
+      "vocabulary": 248320,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "native_sha256": "669b09e386415e314f4e5b6bd7fa7abc8fe9f7ab17d52946cb61a753313341c0",
+      "projected_sha256": "669b09e386415e314f4e5b6bd7fa7abc8fe9f7ab17d52946cb61a753313341c0",
+      "argmax_ids": [
+        248046
+      ],
+      "topk_equal": true
+    }
+  }
+}

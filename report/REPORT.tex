@@ -103,6 +103,8 @@ The sampled token tells the draft which word occurred. It discards the probabili
 
 For a sequence of length $L$ with $P$ prompt tokens, we store the teacher's pre-projection states at positions $P-1$ through $L-2$. The projection at position $i$ predicts $x_{i+1}$. We restore the states at their original positions because SpecForge already subtracts one from the label index. Each supervised token requires 4,096 bytes for the extra BF16 state, compared with 496,640 bytes for the full BF16 logit vector. Projection in chunks preserves the full vocabulary while bounding peak memory.
 
+We checked the reconstruction against the engine at two response positions and at the next-token boundary. All 248,320 scores in each row matched bit for bit. We then ran ten KL updates on 16 training examples and reloaded the export. All 81 draft tensors survived both intermediate and final export unchanged relative to their in-memory values.
+
 \section{Selection and measurement}
 
 \subsection{Offline screening}
@@ -195,6 +197,12 @@ We regenerated responses to the same 800 short prompts using greedy decoding. On
 Greedy generation also produced two responses ending in a short repeating cycle. The longest cycle spanned 275 tokens and occurred in a Korean request whose response failed the language filter. A single aggregate language label would miss the diversity of these failure modes.
 
 The greedy responses yielded 752 eligible records. We selected 317 of them, totaling 99,929 response tokens. We repeated arm B with 9,600 anchors, the same learning rate and the same validation continuations. The step-50 score was 0.9991, compared with 0.9996 for sampled training. The Chinese ratios were both 0.9974. Different response lengths and filtering change which prompts enter the optimizer, so this measures the effect of the full generation and selection policy. The result gave us little reason to replace sampling in the larger mixed-context run.
+
+\subsection{Scaling the response pool}
+
+Extending the pilot to 4,960 prompts yielded 1,692,410 response tokens. The language screen retained 4,696 responses. Of 2,977 Chinese prompts, 2,789 produced a predominantly Chinese stream, 112 yielded code, 46 yielded English and 30 were unclassified. Only one response had an explicitly delimited reasoning span. Its Japanese answer followed English reasoning. We could check the full visible stream in all other cases, but could not assign a separate reasoning language.
+
+The larger mixed-context pool contains 598,834 response tokens from 1,778 examples. Chinese accounts for 359,705 tokens (60.07\%). By total sequence length, the short, medium and long buckets contribute 359,963, 149,642 and 89,229 response tokens. Applying the same language targets to short prompts alone yields 599,972 tokens.
 
 \subsection{Greedy disagreements in the runtime}
 

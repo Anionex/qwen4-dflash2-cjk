@@ -1,0 +1,28 @@
+{
+  "command": [
+    "python",
+    "scripts/teacher.py",
+    "--stage",
+    "capture",
+    "--server",
+    "configs/teacher-capture.json",
+    "--soft-targets",
+    "--prompts",
+    "work/pilot/audit-AB/selected.jsonl",
+    "--limit",
+    "16",
+    "--batch",
+    "16",
+    "--bindings",
+    "work/bindings.safetensors",
+    "--out",
+    "work/soft-smoke/bank"
+  ],
+  "wall_seconds": 61.37443897873163,
+  "exit_code": 0,
+  "sampled_peak_gpu_bytes": 51621396480,
+  "sample_interval_seconds": 0.2,
+  "samples": 306,
+  "initial_gpu_bytes": 666107904,
+  "scope": "NVML whole physical GPU"
+}

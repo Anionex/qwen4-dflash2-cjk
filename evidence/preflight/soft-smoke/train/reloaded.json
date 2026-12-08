@@ -1,0 +1,95 @@
+{
+  "metric": "offline exact-prefix proxy on cached teacher continuations",
+  "pooled": {
+    "examples": 1,
+    "tokens": 384,
+    "walk_steps": 202,
+    "input_tokens": 483,
+    "anchors": 383,
+    "walk_proxy": 1.900990099009901,
+    "prefix_proxy": 2.289817232375979,
+    "token_ce": 4.982637861438263,
+    "unary_top1": 0.28157894736842104,
+    "topk_recall": 0.5759398496240602
+  },
+  "groups": {
+    "zh": {
+      "examples": 1,
+      "tokens": 384,
+      "walk_steps": 202,
+      "input_tokens": 483,
+      "anchors": 383,
+      "walk_proxy": 1.900990099009901,
+      "prefix_proxy": 2.289817232375979,
+      "token_ce": 4.982637861438263,
+      "unary_top1": 0.28157894736842104,
+      "topk_recall": 0.5759398496240602
+    },
+    "scenario:analysis": {
+      "examples": 1,
+      "tokens": 384,
+      "walk_steps": 202,
+      "input_tokens": 483,
+      "anchors": 383,
+      "walk_proxy": 1.900990099009901,
+      "prefix_proxy": 2.289817232375979,
+      "token_ce": 4.982637861438263,
+      "unary_top1": 0.28157894736842104,
+      "topk_recall": 0.5759398496240602
+    },
+    "zh/analysis": {
+      "examples": 1,
+      "tokens": 384,
+      "walk_steps": 202,
+      "input_tokens": 483,
+      "anchors": 383,
+      "walk_proxy": 1.900990099009901,
+      "prefix_proxy": 2.289817232375979,
+      "token_ce": 4.982637861438263,
+      "unary_top1": 0.28157894736842104,
+      "topk_recall": 0.5759398496240602
+    },
+    "context:le4096": {
+      "examples": 1,
+      "tokens": 384,
+      "walk_steps": 202,
+      "input_tokens": 483,
+      "anchors": 383,
+      "walk_proxy": 1.900990099009901,
+      "prefix_proxy": 2.289817232375979,
+      "token_ce": 4.982637861438263,
+      "unary_top1": 0.28157894736842104,
+      "topk_recall": 0.5759398496240602
+    },
+    "zh/context:le4096": {
+      "examples": 1,
+      "tokens": 384,
+      "walk_steps": 202,
+      "input_tokens": 483,
+      "anchors": 383,
+      "walk_proxy": 1.900990099009901,
+      "prefix_proxy": 2.289817232375979,
+      "token_ce": 4.982637861438263,
+      "unary_top1": 0.28157894736842104,
+      "topk_recall": 0.5759398496240602
+    }
+  },
+  "rows": [
+    {
+      "id": "005f544f622de016b28a",
+      "lang": "zh",
+      "scenario": "analysis",
+      "tokens": 384,
+      "input_tokens": 483,
+      "prompt_tokens": 99,
+      "bucket": "le4096",
+      "walk_steps": 202,
+      "anchors": 383,
+      "matched": 494,
+      "nll": 13253.816711425781,
+      "slots": 2660,
+      "unary_hits": 749,
+      "covered": 1532
+    }
+  ]
+}

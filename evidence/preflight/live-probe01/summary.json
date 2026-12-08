@@ -1,0 +1,16 @@
+{
+  "recipe": "4c486a8dbc718ed66b5e6e74a352e3fc3f1af2eaf8a8357309d72ac6042ea032",
+  "rows": 1,
+  "usable": 1,
+  "sha256": {
+    "responses": "d8e96a8aa16b6f83923cff98dd85306f53e74ac467451185efe0e605d7cd6246",
+    "qa": "7020970946f595805e4a183d1403f11fa1f940841b192156b810be7540bc0395",
+    "aligned": "a536d593b31a43a4583e68522624663c4b98b859d8b9b2f8649ea8ca89516832",
+    "features": "37046c20a93a9069098770fc4f41853c707effd6e2080ab066b50220593c3639"
+  },
+  "output_tokens": 64,
+  "assistant_tokens": 64,
+  "unfed_tail_tokens": 0,
+  "discarded_after_stop": 1,
+  "verified_blocks": 35
+}

@@ -25,3 +25,11 @@ Process times include initialization. Replay itself took [1.82 s](full32/summary
 ## Kernel checks
 
 TileLang emitted static write-conflict warnings for two QSA scoring kernels. The [device probe](qsa-probe.json) checked 2,427,411 valid values across seven fixed cases against an independent Torch reference. The largest absolute difference was 2.87 × 10⁻⁶ rounded up. Five repeats produced no bit differences. The probe covers selected kernel shapes and leaves end-to-end verification and sampling as separate checks.
+
+## Frozen output head and live capture
+
+We projected the final BF16 state with the frozen vocabulary matrix and compared it with the native target scores at the same position. Both response rows and the additional next-token check had [zero maximum absolute difference](soft-smoke/bank/capture_alignment.json) over 248,320 logits per row. This checks the index convention on a short input. The five intermediate features and the output head use the same complete prefill.
+
+The [KL smoke run](soft-smoke/train/run.json) used 16 previously accepted training rows, 10 updates and [1,920 anchors](soft-smoke/train/audit.json). The [step-10 export](soft-smoke/train/step-000010/roundtrip.json) preserved all 81 tensors, and the [reloaded draft](soft-smoke/train/reloaded.json) completed a forward pass. Reproduce this check with `bash scripts/soft_smoke.sh` after preparing the pilot. The [capture](soft-smoke/measure-capture.json) and [training](soft-smoke/measure-train.json) timers include process startup.
+
+A [separate live probe](live-probe01/summary.json) reconstructed 64 response tokens from 35 verifier blocks on one validation prompt. It excluded one committed row beyond the stop. The [capture hooks](../../scripts/live_capture.md) synchronize and copy tensors, so this trace is excluded from speed measurements.
