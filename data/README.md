@@ -26,9 +26,10 @@
 在项目根目录使用带有教师分词依赖的 Python 3.12 环境。实测分词环境含 transformers 5.19.0、tiktoken 0.14.0 和 xgrammar 0.2.9。数据构建另需 `curl`、PyArrow 和 OpenCC。命令中的 `models/teacher` 指向项目已核验的教师目录。构建只加载分词文件，无需推理 GPU。
 
 ```sh
-uv pip install --python .venv/bin/python pyarrow==26.0.1 opencc-python-reimplemented==0.1.7
-.venv/bin/python scripts/data_reproduce.py --teacher models/teacher --out .run/data/reproduced
-.venv/bin/python -m unittest discover -s tests -p 'test_data*.py' -v
+PY=${PY:-env/train/bin/python}
+uv pip install --python "$PY" pyarrow==26.0.1 opencc-python-reimplemented==0.1.7
+"$PY" scripts/data_reproduce.py --teacher models/teacher --out .run/data/reproduced
+"$PY" -m unittest discover -s tests -p 'test_data*.py' -v
 ```
 
 [重建入口](../scripts/data_reproduce.py)读取发行包中的原创题库 `data/test.jsonl` 和公开题号 `data/public_ids.json`，按固定提交和文件 SHA-256 下载或复用缓存。`.run/data/reproduced/` 保存训练、验证和探针，`.run/data/reproduced/sealed/` 单独保存测试和题号。程序将重新核对全部题面、分词、长度、来源索引和清单，只在全部匹配后输出 `verified.json`。`--test` 和 `--ids` 可指向单独保存的原始题库与题号。

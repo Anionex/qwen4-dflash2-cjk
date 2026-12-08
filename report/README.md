@@ -4,6 +4,8 @@
 
 Run the commands below from the repository root.
 
+The model release includes a standalone copy of this directory for reading. Extract `reproduction.zip` or use the [source repository](https://github.com/Anionex/qwen4-dflash2-cjk) for the relative links to scripts, evidence and source manifests. Run the commands below from its project root.
+
 ## Paper toolchain
 
 The tested environment uses CPython 3.12, [Tectonic](https://tectonic-typesetting.github.io/en-US/) 0.17.0, [Pandoc](https://pandoc.org/installing.html) 3.10, curl and [Poppler](https://poppler.freedesktop.org/) 26.04.0. Make sure `tectonic`, `pandoc`, `curl`, `pdfinfo`, `pdffonts`, `pdftotext`, `pdfimages` and `pdftoppm` are on the executable search path. The Python paper builder uses the standard library. Regenerating the plots requires the additional packages described below.
