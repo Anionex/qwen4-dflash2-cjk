@@ -1,0 +1,76 @@
+{
+  "receipt": {
+    "format": "qsa-stable-sort-diagnostic/v1",
+    "engine": "3d4f0658d19e0db14c20b03f120ba74be814f361",
+    "dmtp_patch_sha256": "f70d1e125bc4846943c582656f4a9dd882a1a1db21cac36aecfdd126e0bde7bd",
+    "qsa_patch_sha256": "b3bf0da429511e6d522577b5676a6f39cb3f813496f2534d6d6fe8f533bcdb0e",
+    "marlin_sha256": "793b34d9c4deb57a6691313c6627634679823355d73b32683d4d973a5811f722",
+    "path": "python/sglang/srt/layers/attention/qsa/kernel.py",
+    "before": "b01ec6d172bf76022e9bd35c662e2551c434ad9f691304904b3e6912a3a295e9",
+    "after": "73fd5e72f95f8fd448ecc2b8ef7b23b5f2c20ab8bfb42dabc21f309658899a44"
+  },
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "compute": [
+    12,
+    0
+  ],
+  "cases": [
+    {
+      "rows": 8,
+      "width": 0,
+      "k": 512,
+      "replay_sha256": [
+        "0fbba07a833d4dcfc7024eaf313661a0ba8f80a05c6d29b8801c612e10e60dee",
+        "0fbba07a833d4dcfc7024eaf313661a0ba8f80a05c6d29b8801c612e10e60dee",
+        "0fbba07a833d4dcfc7024eaf313661a0ba8f80a05c6d29b8801c612e10e60dee"
+      ],
+      "peak_extra_allocated_bytes": 16896
+    },
+    {
+      "rows": 8,
+      "width": 7,
+      "k": 512,
+      "replay_sha256": [
+        "6bdf8d597ec707b77055c06552a967d05180c1daaa73693a7804c1e6cccaeae9",
+        "46732f09abe85da77c7c2aab86e20c455a2902c5e77155e50f8f7f0d1af3c719",
+        "6bdf8d597ec707b77055c06552a967d05180c1daaa73693a7804c1e6cccaeae9"
+      ],
+      "peak_extra_allocated_bytes": 19968
+    },
+    {
+      "rows": 1,
+      "width": 8192,
+      "k": 512,
+      "replay_sha256": [
+        "51723bd3e8c3a07f4acdd804c5bcd9d0fe5c207f37421c2021b3d9ad4637ea1d",
+        "a2882f2639e788b7f3ffa0c5d219748d461fcf2759097fc1955ccd908436c88a",
+        "51723bd3e8c3a07f4acdd804c5bcd9d0fe5c207f37421c2021b3d9ad4637ea1d"
+      ],
+      "peak_extra_allocated_bytes": 439296
+    },
+    {
+      "rows": 8,
+      "width": 8192,
+      "k": 512,
+      "replay_sha256": [
+        "53eb03f74241c696ef3f3cc41a0a0678bc92776e1c3bbfb43d177c78ba4194e8",
+        "1fab2b6bad686d3295f50327fa5f4f5d7d07746d84f6e25522c40bfe6978a5fd",
+        "53eb03f74241c696ef3f3cc41a0a0678bc92776e1c3bbfb43d177c78ba4194e8"
+      ],
+      "peak_extra_allocated_bytes": 3774464
+    },
+    {
+      "rows": 4096,
+      "width": 8192,
+      "k": 512,
+      "replay_sha256": [
+        "9eac8d1b5a9f9a6a93fed1885bb87cd0509bece3702c3b8cb9c9bf20844d2714",
+        "e57b4c48a5eb895f4bc463c783195a9ccc9f560559499b80d38b5ccec9691d7e",
+        "9eac8d1b5a9f9a6a93fed1885bb87cd0509bece3702c3b8cb9c9bf20844d2714"
+      ],
+      "peak_extra_allocated_bytes": 54608384
+    }
+  ]
+}
