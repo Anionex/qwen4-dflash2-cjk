@@ -1,6 +1,7 @@
 """Recompute the online decision and bind each timed alias to its exported weights."""
 import argparse
 import json
+import math
 from pathlib import Path
 
 from bench import load, sha
@@ -13,10 +14,39 @@ def require(ok, reason):
         raise ValueError(reason)
 
 
+def compare_decisions(computed, published):
+    """Allow two ULPs only on geometric aggregates computed with platform libm."""
+    # Elementwise ratios are formed directly from identical integer counts. Keep
+    # them exact, together with the ordering, draw settings and every digest.
+    differences = []
+
+    def visit(a, b, path):
+        require(type(a) is type(b), f"changed type at {path}")
+        if isinstance(a, dict):
+            require(a.keys() == b.keys(), f"changed keys at {path}")
+            for k in a:
+                visit(a[k], b[k], (*path, k))
+        elif isinstance(a, list):
+            require(len(a) == len(b), f"changed list at {path}")
+            for i, x in enumerate(a):
+                visit(x, b[i], (*path, i))
+        elif a != b:
+            metric = {"speed", "al", "score"}
+            aggregated = path[:1] == ("candidates",) and (
+                (len(path) == 3 and path[2] in metric)
+                or (len(path) == 5 and path[2] == "paired_95_intervals" and path[3] in metric))
+            require(aggregated and isinstance(a, float) and math.isfinite(a) and math.isfinite(b)
+                    and abs(a - b) <= 2 * min(math.ulp(a), math.ulp(b)), f"decision differs at {path}")
+            differences.append(dict(field=".".join(map(str, path)), computed=a, published=b))
+
+    visit(computed, published, ())
+    return differences
+
+
 def check(root, records, proof, stage, *, release=False):
     plan = {r["alias"]: r for r in load(ROOT / "configs/finalists.json") if r["stage"] <= stage}
     decision = choose(records, list(plan))
-    require(decision == load(proof), "the decision does not reproduce from the request ledgers")
+    differences = compare_decisions(decision, load(proof))
     for name, item in decision["candidates"].items():
         folder = root / plan[name]["evidence"]
         audit = load(folder / "roundtrip.json")
@@ -49,7 +79,8 @@ def check(root, records, proof, stage, *, release=False):
                 and receipt["lock_sha256"] == sha(root / "release/candidate.lock.json"),
                 "release does not match the decision")
     return dict(winner=winner["alias"], checkpoint=winner["checkpoint"], step=winner["step"],
-                sha256=decision["candidate_sha256"], candidates=len(plan), release_checked=release)
+                sha256=decision["candidate_sha256"], candidates=len(plan), release_checked=release,
+                aggregate_roundoff=differences)
 
 
 if __name__ == "__main__":

@@ -157,4 +157,6 @@ for script in results paired_results; do
 done
 ```
 
-`scripts/check_selection.py` 从验证请求重算排序，逐个核对导出、权重平均的两端及最终冻结收据。`chinese_speed.py` 单独重算[中文主比较](experiment.md#封存集上的主比较)。`results.py` 汇总两端的独立实验，`paired_results.py` 按对照补充逐题配对区间。复算目录不同会改变表内的相对链接，引用的源文件摘要及数值应相同。
+`scripts/check_selection.py` 从验证请求重算排序，逐个核对导出、权重平均的两端及最终冻结收据。跨平台计算对数与指数时，数值库可能有末位舍入差异。脚本只在加权几何平均值与对应区间上容许最多两个浮点间距，所有差异均列入 `aggregate_roundoff`。排名、逐语言比值、样本量与哈希严格比较。
+
+`chinese_speed.py` 单独重算[中文主比较](experiment.md#封存集上的主比较)。`results.py` 汇总两端的独立实验，`paired_results.py` 按对照补充逐题配对区间。复算目录不同会改变表内的相对链接，引用的源文件摘要应相同。如果跨平台的 `cmp` 检查未通过，请逐项核查差异和输入摘要，尤其留意区间端点使用的指数运算。
