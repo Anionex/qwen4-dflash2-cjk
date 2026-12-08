@@ -1,0 +1,56 @@
+# Interpolating DFlash2 checkpoints
+
+[blend.py](blend.py) creates a complete serving draft on CPU from two BF16 endpoints. It uses the training environment and the [locked models](../configs/models.lock.json). Run the commands from the repository root after [setting up SpecForge](../docs/reproduction.md). No teacher weights, optimizer state or prompt files are needed for interpolation.
+
+## Inputs and arithmetic
+
+Choose the endpoints and coefficient before comparing their validation scores. With one checkpoint, the left endpoint is the locked IncoAI initialization. With two checkpoints, both must come from the same locked IncoAI or RadixArk initialization and report the same target binding digest. The training data indices can differ.
+
+Pass each checkpoint as a `train.py` directory named `step-NNNNNN`. Keep its `serving/config.json`, `serving/model.safetensors`, `roundtrip.json` and its parent run's `run.json` together. The script verifies `schedule.json` when present. The coefficients below illustrate the command syntax.
+
+```bash
+source scripts/env.sh
+python scripts/blend.py --base models/incoai \
+  --right work/pilot/runs/C/step-000050 --alpha 0.5 \
+  --out work/blends/half-C
+
+# Set GREEDY and SAMPLED to the two complete step directories.
+python scripts/blend.py --base models/incoai \
+  --left "$GREEDY" --right "$SAMPLED" --alpha 0.5 \
+  --out work/blends/paired
+```
+
+`--alpha` is the right endpoint's weight and must be finite and between zero and one inclusive. Each tensor is converted to FP32. The two products and the sum in `(1 - alpha) * left + alpha * right` use FP32 arithmetic, followed by a single conversion to BF16. The exact endpoints preserve signed zeros. The script checks both inputs for finite values even when one coefficient is zero.
+
+## Integrity and validation
+
+The builder checks the locked initialization bytes and configuration, training options, step range, draft configuration digest and the input round-trip records. It rebuilds the SpecForge tensor schema and computes the same per-model fingerprint as [train.py](train.py) using canonical names and tensor bytes. The serving config comparison tolerates an explicit null for the default unquantized setting. It checks the input digests recorded for training data and bindings for valid syntax. The corresponding data files are outside the interpolation step.
+
+Use a fresh output directory. The script stages the result locally and installs it only after [the serving loader](convert.py) reloads every tensor with identical BF16 bits. A failed reload discards the temporary export. Rebuilding into another fresh directory with identical inputs and versions should reproduce the same output hashes.
+
+| Output | Contents |
+| --- | --- |
+| `serving/` | Standalone `config.json` and `model.safetensors` for SGLang and SpecForge replay |
+| `roundtrip.json` | Export SHA-256, tensor counts, canonical fingerprints and bitwise reload check |
+| `blend.json` | Endpoint identities, run and export hashes, coefficients, arithmetic, versions and integrity checks |
+
+Run validation separately with the resulting draft. These examples use the pilot's validation index and the [online comparison setup](../docs/reproduction.md).
+
+```bash
+DRAFT=work/blends/half-C/serving
+python scripts/train.py --evaluate --base models/original --init "$DRAFT" \
+  --bindings work/bindings.safetensors --val work/pilot/indices/val.jsonl \
+  --out work/blends/half-C-replay
+PHASE=greedy bash scripts/compare.sh validation work/blends/half-C-online \
+  work/pilot/prompts/validation.jsonl "$DRAFT" ar incoai candidate
+```
+
+Retain the provenance manifest with the validation evidence. The [freeze protocol](../docs/freeze.md) accepts a matching online validation report or a separate validation decision that identifies the candidate and config hashes. Interpolation alone provides no measurement of acceptance length or latency.
+
+## Offline CPU test
+
+The tests use a miniature two-layer DFlash2 model, synthetic weights and the same SpecForge checkpoint export and reload functions. They check both initialization modes, the rounding rule, deterministic rebuilding, malformed sources and cleanup after a failed reload.
+
+```bash
+HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 python -m unittest discover -s tests -p test_blend.py -v
+```
