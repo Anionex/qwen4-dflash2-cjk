@@ -1,0 +1,558 @@
+{
+  "findings": [
+    {
+      "api": "https://huggingface.co/api/models/saddestmartiian/Qwen4-35B-A3B-Heretic-DFlash2-ft2/revision/650c7d8f63a7b8429e5cf061b7cf5958ab3a687b?blobs=true",
+      "card": "https://huggingface.co/saddestmartiian/Qwen4-35B-A3B-Heretic-DFlash2-ft2/blob/650c7d8f63a7b8429e5cf061b7cf5958ab3a687b/README.md",
+      "created": "2026-12-09T04:40:10+08:00",
+      "files": [
+        {
+          "blobId": "e2b0ddff85356592c57dcf6727fd54c39e6453f0",
+          "rfilename": "README.md",
+          "size": 2710
+        },
+        {
+          "blobId": "b2daeb1fd1a7ba4cd3949be7a999338747fe97ee",
+          "rfilename": "config.json",
+          "size": 2072
+        },
+        {
+          "blobId": "444cb0805063404f325fb59835a7b1a2caf1a2a6",
+          "rfilename": "model.safetensors",
+          "sha256": "f772aec299db5a2393ab830860e6940dfbc712ad0a3ea4375a141374e29ef7a3",
+          "size": 790326328
+        }
+      ],
+      "hub_repository_parameters": {
+        "BF16": 395158784
+      },
+      "last_modified": "2026-12-09T04:40:32+08:00",
+      "note": "New transfer draft. Standard files only. Config identical to RadixArk. Heretic GPTQ NVFP4 teacher, Basalt report.",
+      "repo": "saddestmartiian/Qwen4-35B-A3B-Heretic-DFlash2-ft2",
+      "revision": "650c7d8f63a7b8429e5cf061b7cf5958ab3a687b"
+    },
+    {
+      "api": "https://huggingface.co/api/models/saddestmartiian/Qwen4-35B-A3B-Abliterated-v2-dmtp/revision/f43e4ad95b618b96ad521691174a220a6aa7699a?blobs=true",
+      "card": "https://huggingface.co/saddestmartiian/Qwen4-35B-A3B-Abliterated-v2-dmtp/blob/f43e4ad95b618b96ad521691174a220a6aa7699a/README.md",
+      "created": "2026-12-09T04:39:50+08:00",
+      "files": [
+        {
+          "blobId": "4a07aff6872979c75c83d88dda3d359d1d4279e1",
+          "rfilename": "Qwen4-35B-A3B-mtp-t1-ft1.safetensors",
+          "sha256": "a5a66b6a19e13f67717b907a133501966b615827adb3555480e7c1a10e0de96d",
+          "size": 106640208
+        },
+        {
+          "blobId": "52f9c5eb89d3557efb4676ffd7a4e183f2b19bde",
+          "rfilename": "README.md",
+          "size": 3229
+        },
+        {
+          "blobId": "9291edb6c44f576f854c221c7355d42f5fa99e5e",
+          "rfilename": "config.json",
+          "size": 5154
+        },
+        {
+          "blobId": "65d2fe0521910143149574e3e2f65d1296df0554",
+          "rfilename": "model.safetensors",
+          "sha256": "967114ec0869b964694b5d778bd5ce8b360ecdbd2adb023a7d9f87d43036b696",
+          "size": 717727840
+        }
+      ],
+      "hub_repository_parameters": {
+        "BF16": 358857216
+      },
+      "last_modified": "2026-12-09T04:40:09+08:00",
+      "note": "New transfer draft. Config identical to Piggy12. Exclude native T1 override and verify DMTP worker.",
+      "repo": "saddestmartiian/Qwen4-35B-A3B-Abliterated-v2-dmtp",
+      "revision": "f43e4ad95b618b96ad521691174a220a6aa7699a"
+    },
+    {
+      "api": "https://huggingface.co/api/models/karwin7664/Qwen4-35B-A3B-KO-DMTP-v3/revision/e162873176cdc01d5465987a73f0f0266005a2e6?blobs=true",
+      "card": "https://huggingface.co/karwin7664/Qwen4-35B-A3B-KO-DMTP-v3/blob/e162873176cdc01d5465987a73f0f0266005a2e6/README.md",
+      "created": "2026-12-09T04:19:41+08:00",
+      "files": [
+        {
+          "blobId": "31875b5d10a661041e7523837a2f2d74b6ccfebc",
+          "rfilename": "README.md",
+          "size": 6448
+        },
+        {
+          "blobId": "8c19688522498ec98503e5dc828f77df52b43dfd",
+          "rfilename": "config.json",
+          "size": 2163
+        },
+        {
+          "blobId": "c0fc0d4dd55ce1ca3a30c2374795ef2a53ce8640",
+          "rfilename": "model.safetensors",
+          "sha256": "560a19528524636d1ae7c2e2b3523dea473bb167baeaba62ab253a0843dbd002",
+          "size": 807112064
+        }
+      ],
+      "hub_repository_parameters": {
+        "BF16": 403551488
+      },
+      "last_modified": "2026-12-09T04:20:27+08:00",
+      "note": "VoltaXceed-specific Qwen4DMTPT1DraftModel, no matching registration or T1 residual configuration in the pinned port.",
+      "repo": "karwin7664/Qwen4-35B-A3B-KO-DMTP-v3",
+      "revision": "e162873176cdc01d5465987a73f0f0266005a2e6"
+    },
+    {
+      "api": "https://huggingface.co/api/models/RheinIndustries/Qwen4-35B-A3B-DFlash2-EuroPolyglot/revision/9feb760bac3abc0db908da97ca78e6ace1475b30?blobs=true",
+      "card": "https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-DFlash2-EuroPolyglot/blob/9feb760bac3abc0db908da97ca78e6ace1475b30/README.md",
+      "created": "2026-12-07T00:04:33+08:00",
+      "files": [
+        {
+          "blobId": "a405da7e1565f7c2c9ff62a95a91e72ac0a1fc39",
+          "rfilename": "README.md",
+          "size": 4218
+        },
+        {
+          "blobId": "b2daeb1fd1a7ba4cd3949be7a999338747fe97ee",
+          "rfilename": "config.json",
+          "size": 2072
+        },
+        {
+          "blobId": "893a2733b6211f1055d54afd715aee76fe82a338",
+          "rfilename": "model.safetensors",
+          "sha256": "dc230af491d3eb3f6819754fddb50bd4b1cce2324810120ed6a84c2de91ec200",
+          "size": 790326328
+        }
+      ],
+      "hub_repository_parameters": {
+        "BF16": 395158784
+      },
+      "last_modified": "2026-12-09T05:22:02+08:00",
+      "note": "Only README front matter changed the base model relation from finetune to adapter. Entire config and weight blob unchanged.",
+      "repo": "RheinIndustries/Qwen4-35B-A3B-DFlash2-EuroPolyglot",
+      "revision": "9feb760bac3abc0db908da97ca78e6ace1475b30"
+    },
+    {
+      "api": "https://huggingface.co/api/models/ponzles/Qwen4-35B-A3B-DFlash2-Q2_KX-GGUF/revision/e617c279425c35f1822d92991c564be40f32ceb1?blobs=true",
+      "card": "https://huggingface.co/ponzles/Qwen4-35B-A3B-DFlash2-Q2_KX-GGUF/blob/e617c279425c35f1822d92991c564be40f32ceb1/README.md",
+      "created": "2026-12-09T01:50:52+08:00",
+      "files": [
+        {
+          "blobId": "cbd661bf80f7546e30307741dd08d0d2f0630c75",
+          "rfilename": "Qwen4-35B-A3B-DFlash2-Q2_KX.gguf",
+          "sha256": "a94244f29e493274a8578664cc53e82d3b1b0804956675732a7648164cb3cb84",
+          "size": 164513920
+        },
+        {
+          "blobId": "7acf00f50797dd194f880eba20c3e17292cae570",
+          "rfilename": "README.md",
+          "size": 21526
+        }
+      ],
+      "last_modified": "2026-12-09T05:56:00+08:00",
+      "note": "GGUF only.",
+      "repo": "ponzles/Qwen4-35B-A3B-DFlash2-Q2_KX-GGUF",
+      "revision": "e617c279425c35f1822d92991c564be40f32ceb1"
+    },
+    {
+      "api": "https://huggingface.co/api/models/ponzles/Qwen4-35B-A3B-DFlash2-FP4-GGUF/revision/e5c7636e3c5775749388c097ac02a18e68564489?blobs=true",
+      "card": "https://huggingface.co/ponzles/Qwen4-35B-A3B-DFlash2-FP4-GGUF/blob/e5c7636e3c5775749388c097ac02a18e68564489/README.md",
+      "created": "2026-12-05T10:27:13+08:00",
+      "files": [
+        {
+          "blobId": "0c5f799a4b80c25da2a7c3092a1d481ac9f95769",
+          "rfilename": "Qwen4-35B-A3B-DFlash2-BF16.gguf",
+          "sha256": "a133899b3fe604230b031dacb87f7d86e38056b0e624bba027a1dfb2a33d26b0",
+          "size": 801484448
+        },
+        {
+          "blobId": "dffb2b2fa0281905e4f0173581d041cc815312d2",
+          "rfilename": "Qwen4-35B-A3B-DFlash2-MXFP4.gguf",
+          "sha256": "98f618f2a6a0483f091bf52c821af20cecca4f6077b85152c9fc5141f96dff68",
+          "size": 221253280
+        },
+        {
+          "blobId": "b1dc9adbd52f2b874eb3343cf9898f3f92699de7",
+          "rfilename": "Qwen4-35B-A3B-DFlash2-NVFP4.gguf",
+          "sha256": "d9fd041201c169414e5e664ac1fad2f37c0b40ad51ef7041c02cdcd79a4117df",
+          "size": 233602592
+        },
+        {
+          "blobId": "058b1f7465b869e9b3ce1308b0fe2581591cd37f",
+          "rfilename": "README.md",
+          "size": 26031
+        }
+      ],
+      "last_modified": "2026-12-09T05:55:57+08:00",
+      "note": "GGUF only, including BF16 GGUF.",
+      "repo": "ponzles/Qwen4-35B-A3B-DFlash2-FP4-GGUF",
+      "revision": "e5c7636e3c5775749388c097ac02a18e68564489"
+    },
+    {
+      "api": "https://huggingface.co/api/models/aktor-lab/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw/revision/df7a0f7708bd8daf497958dbb0dfa658b7731785?blobs=true",
+      "card": "https://huggingface.co/aktor-lab/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw/blob/df7a0f7708bd8daf497958dbb0dfa658b7731785/README.md",
+      "created": "2026-12-05T21:01:03+08:00",
+      "files": [
+        {
+          "blobId": "c26197558161eea9a60160a34533f6872d80b2a3",
+          "rfilename": "README.md",
+          "size": 28932
+        },
+        {
+          "blobId": "b2daeb1fd1a7ba4cd3949be7a999338747fe97ee",
+          "rfilename": "config.json",
+          "size": 2072
+        },
+        {
+          "blobId": "ba55da681776ad08efdc5ed862334eacaea5cd05",
+          "rfilename": "drafter.fitq",
+          "sha256": "47406efe770a3b00ac54301d9919763f670ae1b4f572ed1419ec26e3cd39e9b2",
+          "size": 455691840
+        }
+      ],
+      "last_modified": "2026-12-09T02:02:56+08:00",
+      "note": "FITQ file only.",
+      "repo": "aktor-lab/Qwen4-35B-A3B-DFlash2-FITQ-6.00bpw",
+      "revision": "df7a0f7708bd8daf497958dbb0dfa658b7731785"
+    },
+    {
+      "api": "https://huggingface.co/api/models/axiom-local/Qwen4-35B-A3B-DFlash2-8bit/revision/4c6f2ce8ecb0e6d7f0e1fb5bb9bb5e02e45831e5?blobs=true",
+      "card": "https://huggingface.co/axiom-local/Qwen4-35B-A3B-DFlash2-8bit/blob/4c6f2ce8ecb0e6d7f0e1fb5bb9bb5e02e45831e5/README.md",
+      "created": "2026-12-09T02:11:26+08:00",
+      "files": [
+        {
+          "blobId": "07e9c40615e45a6246ca76f9c36811f30f556c37",
+          "rfilename": "config.json",
+          "size": 3510
+        },
+        {
+          "blobId": "6c5aeac3482798f91ad6ed1d76d61a34c71d3d81",
+          "rfilename": "model.safetensors",
+          "sha256": "c550c1c5e125fb6ff3a7791a026bd08ab0f1ec2fc120f637b06f435e496f8dfb",
+          "size": 549488990
+        }
+      ],
+      "hub_repository_parameters": {
+        "BF16": 138257664,
+        "U32": 256901120
+      },
+      "last_modified": "2026-12-09T02:13:06+08:00",
+      "note": "Mixed U32 and BF16.",
+      "repo": "axiom-local/Qwen4-35B-A3B-DFlash2-8bit",
+      "revision": "4c6f2ce8ecb0e6d7f0e1fb5bb9bb5e02e45831e5"
+    },
+    {
+      "api": "https://huggingface.co/api/models/r0b0tlab/Qwen4-35B-A3B-DFlash2-EXL3-4.00bpw/revision/fad58cd4ad9a9d36df83f04cf2077ca9fad99bab?blobs=true",
+      "card": "https://huggingface.co/r0b0tlab/Qwen4-35B-A3B-DFlash2-EXL3-4.00bpw/blob/fad58cd4ad9a9d36df83f04cf2077ca9fad99bab/README.md",
+      "created": "2026-12-04T12:06:35+08:00",
+      "files": [
+        {
+          "blobId": "d4e5e37a51a15554cfb2d836db7a207086747728",
+          "rfilename": "README.md",
+          "size": 1702
+        },
+        {
+          "blobId": "31660378bf0b4ec1da4adb68505f3045c342ae13",
+          "rfilename": "config.json",
+          "size": 2494
+        },
+        {
+          "blobId": "e13a9c369dd8e61100a9486874516eb7fab83505",
+          "rfilename": "model.safetensors",
+          "sha256": "8fff0aca677dc2cb09d6a1f66406a812f90ea7ae3379dcfc7976930d44b41072",
+          "size": 405383368
+        }
+      ],
+      "hub_repository_parameters": {
+        "BF16": 25856,
+        "F16": 138430976,
+        "I16": 64225280
+      },
+      "last_modified": "2026-12-08T21:35:54+08:00",
+      "note": "Absent from the prior exact search but timestamp outside window. Mixed precision EXL3.",
+      "repo": "r0b0tlab/Qwen4-35B-A3B-DFlash2-EXL3-4.00bpw",
+      "revision": "fad58cd4ad9a9d36df83f04cf2077ca9fad99bab"
+    },
+    {
+      "api": "https://huggingface.co/api/models/jacgalnot/Qwen4-35B-A3B-Unbound-INT6-DenseINT8-QEngine/revision/6a6cd36da81043ef45f979f4c1bc53dc3e2f9ac4?blobs=true",
+      "card": "https://huggingface.co/jacgalnot/Qwen4-35B-A3B-Unbound-INT6-DenseINT8-QEngine/blob/6a6cd36da81043ef45f979f4c1bc53dc3e2f9ac4/README.md",
+      "created": "2026-12-09T06:05:39+08:00",
+      "files": [
+        {
+          "blobId": "73bc9d4a7ca694d12356d2ca46e22263c11933ca",
+          "rfilename": "README.md",
+          "size": 3244
+        },
+        {
+          "blobId": "4d6d2b57a816f3190d2c06d8296542fcce60abdc",
+          "rfilename": "config.json",
+          "size": 7753
+        },
+        {
+          "blobId": "b2daeb1fd1a7ba4cd3949be7a999338747fe97ee",
+          "rfilename": "dflash2/config.json",
+          "size": 2072
+        },
+        {
+          "blobId": "ecb2c6bf88ccbec36487d363b7cf949c05a36ab4",
+          "rfilename": "dflash2/model.safetensors",
+          "sha256": "50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d",
+          "size": 790326352
+        },
+        {
+          "blobId": "0b53a81090e80bbbec15ce570a220f9d3cc08c70",
+          "rfilename": "mtp-int4.safetensors",
+          "sha256": "a67f5a07a22760bf75d496060eb787af8e214b25ef8e6bfb03a618bee2892230",
+          "size": 464288000
+        },
+        {
+          "blobId": "b0c418ea32ae49a0e38eb5649c58a7ebd193aa0e",
+          "rfilename": "mtp.safetensors",
+          "sha256": "7ca177e1c7ae2a0031c155ee8a0ae9f462820be9719cceb39fe22fa4558474eb",
+          "size": 1717345792
+        }
+      ],
+      "hub_repository_parameters": {
+        "BF16": 4145069424,
+        "I32": 105512960,
+        "I64": 35,
+        "U8": 20800465920
+      },
+      "last_modified": "2026-12-09T06:20:37+08:00",
+      "note": "Bundled DFlash2 weight matches the original RadixArk SHA-256.",
+      "repo": "jacgalnot/Qwen4-35B-A3B-Unbound-INT6-DenseINT8-QEngine",
+      "revision": "6a6cd36da81043ef45f979f4c1bc53dc3e2f9ac4"
+    },
+    {
+      "api": "https://huggingface.co/api/models/moon-lunetta/Qwen4-35B-A3B-Culmination/revision/ebac88ce44a3ed59fdc221a3cdee8eadcf076163?blobs=true",
+      "card": "https://huggingface.co/moon-lunetta/Qwen4-35B-A3B-Culmination/blob/ebac88ce44a3ed59fdc221a3cdee8eadcf076163/README.md",
+      "created": "2026-12-05T01:27:27+08:00",
+      "files": [
+        {
+          "blobId": "7bba2a7f96ff42683131938752448761c93c4962",
+          "rfilename": "README.md",
+          "size": 8303
+        },
+        {
+          "blobId": "7ee2e3fb7c53edae755b8602eacdd29c92c2c283",
+          "rfilename": "config.json",
+          "size": 62190
+        },
+        {
+          "blobId": "8500926d90d57bf448bc2439f0de9a76b4cdb24b",
+          "rfilename": "dfly2/config.json",
+          "size": 1523
+        },
+        {
+          "blobId": "1798a01bb96280cdb7f81dab60e82a686a8ddcd7",
+          "rfilename": "dfly2/model.safetensors",
+          "sha256": "1711df59edfaa2b7ceb6a3dabdbb2485f2967393d40f914b1819c0d56e37e208",
+          "size": 637739792
+        }
+      ],
+      "hub_repository_parameters": {
+        "BF16": 1507350384,
+        "F16": 160003584,
+        "F32": 100,
+        "I64": 35,
+        "U8": 15982021504
+      },
+      "last_modified": "2026-12-09T05:28:39+08:00",
+      "note": "Q4DFly2DraftModel, different KV mechanism.",
+      "repo": "moon-lunetta/Qwen4-35B-A3B-Culmination",
+      "revision": "ebac88ce44a3ed59fdc221a3cdee8eadcf076163"
+    },
+    {
+      "api": "https://huggingface.co/api/models/gizai/Qwen4-35B-A3B-Gizlang-NV4/revision/1132b4c8d7c43eafd0bdf271ce9e8dbc021c7408?blobs=true",
+      "card": "https://huggingface.co/gizai/Qwen4-35B-A3B-Gizlang-NV4/blob/1132b4c8d7c43eafd0bdf271ce9e8dbc021c7408/README.md",
+      "created": "2026-12-07T21:38:49+08:00",
+      "files": [
+        {
+          "blobId": "1ab5c989f570efd732c93a5d5e8106d90840bdca",
+          "rfilename": "README.md",
+          "size": 18256
+        },
+        {
+          "blobId": "b4b8ffc2e96bea05aa68f14d04c529afd5cb995a",
+          "rfilename": "config.json",
+          "size": 2928
+        },
+        {
+          "blobId": "b2daeb1fd1a7ba4cd3949be7a999338747fe97ee",
+          "rfilename": "drafter/config.json",
+          "size": 2072
+        },
+        {
+          "blobId": "f4b56fbed53959bb7d3c348f01d3a5b93759a6b9",
+          "rfilename": "drafter/model.safetensors",
+          "sha256": "3d5d1f5681f0c80fdd2d2c94851ab81fe529c432fee412e8a87c5d9388c21d5f",
+          "size": 395573112
+        }
+      ],
+      "hub_repository_parameters": {
+        "BF16": 508559360,
+        "F16": 4249600,
+        "F32": 34550784,
+        "F8_E4M3": 2633089024,
+        "U8": 17031626752
+      },
+      "last_modified": "2026-12-09T03:33:16+08:00",
+      "note": "Bundled 395573112-byte draft is too small for the full 395158784-parameter BF16 configuration.",
+      "repo": "gizai/Qwen4-35B-A3B-Gizlang-NV4",
+      "revision": "1132b4c8d7c43eafd0bdf271ce9e8dbc021c7408"
+    },
+    {
+      "api": "https://huggingface.co/api/models/diffbot/Qwen4-35B-A3B/revision/d8a40e0778640415ef73a2b052afc6a53da095d8?blobs=true",
+      "card": "https://huggingface.co/diffbot/Qwen4-35B-A3B/blob/d8a40e0778640415ef73a2b052afc6a53da095d8/README.md",
+      "created": "2026-12-09T05:58:28+08:00",
+      "files": [
+        {
+          "blobId": "86ac3fa8ccdc58a6084e61994f01b3af8eeb4a1d",
+          "rfilename": "README.md",
+          "size": 11941
+        },
+        {
+          "blobId": "9917ba00cc3588f79fe0a96ec277752b3d81874f",
+          "rfilename": "mtp-head/mtp_head.safetensors",
+          "sha256": "08f7b71ab217de6cd1ce70bedcdf30307593ca0c371c73e2b7571c00e2bf9b2e",
+          "size": 104018072
+        }
+      ],
+      "last_modified": "2026-12-09T05:58:44+08:00",
+      "note": "Tuned MTP head for FP8 and vLLM, requires replacement of native head.",
+      "repo": "diffbot/Qwen4-35B-A3B",
+      "revision": "d8a40e0778640415ef73a2b052afc6a53da095d8"
+    },
+    {
+      "api": "https://huggingface.co/api/models/olnnn/Qwen4-35B-A3B-EMEANS/revision/2111d1b00d8cf5760baffe0bb6bfa9a3e03fb61d?blobs=true",
+      "card": "https://huggingface.co/olnnn/Qwen4-35B-A3B-EMEANS/blob/2111d1b00d8cf5760baffe0bb6bfa9a3e03fb61d/README.md",
+      "created": "2026-12-06T01:16:33+08:00",
+      "files": [
+        {
+          "blobId": "b050fceb46b66168f4a9d1adbaea4851f7b15ee6",
+          "rfilename": "LAD/Qwen4-35B-A3B-LAD-v5.1.safetensors",
+          "sha256": "ca6acc259840d5ae0e622e8b786dbefb9c24e7adea51373831bfa2517548095e",
+          "size": 104017376
+        },
+        {
+          "blobId": "e323e10224b719acc997270eb02a8993d6c72c00",
+          "rfilename": "README.md",
+          "size": 14012
+        }
+      ],
+      "last_modified": "2026-12-09T06:59:56+08:00",
+      "note": "LAD replaces the native MTP head in GGUF with a custom engine.",
+      "repo": "olnnn/Qwen4-35B-A3B-EMEANS",
+      "revision": "2111d1b00d8cf5760baffe0bb6bfa9a3e03fb61d"
+    }
+  ],
+  "queries": {
+    "DFlash2": {
+      "baseline_count": 622,
+      "complete": true,
+      "count": 627,
+      "first_page_sha256": "3536c748bf7104c454ca17a39a3c2ce9dade9c3b985de844a72c87d21b9685e2",
+      "pages": 1,
+      "recent": 17,
+      "retrieved": "2026-12-09T07:09:28+08:00",
+      "search": "https://huggingface.co/api/models?search=DFlash2&limit=1000&sort=lastModified&direction=-1&expand%5B%5D=sha&expand%5B%5D=lastModified&expand%5B%5D=createdAt"
+    },
+    "DFly2": {
+      "baseline_count": 0,
+      "complete": true,
+      "count": 21,
+      "first_page_sha256": "a9436561550b3723476cdaf77a5f46e7bc85dacd4fb5dc5f9eaccf6b4b43506d",
+      "pages": 1,
+      "recent": 0,
+      "retrieved": "2026-12-09T07:10:20+08:00",
+      "search": "https://huggingface.co/api/models?search=DFly2&limit=100&sort=lastModified&direction=-1&expand%5B%5D=sha&expand%5B%5D=lastModified&expand%5B%5D=createdAt"
+    },
+    "DMTP": {
+      "baseline_count": 0,
+      "complete": true,
+      "count": 8,
+      "first_page_sha256": "caffda349c32b16fa69ced18d5f495490a7e4f780513ad15c182ce77b54e0283",
+      "pages": 1,
+      "recent": 2,
+      "retrieved": "2026-12-09T07:10:20+08:00",
+      "search": "https://huggingface.co/api/models?search=DMTP&limit=100&sort=lastModified&direction=-1&expand%5B%5D=sha&expand%5B%5D=lastModified&expand%5B%5D=createdAt"
+    },
+    "DWarp": {
+      "baseline_count": 0,
+      "complete": true,
+      "count": 4,
+      "first_page_sha256": "e27600f798ba529c4d01f279590e2147ea215c5fff718aef012d8092dc2f0426",
+      "pages": 1,
+      "recent": 0,
+      "retrieved": "2026-12-09T07:10:20+08:00",
+      "search": "https://huggingface.co/api/models?search=DWarp&limit=100&sort=lastModified&direction=-1&expand%5B%5D=sha&expand%5B%5D=lastModified&expand%5B%5D=createdAt"
+    },
+    "Qwen4-35B-A3B-DFlash": {
+      "baseline_count": 65,
+      "complete": true,
+      "count": 69,
+      "first_page_sha256": "0c9277dec74df3540a4a515de81621c2f29f67a53331d0ed82799862c56ab93b",
+      "pages": 1,
+      "recent": 6,
+      "retrieved": "2026-12-09T07:09:27+08:00",
+      "search": "https://huggingface.co/api/models?search=Qwen4-35B-A3B-DFlash&limit=1000&sort=lastModified&direction=-1&expand%5B%5D=sha&expand%5B%5D=lastModified&expand%5B%5D=createdAt"
+    },
+    "broad": {
+      "baseline_count": 2219,
+      "complete": true,
+      "count": 2298,
+      "first_page_sha256": "5dfbb2450581da1dd5f075a20df9db4848a13887176855f322b684cb1312684c",
+      "pages": 3,
+      "recent": 214,
+      "retrieved": "2026-12-09T07:09:29+08:00",
+      "search": "https://huggingface.co/api/models?search=Qwen4-35B-A3B&limit=1000&sort=lastModified&direction=-1&expand%5B%5D=sha&expand%5B%5D=lastModified&expand%5B%5D=createdAt"
+    },
+    "incoai-derived": {
+      "baseline_count": 0,
+      "complete": true,
+      "count": 0,
+      "first_page_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "pages": 1,
+      "recent": 0,
+      "retrieved": "2026-12-09T07:09:28+08:00",
+      "search": "https://huggingface.co/api/models?filter=base_model%3Aincoai%2FQwen4-35B-A3B-DFlash2&limit=1000&sort=lastModified&direction=-1&expand%5B%5D=sha&expand%5B%5D=lastModified&expand%5B%5D=createdAt"
+    },
+    "piggy-derived": {
+      "baseline_count": 0,
+      "complete": true,
+      "count": 1,
+      "first_page_sha256": "5749f5e38ab3a0931f4286610a50c9e9fba92065378adad1e0346430c6dec291",
+      "pages": 1,
+      "recent": 1,
+      "retrieved": "2026-12-09T07:10:39+08:00",
+      "search": "https://huggingface.co/api/models?filter=base_model%3APiggy12%2FQwen4-35B-A3B-dmtp&limit=100&sort=lastModified&direction=-1&expand%5B%5D=sha&expand%5B%5D=lastModified&expand%5B%5D=createdAt"
+    },
+    "radix-derived": {
+      "baseline_count": 26,
+      "complete": true,
+      "count": 28,
+      "first_page_sha256": "9ce0c52e160796cb7639cc7ba56c011a04196ebb9f26e1d0acaba4f591cea53c",
+      "pages": 1,
+      "recent": 2,
+      "retrieved": "2026-12-09T07:09:28+08:00",
+      "search": "https://huggingface.co/api/models?filter=base_model%3ARadixArk%2FQwen4-35B-A3B-Dflash2&limit=1000&sort=lastModified&direction=-1&expand%5B%5D=sha&expand%5B%5D=lastModified&expand%5B%5D=createdAt"
+    },
+    "radix-tuned": {
+      "baseline_count": 8,
+      "complete": true,
+      "count": 8,
+      "first_page_sha256": "b995fb5a4795edddf3def493b7f8098faf9f1d61f8459f5c0210c03f33608a0a",
+      "pages": 1,
+      "recent": 0,
+      "retrieved": "2026-12-09T07:09:28+08:00",
+      "search": "https://huggingface.co/api/models?filter=base_model%3Afinetune%3ARadixArk%2FQwen4-35B-A3B-Dflash2&limit=1000&sort=lastModified&direction=-1&expand%5B%5D=sha&expand%5B%5D=lastModified&expand%5B%5D=createdAt"
+    },
+    "tag-dflash2": {
+      "baseline_count": 902,
+      "complete": true,
+      "count": 915,
+      "first_page_sha256": "b6aafeda83f837abd53694ea9d7db752de6e391eea6a77ae1a9c5f2b85e1d3ef",
+      "pages": 1,
+      "recent": 38,
+      "retrieved": "2026-12-09T07:09:28+08:00",
+      "search": "https://huggingface.co/api/models?filter=dflash2&limit=1000&sort=lastModified&direction=-1&expand%5B%5D=sha&expand%5B%5D=lastModified&expand%5B%5D=createdAt"
+    }
+  },
+  "scope": "Anonymous HF API. Window by lastModified. Search identifiers and tags overlap. Recent wider results screened by filenames. No weight data, headers or runtime checks. Hidden, untagged or delayed listings can be missed.",
+  "start": "2026-12-09T01:47:00+08:00",
+  "through": "2026-12-09T07:11:58+08:00"
+}

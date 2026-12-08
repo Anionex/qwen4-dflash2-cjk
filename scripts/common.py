@@ -6,6 +6,7 @@ import struct
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCK = json.loads((ROOT / "configs/models.lock.json").read_text())
+DMTP_MODES = frozenset(("dmtp", "dmtpft"))
 TAPS = (19, 23, 27, 31, 35)
 MASK = 248077
 

@@ -1,5 +1,18 @@
 # Qwen4-35B-A3B 公开草稿对照范围
 
+## 冻结前的更新
+
+截至北京时间 2026-12-09 07:11:58，[更新记录](../evidence/comparison/update.json)中的精确检索增至 69 项，宽检索增至 2,298 项。检查上次检索以后变动的 214 项，交叉检索模型名、标签和基础模型。补入两份标准草稿，均来自不同的目标模型。先按提交读取模型卡和文件元数据，再对完整的 BF16 文件做[独立检查](../evidence/comparison/standard-files.json)。两项分别与相同架构的基准逐张量核对了名称、数据类型和形状，且文件长度与哈希一致。
+
+| 代号 | 固定版本 | 本次采用的部分 |
+| --- | --- | --- |
+| `heretic` | [Heretic DFlash2 ft2](https://huggingface.co/saddestmartiian/Qwen4-35B-A3B-Heretic-DFlash2-ft2/blob/650c7d8f63a7b8429e5cf061b7cf5958ab3a687b/README.md) | 81 个 BF16 张量，配置与 RadixArk 一致。上游采用 Heretic GPTQ NVFP4 的思考轨迹。本次只加载标准草稿，跳过 Basalt 专有打包文件。 |
+| `dmtpft` | [Abliterated-v2 DMTP](https://huggingface.co/saddestmartiian/Qwen4-35B-A3B-Abliterated-v2-dmtp/blob/f43e4ad95b618b96ad521691174a220a6aa7699a/README.md) | 121 个 BF16 张量，配置与 Piggy12 DMTP 一致。沿用教师原有 MTP 首提议，跳过单独的 T1 覆盖权重。两个 DMTP 模式都要求原生工作进程记录预填充和验证证据。 |
+
+[KO-DMTP-v3](https://huggingface.co/karwin7664/Qwen4-35B-A3B-KO-DMTP-v3/blob/e162873176cdc01d5465987a73f0f0266005a2e6/config.json) 需要专用模型类和不同的 T1 条件配置，无法直接使用本次[兼容补丁](../patches/dmtp-55468.patch)。EuroPolyglot 的新提交只改变模型卡声明的基础模型关系。搜索索引存在延迟，识别范围受名称、标签及目录影响。文中的排名仅覆盖实际运行的模式。
+
+## 首轮检索
+
 北京时间 2026-12-09 01:42 至 01:47 的公开 Hugging Face 快照。精确检索 `Qwen4-35B-A3B-DFlash` 返回 65 个不同仓库，逐一核对了提交和文件清单。另交叉查询 DFlash2 名称返回的 622 项、`dflash2` 标签返回的 902 项、RadixArk 衍生模型和其他解码方法。宽检索 `Qwen4-35B-A3B` 翻完 3 页共 2,219 个仓库，进一步检查了其中 102 个含根目录 `model.safetensors` 或可识别草稿文件路径的仓库。这些集合互有重叠。名称、标签或目录构成与上述规则都不匹配的模型仍可能漏检。
 
 精确检索中包含 1 个原版、7 个有独立训练说明且权重不同的对照、6 个同权重副本、13 个量化或混合精度导出、36 个其他打包格式、1 个仅公告训练和 1 个仅运行时代码的仓库。扩展检索另找到 `frost`、`swift`、`loop3` 三个有独立训练说明的权重。合计 **10 份有训练说明的独立对照**，含项目已锁定的 `incoai` 和 9 份新增对照。`piconv` 另列。

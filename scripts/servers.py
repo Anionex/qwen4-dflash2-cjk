@@ -3,7 +3,7 @@ import argparse
 import json
 import re
 from pathlib import Path
-from common import atomic_json, ROOT, LOCK
+from common import DMTP_MODES, atomic_json, ROOT, LOCK
 
 
 def server(mode, candidate, ctx=32768, width=4, *, prefill=4096, moe="auto", draft_backend=None,
@@ -36,7 +36,7 @@ def server(mode, candidate, ctx=32768, width=4, *, prefill=4096, moe="auto", dra
                   speculative_dflash_block_size=width, speculative_draft_kv_cache_dtype="bf16")
     if draft_backend:
         values["speculative_draft_attention_backend"] = draft_backend
-    if mode=="dmtp":
+    if mode in DMTP_MODES:
         values.setdefault("speculative_draft_attention_backend", "flashinfer")
         values["speculative_num_draft_tokens"]=width
     return values

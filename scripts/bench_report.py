@@ -11,13 +11,14 @@ import tempfile
 
 from bench import (PHASES, atomic_json, check_counts, check_dmtp_worker, input_count, load,
                    read_rows, sha, token_hash)
+from common import DMTP_MODES
 from train_groups import strata
 
 
 def completed(folder):
     end = load(folder/"complete.json")
     meta = load(folder/"manifest.json")
-    if meta["mode"].lower() == "dmtp":
+    if meta["mode"].lower() in DMTP_MODES:
         check_dmtp_worker(end.get("dmtp_worker"))
     raw = folder/"raw.jsonl"
     if (sha(raw) != end["raw_sha256"]
@@ -263,7 +264,7 @@ def compare(root, modes, phase, baseline, candidate, iterations):
                 raise ValueError(f"unpaired request {mode}: {k}")
         diff = [k for k, v in ref["resolved"].items() if not k.startswith("speculative_")
                 and meta["resolved"].get(k) != v]
-        if (any(k.lower() == "dmtp" for k in modes) and
+        if (any(k.lower() in DMTP_MODES for k in modes) and
                 ref["hardware"].get("engine_source") != meta["hardware"].get("engine_source")):
             raise ValueError("DMTP comparison requires the same patched engine in all modes")
         if ref["hardware"] != meta["hardware"]:

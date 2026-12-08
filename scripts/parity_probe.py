@@ -18,7 +18,7 @@ import uuid
 
 import bench
 from bench_report import completed
-from common import LOCK, atomic_json, token_hash
+from common import DMTP_MODES, LOCK, atomic_json, token_hash
 
 
 EPS = 1e-5
@@ -165,7 +165,7 @@ def run(a, plan, meta, rows):
                 and cfg == meta["draft_config_sha256"], "different original draft or config")
         bench.check_target(Path(server["model_path"]), a.out)
         import sglang
-        dmtp = mode.lower() == "dmtp"
+        dmtp = mode.lower() in DMTP_MODES
         sources = bench.engine_sources(sglang, require_dmtp=dmtp,
                                        require_qsa=kind == "DFLASH" and bench.dflash_width(server) == 8)
         hardware = bench.hardware(sources)

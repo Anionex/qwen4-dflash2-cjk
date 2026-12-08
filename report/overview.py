@@ -21,7 +21,8 @@ MAC_TARGET = "Qwen4-35B-A3B-Hybrid-Q4-MLX"
 LANGS = {"zh": "Chinese", "ja": "Japanese", "ko": "Korean", "en": "English", "code": "Code"}
 NAMES = {"ar": "AR · no draft", "mtp": "Native MTP", "original": "Original DFlash2",
          "incoai": "IncoAI", "candidate": "DFlash2-CJK", "cjk": "DFlash2-CJK", "tc": "TC v1",
-         "onpolicy": "OnPolicy", "be": "BE", "dmtp": "DMTP", "euro": "EuroPolyglot",
+         "onpolicy": "OnPolicy", "be": "BE", "dmtp": "DMTP", "dmtpft": "DMTP FT",
+         "heretic": "Heretic FT2", "euro": "EuroPolyglot",
          "frost": "Cyber-Frost", "swift": "Swiftfly", "eight": "8-layer", "loop": "Loop",
          "loop3": "Loop T3"}
 

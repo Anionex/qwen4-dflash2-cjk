@@ -127,7 +127,7 @@ class BenchTest(unittest.TestCase):
 
     def test_common_full_prefill(self):
         from servers import server
-        for mode in ("ar", "mtp", "incoai", "candidate", "dmtp"):
+        for mode in ("ar", "mtp", "incoai", "candidate", "dmtp", "dmtpft", "heretic"):
             cfg = server(mode, "export", width=8, prefill=-1, moe="marlin", draft_backend="flashinfer")
             self.assertEqual(cfg["chunked_prefill_size"], -1)
             self.assertEqual(cfg["max_prefill_tokens"], cfg["context_length"])
@@ -533,18 +533,23 @@ class BenchTest(unittest.TestCase):
         self.assertEqual(len(report.completed(out/"candidate/greedy")[1]), 15)
 
     def test_dmtp_witness_and_backend_gate(self):
-        a = self.args("dmtp")
+        for alias in ("dmtp", "dmtpft"):
+            with self.subTest(alias=alias):
+                self.check_worker(alias)
+
+    def check_worker(self, alias):
+        a = self.args(alias)
         meta = dict(width=8, mode=a.mode, split=a.split, prompts_sha256=bench.sha(a.prompts),
                     freeze=None, target="revision", hardware={}, resolved=bench.FIXED)
         with self.assertRaisesRegex(RuntimeError, "witness"):
             bench.run_phase(a, "greedy", FakeEngine(8), Tokenizer(), meta)
-        self.assertFalse((self.root/"dmtp/greedy/complete.json").exists())
+        self.assertFalse((self.root/alias/"greedy/complete.json").exists())
         marker = self.root/"worker.json"
         witness = dict(worker="DMTPWorkerV2", mtp="Qwen4ExpForCausalLMMTP", block_size=8,
                        aux_width=10240, hc_width=8192, selector_top_k=16, native_prefill_and_verify=True)
         bench.atomic_json(marker, witness)
         bench.run_phase(a, "greedy", FakeEngine(8), Tokenizer(), meta, marker)
-        report.completed(self.root/"dmtp/greedy")
+        report.completed(self.root/alias/"greedy")
         with self.assertRaisesRegex(RuntimeError, "witness"):
             bench.check_dmtp_worker(dict(witness, hc_width=2048))
         with self.assertRaisesRegex(RuntimeError, "backend"):

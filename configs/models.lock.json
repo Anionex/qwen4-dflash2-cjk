@@ -376,5 +376,41 @@
         "sha256": "ce7d8ec7395bae490626d03ce689fe6d9bca97f9cc8a1ff31ded9b1b0c563b45"
       }
     }
+  },
+  "heretic": {
+    "repo": "saddestmartiian/Qwen4-35B-A3B-Heretic-DFlash2-ft2",
+    "revision": "650c7d8f63a7b8429e5cf061b7cf5958ab3a687b",
+    "files": {
+      "README.md": {
+        "bytes": 2710,
+        "git": "e2b0ddff85356592c57dcf6727fd54c39e6453f0"
+      },
+      "config.json": {
+        "bytes": 2072,
+        "git": "b2daeb1fd1a7ba4cd3949be7a999338747fe97ee"
+      },
+      "model.safetensors": {
+        "bytes": 790326328,
+        "sha256": "f772aec299db5a2393ab830860e6940dfbc712ad0a3ea4375a141374e29ef7a3"
+      }
+    }
+  },
+  "dmtpft": {
+    "repo": "saddestmartiian/Qwen4-35B-A3B-Abliterated-v2-dmtp",
+    "revision": "f43e4ad95b618b96ad521691174a220a6aa7699a",
+    "files": {
+      "README.md": {
+        "bytes": 3229,
+        "git": "52f9c5eb89d3557efb4676ffd7a4e183f2b19bde"
+      },
+      "config.json": {
+        "bytes": 5154,
+        "git": "9291edb6c44f576f854c221c7355d42f5fa99e5e"
+      },
+      "model.safetensors": {
+        "bytes": 717727840,
+        "sha256": "967114ec0869b964694b5d778bd5ce8b360ecdbd2adb023a7d9f87d43036b696"
+      }
+    }
   }
 }

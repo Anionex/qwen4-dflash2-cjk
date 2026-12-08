@@ -13,7 +13,7 @@ import signal
 import time
 import uuid
 
-from common import LOCK, ROOT, atomic_json, prompt_ids, read_rows, token_hash, tokenizer
+from common import DMTP_MODES, LOCK, ROOT, atomic_json, prompt_ids, read_rows, token_hash, tokenizer
 from fetch import valid
 
 PHASES = ("greedy", "sample", "distribution")
@@ -202,7 +202,7 @@ def configure(a, freeze):
         if not digest:
             raise ValueError("DFLASH requires a local draft path")
         server["speculative_dflash_block_size"] = dflash_width(server)
-        if label == "dmtp" and dflash_width(server) != 8:
+        if label in DMTP_MODES and dflash_width(server) != 8:
             raise ValueError("the locked DMTP dual-anchor layout requires width 8")
         server.setdefault("speculative_draft_kv_cache_dtype", "bf16")
     if kind in ("DFLASH", "EAGLE"):
@@ -212,7 +212,7 @@ def configure(a, freeze):
             raise ValueError(f"wrong weights for {a.mode}")
         if not valid(draft/"config.json", config_entry):
             raise ValueError(f"wrong serving config for {a.mode}")
-        if label == "dmtp":
+        if label in DMTP_MODES:
             server.setdefault("speculative_draft_attention_backend", "flashinfer")
             if server.get("speculative_draft_window_size") is not None:
                 raise ValueError("DMTP needs shared draft KV and its original full-attention layer")
@@ -498,7 +498,7 @@ def run_phase(a, phase, engine, tok, identity, witness_path=None):
                      not (folder.parent/"distribution"/"complete.json").exists())
     rows = []
     replayed = 0
-    if (a.mode.lower() == "dmtp" and not missing and not (folder/"complete.json").exists()
+    if (a.mode.lower() in DMTP_MODES and not missing and not (folder/"complete.json").exists()
             and witness_path and not witness_path.is_file()):
         # A crash can occur between the last durable record and the completion marker.
         # Establish the new worker's identity without replacing any timed request.
@@ -533,7 +533,7 @@ def run_phase(a, phase, engine, tok, identity, witness_path=None):
     tmp.replace(folder/"raw.jsonl")
     info = dict(records=len(rows), measured=sum(r["role"] == "measure" for r in rows),
                 raw_sha256=sha(folder/"raw.jsonl"), manifest_sha256=sha(folder/"manifest.json"))
-    if a.mode.lower() == "dmtp":
+    if a.mode.lower() in DMTP_MODES:
         if witness_path and witness_path.is_file():
             witness = load(witness_path)
         elif not missing and (folder/"complete.json").is_file():
@@ -596,7 +596,7 @@ def main():
         tok = tokenizer(target)
         warm = prewarm_plan(a, tok)
         import sglang
-        dmtp = a.mode.lower() == "dmtp"
+        dmtp = a.mode.lower() in DMTP_MODES
         sources = engine_sources(sglang, require_dmtp=dmtp, require_qsa=(
             a.split == "test" or (kind == "DFLASH" and dflash_width(server) == 8)))
         witness = None

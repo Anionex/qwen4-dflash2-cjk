@@ -1,0 +1,28 @@
+{
+  "heretic": {
+    "repo": "saddestmartiian/Qwen4-35B-A3B-Heretic-DFlash2-ft2",
+    "revision": "650c7d8f63a7b8429e5cf061b7cf5958ab3a687b",
+    "sha256": "f772aec299db5a2393ab830860e6940dfbc712ad0a3ea4375a141374e29ef7a3",
+    "json_header_sha256": "0544780a28ce66c068729404a4c3116f5ce194767ed9585816ed3fecbb120385",
+    "bytes": 790326328,
+    "tensors": 81,
+    "parameters": 395158784,
+    "dtype": "BF16",
+    "match_names_shapes_and_dtype": "incoai",
+    "shape_sha256": "38d62b5c525548a0fc2933dfeab1d91f17efb642f62b41b4f92d147cbaf8c206",
+    "config_matches": "original"
+  },
+  "dmtpft": {
+    "repo": "saddestmartiian/Qwen4-35B-A3B-Abliterated-v2-dmtp",
+    "revision": "f43e4ad95b618b96ad521691174a220a6aa7699a",
+    "sha256": "967114ec0869b964694b5d778bd5ce8b360ecdbd2adb023a7d9f87d43036b696",
+    "json_header_sha256": "4ff61a87ab3b2adff084b59ff2c141ff32279d302ad86dba7a2266db95da094b",
+    "bytes": 717727840,
+    "tensors": 121,
+    "parameters": 358857216,
+    "dtype": "BF16",
+    "match_names_shapes_and_dtype": "dmtp",
+    "shape_sha256": "34fc5116f4791a5fbeaaa58f81f430a3259feb8f51ff7c7777dea4e2a73081cd",
+    "config_matches": "dmtp"
+  }
+}
