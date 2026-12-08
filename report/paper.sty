@@ -1,0 +1,82 @@
+% Independent two-column technical report. Compile with XeTeX via report/latex.py.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{paper}[2026/12/09 Qwen4 DFlash2 CJK technical report]
+\RequirePackage[letterpaper,left=.79in,right=.79in,top=.83in,bottom=.89in,
+  headheight=13pt,headsep=15pt,footskip=25pt]{geometry}
+\RequirePackage{amsmath,amssymb}
+\RequirePackage{graphicx,booktabs,array,tabularx,multirow}
+\RequirePackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,
+  BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,
+  BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,
+  BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\RequirePackage{xeCJK}
+\setCJKmainfont[AutoFakeBold=2]{NotoSansSC-Regular.ttf}
+\setCJKsansfont[AutoFakeBold=2]{NotoSansSC-Regular.ttf}
+\setCJKmonofont{NotoSansSC-Regular.ttf}
+\RequirePackage{xcolor,caption,xurl,etoolbox,placeins,flushend}
+\definecolor{PaperLink}{HTML}{00576C}
+\definecolor{PaperMuted}{HTML}{425A6B}
+\definecolor{PaperRule}{HTML}{B2C2CB}
+\RequirePackage[unicode,pdfusetitle,colorlinks=true,allcolors=PaperLink,
+  bookmarksopen=true,bookmarksnumbered=true,breaklinks=true]{hyperref}
+\urlstyle{same}
+\setlength{\columnsep}{.255in}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.12}
+\renewcommand{\topfraction}{.91}
+\renewcommand{\dbltopfraction}{.91}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.68}
+\renewcommand{\dblfloatpagefraction}{.68}
+\captionsetup{font=small,labelfont=bf,labelsep=period,skip=5pt}
+\captionsetup[table]{position=top}
+\hyphenation{OpenAssistant OpenCodeInstruct SpecForge SGLang RadixArk DFlash IncoAI}
+\brokenpenalty=9000
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=9000
+\raggedbottom
+
+\renewcommand{\@maketitle}{%
+  \begingroup\centering
+    {\fontsize{19}{22}\selectfont\bfseries\@title\par}
+    \vskip 8pt
+    {\large\@author\par}
+    \vskip 12pt
+  \endgroup
+}
+\newcommand{\paperabstract}[1]{%
+  \par\vspace{3pt}\noindent{\centering\fontsize{11}{13}\selectfont\bfseries #1\par}%
+  \nobreak\vspace{4pt}\fontsize{9.5}{11.5}\selectfont\noindent\ignorespaces
+}
+\renewenvironment{abstract}{\paperabstract{Abstract}}{\par\vspace{5pt}}
+\newenvironment{zhabstract}{\paperabstract{中文摘要}\fontsize{8.8}{12.6}\selectfont}{\par\vspace{5pt}}
+\renewcommand\section{\@startsection{section}{1}{0pt}%
+  {-10pt plus -3pt minus -2pt}{4pt plus 1pt minus 1pt}{\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}%
+  {-8pt plus -2pt minus -1pt}{3pt plus 1pt minus 1pt}{\normalfont\fontsize{10.6}{12}\selectfont\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{0pt}%
+  {-7pt plus -2pt minus -1pt}{2pt plus 1pt minus 1pt}{\normalfont\normalsize\bfseries\itshape}}
+\renewcommand\@seccntformat[1]{\csname the#1\endcsname\hspace{.65em}}
+\AtBeginEnvironment{thebibliography}{\FloatBarrier\small\raggedright}
+\AtBeginEnvironment{table}{\small}
+\AtBeginEnvironment{table*}{\small}
+\newcommand\ps@paper{%
+  \def\@oddhead{\vbox{\hbox to\textwidth{%
+      \color{PaperMuted}\sffamily\footnotesize Qwen4 DFlash2 CJK\hfil Anionex}%
+      \vskip 3pt\color{PaperRule}\hrule height .4pt}}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\hfil{\small\thepage}\hfil}%
+  \let\@evenfoot\@oddfoot
+}
+\pagestyle{paper}
+\endinput
