@@ -56,8 +56,8 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--evidence", type=Path, default=ROOT / "evidence")
     p.add_argument("--records", type=Path, help="defaults to <evidence>/online")
-    p.add_argument("--stage", type=int, choices=range(1, 9), help="audit a past shortlist without the release")
+    p.add_argument("--stage", type=int, choices=range(1, 10), help="audit a past shortlist without the release")
     a = p.parse_args()
     name = "selection.json" if a.stage is None else f"selection-{a.stage}.json"
     print(json.dumps(check(a.evidence, a.records or a.evidence/"online", a.evidence/"online"/name,
-                           a.stage or 8, release=a.stage is None), indent=2))
+                           a.stage or 9, release=a.stage is None), indent=2))

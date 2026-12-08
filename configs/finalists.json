@@ -159,5 +159,19 @@
     "step": 700,
     "checkpoint": "blends/Sharp-C200",
     "evidence": "blends/Sharp-C200"
+  },
+  {
+    "alias": "LiveC200",
+    "stage": 9,
+    "step": 400,
+    "checkpoint": "blends/C200-Stream200",
+    "evidence": "blends/C200-Stream200"
+  },
+  {
+    "alias": "LiveDeep",
+    "stage": 9,
+    "step": 1200,
+    "checkpoint": "blends/Deep1000-Stream200",
+    "evidence": "blends/Deep1000-Stream200"
   }
 ]

@@ -67,3 +67,14 @@ After the CE400 and Early100 mixture led the first nine online entries, we fixed
 | SharpC200 | Sharp500 | C200 | Sharp-C200 |
 
 Run `bash scripts/mix_grid.sh` with both validation banks available after the [training and live-state experiments](../docs/reproduction.md). It checks an existing completed cell before reuse, builds the missing combinations, and runs two fixed-continuation replays. The three additional cells enter live validation regardless of their replay rank. All four pairs use disjoint output directories. The same sealed evaluation is reserved for the single draft selected by the online rule.
+
+## Combining drafts trained on different target states
+
+After the first 200-update live-state run, we added two exploratory comparisons. Stream200 improved measured speed in all five validation groups. The [online selection commands](../docs/reproduction.md#repeating-online-selection) give it half the weight in each of two new models.
+
+| Alias | Left checkpoint | Right checkpoint | Total training updates |
+| --- | --- | --- | ---: |
+| LiveC200 | C200 | Stream200 | 400 |
+| LiveDeep | Deep1000 | Stream200 | 1,200 |
+
+C200 matches the number of training anchors in Stream200. Deep1000 covers a larger pool and has a longer learning-rate schedule. All three share the same initialization, frozen embedding and head, and validation stream. Each run uses the complete prefixes belonging to its own state bank. We average only the trained parameters after optimization. This comparison cannot isolate the effect of state capture from the changes in continuation, sampling and pool size.

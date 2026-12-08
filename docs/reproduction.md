@@ -186,7 +186,7 @@ The example is a smoke comparison, independent of the selected checkpoint. The f
 
 ### Repeating online selection
 
-The [shortlist](../configs/finalists.json) gives the path, training step and first evaluation stage of every candidate. The [covered-selector experiment](reachable.md) supplies `Covered`. The following commands supply `Cal075` and the four [equal-weight averages](../scripts/blend.md). They require the earlier CE and KL checkpoints, the early-anchor run, and both validation feature banks. For an audit of the published ranking alone, skip all GPU steps and run `python3 scripts/check_selection.py` in the release checkout.
+The [shortlist](../configs/finalists.json) gives the path, training step and first evaluation stage of every candidate. The [covered-selector experiment](reachable.md) supplies `Covered`. The following commands supply `Cal075` and the six [equal-weight averages](../scripts/blend.md). They require the earlier CE and KL checkpoints, the early-anchor run, and both validation feature banks. For an audit of the published ranking alone, skip all GPU steps and run `python3 scripts/check_selection.py` in the release checkout.
 
 ```bash
 export SGLANG_SRC="$PWD/src/sglang-eval"
@@ -201,9 +201,16 @@ python scripts/selector_scale.py sweep --source "$src" \
 python scripts/selector_scale.py export --source "$src" --sweep work/selector-C200 \
   --scale 0.75 --out work/calibrated-C200
 bash scripts/mix_grid.sh
+stream=work/live-study/runs/C/step-000200
+python scripts/blend.py --base models/incoai --alpha 0.5 \
+  --left work/pilot/longer-1e-5/C/step-000200 --right "$stream" \
+  --out work/blends/C200-Stream200
+python scripts/blend.py --base models/incoai --alpha 0.5 \
+  --left work/scale/deep/C/step-001000 --right "$stream" \
+  --out work/blends/Deep1000-Stream200
 ```
 
-The study added candidates in eight stages. With all exports available, the following Bash commands evaluate the same cases in one pass. Repeated runs can produce different tokens and timings. Select the winner of the new run using its own ledgers.
+The study added candidates in nine stages. With all exports available, the following Bash commands evaluate the same cases in one pass. Repeated runs can produce different tokens and timings. Select the winner of the new run using its own ledgers.
 
 ```bash
 set -euo pipefail
@@ -214,7 +221,7 @@ for row in json.load(open("configs/finalists.json")):
     print(row["alias"] + "=work/" + row["checkpoint"] + "/serving")
 PY
 )
-test "${#drafts[@]}" = 23
+test "${#drafts[@]}" = 25
 labels=("${drafts[@]%%=*}")
 refs=(ar mtp original incoai tc onpolicy be dmtp heretic dmtpft)
 out=work/finalists
