@@ -1,0 +1,60 @@
+{
+  "format": "qwen4-selector-scale/v1",
+  "split": "validation",
+  "source": {
+    "weights_sha256": "433d2f7d6477f9b33535f2873867dad93c2dbc4d2b4c0421f93a68f0a98d9443",
+    "config_sha256": "4dd6495fc03966f9696b1fbeefe54be7e34273cd7bf558cff2eea3953c534d74"
+  },
+  "key": "candidate_selector.hidden_projection.weight",
+  "scales": [
+    0.5,
+    0.625,
+    0.6875,
+    0.75,
+    0.8125,
+    0.875,
+    0.9375,
+    1.0
+  ],
+  "caps": [
+    128,
+    192
+  ],
+  "projection_sha256": {
+    "0.5": "d0b4663f3ca5dc55dfe8046e5915fffa167cee2dfcbc58b87c9ca810f6b20ea7",
+    "0.625": "6a335c768899c1a7e81009da95df9fcd7ca6545b920b3e8b9fe17f9265e0e2bd",
+    "0.6875": "3271507a3c4f41d3d8c14f36eae6832d14e85919684ed823b03f7776e7ef4838",
+    "0.75": "4e031c57d7e6241d5c5b4b27404aa4bc25d36b705b983e8add5db33b01d58ea1",
+    "0.8125": "4a69629add668c33c150b67d81ca203da4d8c96ac8be40342b4888a097bd499d",
+    "0.875": "1a3cdf88f49d96abd8959acc9170f9f87ee31440ebdb5a1cf5affae17573e1cc",
+    "0.9375": "fc0effdcefebd98d766c96595c96a6ea13e880d89f1b871c1a95e4c79610d300",
+    "1": "0ad5e4932e9fc152c5708caeafa09878982172636d321d3535bc38f3e704ddec"
+  },
+  "reference_sha256": "141876a5b109077ace651c584631cdb6ff7dff6eee5e2e347e3cdcff5b5ab2bb",
+  "reference_rows_sha256": "2173ca07b2c27263838eb48f73bfa001d0f224f7063a68a27532813729b4a05d",
+  "validation_sha256": "54b95fb04fb92ab1d1f83578ec3b4550918b3011c63c1fd99b26b71a54e3842e",
+  "bindings_sha256": "86105f5ae1d542232444f42e3f45e75a705643c535207522b62461dca759a2db",
+  "script_sha256": "ea2aa390020db7a810dd063d20a6a530137051a2e6c3caf220f8c0cb03d0a7a4",
+  "replay_sha256": "fbf8947bfa737ffa7e7d376bc4a3eaeee2489ad589b683c9163249b2416ce8e4",
+  "files": {
+    "0.5.trace.json": "ac753ea73081cdb9cba5febb69e68a533ad1bde43ef1e2ff45fd2e84cb7ae60b",
+    "0.625.trace.json": "7daede34c3c6826702365751a66fae19f6f02fff62885ef4f0716ebd51f8ff17",
+    "0.6875.trace.json": "b62a55fa636835264172aedc0739e28a73162fb692010b7b37f34c9c9993ea1d",
+    "0.75.trace.json": "6aff979559a5a14139b2af8385c3ddc3a07742d56091c19b65f294c0266120b6",
+    "0.8125.trace.json": "a66a2896c2d3b68b2989ecb629d8e2ca9fc73ea0bcfdcbc9e799bf4a22a437ef",
+    "0.875.trace.json": "00ce7a19225427a55526e249acbf360a5f15eea7fd190cdcefbe3acbf09b7208",
+    "0.9375.trace.json": "0aa37adc3a153b4712dd7d6dd247f4354691063b02b7fc8e279cf9c23687902f",
+    "1.trace.json": "141876a5b109077ace651c584631cdb6ff7dff6eee5e2e347e3cdcff5b5ab2bb",
+    "report.json": "2cbb8e5d9f73ed95b4b55ded2f126f002522819d459f1947b8d4cbaafa87fdde"
+  },
+  "teacher_revision": "b5e5f103d0413640b83981af5b9cb932fd0e6d53",
+  "unit_scale_exact": true,
+  "rows": 98,
+  "anchors": 16575,
+  "backbone_calls": 535,
+  "chunk": 32,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "peak_allocated_bytes": 3923549696,
+  "elapsed_seconds": 21.373640060424805
+}
