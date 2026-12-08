@@ -217,6 +217,31 @@ We trained three drafts on the larger mixed pool. All three schedules matched by
 
 Cross-entropy attained the highest weighted score of the three runs at step 400, up 0.84\% (paired 95\% interval $[0.19,1.48]$\%). The Chinese group gained 0.92\% and the long-document suite gained 2.51\%. The public validation subset lost 0.51\% (Figure~\ref{fig:scaling}). The score fell to a 0.54\% gain at step 500. Token KL peaked at a 0.60\% gain at step 400, and the two KL terms together reached 0.58\% at step 300. The small differences and choice among multiple checkpoints make the held-out serving test important.
 
+\subsection{Which tokens warrant more training?}
+
+\begin{table*}[t]
+\centering
+\caption{Offline screening on the expanded response pool. Each row shows the checkpoint with the highest weighted score in its run. Changes are percentages relative to Inco AI on fixed continuations. GPU seconds cover optimization for the whole run, including updates after the selected checkpoint. Each sweep tested five checkpoints. The long and public subsets overlap the language columns.}
+\label{tab:expanded}
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+Training variant & Step & GPU s & Score & Chinese & Japanese & Korean & English & Code & Long & Public \\
+\midrule
+Cross-entropy & 400 & 144.6 & +0.84 & +0.92 & +1.28 & +0.40 & +0.62 & +0.62 & +2.51 & $-0.51$ \\
+Token KL & 400 & 163.8 & +0.60 & +0.39 & +1.28 & +0.80 & +1.25 & +0.31 & +2.62 & $-0.39$ \\
+Dual KL & 300 & 163.5 & +0.58 & +0.46 & +1.39 & +0.20 & +1.00 & +0.46 & +2.27 & +0.13 \\
+Token KL, $T=0.5$ & 500 & 164.5 & +0.86 & +0.85 & +1.61 & +0.40 & +1.12 & +0.31 & +2.97 & $-0.13$ \\
+70\% Chinese & 200 & 146.1 & +0.70 & +0.66 & +0.96 & +1.10 & +0.50 & +0.46 & +2.27 & $-0.26$ \\
+Early anchors & 500 & 146.0 & +0.92 & +0.72 & +2.27 & +0.70 & +0.62 & +1.25 & +3.09 & +0.13 \\
+Early, twice the budget & 1,000 & 290.2 & +0.95 & +0.79 & +1.39 & +0.70 & +1.12 & +1.56 & +3.93 & $-0.39$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+We varied three aspects of supervision (Table~\ref{tab:expanded}). First, halving the teacher temperature in token KL concentrated probability on likely successors. With exactly the same anchors as ordinary KL, the best score rose from 1.0060 to 1.0086. Second, shifting five percentage points each from English and code to Chinese gave an early gain. At step 200 the Chinese group improved by 0.66\% versus 0.39\% with the original mixture. At step 400 the order reversed.
+
+Third, we sampled from the first 128 eligible answer positions, retaining each complete input and all valid successor labels. The 2,015 sequence visits and per-visit anchor counts matched the ordinary cross-entropy run. Earlier starts left more room for complete prediction blocks, adding 5,382 supervised slots. With this rule, doubling the budget to 192,000 anchors increased the best weighted gain by only 0.035 percentage points. The long-context gain grew from 3.09\% to 3.93\%, while the public subset fell below the reference. Both runs started from Inco AI and used a cosine schedule over their respective budgets.
+
 \subsection{Greedy disagreements in the runtime}
 
 We compared Inco AI with target-only generation on 30 validation prompts using the W4A4 expert path, a 96-token cap and a single request at a time. Only one completion matched exactly. Four prompts differed at the first token, all with more than 4,096 input tokens. Even within the target-only mode, two scored replays produced different completions for 27 of the 29 disputed prompts.
@@ -224,6 +249,8 @@ We compared Inco AI with target-only generation on 30 validation prompts using t
 We checked every scored emission in two replays per mode and one fresh prefill of each common prefix. Across 5,504 target-only and 5,456 draft-assisted tokens, no emission fell more than $10^{-5}$ in log probability below the highest score in its own target pass. At the original disagreement, seven cases reproduced opposite target rankings on the same prefix. Sixteen failed to reproduce the disagreement and six diverged earlier. This evidence supports local greedy selection while leaving cross-path output equality unresolved.
 
 We also captured an initial proposal block and the block after a two-token commit. Replaying the observed prefix features through SpecForge reproduced all fourteen proposal IDs. Final hidden-state cosines were 0.999915 and 0.999956. Some candidates near the top-16 boundary changed. These two blocks check the position convention at a partial commit but give limited coverage of the verifier's state transitions.
+
+We next asked whether improving repeatability within each path would also improve agreement between paths. Deterministic inference failed at CUDA Graph capture in the pinned engine's top-512 kernel. In a separate checkout we enabled deterministic inference with a stable sort for that operation. Repeated greedy requests then matched on all 30 prompts within each mode, up from one prompt per mode under standard execution. Across modes, all 60 pairs now agreed on the first token, but only two agreed on the full sequence. We excluded this slower diagnostic configuration from the performance comparisons.
 
 \subsection{What does offline replay miss?}
 
