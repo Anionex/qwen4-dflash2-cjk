@@ -55,6 +55,8 @@ def args_for(argv=None):
     p.add_argument("--selector", type=float, default=1.0, help="Covered-candidate CE coefficient")
     p.add_argument("--objective", choices=("ce", "kl"), default=argparse.SUPPRESS,
                    help="Token loss, default ce. kl requires verified teacher head states.")
+    p.add_argument("--selector-objective", choices=("ce", "kl"), default=argparse.SUPPRESS,
+                   help="Loss within the covered candidate set. kl uses the teacher restricted to that set.")
     p.add_argument("--weighting", choices=("dpace", "uniform"), default="dpace")
     p.add_argument("--mix", type=parse_mix, help="Supervised token weights, e.g. 60,10,10,10,10")
     p.add_argument("--checkpoint-loss", action="store_true", help="Recompute projections in backward")
@@ -172,12 +174,17 @@ def alignment_probe(model, row, device):
                 prefix_max_abs_diff=(before.float() - without_prefix.float()).abs().max().item())
 
 
+def needs_teacher(a):
+    return "kl" in (getattr(a, "objective", "ce"), getattr(a, "selector_objective", "ce"))
+
+
 def runtime_for(model, a):
     objective = getattr(a, "objective", "ce")
+    selector = {"kind": getattr(a, "selector_objective", "ce"), "coefficient": a.selector}
     return build_objective_model(
         model, name="dflash2", options={"num_anchors": a.anchors},
-        target_head=model.lm_head if objective == "kl" else None,
-        loss={"terms": {"token": {"kind": objective}, "selector": {"coefficient": a.selector}},
+        target_head=model.lm_head if needs_teacher(a) else None,
+        loss={"terms": {"token": {"kind": objective}, "selector": selector},
               "execution": {"chunk_size": a.chunk, "checkpoint": a.checkpoint_loss}},
         weighting={"kind": a.weighting}, attention_backend=a.backend,
         anchor_sampling="host", anchor_seed=a.seed,
@@ -330,7 +337,7 @@ def run(a):
     torch.manual_seed(a.seed)
     config = draft_config()
     bindings_sha = sha(a.bindings)
-    train = (index_records(a.train, config, soft=getattr(a, "objective", "ce") == "kl",
+    train = (index_records(a.train, config, soft=needs_teacher(a),
                            bindings_sha256=bindings_sha) if a.train else [])
     val = index_records(a.val, config) if a.val else []
     assert_disjoint(train, val)

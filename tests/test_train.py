@@ -142,6 +142,14 @@ class TestTrain(unittest.TestCase):
         model = load_file(p/"soft/step-000010/serving/model.safetensors")
         self.assertFalse(any("lm_head" in k or "embed_tokens" in k for k in model))
         self.assertFalse(torch.equal(model["fc.weight"], load_file(p/"base/model.safetensors")["fc.weight"]))
+        for token in ("ce", "kl"):
+            name = "selector-"+token
+            self.invoke(name, "--smoke", "--train", str(index), "--objective", token,
+                        "--selector-objective", "kl", "--checkpoint-loss")
+            other = load_file(p/name/"step-000010/serving/model.safetensors")
+            self.assertEqual((p/name/"schedule.json").read_bytes(), (p/"soft/schedule.json").read_bytes())
+            self.assertTrue(any(not torch.equal(other[k], model[k]) for k in model
+                                if k.startswith("candidate_selector.")))
         for field, message in (("head_sha256", "checksum"), ("recipe", "inconsistent"),
                                ("input_sha256", "inconsistent")):
             index.write_text(json.dumps({**rows[0], field: "wrong"})+"\n")

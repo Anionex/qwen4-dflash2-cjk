@@ -18,6 +18,7 @@ for mode in "$@"; do
       if [[ "$mode" == C ]];then list=C;fi
       if [[ -n "${ANCHOR_PREFIX:-}" ]];then params+=(--anchor-prefix "$ANCHOR_PREFIX");fi
       if [[ -n "${OBJECTIVE:-}" ]];then params+=(--objective "$OBJECTIVE");fi
+      if [[ -n "${SELECTOR_OBJECTIVE:-}" ]];then params+=(--selector-objective "$SELECTOR_OBJECTIVE");fi
       params+=(--train "$indices/$list.jsonl" --arm "$mode" --anchor-budget "${BUDGET:-9600}"
                --save-every "${INTERVAL:-25}")
       if [[ -f "$runs/$mode/last.pt" ]];then params+=(--resume);fi
