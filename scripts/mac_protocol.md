@@ -44,15 +44,27 @@ uv pip install --python "$MLXPY" -r "$RECIPE/requirements-mac.txt"
 export RECIPE="$RECIPE/linear"
 ```
 
-设置 `Q4` 为上述 Hybrid Q4 的目录，`TEACHER` 为锁定的 RadixArk 教师分词目录，`ORIGINAL`、`INCOAI` 和 `CJK` 为各草稿目录，`SEALED` 为冻结后解封的 JSONL。逐个目录应含配置和单个 BF16 权重文件。项目 Python 仅负责分词与编排，Metal 和 MLX 使用 `MLXPY`。
+设置 `Q4` 为上述 Hybrid Q4 的目录，`TEACHER` 为锁定的 RadixArk 教师分词目录，`ORIGINAL` 和 `INCOAI` 为各自的 BF16 草稿目录。`CJK` 指向[冻结流程](../docs/freeze.md)生成的候选目录，须含 `model.safetensors`、`config.json` 和 `candidate.lock.json`。`SEALED` 指向解封后主组原始的 100 题 JSONL。项目 Python 负责分词与编排，Metal 和 MLX 使用 `MLXPY`。
 
 ```sh
 mac_run() {
   .venv/bin/python -B scripts/mac_bench.py --recipe "$RECIPE" --worker-python "$MLXPY" \
     --weights "$Q4" --teacher "$TEACHER" --original "$ORIGINAL" --incoai "$INCOAI" "$@"
 }
-mac_run --input scripts/mac_pilot.jsonl --candidate "$CJK" --audit --repeats 1 --tokens 128 --out .run/mac/audit
+mac_run --input scripts/mac_pilot.jsonl --candidate "$CJK" --audit --repeats 1 --tokens 128 --out .run/mac/final-audit
 mac_run --input "$SEALED" --candidate "$CJK" --per-lang 12 --final --out .run/mac/final
 ```
 
-进度按轮次与模式分别原子落盘。相同命令续跑时核对运行计划，仅复用已完成的整批。系统内存预警会中止本次独立进程组，正常后可以沿用原命令。公开复现材料可用 `plan.json`、`inputs.json`、`raw.jsonl` 和 `summary.json`。内部批次目录含指向本机模型的链接，不能作为发布包整体拷贝。
+进度按轮次与模式分别原子落盘。相同命令续跑时核对运行计划，仅复用已完成的整批。系统内存预警会中止本次独立进程组，正常后可以沿用原命令。
+
+## 公开证据
+
+按[公开补充组协议](mac_public_protocol.md)完成七模式计时。将独立审计、主组和补充组的私有结果分别保存在 `.run/mac/final-audit/`、`.run/mac/final/` 和 `.run/mac/public/`。其中的 `inputs.json` 和原始 `raw.jsonl` 含可逆的输入或输出 token 序列。题面、逐批日志、模型链接和中间导出目录都留在本机。
+
+使用 [mac_release.py](mac_release.py) 从三个私有目录生成脱敏包。输出目录必须尚不存在。核对候选摘要及各组请求数后，**仅发布通过 `verify` 复算的新目录**。包内同名的 `raw.jsonl` 仅含脱敏后的逐请求指标、摘要和差异记录。完整文件清单、复算边界及缺少补充组时的披露方式见[发布与核验说明](mac_release.md)。
+
+```sh
+.venv/bin/python -B scripts/mac_release.py pack \
+  --root .run/mac --candidate "$CJK" --out .run/mac/publish-v1
+.venv/bin/python -B scripts/mac_release.py verify --root .run/mac/publish-v1
+```
