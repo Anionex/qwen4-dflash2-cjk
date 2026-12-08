@@ -50,22 +50,23 @@ def controlled_visits(records, arm, seed, mix=None):
         yield row
 
 
-def schedule(records, args, config):
+def schedule(records, args, config, *, sampler=None):
     """Fix the same number of *eligible* anchors at every controlled update.
 
     An anchor needs the current token and at least one supervised successor.
-    Batches with short replies get extra visits. Only the optional prefix
-    schedule cycles through eligible positions across visits of each sample.
+    Batches with short replies get extra visits. A custom sampler may select
+    fewer positions per visit while preserving the controlled update budget.
     """
     protocol = config.spec_config.protocol
     if (protocol.min_anchor, protocol.anchor_span) != (0, 2):
         raise ValueError("this schedule requires the unconditioned DFlash2 protocol")
     source = (controlled_visits(records, args.arm, args.seed, getattr(args, "mix", None)) if args.arm else
               visits(records, args.steps * args.batch, args.seed, args.mix))
-    prefix = None
     if hasattr(args, "anchor_prefix"):
+        if sampler is not None:
+            raise ValueError("supply either an anchor prefix or a custom sampler")
         from train_prefix import PrefixSampler
-        prefix = PrefixSampler(args.seed, args.anchor_prefix)
+        sampler = PrefixSampler(args.seed, args.anchor_prefix)
     counts, steps, remaining = Counter(), [], args.anchor_budget
     for _ in range(args.steps):
         need = min(remaining, args.anchors * args.batch) if args.arm else None
@@ -74,8 +75,10 @@ def schedule(records, args, config):
             row = next(source)
             first = row.length - row.supervised
             count = min(need, args.anchors) if args.arm else args.anchors
-            if prefix is not None:
-                anchors = prefix.draw(row.id, first, row.supervised, count)
+            if sampler is not None:
+                anchors = sampler.draw(row.id, first, row.supervised, count)
+                if len(anchors) > count or anchors != sorted(set(anchors)):
+                    raise ValueError(f"expected distinct ordered anchors within the budget for {row.id}")
             else:
                 # index_records validated the binary suffix. Rebuild the mask
                 # without loading a second copy of the frozen hidden states.

@@ -361,7 +361,7 @@ def update_once(a, runtime, opt, step, update, records):
                 peak_reserved_bytes=torch.cuda.max_memory_reserved() if gpu else None)
 
 
-def run(a):
+def run(a, *, schedule_fn=schedule):
     if a.device == "cuda" and not (torch.cuda.is_available() and torch.cuda.is_bf16_supported()):
         raise RuntimeError("CUDA BF16 is required for production training")
     torch.manual_seed(a.seed)
@@ -383,7 +383,7 @@ def run(a):
         if (sha(a.init/"model.safetensors") != LOCK["incoai"]["files"]["model.safetensors"]["sha256"]
                 or json.loads((a.init/"config.json").read_text()) != json.loads((a.base/"config.json").read_text())):
             raise ValueError("expected the pinned IncoAI initialization with the same serving config")
-    plan = schedule(train, a, config) if train else []
+    plan = schedule_fn(train, a, config) if train else []
     options = {k: v for k, v in vars(a).items()
                if k not in ("stop_after", "resume", "train", "val", "init", "out", "bindings", "base")}
     files = {"base": a.base/"model.safetensors", "config": ROOT/"configs/draft.yaml",

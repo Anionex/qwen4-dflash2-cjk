@@ -69,6 +69,14 @@ class TestPrefix(unittest.TestCase):
         self.assertNotIn("anchor_prefix", vars(old))
         baseline, focused = [schedule(records, a, mini()) for a in (old, new)]
         self.assertEqual(focused, schedule(list(reversed(records)), new, mini()))
+        self.assertEqual(focused, schedule(records, old, mini(), sampler=PrefixSampler(old.seed, 128)))
+        with self.assertRaisesRegex(ValueError, "either an anchor prefix"):
+            schedule(records, new, mini(), sampler=PrefixSampler(old.seed, 128))
+        class Duplicate:
+            def draw(self, ident, first, n, count):
+                return [first, first]
+        with self.assertRaisesRegex(ValueError, "distinct ordered"):
+            schedule(records, old, mini(), sampler=Duplicate())
         for a, b in zip(baseline, focused, strict=True):
             fields = lambda rows: [(r["id"], r["visit"], r["input_tokens"], r["supervised_tokens"],
                                     len(r["anchors"])) for r in rows]
