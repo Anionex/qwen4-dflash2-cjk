@@ -1,0 +1,9 @@
+{
+  "tensors": 81,
+  "elements": 395158784,
+  "config_differences": {},
+  "bitwise_equal": true,
+  "export_sha256": "7089530f388e38781cc51863a81bf62dd0ed01725710370386c2ad76c67f2929",
+  "initial_tensor_sha256": "1a7be8faabd7999f650f9ba28d6c0ba2485c639a1a921991add70349144dbd69",
+  "trained_tensor_sha256": "b808d74e85b00ba3018489b0661fe36d7eac846e58bf9be35c92673785b697a1"
+}
