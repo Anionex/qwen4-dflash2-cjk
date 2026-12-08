@@ -53,14 +53,18 @@ def schedule(records, args, config):
     """Fix the same number of *eligible* anchors at every controlled update.
 
     An anchor needs the current token and at least one supervised successor.
-    Batches with short replies get extra visits. The final draw is uniformly
-    sampled at the smaller requested size, never truncated in position order.
+    Batches with short replies get extra visits. Only the optional prefix
+    schedule cycles through eligible positions across visits of each sample.
     """
     protocol = config.spec_config.protocol
     if (protocol.min_anchor, protocol.anchor_span) != (0, 2):
         raise ValueError("this schedule requires the unconditioned DFlash2 protocol")
     source = (controlled_visits(records, args.arm, args.seed) if args.arm else
               visits(records, args.steps * args.batch, args.seed, args.mix))
+    prefix = None
+    if hasattr(args, "anchor_prefix"):
+        from train_prefix import PrefixSampler
+        prefix = PrefixSampler(args.seed, args.anchor_prefix)
     counts, steps, remaining = Counter(), [], args.anchor_budget
     for _ in range(args.steps):
         need = min(remaining, args.anchors * args.batch) if args.arm else None
@@ -68,15 +72,18 @@ def schedule(records, args, config):
         while (need > 0 if args.arm else len(update) < args.batch):
             row = next(source)
             first = row.length - row.supervised
-            # index_records validated the binary suffix. Build the exact mask
-            # without loading a second copy of the full frozen hidden states.
-            pos = torch.arange(row.length)[None]
-            draws = host_anchor_inputs(
-                {"input_ids": pos, "loss_mask": pos >= first},
-                num_anchors=min(need, args.anchors) if args.arm else args.anchors,
-                seed=args.seed, sample_ids=[row.id], epoch=counts[row.id],
-                min_anchor=protocol.min_anchor, anchor_span=protocol.anchor_span)
-            anchors = draws["anchors"][draws["anchor_keep"]].tolist()
+            count = min(need, args.anchors) if args.arm else args.anchors
+            if prefix is not None:
+                anchors = prefix.draw(row.id, first, row.supervised, count)
+            else:
+                # index_records validated the binary suffix. Rebuild the mask
+                # without loading a second copy of the frozen hidden states.
+                pos = torch.arange(row.length)[None]
+                draws = host_anchor_inputs(
+                    {"input_ids": pos, "loss_mask": pos >= first},
+                    num_anchors=count, seed=args.seed, sample_ids=[row.id], epoch=counts[row.id],
+                    min_anchor=protocol.min_anchor, anchor_span=protocol.anchor_span)
+                anchors = draws["anchors"][draws["anchor_keep"]].tolist()
             if not anchors or anchors[0] < first or anchors[-1] >= row.length - 1:
                 raise ValueError(f"no eligible anchor or invalid draw for {row.id}")
             update.append(dict(id=row.id, visit=counts[row.id], ids_sha256=row.ids_hash,

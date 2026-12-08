@@ -44,6 +44,9 @@ def args_for(argv=None):
     p.add_argument("--max-padded-tokens", type=int, default=32768,
                    help="Max padded tokens per microbatch, with at least one untruncated row")
     p.add_argument("--anchors", type=int, default=48, help="Sampled blocks per example")
+    p.add_argument("--anchor-prefix", type=int, default=argparse.SUPPRESS, metavar="N",
+                   help="Cycle through the first N eligible assistant anchors without replacement. "
+                        "Keep the entire sequence and all successor labels.")
     p.add_argument("--chunk", type=int, default=64, help="Projection and replay blocks per chunk")
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--lr", type=float, default=1e-5)
@@ -58,6 +61,8 @@ def args_for(argv=None):
     a = p.parse_args(argv)
     if min(a.batch, a.anchors, a.chunk, a.save_every, a.max_padded_tokens) < 1:
         p.error("counts must be positive")
+    if hasattr(a, "anchor_prefix") and (a.anchor_prefix < 1 or a.evaluate):
+        p.error("--anchor-prefix requires training and a positive count")
     if a.arm:
         if not a.anchor_budget or a.anchor_budget < 1 or a.steps is not None or a.mix:
             p.error("controlled arms take --anchor-budget and use fixed language weights, no --steps or --mix")
@@ -427,6 +432,9 @@ def run(a):
         raise RuntimeError("actual and planned anchor counts disagree")
     dump(a.out/"audit.json", dict(complete=stop == a.steps, step=stop, totals=dict(totals),
                                   groups=actual, schedule_sha256=identity["schedule_sha256"]))
+    if hasattr(a, "anchor_prefix"):
+        from train_prefix import audit_run
+        dump(a.out/"prefix-coverage.json", audit_run(a.out))
     log(a.out, event="finished", step=stop, complete=stop == a.steps, elapsed=time.monotonic()-t0,
         supervised_tokens={k: totals[k] for k in LANGS}, totals=dict(totals))
 

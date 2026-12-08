@@ -16,6 +16,7 @@ for mode in "$@"; do
     A|B|C)
       list=AB
       if [[ "$mode" == C ]];then list=C;fi
+      if [[ -n "${ANCHOR_PREFIX:-}" ]];then params+=(--anchor-prefix "$ANCHOR_PREFIX");fi
       params+=(--train "$indices/$list.jsonl" --arm "$mode" --anchor-budget "${BUDGET:-9600}"
                --save-every "${INTERVAL:-25}")
       if [[ -f "$runs/$mode/last.pt" ]];then params+=(--resume);fi
