@@ -6,7 +6,7 @@ import sys
 import bench
 from common import ROOT, prompt_ids, tokenizer
 from freeze import read_seal, sha
-from servers import server
+from servers import check_files, server
 
 
 def request(tok, prompt, limit):
@@ -37,6 +37,7 @@ def main():
     read_seal(a.draft, sha(release) if release.is_file() else None)
     cfg = server("candidate", a.draft, ctx=32768, width=8,
                  prefill=-1, draft_backend="flashinfer")
+    check_files(cfg)
     target = Path(cfg["model_path"])
     tok = tokenizer(target)
     job = request(tok, a.prompt, a.max_new_tokens)

@@ -10,6 +10,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"scripts"))
 import bench
 import bench_report as report
+import servers
 
 
 class Tokenizer:
@@ -253,6 +254,25 @@ class BenchTest(unittest.TestCase):
         a = bench.args_for(["--server", str(self.server), "--mode", "ar",
                             "--split", "validation", "--out", str(self.root), "--probe-only"])
         self.assertIsNone(a.prompts)
+
+    def test_weights_visible_to_the_serving_loader(self):
+        teacher, draft = self.root/"target-shards", self.root/"draft-shards"
+        teacher.mkdir()
+        draft.mkdir()
+        for name in servers.LOCK["teacher"]["files"]:
+            if name.endswith(".safetensors"):
+                (teacher/name).touch()
+        (draft/"model.safetensors").touch()
+        (draft/"transfer.safetensors.part").touch()
+        cfg = dict(model_path=str(teacher), speculative_draft_model_path=str(draft))
+        servers.check_files(cfg)
+        (draft/"uploaded.safetensors").touch()
+        with self.assertRaisesRegex(ValueError, "unexpected.*uploaded"):
+            servers.check_files(cfg)
+        servers.check_files(dict(model_path=str(teacher)))
+        next(teacher.glob("*.safetensors")).unlink()
+        with self.assertRaisesRegex(ValueError, "missing.*model-"):
+            servers.check_files(cfg)
 
     def test_locked_bf16_baselines_and_frozen_candidate(self):
         folder = self.root/"synthetic-draft"

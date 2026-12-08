@@ -36,7 +36,8 @@ for spec in "$@"; do
   modes+=("${spec%%=*}")
 done
 python scripts/servers.py --out "$out/servers" --candidate "$candidate" --width "${WIDTH:-8}" \
-  --prefill "${PREFILL:--1}" --moe "${MOE:-auto}" --draft-backend "${DRAFT_BACKEND:-flashinfer}" "${drafts[@]}"
+  --prefill "${PREFILL:--1}" --moe "${MOE:-auto}" --draft-backend "${DRAFT_BACKEND:-flashinfer}" "${drafts[@]}" \
+  --check-weights "${modes[@]}"
 failure=0
 for mode in "${modes[@]}"; do
   echo "$(date -Is) starting $mode"

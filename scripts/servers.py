@@ -42,6 +42,20 @@ def server(mode, candidate, ctx=32768, width=4, *, prefill=4096, moe="auto", dra
     return values
 
 
+def check_files(cfg):
+    """Check every weight file visible to the loader before allocating a GPU."""
+    target = Path(cfg["model_path"])
+    required = {k for k in LOCK["teacher"]["files"] if k.endswith(".safetensors")}
+    folders = [(target, required)]
+    if cfg.get("speculative_draft_model_path"):
+        folders.append((Path(cfg["speculative_draft_model_path"]), {"model.safetensors"}))
+    for folder, expected in folders:
+        actual = {p.name for p in folder.glob("*.safetensors") if p.is_file()}
+        if actual != expected:
+            raise ValueError(f"weight inventory mismatch in {folder}: "
+                             f"missing {sorted(expected - actual)}, unexpected {sorted(actual - expected)}")
+
+
 def named_drafts(items):
     names = {}
     for item in items:
@@ -61,6 +75,8 @@ def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--out",type=Path,required=True)
     ap.add_argument("--candidate",type=Path,required=True)
+    ap.add_argument("--check-weights", nargs="+", default=[], metavar="MODE",
+                    help="Check only the selected modes for missing or unexpected weight shards")
     ap.add_argument("--draft", action="append", default=[], metavar="NAME=PATH",
                     help="Additional validation checkpoint, with its own manifest and results")
     ap.add_argument("--context",type=int,choices=(4096,32768),default=32768)
@@ -78,10 +94,16 @@ def main():
                     draft_backend=args.draft_backend, round_beta=args.round_beta,
                     deterministic=args.deterministic, synchronous=args.synchronous)
     args.out.mkdir(exist_ok=True,parents=True)
-    for mode in ["ar","mtp",*(key for key in LOCK if key!="teacher"),"candidate"]:
-        atomic_json(args.out/(mode+".json"),server(mode,args.candidate,**settings))
+    configs = {mode: server(mode, args.candidate, **settings)
+               for mode in ["ar", "mtp", *(key for key in LOCK if key != "teacher"), "candidate"]}
     for mode, path in sweeps:
-        atomic_json(args.out/(mode+".json"),server("candidate",path,**settings))
+        configs[mode] = server("candidate", path, **settings)
+    for mode in args.check_weights:
+        if mode not in configs:
+            ap.error(f"unrecognized mode {mode!r}")
+        check_files(configs[mode])
+    for mode, cfg in configs.items():
+        atomic_json(args.out/(mode+".json"), cfg)
 
 
 if __name__=="__main__":
