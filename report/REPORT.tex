@@ -108,6 +108,8 @@ S_m = \exp\left(\sum_g w_g \log\frac{R_{mg}}{R_{bg}}\right).
 \end{equation}
 The weights $w_g$ are the five target language and task shares. This fixed-response proxy excludes the cost of running either model. It also omits changes in the sampled generation path. We inspect Chinese, long-context, English and code results separately.
 
+The screening walk counts a terminal anchor if it lands exactly on the last response token. An online verifier can already have emitted that token as a bonus in the preceding step. To assess sensitivity to this difference we also replay the matching prefixes with the first token available at prefill, stopping as soon as the last output is visible. These two conventions can differ by one step per response. Neither uses wall time.
+
 We resample paired validation prompts within language and source strata 2,000 times. These intervals describe variation across the validation prompts. Repeated checkpoint selection can still bias the best observed score upward. We commit the chosen weights, configuration and validation evidence before assembling the held-out prompts.
 
 \subsection{Serving protocol}
@@ -160,6 +162,12 @@ Each arm received 9,600 effective anchors over 50 updates at a peak learning rat
 GPU events measured 5.83, 6.03 and 13.59 seconds of training for A, B and C. Complete process times, including setup, validation and saving two checkpoints per arm, were 70.51, 71.95 and 85.14 seconds. Within C, the three length buckets contributed 6,037, 2,219 and 1,344 anchors, respectively. The full per-language and per-bucket counts are in the \href{https://github.com/Anionex/qwen4-dflash2-cjk/tree/main/evidence/pilot/runs}{training ledgers}.
 
 Table~\ref{tab:pilot} shows that the strongest point estimate, C at step 50, was only 0.045\% above Inco AI. Its long-context proxy improved by 0.78\%, while Chinese fell by 0.13\%. All three score intervals include 1. We chose C for further experiments because it preserved the English and code point estimates and had the highest long-context score. The first run alone offers little evidence of an overall improvement.
+
+\subsection{Duration and learning rate}
+
+We restarted C from Inco AI twice, with 200 updates and the same 38,400 anchors in each run. At $10^{-5}$, the score reached 1.0041 at step 100 and 1.0045 at step 200. At $3\times 10^{-5}$, it reached 1.0038 and 1.0020. The final paired 95\% intervals were $[0.9980,1.0112]$ and $[0.9925,1.0121]$, respectively. Training took 56.48 and 58.17 GPU seconds, excluding validation and checkpoint I/O.
+
+The higher learning rate improved the long-document proxy by 2.74\%, compared with 1.69\% at the lower rate. Chinese moved in the opposite direction, losing 0.13\% at the higher rate and gaining 0.39\% at the lower one. We therefore prioritized the lower rate for the next comparison. Both schedules made 271,670 response-token visits to the same pool of 97,546 tokens. Additional steps increased reuse without adding new prompts.
 
 \section{Limitations}
 

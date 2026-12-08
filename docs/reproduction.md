@@ -34,6 +34,28 @@ For a follow-up study, set `SOURCE_STUDY=work/pilot` and give `STUDY` a fresh di
 
 `STUDY` changes the prompt and index root, `BANK` the feature directory, and `QUOTA` the requested supervised response tokens per pool. The sampler can shrink that budget when a stratum runs short. The realized schedule in each run reports the sampled supervision, anchor count, padded inputs and reuse. Set `RUNS` to a fresh directory for a new learning rate or budget. For an interrupted run use the same options and directory. Only a matching optimizer checkpoint can resume. The original initialization and IncoAI initialization use the same short data for A and B. C adds the two longer strata to B. Screening metrics are offline estimates. The [experiment protocol](experiment.md) defines their interpretation.
 
+### Learning rate and generation controls
+
+The longer mixed-context runs restart from the original Inco AI release. Both schedules use the pilot bank and the same 38,400 eligible anchors. [Checkpoint scores](../evidence/pilot/rank-longer.json) use exactly the same validation streams as the 50-step runs.
+
+```bash
+for lr in 1e-5 3e-5; do
+  RUNS="work/pilot/longer-$lr" BUDGET=38400 INTERVAL=100 LR="$lr" bash scripts/pilot.sh C
+done
+python scripts/rank_validation.py --runs work/pilot/runs --matched-pilot --data work/prompts \
+  --extra C1=work/pilot/longer-1e-5/C --extra C3=work/pilot/longer-3e-5/C \
+  --out work/pilot/rank-longer.json
+DATA=work/prompts TRAIN_SAMPLING=greedy STUDY=work/greedy-short SOURCE_STUDY=work/pilot \
+  SHORT=800 MEDIUM=0 LONG=0 POOLS=AB QUOTA=100000 bash scripts/collect.sh all
+python scripts/continuation_audit.py sample=work/pilot/generated/raw.jsonl \
+  greedy=work/greedy-short/generated/raw.jsonl --out work/greedy-short/paired.json
+STUDY=work/greedy-short bash scripts/pilot.sh B
+```
+
+The greedy experiment reuses the entire validation stream and regenerates the training responses. To extend a greedy pool with the same generation configuration, set `REUSE_GREEDY=1` and use a greedy source study. A change of temperature, top-k, top-p or output limit invalidates a reused training answer. Use a fresh study and bank after a change of expert precision or engine variant.
+
+Use `ANCHOR_PREFIX=128` on a separate training run to restrict the starting positions to the first 128 eligible assistant tokens. Every sample cycles through its eligible starts without replacement. The full prefix and any valid successor labels beyond the cutoff are retained. Recount exposure using `python scripts/train_prefix.py RUN --prefix 128` and `python scripts/supervision.py --run RUN --step STEP --out AUDIT.json`.
+
 ## Serving comparisons
 
 The exported draft has eight slots. At the pinned SGLang revision, the [QSA verifier](https://github.com/sgl-project/sglang/blob/3d4f0658d19e0db14c20b03f120ba74be814f361/python/sglang/srt/layers/attention/qwen_sparse_attn_backend.py#L415-L430) stores only one four-position group of pending keys. The stock verifier rejects width eight. The smoke test requests four slots on the original capture tree. For head-to-head comparisons, `prepare_eval.sh` installs the [DMTP compatibility patch](../patches/dmtp-55468.md) and the [upstream QSA ring expansion](../patches/qsa-55678.md) in a second SGLang tree. Every mode uses this evaluation tree. DFlash2 drafts use eight rows and BF16 draft KV. The runner warms nine fixed contexts from 320 to 32,636 tokens before measurement and logs those requests separately. The evaluation command checks the patched source hashes, the requested and resolved engine configuration, and speculative counters. Use an isolated GPU with no concurrent workloads.
