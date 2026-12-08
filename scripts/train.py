@@ -60,7 +60,8 @@ def args_for(argv=None):
     p.add_argument("--teacher-temperature", type=float, default=argparse.SUPPRESS,
                    help="Divide only the frozen teacher scores by this value before KL, default 1.")
     p.add_argument("--weighting", choices=("dpace", "uniform"), default="dpace")
-    p.add_argument("--mix", type=parse_mix, help="Supervised token weights, e.g. 60,10,10,10,10")
+    p.add_argument("--mix", type=parse_mix,
+                   help="Supervised token weights zh,ja,ko,en,code. Applied within each context bucket for arm C.")
     p.add_argument("--checkpoint-loss", action="store_true", help="Recompute projections in backward")
     p.add_argument("--backend", choices=("sdpa", "eager", "flex_attention"), default="sdpa")
     p.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
@@ -73,8 +74,10 @@ def args_for(argv=None):
     if hasattr(a, "anchor_prefix") and (a.anchor_prefix < 1 or a.evaluate):
         p.error("--anchor-prefix requires training and a positive count")
     if a.arm:
-        if not a.anchor_budget or a.anchor_budget < 1 or a.steps is not None or a.mix:
-            p.error("controlled arms take --anchor-budget and use fixed language weights, no --steps or --mix")
+        if not a.anchor_budget or a.anchor_budget < 1 or a.steps is not None:
+            p.error("controlled arms take --anchor-budget instead of --steps")
+        if a.mix and a.arm != "C":
+            p.error("the initialization comparison fixes language weights for A and B")
         if (a.arm == "A") == bool(a.init):
             p.error("A uses --base directly, B/C require --init with the locked IncoAI draft")
         a.steps = math.ceil(a.anchor_budget / (a.anchors * a.batch))

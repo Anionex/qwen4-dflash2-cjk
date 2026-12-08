@@ -233,11 +233,17 @@ class TestTrain(unittest.TestCase):
             next(controlled_visits(rows, "C", 42))
         source = controlled_visits(pools, "C", 42)
         visits = [next(source) for _ in range(2000)]
+        focus = controlled_visits(pools, "C", 42, parse_mix("70,10,10,5,5"))
+        altered = [next(focus) for _ in range(2000)]
+        self.assertEqual([bucket(r.length) for r in visits], [bucket(r.length) for r in altered])
         for b, target in zip(BUCKETS, (1200, 500, 300)):
             group = [r for r in visits if bucket(r.length) == b]
             self.assertEqual(len(group), target)
             self.assertEqual([sum(r.lang == lang for r in group) for lang in LANGS],
                              [target * x // 10 for x in (6, 1, 1, 1, 1)])
+            changed = [r for r in altered if bucket(r.length) == b]
+            self.assertEqual([sum(r.lang == lang for r in changed) for lang in LANGS],
+                             [target * x // 20 for x in (14, 2, 2, 1, 1)])
         args = train.args_for(["--arm", "C", "--anchor-budget", "83", "--batch", "2",
                                "--anchors", "26", "--base", "b", "--init", "i", "--out", "o",
                                "--train", "train", "--val", "val", "--bindings", "h"])

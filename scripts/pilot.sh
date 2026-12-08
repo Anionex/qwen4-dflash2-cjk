@@ -16,6 +16,7 @@ for mode in "$@"; do
     A|B|C)
       list=AB
       if [[ "$mode" == C ]];then list=C;fi
+      if [[ -n "${LANGUAGE_MIX:-}" ]];then params+=(--mix "$LANGUAGE_MIX");fi
       if [[ -n "${ANCHOR_PREFIX:-}" ]];then params+=(--anchor-prefix "$ANCHOR_PREFIX");fi
       if [[ -n "${OBJECTIVE:-}" ]];then params+=(--objective "$OBJECTIVE");fi
       if [[ -n "${TEACHER_TEMPERATURE:-}" ]];then params+=(--teacher-temperature "$TEACHER_TEMPERATURE");fi

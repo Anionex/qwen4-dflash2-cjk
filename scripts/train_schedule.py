@@ -19,9 +19,10 @@ def digest(data):
     return hashlib.sha256(json.dumps(data, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
-def controlled_visits(records, arm, seed):
+def controlled_visits(records, arm, seed, mix=None):
     """Balance actual supervised tokens, shuffling each pool without replacement."""
     weights = CONTEXT_WEIGHTS if arm == "C" else {BUCKETS[0]: 100}
+    languages = LANG_WEIGHTS if mix is None else mix
     groups = {(b, lang): [] for b in weights for lang in LANGS}
     for row in records:
         key = bucket(row.length), row.lang
@@ -38,7 +39,7 @@ def controlled_visits(records, arm, seed):
         # Compare the approximate midpoint of each next visit to the desired
         # fraction. Starting all 15 groups at zero would overdraw rare classes.
         b = min(weights, key=lambda k: (2 * outputs[k] + sizes[k]) / weights[k])
-        lang = min(LANGS, key=lambda k: (2 * by_lang[b, k] + sizes[b]) / LANG_WEIGHTS[k])
+        lang = min(LANGS, key=lambda k: (2 * by_lang[b, k] + sizes[b]) / languages[k])
         key = b, lang
         if not remaining[key]:
             remaining[key] = sorted(groups[key], key=lambda r: r.id)
@@ -59,7 +60,7 @@ def schedule(records, args, config):
     protocol = config.spec_config.protocol
     if (protocol.min_anchor, protocol.anchor_span) != (0, 2):
         raise ValueError("this schedule requires the unconditioned DFlash2 protocol")
-    source = (controlled_visits(records, args.arm, args.seed) if args.arm else
+    source = (controlled_visits(records, args.arm, args.seed, getattr(args, "mix", None)) if args.arm else
               visits(records, args.steps * args.batch, args.seed, args.mix))
     prefix = None
     if hasattr(args, "anchor_prefix"):
