@@ -1,0 +1,163 @@
+[
+  {
+    "alias": "CE400",
+    "stage": 1,
+    "step": 400,
+    "checkpoint": "scale/runs/C/step-000400",
+    "evidence": "scale/runs/C/step-000400"
+  },
+  {
+    "alias": "Early100",
+    "stage": 1,
+    "step": 100,
+    "checkpoint": "pilot/early-128/C/step-000100",
+    "evidence": "pilot/early-128/C/step-000100"
+  },
+  {
+    "alias": "C200",
+    "stage": 1,
+    "step": 200,
+    "checkpoint": "pilot/longer-1e-5/C/step-000200",
+    "evidence": "pilot/longer-1e-5/C/step-000200"
+  },
+  {
+    "alias": "Prefix500",
+    "stage": 2,
+    "step": 500,
+    "checkpoint": "scale/prefix/C/step-000500",
+    "evidence": "scale/prefix/C/step-000500"
+  },
+  {
+    "alias": "Zh70",
+    "stage": 2,
+    "step": 200,
+    "checkpoint": "scale/zh70/C/step-000200",
+    "evidence": "scale/zh70/C/step-000200"
+  },
+  {
+    "alias": "Sharp500",
+    "stage": 3,
+    "step": 500,
+    "checkpoint": "scale/sharp/C/step-000500",
+    "evidence": "scale/sharp/C/step-000500"
+  },
+  {
+    "alias": "Covered",
+    "stage": 4,
+    "step": 200,
+    "checkpoint": "reach-C200/covered/step-000200",
+    "evidence": "reach-C200/covered/step-000200"
+  },
+  {
+    "alias": "Cal075",
+    "stage": 4,
+    "step": 200,
+    "checkpoint": "calibrated-C200",
+    "evidence": "calibrated-C200"
+  },
+  {
+    "alias": "MixEarly",
+    "stage": 4,
+    "step": 500,
+    "checkpoint": "blends/CE-Early100",
+    "evidence": "blends/CE-Early100"
+  },
+  {
+    "alias": "Deep1000",
+    "stage": 5,
+    "step": 1000,
+    "checkpoint": "scale/deep/C/step-001000",
+    "evidence": "scale/deep/C/step-001000"
+  },
+  {
+    "alias": "Stream100",
+    "stage": 6,
+    "step": 100,
+    "checkpoint": "live-study/runs/C/step-000100",
+    "evidence": "live-study/Stream/step-000100"
+  },
+  {
+    "alias": "Stream200",
+    "stage": 6,
+    "step": 200,
+    "checkpoint": "live-study/runs/C/step-000200",
+    "evidence": "live-study/Stream/step-000200"
+  },
+  {
+    "alias": "Matched100",
+    "stage": 6,
+    "step": 100,
+    "checkpoint": "live-anchors/matched-uniform/step-000100",
+    "evidence": "live-study/Matched/step-000100"
+  },
+  {
+    "alias": "Matched200",
+    "stage": 6,
+    "step": 200,
+    "checkpoint": "live-anchors/matched-uniform/step-000200",
+    "evidence": "live-study/Matched/step-000200"
+  },
+  {
+    "alias": "Observed100",
+    "stage": 6,
+    "step": 100,
+    "checkpoint": "live-anchors/live/step-000100",
+    "evidence": "live-study/Observed/step-000100"
+  },
+  {
+    "alias": "Observed200",
+    "stage": 6,
+    "step": 200,
+    "checkpoint": "live-anchors/live/step-000200",
+    "evidence": "live-study/Observed/step-000200"
+  },
+  {
+    "alias": "Broad100",
+    "stage": 6,
+    "step": 100,
+    "checkpoint": "live-broad/runs/C/step-000100",
+    "evidence": "live-study/Broad/step-000100"
+  },
+  {
+    "alias": "Broad200",
+    "stage": 6,
+    "step": 200,
+    "checkpoint": "live-broad/runs/C/step-000200",
+    "evidence": "live-study/Broad/step-000200"
+  },
+  {
+    "alias": "FullMatched200",
+    "stage": 7,
+    "step": 200,
+    "checkpoint": "live-complete/matched-uniform/step-000200",
+    "evidence": "live-study/FullMatched/step-000200"
+  },
+  {
+    "alias": "FullObserved200",
+    "stage": 7,
+    "step": 200,
+    "checkpoint": "live-complete/live/step-000200",
+    "evidence": "live-study/FullObserved/step-000200"
+  },
+  {
+    "alias": "MixC200",
+    "stage": 8,
+    "step": 600,
+    "checkpoint": "blends/CE-C200",
+    "evidence": "blends/CE-C200"
+  },
+  {
+    "alias": "SharpEarly",
+    "stage": 8,
+    "step": 600,
+    "checkpoint": "blends/Sharp-Early100",
+    "evidence": "blends/Sharp-Early100"
+  },
+  {
+    "alias": "SharpC200",
+    "stage": 8,
+    "step": 700,
+    "checkpoint": "blends/Sharp-C200",
+    "evidence": "blends/Sharp-C200"
+  }
+]

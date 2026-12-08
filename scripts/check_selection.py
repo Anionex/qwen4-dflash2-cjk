@@ -1,0 +1,63 @@
+"""Recompute the online decision and bind each timed alias to its exported weights."""
+import argparse
+import json
+from pathlib import Path
+
+from bench import load, sha
+from common import ROOT
+from select_online import choose
+
+
+def require(ok, reason):
+    if not ok:
+        raise ValueError(reason)
+
+
+def check(root, records, proof, stage, *, release=False):
+    plan = {r["alias"]: r for r in load(ROOT / "configs/finalists.json") if r["stage"] <= stage}
+    decision = choose(records, list(plan))
+    require(decision == load(proof), "the decision does not reproduce from the request ledgers")
+    for name, item in decision["candidates"].items():
+        folder = root / plan[name]["evidence"]
+        audit = load(folder / "roundtrip.json")
+        require(audit["bitwise_equal"] and not audit["config_differences"] and audit["tensors"] == 81
+                and audit["export_sha256"] == item["weights"]
+                and sha(folder / "serving/config.json") == item["config"], "changed export " + name)
+        recipe = folder / "blend.json"
+        if recipe.is_file():
+            blend = load(recipe)
+            require(blend["candidate_sha256"] == item["weights"]
+                    and blend["roundtrip_sha256"] == sha(folder / "roundtrip.json")
+                    and sum(blend[k]["step"] for k in ("left", "right")) == plan[name]["step"],
+                    "changed blend " + name)
+            for side in ("left", "right"):
+                parent = blend[side]
+                hits = [k for k, other in decision["candidates"].items() if other["weights"] == parent["model_sha256"]]
+                require(len(hits) == 1, "missing or ambiguous input " + name)
+                origin = root / plan[hits[0]]["evidence"]
+                require(parent["run_sha256"] == sha(origin.parent / "run.json")
+                        and parent["roundtrip_sha256"] == sha(origin / "roundtrip.json"),
+                        "different source run " + name)
+    winner = plan[decision["winner"]]
+    if release:
+        lock = load(root / "release/candidate.lock.json")
+        receipt = load(root / "release/freeze.json")
+        require(lock["candidate_sha256"] == decision["candidate_sha256"] == receipt["candidate_sha256"]
+                and lock["config_sha256"] == decision["config_sha256"] == receipt["config_sha256"]
+                and lock["validation_selection"]["sha256"] == sha(proof)
+                and lock["step"] == winner["step"]
+                and receipt["lock_sha256"] == sha(root / "release/candidate.lock.json"),
+                "release does not match the decision")
+    return dict(winner=winner["alias"], checkpoint=winner["checkpoint"], step=winner["step"],
+                sha256=decision["candidate_sha256"], candidates=len(plan), release_checked=release)
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--evidence", type=Path, default=ROOT / "evidence")
+    p.add_argument("--records", type=Path, help="defaults to <evidence>/online")
+    p.add_argument("--stage", type=int, choices=range(1, 9), help="audit a past shortlist without the release")
+    a = p.parse_args()
+    name = "selection.json" if a.stage is None else f"selection-{a.stage}.json"
+    print(json.dumps(check(a.evidence, a.records or a.evidence/"online", a.evidence/"online"/name,
+                           a.stage or 8, release=a.stage is None), indent=2))
