@@ -57,12 +57,17 @@ def args_for(argv=None):
                    help="Token loss, default ce. kl requires verified teacher head states.")
     p.add_argument("--selector-objective", choices=("ce", "kl"), default=argparse.SUPPRESS,
                    help="Loss within the covered candidate set. kl uses the teacher restricted to that set.")
+    p.add_argument("--teacher-temperature", type=float, default=argparse.SUPPRESS,
+                   help="Divide only the frozen teacher scores by this value before KL, default 1.")
     p.add_argument("--weighting", choices=("dpace", "uniform"), default="dpace")
     p.add_argument("--mix", type=parse_mix, help="Supervised token weights, e.g. 60,10,10,10,10")
     p.add_argument("--checkpoint-loss", action="store_true", help="Recompute projections in backward")
     p.add_argument("--backend", choices=("sdpa", "eager", "flex_attention"), default="sdpa")
     p.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
     a = p.parse_args(argv)
+    if hasattr(a, "teacher_temperature") and (not needs_teacher(a) or a.evaluate
+            or not math.isfinite(a.teacher_temperature) or a.teacher_temperature <= 0):
+        p.error("--teacher-temperature needs a KL training term and a finite positive value")
     if min(a.batch, a.anchors, a.chunk, a.save_every, a.max_padded_tokens) < 1:
         p.error("counts must be positive")
     if hasattr(a, "anchor_prefix") and (a.anchor_prefix < 1 or a.evaluate):
@@ -178,12 +183,30 @@ def needs_teacher(a):
     return "kl" in (getattr(a, "objective", "ce"), getattr(a, "selector_objective", "ce"))
 
 
+class TemperatureHead(torch.nn.Module):
+    """Transform the target distribution after native projection, leaving draft scores unchanged."""
+    def __init__(self, head, temperature):
+        super().__init__()
+        self.head = head
+        self.temperature = temperature
+
+    @property
+    def weight(self):
+        return self.head.weight
+
+    def forward(self, hidden):
+        return self.head(hidden) / self.temperature
+
+
 def runtime_for(model, a):
     objective = getattr(a, "objective", "ce")
     selector = {"kind": getattr(a, "selector_objective", "ce"), "coefficient": a.selector}
+    head = model.lm_head if needs_teacher(a) else None
+    if head is not None and getattr(a, "teacher_temperature", 1.) != 1.:
+        head = TemperatureHead(head, a.teacher_temperature)
     return build_objective_model(
         model, name="dflash2", options={"num_anchors": a.anchors},
-        target_head=model.lm_head if needs_teacher(a) else None,
+        target_head=head,
         loss={"terms": {"token": {"kind": objective}, "selector": selector},
               "execution": {"chunk_size": a.chunk, "checkpoint": a.checkpoint_loss}},
         weighting={"kind": a.weighting}, attention_backend=a.backend,

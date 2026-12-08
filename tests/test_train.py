@@ -142,6 +142,13 @@ class TestTrain(unittest.TestCase):
         model = load_file(p/"soft/step-000010/serving/model.safetensors")
         self.assertFalse(any("lm_head" in k or "embed_tokens" in k for k in model))
         self.assertFalse(torch.equal(model["fc.weight"], load_file(p/"base/model.safetensors")["fc.weight"]))
+        self.invoke("sharp", "--smoke", "--train", str(index), "--objective", "kl",
+                    "--teacher-temperature", "0.5", "--checkpoint-loss")
+        sharp = load_file(p/"sharp/step-000010/serving/model.safetensors")
+        self.assertEqual(model.keys(), sharp.keys())
+        self.assertTrue(any(not torch.equal(sharp[k], model[k]) for k in model))
+        self.assertEqual((p/"sharp/schedule.json").read_bytes(), (p/"soft/schedule.json").read_bytes())
+        self.assertEqual(json.loads((p/"sharp/run.json").read_text())["options"]["teacher_temperature"], 0.5)
         for token in ("ce", "kl"):
             name = "selector-"+token
             self.invoke(name, "--smoke", "--train", str(index), "--objective", token,
@@ -157,6 +164,21 @@ class TestTrain(unittest.TestCase):
                 index_records(index, self.config, soft=True)
         with self.assertRaisesRegex(ValueError, "missing soft targets"):
             index_records(p/"train.jsonl", self.config, soft=True)
+
+    def test_temperature_only_changes_teacher_scores(self):
+        head = torch.nn.Linear(8, 16, bias=False, dtype=torch.bfloat16).requires_grad_(False)
+        x = torch.randn(3, 8, dtype=torch.bfloat16)
+        old = head(x).clone()
+        sharp = train.TemperatureHead(head, 0.5)
+        self.assertIs(sharp.weight, head.weight)
+        self.assertTrue(torch.equal(sharp(x), 2 * old))
+        self.assertTrue(torch.equal(head(x), old))
+        args = ["--base", "base", "--bindings", "bindings", "--out", "train",
+                "--train", "rows", "--teacher-temperature"]
+        with patch("sys.stderr"):
+            for extra in (["1"], ["0", "--objective", "kl"], ["nan", "--selector-objective", "kl"]):
+                with self.assertRaises(SystemExit):
+                    train.args_for(args + extra)
 
     def test_data_and_sampling(self):
         records = index_records(self.tmp/"train.jsonl", self.config)
