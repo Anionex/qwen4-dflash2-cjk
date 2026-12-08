@@ -7,7 +7,7 @@ from common import atomic_json, ROOT, LOCK
 
 
 def server(mode, candidate, ctx=32768, width=4, *, prefill=4096, moe="auto", draft_backend=None,
-           round_beta=False):
+           round_beta=False, deterministic=False, synchronous=False):
     values = json.loads((ROOT/"configs/teacher.json").read_text())
     values.update(context_length=ctx, max_running_requests=1, cuda_graph_max_bs_decode=1,
                   chunked_prefill_size=prefill, max_prefill_tokens=ctx if prefill == -1 else prefill)
@@ -15,6 +15,10 @@ def server(mode, candidate, ctx=32768, width=4, *, prefill=4096, moe="auto", dra
         values["moe_runner_backend"] = moe
     if round_beta:
         values["json_model_override_args"] = json.dumps({"gdn_round_beta_to_input_dtype": True})
+    if deterministic:
+        values["enable_deterministic_inference"] = True
+    if synchronous:
+        values["disable_overlap_schedule"] = True
     if mode=="ar":
         return values
     values.update(speculative_use_block_verification=True)
@@ -64,12 +68,15 @@ def main():
     ap.add_argument("--moe", choices=("auto", "marlin", "flashinfer_cutlass"), default="auto")
     ap.add_argument("--draft-backend", choices=("triton", "flashinfer"))
     ap.add_argument("--round-beta", action="store_true", help="Request the Triton GDN beta rounding override")
+    ap.add_argument("--deterministic", action="store_true", help="Request deterministic kernels in every mode")
+    ap.add_argument("--synchronous", action="store_true", help="Disable overlap scheduling in every mode")
     ap.add_argument("--width", type=int, choices=(4, 8), default=4,
                     help="Use four on the base runtime or eight after applying the QSA ring patch.")
     args=ap.parse_args()
     sweeps = named_drafts(args.draft)
     settings = dict(ctx=args.context, width=args.width, prefill=args.prefill, moe=args.moe,
-                    draft_backend=args.draft_backend, round_beta=args.round_beta)
+                    draft_backend=args.draft_backend, round_beta=args.round_beta,
+                    deterministic=args.deterministic, synchronous=args.synchronous)
     args.out.mkdir(exist_ok=True,parents=True)
     for mode in ["ar","mtp",*(key for key in LOCK if key!="teacher"),"candidate"]:
         atomic_json(args.out/(mode+".json"),server(mode,args.candidate,**settings))

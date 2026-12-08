@@ -110,6 +110,12 @@ class BenchTest(unittest.TestCase):
             self.assertEqual(cfg["chunked_prefill_size"], -1)
             self.assertEqual(cfg["max_prefill_tokens"], cfg["context_length"])
             self.assertEqual(cfg["moe_runner_backend"], "marlin")
+            self.assertNotIn("enable_deterministic_inference", cfg)
+            self.assertNotIn("disable_overlap_schedule", cfg)
+            changed = server(mode, "export", width=8, prefill=-1, moe="marlin", draft_backend="flashinfer",
+                             deterministic=True, synchronous=True)
+            self.assertEqual(changed, {**cfg, "enable_deterministic_inference": True,
+                                       "disable_overlap_schedule": True})
             if mode not in ("ar", "mtp"):
                 self.assertEqual(cfg["speculative_draft_attention_backend"], "flashinfer")
 

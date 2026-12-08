@@ -237,7 +237,8 @@ def inspect_engine(engine, server, kind):
     if "json_model_override_args" in server and (
             json.loads(info.get("json_model_override_args") or "{}") != json.loads(server["json_model_override_args"])):
         raise RuntimeError("model overrides changed")
-    for field in ("moe_runner_backend", "chunked_prefill_size", "qsa_indexer_dtype"):
+    for field in ("moe_runner_backend", "chunked_prefill_size", "qsa_indexer_dtype",
+                  "enable_deterministic_inference", "disable_overlap_schedule"):
         if field in server and info.get(field) != server[field]:
             raise RuntimeError(f"resolved {field} differs from request: {info.get(field)!r}")
     for k in ("model_path", "speculative_draft_model_path"):

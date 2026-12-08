@@ -26,6 +26,8 @@ mkdir -p "$out"/{servers,measure}
 modes=()
 drafts=()
 if [[ "${ROUND_BETA:-0}" == 1 ]];then drafts+=(--round-beta);fi
+if [[ "${DETERMINISTIC:-0}" == 1 ]];then drafts+=(--deterministic);fi
+if [[ "${SYNCHRONOUS:-0}" == 1 ]];then drafts+=(--synchronous);fi
 for spec in "$@"; do
   if [[ "$spec" == *=* ]]; then
     [[ "$split" == validation ]] || { echo 'sweep aliases are validation only' >&2; exit 2; }
