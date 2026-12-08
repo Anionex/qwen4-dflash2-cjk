@@ -1,0 +1,242 @@
+{
+  "all": {
+    "visits": 1005,
+    "input_tokens": 5705677,
+    "prompt_tokens": 5520516,
+    "supervised_tokens": 185161,
+    "anchors": 38400,
+    "prediction_slots": 264391,
+    "unique_samples": 200,
+    "supervised_fraction": 1.0
+  },
+  "le4096": {
+    "visits": 619,
+    "input_tokens": 173122,
+    "prompt_tokens": 61991,
+    "supervised_tokens": 111131,
+    "anchors": 25053,
+    "prediction_slots": 172571,
+    "unique_samples": 127,
+    "supervised_fraction": 0.6001857842634248
+  },
+  "zh": {
+    "visits": 591,
+    "input_tokens": 3429177,
+    "prompt_tokens": 3317906,
+    "supervised_tokens": 111271,
+    "anchors": 23234,
+    "prediction_slots": 159962,
+    "unique_samples": 120,
+    "supervised_fraction": 0.6009418830099211
+  },
+  "le4096/zh": {
+    "visits": 359,
+    "input_tokens": 104486,
+    "prompt_tokens": 37719,
+    "supervised_tokens": 66767,
+    "anchors": 15280,
+    "prediction_slots": 105426,
+    "unique_samples": 74,
+    "supervised_fraction": 0.6007954576130873
+  },
+  "4097-16384": {
+    "visits": 241,
+    "input_tokens": 2157246,
+    "prompt_tokens": 2111038,
+    "supervised_tokens": 46208,
+    "anchors": 8278,
+    "prediction_slots": 57126,
+    "unique_samples": 48,
+    "supervised_fraction": 0.24955579198643343
+  },
+  "4097-16384/zh": {
+    "visits": 145,
+    "input_tokens": 1276115,
+    "prompt_tokens": 1248305,
+    "supervised_tokens": 27810,
+    "anchors": 5027,
+    "prediction_slots": 34619,
+    "unique_samples": 29,
+    "supervised_fraction": 0.601843836565097
+  },
+  "16385-32768": {
+    "visits": 145,
+    "input_tokens": 3375309,
+    "prompt_tokens": 3347487,
+    "supervised_tokens": 27822,
+    "anchors": 5069,
+    "prediction_slots": 34694,
+    "unique_samples": 25,
+    "supervised_fraction": 0.15025842375014176
+  },
+  "16385-32768/zh": {
+    "visits": 87,
+    "input_tokens": 2048576,
+    "prompt_tokens": 2031882,
+    "supervised_tokens": 16694,
+    "anchors": 2927,
+    "prediction_slots": 19917,
+    "unique_samples": 17,
+    "supervised_fraction": 0.6000287542232765
+  },
+  "ja": {
+    "visits": 117,
+    "input_tokens": 572014,
+    "prompt_tokens": 553429,
+    "supervised_tokens": 18585,
+    "anchors": 4453,
+    "prediction_slots": 30546,
+    "unique_samples": 23,
+    "supervised_fraction": 0.10037210859738281
+  },
+  "le4096/ja": {
+    "visits": 78,
+    "input_tokens": 15726,
+    "prompt_tokens": 4612,
+    "supervised_tokens": 11114,
+    "anchors": 3151,
+    "prediction_slots": 21555,
+    "unique_samples": 16,
+    "supervised_fraction": 0.10000809855035948
+  },
+  "ko": {
+    "visits": 97,
+    "input_tokens": 599875,
+    "prompt_tokens": 581285,
+    "supervised_tokens": 18590,
+    "anchors": 4004,
+    "prediction_slots": 27646,
+    "unique_samples": 19,
+    "supervised_fraction": 0.1003991121240434
+  },
+  "le4096/ko": {
+    "visits": 58,
+    "input_tokens": 13328,
+    "prompt_tokens": 2216,
+    "supervised_tokens": 11112,
+    "anchors": 2484,
+    "prediction_slots": 17162,
+    "unique_samples": 12,
+    "supervised_fraction": 0.09999010177178286
+  },
+  "en": {
+    "visits": 101,
+    "input_tokens": 542392,
+    "prompt_tokens": 524030,
+    "supervised_tokens": 18362,
+    "anchors": 3742,
+    "prediction_slots": 25755,
+    "unique_samples": 19,
+    "supervised_fraction": 0.09916775130832087
+  },
+  "le4096/en": {
+    "visits": 63,
+    "input_tokens": 14373,
+    "prompt_tokens": 3307,
+    "supervised_tokens": 11066,
+    "anchors": 2501,
+    "prediction_slots": 17159,
+    "unique_samples": 13,
+    "supervised_fraction": 0.09957617586452025
+  },
+  "code": {
+    "visits": 99,
+    "input_tokens": 562219,
+    "prompt_tokens": 543866,
+    "supervised_tokens": 18353,
+    "anchors": 2967,
+    "prediction_slots": 20482,
+    "unique_samples": 19,
+    "supervised_fraction": 0.09911914496033182
+  },
+  "le4096/code": {
+    "visits": 61,
+    "input_tokens": 25209,
+    "prompt_tokens": 14137,
+    "supervised_tokens": 11072,
+    "anchors": 1637,
+    "prediction_slots": 11269,
+    "unique_samples": 12,
+    "supervised_fraction": 0.09963016620025016
+  },
+  "4097-16384/ja": {
+    "visits": 24,
+    "input_tokens": 239961,
+    "prompt_tokens": 235362,
+    "supervised_tokens": 4599,
+    "anchors": 753,
+    "prediction_slots": 5172,
+    "unique_samples": 5,
+    "supervised_fraction": 0.09952822022160665
+  },
+  "4097-16384/ko": {
+    "visits": 24,
+    "input_tokens": 212469,
+    "prompt_tokens": 207871,
+    "supervised_tokens": 4598,
+    "anchors": 894,
+    "prediction_slots": 6203,
+    "unique_samples": 5,
+    "supervised_fraction": 0.09950657894736842
+  },
+  "4097-16384/en": {
+    "visits": 24,
+    "input_tokens": 214356,
+    "prompt_tokens": 209748,
+    "supervised_tokens": 4608,
+    "anchors": 800,
+    "prediction_slots": 5560,
+    "unique_samples": 4,
+    "supervised_fraction": 0.0997229916897507
+  },
+  "16385-32768/ja": {
+    "visits": 15,
+    "input_tokens": 316327,
+    "prompt_tokens": 313455,
+    "supervised_tokens": 2872,
+    "anchors": 549,
+    "prediction_slots": 3819,
+    "unique_samples": 2,
+    "supervised_fraction": 0.10322766156279203
+  },
+  "4097-16384/code": {
+    "visits": 24,
+    "input_tokens": 214345,
+    "prompt_tokens": 209752,
+    "supervised_tokens": 4593,
+    "anchors": 804,
+    "prediction_slots": 5572,
+    "unique_samples": 5,
+    "supervised_fraction": 0.09939837257617729
+  },
+  "16385-32768/ko": {
+    "visits": 15,
+    "input_tokens": 374078,
+    "prompt_tokens": 371198,
+    "supervised_tokens": 2880,
+    "anchors": 626,
+    "prediction_slots": 4281,
+    "unique_samples": 2,
+    "supervised_fraction": 0.10351520379555747
+  },
+  "16385-32768/en": {
+    "visits": 14,
+    "input_tokens": 313663,
+    "prompt_tokens": 310975,
+    "supervised_tokens": 2688,
+    "anchors": 441,
+    "prediction_slots": 3036,
+    "unique_samples": 2,
+    "supervised_fraction": 0.09661419020918698
+  },
+  "16385-32768/code": {
+    "visits": 14,
+    "input_tokens": 322665,
+    "prompt_tokens": 319977,
+    "supervised_tokens": 2688,
+    "anchors": 526,
+    "prediction_slots": 3641,
+    "unique_samples": 2,
+    "supervised_fraction": 0.09661419020918698
+  }
+}

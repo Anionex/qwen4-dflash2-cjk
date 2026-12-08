@@ -96,11 +96,11 @@ export SGLANG_SRC="$PWD/src/sglang-eval"
 source scripts/env.sh
 python scripts/servers.py --out work/live-servers --candidate models/incoai \
   --context 32768 --width 8 --prefill -1 --moe auto --draft-backend flashinfer
-python scripts/live_capture.py capture --server work/live-servers/incoai.json \
+python scripts/live_capture.py capture --server work/live-servers/incoai.json --data work/prompts \
   --prompts work/pilot/prompts/training.jsonl --split train \
   --out work/live-train --max-tokens 192 --timeout 180
 python scripts/live_capture.py verify --out work/live-train
-python scripts/live_select.py --bank work/live-train \
+python scripts/live_select.py --bank work/live-train --data work/prompts \
   --prompts work/pilot/prompts/training.jsonl --val work/pilot/indices/val.jsonl \
   --out work/live-study/indices --tokens 100000 --anchor-budget 38400
 STUDY=work/live-study VAL_INDEX=work/pilot/indices/val.jsonl DEFER_VALIDATION=1 \
@@ -117,7 +117,7 @@ The [selection audit](live-select.md) counts only answer tokens with aligned tar
 The least populated cell in the 15-way split was long English. We also ran the same optimizer on all eligible answers. In this variant, the sampler controls the language and length shares during training. The bank itself retains its natural distribution. The second paired experiment records only the endpoint for each arm.
 
 ```bash
-python scripts/live_select.py --bank work/live-train --all-eligible \
+python scripts/live_select.py --bank work/live-train --all-eligible --data work/prompts \
   --prompts work/pilot/prompts/training.jsonl --val work/pilot/indices/val.jsonl \
   --out work/live-broad/indices --anchor-budget 38400
 STUDY=work/live-broad VAL_INDEX=work/pilot/indices/val.jsonl DEFER_VALIDATION=1 \
@@ -159,7 +159,7 @@ the earlier C200 checkpoint from the learning-rate comparison. Run online
 selection on the same host as the untouched references.
 
 ```bash
-export SGLANG_SRC="$PWD/src/sglang-eval"
+export SGLANG_SRC="$PWD/src/sglang-eval" DATA=work/prompts
 bash scripts/replay_live.sh work/replay-live \
   Stream=work/live-study/runs/C Matched=work/live-anchors/matched-uniform \
   Observed=work/live-anchors/live Broad=work/live-broad/runs/C

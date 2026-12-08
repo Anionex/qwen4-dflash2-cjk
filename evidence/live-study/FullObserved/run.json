@@ -1,0 +1,43 @@
+{
+  "options": {
+    "smoke": false,
+    "evaluate": false,
+    "arm": "C",
+    "profile_32k": false,
+    "steps": 200,
+    "anchor_budget": 38400,
+    "save_every": 200,
+    "batch": 4,
+    "max_padded_tokens": 32768,
+    "anchors": 48,
+    "chunk": 32,
+    "seed": 42,
+    "lr": 1e-05,
+    "warmup": 0.05,
+    "clip": 1.0,
+    "selector": 1.0,
+    "weighting": "dpace",
+    "mix": null,
+    "checkpoint_loss": true,
+    "backend": "sdpa",
+    "device": "cuda",
+    "defer_validation": true,
+    "live_anchor_arm": "live",
+    "live_anchor_design_sha256": "b14340e8f890b04301103c374dfab7ee3b7d38456798ee43423cf15bcf7c5172"
+  },
+  "sha256": {
+    "bindings": "86105f5ae1d542232444f42e3f45e75a705643c535207522b62461dca759a2db",
+    "base": "50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d",
+    "config": "bf8135b31baa09dd2614d2e8a9fc31b10234627124a82cb89611a355a0eb5f7a",
+    "train": "c66c8c4acce5ff99edc030a19d8112880b2b4b5c4012b1b84b907e255d6b19bd",
+    "val": "b8bf4854d2266cada36d2a58a6945794413172452d42c87d84fb81774a2c1749",
+    "init": "9b707b7f542bedc150929ccaa303f1d9a86214d9ea8dabdb24f09189373881a1"
+  },
+  "torch": "2.14.1+cu130",
+  "train_rows": 965,
+  "val_rows": 0,
+  "schedule_sha256": "40d061fbcc841edd4d81e668924fd85c121e886a598874bdf038a809b1ac51bc",
+  "control_sha256": "23769455450ec6c034081b66d123dcd4a986e160c8730be68ba8cca68adbda65",
+  "validation_sha256": "54b95fb04fb92ab1d1f83578ec3b4550918b3011c63c1fd99b26b71a54e3842e",
+  "deferred_validation_rows": 98
+}

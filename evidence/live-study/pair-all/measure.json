@@ -1,0 +1,23 @@
+{
+  "command": [
+    "python",
+    "scripts/live_anchors.py",
+    "--bank",
+    "work/live-train",
+    "--indices",
+    "work/live-broad/indices",
+    "--val",
+    "work/pilot/indices/val.jsonl",
+    "--out",
+    "work/live-complete",
+    "--save-every",
+    "200"
+  ],
+  "wall_seconds": 284.85666039958596,
+  "exit_code": 0,
+  "sampled_peak_gpu_bytes": 16622944256,
+  "sample_interval_seconds": 0.2,
+  "samples": 1422,
+  "initial_gpu_bytes": 665518080,
+  "scope": "NVML whole physical GPU"
+}

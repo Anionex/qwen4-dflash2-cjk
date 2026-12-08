@@ -57,7 +57,7 @@ else:
 PY
   done
 done
-python scripts/rank_validation.py --runs "$pilot/runs" --matched-pilot \
+python scripts/rank_validation.py --runs "$pilot/runs" --matched-pilot --data "${DATA:-data}" \
   "${extras[@]}" --out "$out/rank.json"
 python scripts/validation_prefix.py --out "$out/replayed" --val "$val" \
   --bindings "$bindings" --chunk 32 --caps 96 128 192 "${drafts[@]}"

@@ -118,6 +118,14 @@ The weights $w_g$ are the five target language and task shares. This fixed-respo
 
 The screening walk counts a terminal anchor if it lands exactly on the last response token. An online verifier can already have emitted that token as a bonus in the preceding step. To assess sensitivity to this difference we also replay the matching prefixes with the first token available at prefill, stopping as soon as the last output is visible. These two conventions can differ by one step per response. Neither uses wall time.
 
+The final decision uses direct generation on all 98 validation prompts, with three greedy trials per prompt and a cap of 128 tokens. Within each group we pool counts and durations over requests. We compute a relative speed $T_{mg}/T_{bg}$ and a relative acceptance length $A_{mg}/A_{bg}$ against Inco AI. We use the same group weights as in Equation~\eqref{eq:screen}. The selection score is
+\begin{equation}
+Q_m=\exp\left(\frac{1}{2}\sum_g w_g
+\log\frac{T_{mg}A_{mg}}{T_{bg}A_{bg}}\right).
+\label{eq:choose}
+\end{equation}
+We fixed this rule before timing the first trained candidate. The rule gives equal weight to speed and AL in log space. A checkpoint can win on this criterion while another is faster when pooling every language.
+
 We resample paired validation prompts within language and source strata 2,000 times. These intervals describe variation across the validation prompts. Repeated checkpoint selection can still bias the best observed score upward. We commit the chosen weights, configuration and validation evidence before assembling the held-out prompts.
 
 \subsection{Serving protocol}
@@ -266,6 +274,35 @@ At each live verification point we counted consecutive correct proposals up to t
 \end{figure}
 
 Allowing each replay to advance by its own acceptance decisions largely concealed the difference. On the aligned prefixes, live AL was 3.314, captured-state replay gave 3.310 and full replay gave 3.301. Even the sign of a small validation gain could change. At a cap of 128, the early-anchor draft at step 100 scored 1.0031 relative to Inco AI on recomputed states and 0.9970 on captured states. We therefore used direct generation to choose the release. This comparison holds the continuation fixed. It does not identify how much of the gap comes from batching, quantization or the choice of kernels.
+
+\subsection{Training on the verifier's own states}
+
+The mismatch in Figure~\ref{fig:replay} suggested two experiments. First, can training on target states captured while decoding help? Second, given the same states, does it help to sample anchors where the verifier actually started a block?
+
+We generated a fresh greedy response for each of 1,020 training prompts using the frozen target with the unmodified Inco AI draft. We retained each complete prompt and the target states that survived verification. Across 71,677 blocks we recorded 187,496 visible output tokens. A final bonus token can be visible without ever being fed to the target. We excluded 356 such tokens. We separately dropped 1,105 internal positions beyond the stopping boundary. This left 187,140 aligned answer tokens. Language checks rejected 54 answers, and duplicate detection removed one more.
+
+Balancing the pool itself across all 15 cells limited us to 200 examples. There were just three eligible long English answers, totaling 575 tokens. We therefore compared this small pool with all 965 eligible examples. Both schedulers controlled the shares of answer tokens during training. The larger pool allowed the ordinary sampler to visit 696 distinct prompts instead of 200 with nearly the same amount of supervision. Its observed Chinese share was 60.12\%, and the three context shares were 59.96\%, 25.01\% and 15.03\%. The three long English answers were visited 12 times.
+
+\begin{table}[t]
+\centering
+\caption{Coverage after 38,400 anchor draws per run. Rows within a pair use identical prompt visits and aligned states. The last two columns count distinct anchors and distinct supervised target positions.}
+\label{tab:paths}
+\begin{tabular}{lrrr}
+\toprule
+Sampling rule & Prompts & Anchors & Targets \\
+\midrule
+Small, ordinary & 200 & 25,455 & 36,520 \\
+Small, matched & 200 & 24,883 & 36,489 \\
+Small, observed & 200 & 12,454 & 35,249 \\
+\midrule
+Full, ordinary & 696 & 36,956 & 111,736 \\
+Full, matched & 816 & 36,922 & 120,467 \\
+Full, observed & 816 & 32,492 & 123,846 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In each pair, the observed arm could draw only from actual Inco AI block starts. The matched arm drew the same number of eligible positions from each visit, uniformly across the answer. About 37\% of its draws landed on observed starts. Both arms visited 1,005 examples counting repetitions. Restricting anchors nearly halved the number of distinct starts on the small pool. On the full pool it instead reached more distinct target positions with fewer distinct anchors (Table~\ref{tab:paths}). A block start selected by the initial draft need not be visited by an updated draft.
 
 \section{Limitations}
 
