@@ -1,0 +1,59 @@
+{
+  "complete": true,
+  "step": 2,
+  "totals": {
+    "zh": 224,
+    "anchors": 96,
+    "input_tokens": 65496,
+    "assistant_tokens": 224,
+    "prediction_slots": 642,
+    "seconds": 1.6458006985485554,
+    "cuda_event_seconds": 1.4358702192306518,
+    "padded_tokens": 65496,
+    "peak_bytes": 10670069248,
+    "peak_reserved_bytes": 12108955648
+  },
+  "groups": {
+    "all": {
+      "visits": 2,
+      "input_tokens": 65496,
+      "prompt_tokens": 65272,
+      "supervised_tokens": 224,
+      "anchors": 96,
+      "prediction_slots": 642,
+      "unique_samples": 1,
+      "supervised_fraction": 1.0
+    },
+    "16385-32768": {
+      "visits": 2,
+      "input_tokens": 65496,
+      "prompt_tokens": 65272,
+      "supervised_tokens": 224,
+      "anchors": 96,
+      "prediction_slots": 642,
+      "unique_samples": 1,
+      "supervised_fraction": 1.0
+    },
+    "zh": {
+      "visits": 2,
+      "input_tokens": 65496,
+      "prompt_tokens": 65272,
+      "supervised_tokens": 224,
+      "anchors": 96,
+      "prediction_slots": 642,
+      "unique_samples": 1,
+      "supervised_fraction": 1.0
+    },
+    "16385-32768/zh": {
+      "visits": 2,
+      "input_tokens": 65496,
+      "prompt_tokens": 65272,
+      "supervised_tokens": 224,
+      "anchors": 96,
+      "prediction_slots": 642,
+      "unique_samples": 1,
+      "supervised_fraction": 1.0
+    }
+  },
+  "schedule_sha256": "7309dab439f39e2ba5d45aa31856c2137647d430b7ffea52bf386460e2a6bfb2"
+}

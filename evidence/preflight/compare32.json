@@ -1,0 +1,65 @@
+{
+  "teacher_revision": "b5e5f103d0413640b83981af5b9cb932fd0e6d53",
+  "tokens": 32748,
+  "prompt_tokens": 32636,
+  "ids_positions_mask_match": true,
+  "input_sha256": "8287421df5cfa05d3d91069af92b410121c3f599e5054aa5033d3b599f8eb20c",
+  "chunks": [
+    4096,
+    4096,
+    4096,
+    4096,
+    4096,
+    4096,
+    4096,
+    4076
+  ],
+  "layers": [
+    {
+      "tap_id": 19,
+      "cosine_mean": 0.9677799940109253,
+      "cosine_min": 0.13263754546642303,
+      "assistant_cosine_mean": 0.9462233781814575,
+      "rmse": 0.11765675774489713,
+      "max_abs": 5.98046875,
+      "changed_elements": 66493570
+    },
+    {
+      "tap_id": 23,
+      "cosine_mean": 0.9607892632484436,
+      "cosine_min": 0.1827327311038971,
+      "assistant_cosine_mean": 0.9305511713027954,
+      "rmse": 0.1035678788194197,
+      "max_abs": 6.328125,
+      "changed_elements": 66596380
+    },
+    {
+      "tap_id": 27,
+      "cosine_mean": 0.948875904083252,
+      "cosine_min": 0.19791652262210846,
+      "assistant_cosine_mean": 0.9316940307617188,
+      "rmse": 0.16614655186500293,
+      "max_abs": 16.5419921875,
+      "changed_elements": 66592567
+    },
+    {
+      "tap_id": 31,
+      "cosine_mean": 0.9502239227294922,
+      "cosine_min": 0.1623840630054474,
+      "assistant_cosine_mean": 0.9307671785354614,
+      "rmse": 0.1558897309921155,
+      "max_abs": 5.32373046875,
+      "changed_elements": 66501860
+    },
+    {
+      "tap_id": 35,
+      "cosine_mean": 0.9570770263671875,
+      "cosine_min": 0.08958321809768677,
+      "assistant_cosine_mean": 0.916243851184845,
+      "rmse": 0.1791834788352517,
+      "max_abs": 21.015625,
+      "changed_elements": 66642295
+    }
+  ],
+  "bitwise_equal": false
+}

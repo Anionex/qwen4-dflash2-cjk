@@ -1,0 +1,29 @@
+{
+  "rows": 1,
+  "output_tokens": {
+    "zh": 112,
+    "ja": 0,
+    "ko": 0,
+    "en": 0,
+    "code": 0
+  },
+  "stage": "both",
+  "max_batch_rows": 1,
+  "generation_batch_tokens": 16384,
+  "validation_rows": 0,
+  "validation_tokens": {
+    "zh": 0,
+    "ja": 0,
+    "ko": 0,
+    "en": 0,
+    "code": 0
+  },
+  "prompt_tokens": 32636,
+  "seconds": {
+    "startup": 46.677564799785614,
+    "canary": 2.1377451978623867,
+    "generate": 9.42913831025362,
+    "capture": 1.8223494552075863
+  },
+  "teacher_revision": "b5e5f103d0413640b83981af5b9cb932fd0e6d53"
+}

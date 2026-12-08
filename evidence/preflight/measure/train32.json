@@ -1,0 +1,29 @@
+{
+  "command": [
+    "python",
+    "scripts/train.py",
+    "--base",
+    "models/original",
+    "--init",
+    "models/incoai",
+    "--bindings",
+    "work/bindings.safetensors",
+    "--train",
+    "work/full32/features.jsonl",
+    "--profile-32k",
+    "--steps",
+    "2",
+    "--out",
+    "work/train32",
+    "--chunk",
+    "32",
+    "--checkpoint-loss"
+  ],
+  "wall_seconds": 15.43766750395298,
+  "exit_code": 0,
+  "sampled_peak_gpu_bytes": 13513457664,
+  "sample_interval_seconds": 0.2,
+  "samples": 77,
+  "initial_gpu_bytes": 666107904,
+  "scope": "NVML whole physical GPU"
+}

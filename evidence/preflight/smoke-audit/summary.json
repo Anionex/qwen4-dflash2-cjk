@@ -1,0 +1,60 @@
+{
+  "accepted": 16,
+  "accepted_cells": {
+    "short/code": 2,
+    "short/en": 1,
+    "short/ja": 2,
+    "short/ko": 2,
+    "short/zh": 9
+  },
+  "languages": {
+    "code": 2,
+    "en": 1,
+    "ja": 2,
+    "ko": 2,
+    "zh": 9
+  },
+  "markers": {
+    "code->no_marker": 2,
+    "en->no_marker": 1,
+    "ja->no_marker": 2,
+    "ko->no_marker": 2,
+    "zh->no_marker": 9
+  },
+  "min_tokens": 16,
+  "observed_stream_tokens": {
+    "code": 256,
+    "en": 128,
+    "ja": 256,
+    "ko": 256,
+    "unknown": 0,
+    "zh": 1152
+  },
+  "prompts_sha256": [
+    "1dd28ba2206871b1079035131a8ce535a35579ea2ca37b06f7a5b7fca45aeb81"
+  ],
+  "rejected_reasons": {},
+  "response_lang": {
+    "code->code": 2,
+    "en->en": 1,
+    "ja->ja": 2,
+    "ko->ko": 2,
+    "zh->zh": 9
+  },
+  "rows": 16,
+  "stream_lang": {
+    "code->code": 2,
+    "en->en": 1,
+    "ja->ja": 2,
+    "ko->ko": 2,
+    "zh->zh": 9
+  },
+  "thought_lang": {
+    "code->unknown": 2,
+    "en->unknown": 1,
+    "ja->unknown": 2,
+    "ko->unknown": 2,
+    "zh->unknown": 9
+  },
+  "token_alignment_checked": true
+}

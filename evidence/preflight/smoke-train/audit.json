@@ -1,0 +1,143 @@
+{
+  "complete": true,
+  "step": 10,
+  "totals": {
+    "ja": 640,
+    "zh": 2944,
+    "anchors": 1920,
+    "input_tokens": 7850,
+    "assistant_tokens": 5120,
+    "prediction_slots": 13083,
+    "seconds": 3.1531833820044994,
+    "cuda_event_seconds": 3.1061191139221194,
+    "padded_tokens": 8360,
+    "peak_bytes": 10009480704,
+    "peak_reserved_bytes": 10508828672,
+    "code": 640,
+    "ko": 640,
+    "en": 256
+  },
+  "groups": {
+    "all": {
+      "visits": 40,
+      "input_tokens": 7850,
+      "prompt_tokens": 2730,
+      "supervised_tokens": 5120,
+      "anchors": 1920,
+      "prediction_slots": 13083,
+      "unique_samples": 16,
+      "supervised_fraction": 1.0
+    },
+    "le4096": {
+      "visits": 40,
+      "input_tokens": 7850,
+      "prompt_tokens": 2730,
+      "supervised_tokens": 5120,
+      "anchors": 1920,
+      "prediction_slots": 13083,
+      "unique_samples": 16,
+      "supervised_fraction": 1.0
+    },
+    "ja": {
+      "visits": 5,
+      "input_tokens": 953,
+      "prompt_tokens": 313,
+      "supervised_tokens": 640,
+      "anchors": 240,
+      "prediction_slots": 1640,
+      "unique_samples": 2,
+      "supervised_fraction": 0.125
+    },
+    "le4096/ja": {
+      "visits": 5,
+      "input_tokens": 953,
+      "prompt_tokens": 313,
+      "supervised_tokens": 640,
+      "anchors": 240,
+      "prediction_slots": 1640,
+      "unique_samples": 2,
+      "supervised_fraction": 0.125
+    },
+    "zh": {
+      "visits": 23,
+      "input_tokens": 4554,
+      "prompt_tokens": 1610,
+      "supervised_tokens": 2944,
+      "anchors": 1104,
+      "prediction_slots": 7522,
+      "unique_samples": 9,
+      "supervised_fraction": 0.575
+    },
+    "le4096/zh": {
+      "visits": 23,
+      "input_tokens": 4554,
+      "prompt_tokens": 1610,
+      "supervised_tokens": 2944,
+      "anchors": 1104,
+      "prediction_slots": 7522,
+      "unique_samples": 9,
+      "supervised_fraction": 0.575
+    },
+    "code": {
+      "visits": 5,
+      "input_tokens": 992,
+      "prompt_tokens": 352,
+      "supervised_tokens": 640,
+      "anchors": 240,
+      "prediction_slots": 1636,
+      "unique_samples": 2,
+      "supervised_fraction": 0.125
+    },
+    "le4096/code": {
+      "visits": 5,
+      "input_tokens": 992,
+      "prompt_tokens": 352,
+      "supervised_tokens": 640,
+      "anchors": 240,
+      "prediction_slots": 1636,
+      "unique_samples": 2,
+      "supervised_fraction": 0.125
+    },
+    "ko": {
+      "visits": 5,
+      "input_tokens": 967,
+      "prompt_tokens": 327,
+      "supervised_tokens": 640,
+      "anchors": 240,
+      "prediction_slots": 1630,
+      "unique_samples": 2,
+      "supervised_fraction": 0.125
+    },
+    "le4096/ko": {
+      "visits": 5,
+      "input_tokens": 967,
+      "prompt_tokens": 327,
+      "supervised_tokens": 640,
+      "anchors": 240,
+      "prediction_slots": 1630,
+      "unique_samples": 2,
+      "supervised_fraction": 0.125
+    },
+    "en": {
+      "visits": 2,
+      "input_tokens": 384,
+      "prompt_tokens": 128,
+      "supervised_tokens": 256,
+      "anchors": 96,
+      "prediction_slots": 655,
+      "unique_samples": 1,
+      "supervised_fraction": 0.05
+    },
+    "le4096/en": {
+      "visits": 2,
+      "input_tokens": 384,
+      "prompt_tokens": 128,
+      "supervised_tokens": 256,
+      "anchors": 96,
+      "prediction_slots": 655,
+      "unique_samples": 1,
+      "supervised_fraction": 0.05
+    }
+  },
+  "schedule_sha256": "67c73b51c238c55ddd79835745e65c6cf05b2bf87e0b8c39393141100928b7bd"
+}

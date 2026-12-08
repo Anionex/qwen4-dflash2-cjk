@@ -1,0 +1,161 @@
+{
+  "passed": true,
+  "completed": true,
+  "torch": "2.14.1+cu130",
+  "tilelang": "0.1.12",
+  "cuda": "13.0",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "compute": [
+    12,
+    0
+  ],
+  "mqa_sha256": "fc61a31d011690c7812be1481739d849bf03c0a0ffffaf3ac28eda1d9db187ef",
+  "repeats": 5,
+  "seed": 42,
+  "atol": 2e-05,
+  "rtol": 2e-05,
+  "dtype": "bfloat16",
+  "heads": 4,
+  "head_dim": 128,
+  "compressed_page_size": 16,
+  "cases": [
+    {
+      "name": "decode-ar-tail",
+      "seed": 42,
+      "rows": 1,
+      "width": 8192,
+      "checked_rows": 1,
+      "launch": {
+        "ctas_per_row": 256,
+        "rows_per_request": 1,
+        "min_scored_len": 512
+      },
+      "wall_seconds_including_jit": 0.536909706890583,
+      "passed": true,
+      "valid_positions": 8191,
+      "max_finite_abs_error": 1.9073486328125e-06,
+      "reference_mismatches": 0,
+      "bitwise_repeat_mismatches": 0,
+      "first_mismatch": null,
+      "first_valid_values_sha256": "fd531babcd86bdf6cfde79bbf988f562c7a8f026995d4fae64651b728cd9a189"
+    },
+    {
+      "name": "decode-verify4",
+      "seed": 43,
+      "rows": 4,
+      "width": 528,
+      "checked_rows": 2,
+      "launch": {
+        "ctas_per_row": 256,
+        "rows_per_request": 4,
+        "min_scored_len": 512
+      },
+      "wall_seconds_including_jit": 0.004672486335039139,
+      "passed": true,
+      "valid_positions": 1026,
+      "max_finite_abs_error": 1.430511474609375e-06,
+      "reference_mismatches": 0,
+      "bitwise_repeat_mismatches": 0,
+      "first_mismatch": null,
+      "first_valid_values_sha256": "b1f8dc3e83b10a4ba4796f14f8fef246c53434ba54935014638913878e6241dc"
+    },
+    {
+      "name": "decode-verify8",
+      "seed": 44,
+      "rows": 8,
+      "width": 528,
+      "checked_rows": 3,
+      "launch": {
+        "ctas_per_row": 256,
+        "rows_per_request": 8,
+        "min_scored_len": 512
+      },
+      "wall_seconds_including_jit": 0.002782542258501053,
+      "passed": true,
+      "valid_positions": 1539,
+      "max_finite_abs_error": 1.430511474609375e-06,
+      "reference_mismatches": 0,
+      "bitwise_repeat_mismatches": 0,
+      "first_mismatch": null,
+      "first_valid_values_sha256": "4db6803ce09405a10202ef0b1e5a727aa0b4959503399925543c67af91c18d07"
+    },
+    {
+      "name": "decode-many-pages",
+      "seed": 45,
+      "rows": 64,
+      "width": 2064,
+      "checked_rows": 34,
+      "launch": {
+        "ctas_per_row": 16,
+        "rows_per_request": 1,
+        "min_scored_len": 512
+      },
+      "wall_seconds_including_jit": 4.846422240138054,
+      "passed": true,
+      "valid_positions": 30930,
+      "max_finite_abs_error": 1.430511474609375e-06,
+      "reference_mismatches": 0,
+      "bitwise_repeat_mismatches": 0,
+      "first_mismatch": null,
+      "first_valid_values_sha256": "abd8fcfa628a34c06182ce9f4f3cd59e22f3a3c79d632b7ce5663081e14b6805"
+    },
+    {
+      "name": "prefill-packed",
+      "seed": 46,
+      "rows": 37,
+      "width": 513,
+      "checked_rows": 35,
+      "launch": {
+        "key_splits": 16,
+        "packed_requests": 3
+      },
+      "wall_seconds_including_jit": 6.661702945828438,
+      "passed": true,
+      "valid_positions": 3065,
+      "max_finite_abs_error": 1.430511474609375e-06,
+      "reference_mismatches": 0,
+      "bitwise_repeat_mismatches": 0,
+      "first_mismatch": null,
+      "first_valid_values_sha256": "44d16dbedcd9b317b921303648624117eec45b9f47bb7e254d9ac1c2d88591f6"
+    },
+    {
+      "name": "prefill-4096",
+      "seed": 47,
+      "rows": 4096,
+      "width": 1024,
+      "checked_rows": 4093,
+      "launch": {
+        "key_splits": 4,
+        "packed_requests": 1
+      },
+      "wall_seconds_including_jit": 0.14368434250354767,
+      "passed": true,
+      "valid_positions": 2096128,
+      "max_finite_abs_error": 2.86102294921875e-06,
+      "reference_mismatches": 0,
+      "bitwise_repeat_mismatches": 0,
+      "first_mismatch": null,
+      "first_valid_values_sha256": "02723c3ca0609e3c4b2f28072f2f5493b3883138bda392ac613508bab0a4f33d"
+    },
+    {
+      "name": "prefill-32k-tail",
+      "seed": 48,
+      "rows": 35,
+      "width": 8191,
+      "checked_rows": 35,
+      "launch": {
+        "key_splits": 64,
+        "packed_requests": 1
+      },
+      "wall_seconds_including_jit": 6.580395642668009,
+      "passed": true,
+      "valid_positions": 286532,
+      "max_finite_abs_error": 2.384185791015625e-06,
+      "reference_mismatches": 0,
+      "bitwise_repeat_mismatches": 0,
+      "first_mismatch": null,
+      "first_valid_values_sha256": "dc91137961abc8cc4b6f75b777a38686e05dbda5dc09ae41804ff27436ec39be"
+    }
+  ],
+  "peak_allocated_bytes": 157575168
+}

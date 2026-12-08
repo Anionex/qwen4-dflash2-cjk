@@ -1,0 +1,23 @@
+{
+  "command": [
+    "python",
+    "scripts/teacher.py",
+    "--server",
+    "configs/teacher-chunked.json",
+    "--prompts",
+    "work/full32/raw.jsonl",
+    "--out",
+    "work/chunk32",
+    "--stage",
+    "capture",
+    "--batch",
+    "1"
+  ],
+  "wall_seconds": 60.59347599744797,
+  "exit_code": 0,
+  "sampled_peak_gpu_bytes": 50478448640,
+  "sample_interval_seconds": 0.2,
+  "samples": 302,
+  "initial_gpu_bytes": 666107904,
+  "scope": "NVML whole physical GPU"
+}

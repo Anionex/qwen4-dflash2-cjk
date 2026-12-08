@@ -1,0 +1,38 @@
+{
+  "options": {
+    "smoke": false,
+    "evaluate": false,
+    "arm": null,
+    "profile_32k": true,
+    "steps": 2,
+    "anchor_budget": null,
+    "save_every": 100,
+    "batch": 1,
+    "max_padded_tokens": 32768,
+    "anchors": 48,
+    "chunk": 32,
+    "seed": 42,
+    "lr": 1e-05,
+    "warmup": 0.0,
+    "clip": 1.0,
+    "selector": 1.0,
+    "weighting": "dpace",
+    "mix": null,
+    "checkpoint_loss": true,
+    "backend": "sdpa",
+    "device": "cuda"
+  },
+  "sha256": {
+    "base": "50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d",
+    "config": "bf8135b31baa09dd2614d2e8a9fc31b10234627124a82cb89611a355a0eb5f7a",
+    "bindings": "86105f5ae1d542232444f42e3f45e75a705643c535207522b62461dca759a2db",
+    "train": "e56025ad79cd5b23e01a247a7c0bdc0a77cfa4beac67bce08c4463ec8f4c3ae4",
+    "init": "9b707b7f542bedc150929ccaa303f1d9a86214d9ea8dabdb24f09189373881a1"
+  },
+  "torch": "2.14.1+cu130",
+  "train_rows": 1,
+  "val_rows": 0,
+  "schedule_sha256": "7309dab439f39e2ba5d45aa31856c2137647d430b7ffea52bf386460e2a6bfb2",
+  "control_sha256": "bef39ff2607246b59d30b9f6a39ca2b1a3fac41b0bd8e611d2deb875c512eba7",
+  "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+}

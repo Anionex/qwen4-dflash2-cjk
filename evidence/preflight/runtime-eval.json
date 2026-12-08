@@ -1,0 +1,19 @@
+{
+  "python": "3.12.3",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "memory_bytes": 101975851008,
+  "compute_capability": [
+    12,
+    0
+  ],
+  "flashinfer": "0.7.6.post1",
+  "transformers": "5.19.0",
+  "sglang_version": "0.0.0.dev0",
+  "qwen4_sha256": "50da4a045651a34699dfc99f83b6804b18ff2e727704ddb8a11bd6a616f684e3",
+  "specforge_revision": "daeb05c5538010166febac668a4d0370effa4599",
+  "sglang_revision": "3d4f0658d19e0db14c20b03f120ba74be814f361",
+  "draft_hidden_size": 2048,
+  "tokenizer_vocab": 248320
+}
