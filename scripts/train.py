@@ -53,6 +53,8 @@ def args_for(argv=None):
     p.add_argument("--warmup", type=float, default=0.05)
     p.add_argument("--clip", type=float, default=1.0)
     p.add_argument("--selector", type=float, default=1.0, help="Covered-candidate CE coefficient")
+    p.add_argument("--objective", choices=("ce", "kl"), default=argparse.SUPPRESS,
+                   help="Token loss, default ce. kl requires verified teacher head states.")
     p.add_argument("--weighting", choices=("dpace", "uniform"), default="dpace")
     p.add_argument("--mix", type=parse_mix, help="Supervised token weights, e.g. 60,10,10,10,10")
     p.add_argument("--checkpoint-loss", action="store_true", help="Recompute projections in backward")
@@ -171,9 +173,11 @@ def alignment_probe(model, row, device):
 
 
 def runtime_for(model, a):
+    objective = getattr(a, "objective", "ce")
     return build_objective_model(
         model, name="dflash2", options={"num_anchors": a.anchors},
-        loss={"terms": {"token": {"kind": "ce"}, "selector": {"coefficient": a.selector}},
+        target_head=model.lm_head if objective == "kl" else None,
+        loss={"terms": {"token": {"kind": objective}, "selector": {"coefficient": a.selector}},
               "execution": {"chunk_size": a.chunk, "checkpoint": a.checkpoint_loss}},
         weighting={"kind": a.weighting}, attention_backend=a.backend,
         anchor_sampling="host", anchor_seed=a.seed,
@@ -325,7 +329,9 @@ def run(a):
         raise RuntimeError("CUDA BF16 is required for production training")
     torch.manual_seed(a.seed)
     config = draft_config()
-    train = index_records(a.train, config) if a.train else []
+    bindings_sha = sha(a.bindings)
+    train = (index_records(a.train, config, soft=getattr(a, "objective", "ce") == "kl",
+                           bindings_sha256=bindings_sha) if a.train else [])
     val = index_records(a.val, config) if a.val else []
     assert_disjoint(train, val)
     if a.smoke and len(train) != 16:
@@ -342,9 +348,10 @@ def run(a):
     options = {k: v for k, v in vars(a).items()
                if k not in ("stop_after", "resume", "train", "val", "init", "out", "bindings", "base")}
     files = {"base": a.base/"model.safetensors", "config": ROOT/"configs/draft.yaml",
-             "bindings": a.bindings, "train": a.train, "val": a.val,
+             "train": a.train, "val": a.val,
              "init": a.init/"model.safetensors" if a.init else None}
-    identity = dict(options=options, sha256={k: sha(v) for k,v in files.items() if v is not None},
+    identity = dict(options=options, sha256={"bindings": bindings_sha,
+                    **{k: sha(v) for k,v in files.items() if v is not None}},
                     torch=str(torch.__version__), train_rows=len(train), val_rows=len(val),
                     schedule_sha256=digest(plan),
                     control_sha256=digest({k:v for k,v in options.items() if k != "arm"}),

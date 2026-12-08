@@ -9,10 +9,17 @@ from common import ROOT, atomic_json, tokenizer
 from patch_sglang import RESULT
 
 
-def verify_engine():
+def verify_engine(*, soft_targets=False):
     import sglang
     runtime_source = Path(sglang.__file__).resolve().parent/"srt/models/qwen4_exp.py"
     digest = hashlib.sha256(runtime_source.read_bytes()).hexdigest()
+    if soft_targets:
+        import os
+        from patch_soft import MODEL, verify
+        tree = Path(os.environ.get("SGLANG_SRC", "src/sglang"))
+        if runtime_source != (tree/MODEL).resolve():
+            raise ValueError("SGLANG_SRC differs from imported soft-target engine")
+        return verify(tree)
     if digest != RESULT:
         from patch_dmtp import verify
         verify(runtime_source.parents[4])

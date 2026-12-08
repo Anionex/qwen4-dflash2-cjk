@@ -17,7 +17,8 @@ from specforge.modeling import build_draft_model
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import convert
 import train
-from train_data import LANGS, assert_disjoint, index_records, parse_mix, visits
+from train_data import HEAD_KEY, LANGS, assert_disjoint, cpu_batch, index_records, parse_mix, visits
+from common import LOCK, token_hash
 from train_groups import BUCKETS, bucket
 from train_schedule import controlled_visits, schedule, summarize
 
@@ -105,6 +106,49 @@ class TestTrain(unittest.TestCase):
         self.invoke("evaluation", "--evaluate", "--init", str(self.tmp/"full/step-000010/serving"))
         self.assertEqual((self.tmp/"evaluation/validation.json").read_bytes(),
                          (self.tmp/"full/step-000010/validation.json").read_bytes())
+
+    def test_distillation_alignment_and_export(self):
+        p = self.tmp
+        bindings_sha = convert.sha(p/"bindings.safetensors")
+        rows = []
+        for line in (p/"train.jsonl").read_text().splitlines():
+            item = json.loads(line)
+            tensors = load_file(p/item["path"])
+            ids, mask = tensors["input_ids"], tensors["loss_mask"]
+            cut = len(ids) - int(mask.sum())
+            digest = token_hash(ids.tolist())
+            meta = dict(teacher=LOCK["teacher"]["revision"], recipe="fixed", input_sha256=digest,
+                        prompt_length=str(cut))
+            path, head = p/(item["id"]+".taps"), p/(item["id"]+".head")
+            save_file(tensors, path, metadata=dict(meta, positions="0..length-1",
+                      tap_ids=json.dumps(list(self.config.spec_config.target_features.target_layer_ids))))
+            states = torch.randn(len(ids)-cut, 32, dtype=torch.bfloat16)
+            save_file({HEAD_KEY: states}, head, metadata=dict(meta, positions="P-1..L-2"))
+            rows.append(dict(item, path=path.name, head_path=head.name, head_sha256=convert.sha(head),
+                             recipe="fixed", input_sha256=digest, bindings_sha256=bindings_sha))
+        index = p/"soft.jsonl"
+        index.write_text("".join(json.dumps(r)+"\n" for r in rows))
+        records = index_records(index, self.config, soft=True, bindings_sha256=bindings_sha)
+        with self.assertRaisesRegex(ValueError, "changed frozen output head"):
+            index_records(index, self.config, soft=True, bindings_sha256="wrong")
+        batch = cpu_batch(records)
+        for i, row in enumerate(records):
+            readout = batch[HEAD_KEY][i]
+            start, stop = row.length-row.supervised-1, row.length-1
+            self.assertTrue(torch.equal(readout[start:stop], load_file(row.head_path)[HEAD_KEY]))
+            self.assertEqual(int(readout[:start].count_nonzero() + readout[stop:].count_nonzero()), 0)
+        self.assertNotIn(HEAD_KEY, cpu_batch(index_records(index, self.config)))
+        self.invoke("soft", "--smoke", "--train", str(index), "--objective", "kl", "--checkpoint-loss")
+        model = load_file(p/"soft/step-000010/serving/model.safetensors")
+        self.assertFalse(any("lm_head" in k or "embed_tokens" in k for k in model))
+        self.assertFalse(torch.equal(model["fc.weight"], load_file(p/"base/model.safetensors")["fc.weight"]))
+        for field, message in (("head_sha256", "checksum"), ("recipe", "inconsistent"),
+                               ("input_sha256", "inconsistent")):
+            index.write_text(json.dumps({**rows[0], field: "wrong"})+"\n")
+            with self.assertRaisesRegex(ValueError, message):
+                index_records(index, self.config, soft=True)
+        with self.assertRaisesRegex(ValueError, "missing soft targets"):
+            index_records(p/"train.jsonl", self.config, soft=True)
 
     def test_data_and_sampling(self):
         records = index_records(self.tmp/"train.jsonl", self.config)

@@ -8,7 +8,7 @@ runs="${RUNS:-$out/runs}"
 mkdir -p "$runs"
 if (( $# == 0 ));then set -- incoai original C B A;fi
 for mode in "$@"; do
-  params=(--base models/original --bindings work/bindings.safetensors --val "$indices/val.jsonl"
+  params=(--base models/original --bindings work/bindings.safetensors --val "${VAL_INDEX:-$indices/val.jsonl}"
           --out "$runs/$mode" --chunk "${CHUNK:-32}" --lr "${LR:-1e-5}" --seed 42
           --anchors "${ANCHORS:-48}" --batch 4 --checkpoint-loss)
   case "$mode" in
@@ -17,6 +17,7 @@ for mode in "$@"; do
       list=AB
       if [[ "$mode" == C ]];then list=C;fi
       if [[ -n "${ANCHOR_PREFIX:-}" ]];then params+=(--anchor-prefix "$ANCHOR_PREFIX");fi
+      if [[ -n "${OBJECTIVE:-}" ]];then params+=(--objective "$OBJECTIVE");fi
       params+=(--train "$indices/$list.jsonl" --arm "$mode" --anchor-budget "${BUDGET:-9600}"
                --save-every "${INTERVAL:-25}")
       if [[ -f "$runs/$mode/last.pt" ]];then params+=(--resume);fi

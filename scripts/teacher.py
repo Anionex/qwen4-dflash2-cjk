@@ -12,8 +12,10 @@ from safetensors.torch import save_file, load_file
 
 from common import LOCK, MASK, TAPS, atomic_json, prompt_ids, read_rows, token_hash, tokenizer
 
+BINDING_SHAPE = (248320, 2048)
 
-def pin_recipe(out, params):
+
+def pin_recipe(out, params, *, soft_bindings=None):
     # Include every relevant numerical and replay setting, even for resumed work.
     source = Path(os.environ.get("SGLANG_SRC","src/sglang"))/"python/sglang/srt/models/qwen4_exp.py"
     source_sha = (hashlib.sha256(source.read_bytes()).hexdigest() if source.is_file()
@@ -28,6 +30,11 @@ def pin_recipe(out, params):
         from patch_marlin import RELATIVE, stamp
         fields.update(expert_kernel=stamp(source.parents[1]/RELATIVE),
                       precision="NVFP4 experts with BF16 activations / FP8 PLE / BF16 taps")
+    if soft_bindings is not None:
+        from soft_taps import recipe_fields
+        if params["chunked_prefill_size"] != -1:
+            raise ValueError("soft targets require an unchunked replay")
+        fields["soft_targets"] = recipe_fields(soft_bindings)
     key = hashlib.sha256(json.dumps(fields, sort_keys=True).encode()).hexdigest()
     manifest = out/"recipe.json"
     if manifest.exists() and json.loads(manifest.read_text())["sha256"] != key:
@@ -63,22 +70,27 @@ def compact(rows):
             for k in ("zh", "ja", "ko", "en", "code")}
 
 
-def extract_bindings(model_path, dest):
+def extract_bindings(model_path, dest, *, reuse=False):
     index = json.loads((model_path/"model.safetensors.index.json").read_text())["weight_map"]
     weights = {}
     for alias, name in [("embed_tokens", "model.language_model.embed_tokens.weight"),
                         ("lm_head", "lm_head.weight")]:
         with safe_open(model_path/index[name], framework="pt", device="cpu") as f:
             t = f.get_tensor(name)
-        if t.shape != (248320, 2048) or t.dtype != torch.bfloat16:
+        if t.shape != BINDING_SHAPE or t.dtype != torch.bfloat16:
             raise RuntimeError(f"wrong frozen table {name}")
         weights[alias] = t
-    tmp = dest.with_suffix(".tmp")
-    save_file(weights, tmp, metadata={"revision": LOCK["teacher"]["revision"]})
-    tmp.replace(dest)
+    if not (reuse and dest.exists()):
+        tmp = dest.with_suffix(".tmp")
+        save_file(weights, tmp, metadata={"revision": LOCK["teacher"]["revision"]})
+        tmp.replace(dest)
     with safe_open(dest, framework="pt", device="cpu") as f:
+        if reuse and ((f.metadata() or {}).get("revision") != LOCK["teacher"]["revision"]
+                      or set(f.keys()) != set(weights)):
+            raise RuntimeError("wrong frozen binding revision or tensor keys")
         for key, value in weights.items():
-            if not torch.equal(f.get_tensor(key).view(torch.int16), value.view(torch.int16)):
+            if f.get_tensor(key).dtype != value.dtype or not torch.equal(
+                    f.get_tensor(key).view(torch.int16), value.view(torch.int16)):
                 raise RuntimeError("frozen table copy failed")
 
 
@@ -141,7 +153,8 @@ def check_file(root, row):
         meta = f.metadata()
         x = f.get_slice("hidden_states")
         chunks = json.loads(meta["chunks"])
-        recipe = json.loads((root.parent/"recipe.json").read_text())["sha256"]
+        manifest = json.loads((root.parent/"recipe.json").read_text())
+        recipe = manifest["sha256"]
         if (meta["input_sha256"] != key or json.loads(meta["tap_ids"]) != list(TAPS)
                 or meta["teacher"] != LOCK["teacher"]["revision"] or meta["recipe"] != recipe
                 or meta["positions"] != "0..length-1" or int(meta["prompt_length"]) != cut
@@ -151,13 +164,20 @@ def check_file(root, row):
                 or f.get_tensor("loss_mask").tolist() != [0]*cut+[1]*(len(ids)-cut)
                 or x.get_shape() != [len(ids), 10240] or x.get_dtype() != "BF16"):
             raise RuntimeError(f"bad tap alignment for {row['id']}")
-    return {k: row[k] for k in ("id", "lang", "scenario")} | {
+    record = {k: row[k] for k in ("id", "lang", "scenario")} | {
         "path": f"{root.name}/{path.name}", "tokens": len(ids),
         "assistant_tokens": len(ids)-cut, "input_sha256": key, "recipe":recipe,
         "prompt_tokens":cut, "chunks":chunks}
+    if manifest.get("fields", {}).get("soft_targets"):
+        from soft_taps import check_head
+        if chunks != [len(ids)]:
+            raise RuntimeError("soft targets cannot use chunked taps")
+        record.update(check_head(root, key, cut, len(ids), recipe))
+        record["bindings_sha256"] = manifest["fields"]["soft_targets"]["bindings_sha256"]
+    return record
 
 
-def replay(engine, group, root, *, compare_api=False):
+def replay(engine, group, root, *, compare_api=False, projection=None):
     sequences = [r["prompt_ids"] + r["output_ids"] for r in group]
     recipe = json.loads((root.parent/"recipe.json").read_text())
     chunk = recipe["fields"]["engine"]["chunked_prefill_size"]
@@ -166,6 +186,10 @@ def replay(engine, group, root, *, compare_api=False):
             for row, seq in zip(group, sequences)}
     if len(plan) != len(group):
         raise ValueError("duplicate replay")
+    if projection is not None:
+        if len(plan) != 1 or not compare_api or not recipe["fields"].get("soft_targets"):
+            raise ValueError("projection check needs a single soft-target canary")
+        next(iter(plan.values()))["projection"] = projection
     active = root/"active.json"
     atomic_json(active, plan)
     try:
@@ -188,12 +212,23 @@ def replay(engine, group, root, *, compare_api=False):
     return checked
 
 
-def probe(engine, tok, root, out):
+def probe(engine, tok, root, out, *, soft_bindings=None):
     # One short, separate canary checks the public API and causal prefix stability.
     pre = prompt_ids(tok, "请把数字 25 写成汉字。")
     cont = tok.encode("二十五。", add_special_tokens=False)
     row = dict(id="canary", lang="zh", scenario="alignment", prompt_ids=pre, output_ids=cont)
-    short, first = replay(engine, [row], root, compare_api=True)
+    if soft_bindings is None:
+        short, first = replay(engine, [row], root, compare_api=True)
+    else:
+        import tempfile
+        with tempfile.TemporaryDirectory(dir=root, prefix=".probe-") as temp:
+            dest = Path(temp)/"projection.json"
+            request = dict(bindings=str(soft_bindings.resolve()), report=str(dest.resolve()))
+            short, first = replay(engine, [row], root, compare_api=True, projection=request)
+            proof = json.loads(dest.read_bytes())
+            if (proof["input_sha256"] != token_hash(pre+cont) or proof["assistant"]["rows"] != len(cont)
+                    or proof["actual_next_token"]["argmax_ids"] != [first]):
+                raise RuntimeError("wrong soft-target canary sequence or next token")
     more = tok.encode("再写一遍。", add_special_tokens=False)
     long, _ = replay(engine, [row | {"output_ids": cont+more}], root, compare_api=True)
     pairs = zip(short.float().chunk(5, dim=1), long[:len(short)].float().chunk(5, dim=1))
@@ -203,20 +238,30 @@ def probe(engine, tok, root, out):
     report = dict(public_api_bitwise_equal=True, layer_ids=TAPS, capture_inputs=[i+1 for i in TAPS],
                   mask_id=MASK, token_ids=pre+cont, next_greedy_id=first,
                   prefix_cosines=cos, shape=list(short.shape), dtype=str(short.dtype))
+    if soft_bindings is not None:
+        report["teacher_projection"] = proof
     atomic_json(out/"capture_alignment.json", report)
     print(json.dumps(report), flush=True)
 
 
 def run_capture(engine, rows, root, out, batch):
     done, pending = {}, []
-    if json.loads((out/"recipe.json").read_text())["fields"]["engine"]["chunked_prefill_size"] > 0:
+    fields = json.loads((out/"recipe.json").read_text())["fields"]
+    retry = ()
+    if fields.get("soft_targets"):
+        from soft_taps import IncompleteHead
+        retry = (IncompleteHead,)
+    if fields["engine"]["chunked_prefill_size"] > 0:
         batch = 1
     for row in rows:
         if len(row["output_ids"]) < 2 or MASK in row["output_ids"]:
             raise ValueError(f"invalid continuation for {row['id']}")
         key = token_hash(row["prompt_ids"]+row["output_ids"])
         if (root/f"{key}.safetensors").exists():
-            done[row["id"]] = check_file(root,row)
+            try:
+                done[row["id"]] = check_file(root,row)
+            except retry:
+                pending.append(row)
         else:
             pending.append(row)
     start, tokens = time.monotonic(), 0
@@ -246,10 +291,19 @@ def main():
     ap.add_argument("--max-tokens", type=int, default=512)
     ap.add_argument("--greedy", action="store_true")
     ap.add_argument("--bindings", type=Path)
+    ap.add_argument("--soft-targets", action="store_true",
+                    help="Also save terminal HC head inputs on the dedicated full-prefix capture tree")
     ap.add_argument("--validation", type=Path, help="Separate greedy validation prompts in a generation job")
     ap.add_argument("--validation-tokens", type=int, default=192)
     args = ap.parse_args()
     params = json.loads(args.server.read_text())
+    soft_bindings = None
+    if args.soft_targets:
+        if args.stage != "capture" or params.get("chunked_prefill_size", -1) != -1:
+            ap.error("--soft-targets requires --stage capture and unchunked prefill")
+        soft_bindings = args.bindings or Path("work/bindings.safetensors")
+        if args.bindings is None and not soft_bindings.is_file():
+            ap.error("supply --bindings to create a new frozen table file")
     if not 0 < args.batch_tokens <= params["max_total_tokens"]:
         ap.error("generation batch budget must fit the server KV pool")
     model = Path(params["model_path"]).resolve()
@@ -293,13 +347,16 @@ def main():
                       return_hidden_states_mode="full", disable_prefill_cuda_graph=True)
     else:
         os.environ.pop("Q4_CJK_TAPS", None)
-    pin_recipe(out, params)
-    if args.bindings:
+    if soft_bindings is not None:
+        soft_bindings.parent.mkdir(exist_ok=True, parents=True)
+        extract_bindings(model, soft_bindings, reuse=True)
+    pin_recipe(out, params, soft_bindings=soft_bindings)
+    if args.bindings and not args.soft_targets:
         args.bindings.parent.mkdir(exist_ok=True, parents=True)
         extract_bindings(model, args.bindings)
     atomic_json(out/"engine.json", params)
     from runtime_check import verify_engine
-    verify_engine()
+    verify_engine(soft_targets=args.soft_targets)
     import sglang as sgl
     start = time.monotonic()
     engine = sgl.Engine(**params)
@@ -307,7 +364,7 @@ def main():
     try:
         if capture:
             start = time.monotonic()
-            probe(engine, tok, root, out)
+            probe(engine, tok, root, out, soft_bindings=soft_bindings)
             durations["canary"] = time.monotonic()-start
         if args.stage != "capture":
             if val:

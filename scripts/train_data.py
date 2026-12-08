@@ -11,6 +11,7 @@ import torch
 from safetensors import safe_open
 from safetensors.torch import load_file
 from torch.nn.utils.rnn import pad_sequence
+from common import LOCK
 
 LANGS = ("zh", "ja", "ko", "en", "code")
 
@@ -24,13 +25,42 @@ class Record:
     length: int
     supervised: int
     ids_hash: str
+    head_path: Path | None = None
 
 
-def index_records(index, config):
+HEAD_KEY = "target_last_hidden_states"
+
+
+def checked_head(index, row, tap_meta, digest, cut, length, spec):
+    """Require the exact teacher readout paired with these taps and token IDs."""
+    if not row.get("head_path") or cut < 1:
+        raise ValueError(f"{row['id']}: missing soft targets or prompt")
+    path = (index.parent / row["head_path"]).resolve()
+    with path.open("rb") as stream:
+        if hashlib.file_digest(stream, "sha256").hexdigest() != row.get("head_sha256"):
+            raise ValueError(f"{row['id']}: soft target checksum mismatch")
+    expected = {"teacher": LOCK["teacher"]["revision"], "prompt_length": str(cut),
+                "input_sha256": digest, "recipe": row["recipe"]}
+    with safe_open(path, framework="pt", device="cpu") as f:
+        meta = f.metadata() or {}
+        if (row.get("input_sha256") != digest
+                or any(meta.get(k) != v or tap_meta.get(k) != v for k, v in expected.items())
+                or json.loads(tap_meta.get("tap_ids", "[]")) != list(spec.target_layer_ids)
+                or tap_meta.get("positions") != "0..length-1"
+                or meta.get("positions") != "P-1..L-2" or f.keys() != [HEAD_KEY]):
+            raise ValueError(f"{row['id']}: inconsistent teacher, positions or replay recipe")
+        head = f.get_slice(HEAD_KEY)
+        if head.get_dtype() != "BF16" or head.get_shape() != [length - cut, spec.hidden_size]:
+            raise ValueError(f"{row['id']}: invalid teacher readout shape or dtype")
+    return path
+
+
+def index_records(index, config, *, soft=False, bindings_sha256=None):
     """Check feature dimensions and supervision before allocating a model."""
     spec = config.spec_config.target_features
     width = spec.hidden_size * len(spec.target_layer_ids)
     records, ids_seen, streams_seen = [], set(), set()
+    recipes = set()
     for line in index.read_text(encoding="utf-8").splitlines():
         row = json.loads(line)
         ident = str(row["id"])
@@ -54,8 +84,15 @@ def index_records(index, config):
                 raise ValueError(f"{ident}: duplicate token sequence in {index}")
             streams_seen.add(digest)
             ids_seen.add(ident)
+            n = int(mask.sum())
+            head_path = (checked_head(index, row, f.metadata() or {}, digest, ids.numel() - n,
+                                      ids.numel(), spec) if soft else None)
+            if soft:
+                recipes.add(row["recipe"])
+                if len(recipes) > 1 or not bindings_sha256 or row.get("bindings_sha256") != bindings_sha256:
+                    raise ValueError(f"{ident}: mixed recipes or changed frozen output head")
             records.append(Record(ident, row["lang"], row["scenario"], path,
-                                  ids.numel(), int(mask.sum()), digest))
+                                  ids.numel(), n, digest, head_path))
     if not records:
         raise ValueError(f"no rows in {index}")
     return records
@@ -100,6 +137,17 @@ def cpu_batch(rows):
         torch.arange(batch["input_ids"].shape[1])[None, :] <
         torch.tensor([r.length for r in rows])[:, None]
     )
+    if any(r.head_path is not None for r in rows):
+        if not all(r.head_path is not None for r in rows):
+            raise ValueError("mixed soft and hard-only records")
+        # SpecForge gathers H[label_position - 1]. Preserve the absolute positions
+        # of the stored assistant slice, including the final prompt token.
+        for i, row in enumerate(rows):
+            states = load_file(str(row.head_path))[HEAD_KEY]
+            if i == 0:
+                batch[HEAD_KEY] = states.new_zeros((*batch["input_ids"].shape, states.shape[1]))
+            start = row.length - row.supervised - 1
+            batch[HEAD_KEY][i, start:row.length-1].copy_(states)
     return batch
 
 

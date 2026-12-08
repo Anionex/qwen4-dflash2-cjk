@@ -175,8 +175,8 @@ def partition(a):
         item=check_file(root,r)
         if original.get(item["id"])!=item:
             raise ValueError("feature index mismatch for "+item["id"])
-        path=os.path.relpath(a.bank/item["path"],a.out)
-        checked[item["id"]]={**item,"path":path}
+        paths={k:os.path.relpath(a.bank/item[k],a.out) for k in ("path","head_path") if k in item}
+        checked[item["id"]]={**item,**paths}
     for name,spec in json.loads((a.out/"pools.json").read_text()).items():
         rows=[checked[k] for k in spec["ids"]]
         if sum(r["assistant_tokens"] for r in rows)!=spec["supervised_tokens"]:

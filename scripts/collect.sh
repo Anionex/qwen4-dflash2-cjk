@@ -53,8 +53,16 @@ if [[ "$phase" == all || "$phase" == audit ]]; then
   python scripts/pools.py prepare --out "$out/indices" "${feeds[@]}"
 fi
 if [[ "$phase" == all || "$phase" == capture ]]; then
+  capture=()
+  if [[ "${SOFT_TARGETS:-0}" == 1 ]]; then
+    bank="${BANK:-work/features-soft}"
+    python scripts/patch_soft.py src/sglang src/sglang-soft
+    export SGLANG_SRC="$PWD/src/sglang-soft"
+    source scripts/env.sh
+    capture+=(--soft-targets --bindings work/bindings.safetensors)
+  fi
   run replay scripts/teacher.py --server "${CAPTURE_CONFIG:-configs/teacher-capture.json}" \
-    --prompts "$out/indices/replay.jsonl" --out "$bank" --stage capture --batch 16
+    --prompts "$out/indices/replay.jsonl" --out "$bank" --stage capture --batch 16 "${capture[@]}"
   python scripts/pools.py partition --out "$out/indices" --bank "$bank"
 fi
 case "$phase" in all|generate|audit|capture) ;; *) echo "expected all, generate, audit or capture" >&2; exit 2;;esac
