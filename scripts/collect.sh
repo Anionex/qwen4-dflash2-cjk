@@ -17,7 +17,8 @@ if [[ "$phase" == all || "$phase" == generate ]]; then
     --short "${SHORT:-800}" --medium "${MEDIUM:-140}" --long "${LONG:-80}"
   run generate scripts/teacher.py --stage generate --server "${GEN_CONFIG:-configs/teacher-generate.json}" \
     --prompts "$prompts/training.jsonl" --validation "$prompts/validation.jsonl" \
-    --out "$raw" --max-tokens "${TRAIN_CAP:-384}" --validation-tokens "${VAL_CAP:-192}" --batch "${GEN_BATCH:-32}"
+    --out "$raw" --max-tokens "${TRAIN_CAP:-384}" --validation-tokens "${VAL_CAP:-192}" \
+    --batch "${GEN_BATCH:-32}" --batch-tokens "${GEN_BATCH_TOKENS:-57344}"
 fi
 if [[ "$phase" == all || "$phase" == audit ]]; then
   python scripts/data_audit.py "$raw/validation.jsonl" --prompts "$prompts/validation.jsonl" \

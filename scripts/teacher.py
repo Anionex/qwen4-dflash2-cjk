@@ -32,10 +32,11 @@ def pin_recipe(out, params):
     return key
 
 
-def batches(items, n, max_tokens=16384):
+def batches(items, n, max_tokens=16384, reserve=0):
+    """Bound live KV demand including the maximum response of each active request."""
     group, total = [], 0
     for item in items:
-        size = len(item["prompt_ids"]) + len(item.get("output_ids", []))
+        size = len(item["prompt_ids"]) + len(item.get("output_ids", [])) + reserve
         if group and (len(group) == n or total + size > max_tokens):
             yield group
             group, total = [], 0
@@ -107,7 +108,7 @@ def run_generate(engine, tok, rows, path, args):
         else:
             pending.append(row)
     start, count = time.monotonic(), 0
-    for group in batches(pending, args.batch):
+    for group in batches(pending, args.batch, args.batch_tokens, reserve=args.max_tokens):
         result = output_objects(engine.generate(input_ids=[r["prompt_ids"] for r in group],
                                                 sampling_params=sampling), len(group))
         records = []
@@ -235,6 +236,8 @@ def main():
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--stage", choices=["smoke","generate","capture","both"], required=True)
     ap.add_argument("--batch", type=int, default=16)
+    ap.add_argument("--batch-tokens", type=int, default=16384,
+                    help="Generation KV budget including response caps. A longer request runs alone.")
     ap.add_argument("--limit", type=int)
     ap.add_argument("--max-tokens", type=int, default=512)
     ap.add_argument("--greedy", action="store_true")
@@ -243,6 +246,8 @@ def main():
     ap.add_argument("--validation-tokens", type=int, default=192)
     args = ap.parse_args()
     params = json.loads(args.server.read_text())
+    if not 0 < args.batch_tokens <= params["max_total_tokens"]:
+        ap.error("generation batch budget must fit the server KV pool")
     model = Path(params["model_path"]).resolve()
     tok = tokenizer(model)
     capture = args.stage != "generate"
@@ -315,6 +320,7 @@ def main():
             run_capture(engine,rows,root,out,args.batch)
             durations["capture"] = time.monotonic()-start
         report = {"rows":len(rows), "output_tokens":compact(rows), "stage":args.stage,
+                  "max_batch_rows":args.batch, "generation_batch_tokens":args.batch_tokens,
                   "validation_rows":len(val),"validation_tokens":compact(val),
                   "prompt_tokens":sum(len(r["prompt_ids"]) for r in rows),
                   "seconds":durations,

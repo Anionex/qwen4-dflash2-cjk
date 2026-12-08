@@ -10,7 +10,7 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"scripts"))
 from common import TAPS, token_hash
-from teacher import replay, check_file, pin_recipe
+from teacher import batches, replay, check_file, pin_recipe
 from feature_check import compare
 from tap_writer import store_batch, _parts
 
@@ -47,6 +47,13 @@ class FakeEngine:
 
 
 class TestCapture(unittest.TestCase):
+    def test_generation_budget(self):
+        rows = [{"prompt_ids": range(n)} for n in (26000, 25000, 5800, 24000, 26000)]
+        groups = list(batches(rows, 32, max_tokens=57344, reserve=384))
+        self.assertEqual([len(g) for g in groups], [2, 3])
+        self.assertTrue(all(sum(len(r["prompt_ids"]) + 384 for r in g) <= 57344 for g in groups))
+        self.assertEqual([len(g) for g in batches(rows, 32, max_tokens=16384)], [1]*5)
+
     def setUp(self):
         self.dir = tempfile.TemporaryDirectory()
         self.addCleanup(self.dir.cleanup)
