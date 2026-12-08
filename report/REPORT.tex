@@ -204,6 +204,19 @@ Extending the pilot to 4,960 prompts yielded 1,692,410 response tokens. The lang
 
 The larger mixed-context pool contains 598,834 response tokens from 1,778 examples. Chinese accounts for 359,705 tokens (60.07\%). By total sequence length, the short, medium and long buckets contribute 359,963, 149,642 and 89,229 response tokens. Applying the same language targets to short prompts alone yields 599,972 tokens.
 
+\subsection{Does full-vocabulary supervision help?}
+
+We trained three drafts on the larger mixed pool. All three schedules matched byte for byte, including the order of prompts and all 96,000 anchor positions. Across 500 updates the optimizer visited 680,535 response tokens. The overlapping blocks contained 664,884 valid predictions at 397,116 distinct positions. The common feature bank took 706.7 seconds to collect. CUDA events for optimization totaled 144.6 seconds for cross-entropy, 163.8 for token KL and 163.5 for token plus selector KL. End-to-end training processes took 411.4, 418.4 and 428.5 seconds including evaluation and checkpoint writes.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/scaling.png}
+\caption{Offline validation on matched anchor schedules. Each point is the percent change in the fixed-continuation walk score relative to the unmodified Inco AI draft. The interval table applies to the language-weighted score in panel A. Chinese prompts in B and public benchmark prompts in C can overlap. We resampled prompts within language and suite without correcting for checkpoint search.}
+\label{fig:scaling}
+\end{figure*}
+
+Cross-entropy attained the highest weighted score of the three runs at step 400, up 0.84\% (paired 95\% interval $[0.19,1.48]$\%). The Chinese group gained 0.92\% and the long-document suite gained 2.51\%. The public validation subset lost 0.51\% (Figure~\ref{fig:scaling}). The score fell to a 0.54\% gain at step 500. Token KL peaked at a 0.60\% gain at step 400, and the two KL terms together reached 0.58\% at step 300. The small differences and choice among multiple checkpoints make the held-out serving test important.
+
 \subsection{Greedy disagreements in the runtime}
 
 We compared Inco AI with target-only generation on 30 validation prompts using the W4A4 expert path, a 96-token cap and a single request at a time. Only one completion matched exactly. Four prompts differed at the first token, all with more than 4,096 input tokens. Even within the target-only mode, two scored replays produced different completions for 27 of the 29 disputed prompts.

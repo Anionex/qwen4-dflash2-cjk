@@ -50,6 +50,8 @@ Reference each figure by its relative PNG path, for example `\includegraphics[wi
 
 ## Rebuilding figures
 
+The pilot and scaling figures read the committed validation ledgers. Run `python report/screening.py` and `python report/scaling.py` in the plotting environment below. The scaling script checks all three optimizer schedules and checkpoint hashes. Use `--clean` on either script to remove its own unmodified outputs before rebuilding.
+
 Install the pinned Matplotlib environment separately from the model training environment.
 
 ```sh
