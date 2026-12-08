@@ -54,3 +54,16 @@ The tests use a miniature two-layer DFlash2 model, synthetic weights and the sam
 ```bash
 HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 python -m unittest discover -s tests -p test_blend.py -v
 ```
+
+## Matched comparison of two choices of each endpoint
+
+After the CE400 and Early100 mixture led the first nine online entries, we fixed a two-by-two comparison with equal coefficients. The large-pool endpoint is either CE400 or Sharp500. The pilot endpoint is either Early100 or C200. Each label refers to a checkpoint, so both the update count and the objective or anchor rule can vary between endpoints. These comparisons measure the effect of replacing an entire checkpoint.
+
+| Alias | Left checkpoint | Right checkpoint | Directory under `work/blends/` |
+| --- | --- | --- | --- |
+| MixEarly | CE400 | Early100 | CE-Early100 |
+| MixC200 | CE400 | C200 | CE-C200 |
+| SharpEarly | Sharp500 | Early100 | Sharp-Early100 |
+| SharpC200 | Sharp500 | C200 | Sharp-C200 |
+
+Run `bash scripts/mix_grid.sh` with both validation banks available after the [training and live-state experiments](../docs/reproduction.md). It checks an existing completed cell before reuse, builds the missing combinations, and runs two fixed-continuation replays. The three additional cells enter live validation regardless of their replay rank. All four pairs use disjoint output directories. The same sealed evaluation is reserved for the single draft selected by the online rule.

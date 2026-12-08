@@ -94,6 +94,33 @@ class FreezeTest(unittest.TestCase):
                                "--prompts", str(self.test/"test.jsonl"), "--server", str(self.server),
                                "--mode", mode, "--out", str(self.root/"results"), *extra])
 
+    def test_blend_proof_binds_both_endpoints(self):
+        folder = self.root/"mix"
+        candidate = folder/"serving"
+        candidate.mkdir(parents=True)
+        init = freeze.initialization("incoai")
+        origin = dict(kind="initialization", alias=init["alias"], revision=init["revision"],
+                      model_sha256=init["sha256"])
+        write(folder/"roundtrip.json", dict(export_sha256=self.model_hash, bitwise_equal=True,
+                                            config_differences={}))
+        write(self.selection, dict(split="validation", candidate_sha256=self.model_hash,
+                                   config_sha256=self.cfg_hash))
+        right = dict(kind="checkpoint", step=10, model_sha256="2"*64, inputs_sha256={"init": init["sha256"]})
+        recipe = dict(format="qwen4-dflash2-cjk/blend-v1", teacher_revision=freeze.LOCK["teacher"]["revision"],
+                      initialization=origin, candidate_sha256=self.model_hash, config_sha256=self.cfg_hash,
+                      finite=True, roundtrip_sha256=freeze.sha(folder/"roundtrip.json"),
+                      left=dict(right, step=25, model_sha256="1"*64), right=right, left_weight=.5, right_weight=.5)
+        write(folder/"blend.json", recipe)
+        def proof(steps):
+            return freeze.evidence(candidate, self.selection, self.model_hash, self.cfg_hash, init, steps)
+        self.assertEqual([p["step"] for p in proof(35)["endpoints"]], [25, 10])
+        self.assertEqual(proof(35)["blend_sha256"], freeze.sha(folder/"blend.json"))
+        with self.assertRaisesRegex(ValueError, "blend step"):
+            proof(25)
+        write(folder/"blend.json", dict(recipe, candidate_sha256="3"*64))
+        with self.assertRaisesRegex(ValueError, "blend provenance"):
+            proof(35)
+
     def test_portable_repeatable_assembly_and_bench(self):
         receipt = self.seal()
         self.assertEqual(freeze.sha(self.frozen/freeze.SEAL), receipt["lock_sha256"])

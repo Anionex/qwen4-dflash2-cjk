@@ -62,3 +62,7 @@ IDS=work/acceptance/ids/fast.txt SAMPLE_IDS=work/acceptance/ids/sample.txt \
 仅跑公开套件时用 `IDS=work/acceptance/ids/public.txt` 并取消 `SAMPLE_IDS`。不同配额使用独立结果目录，报告写明实际组名与条数。公开题目是按项目模板构造的解码速度样本，不能将其结果当作各基准的官方准确率。
 
 发布权重时可附带 `candidate.lock.json` 与 `freeze.json`。后者记录冻结时间（UTC+8）、代码与模型版本、初始化、训练步数、验证证据摘要、各来源和组合文件的 SHA-256 以及各组选题摘要，不含私有路径或题目正文。单独保管组合题目、选题文件和完整运行日志。对外日志的导出与复核见[复现说明](reproduction.md)。
+
+### 权重平均的步数
+
+若 `serving/` 的同级目录有 [blend.py](../scripts/blend.py) 生成的 `blend.json`，`--step` 填两端检查点步数的和。未训练的初始化计零步。例子中 CE400 和 Early100 各占一半，总训练开销对应 400 + 100 步，两条学习率日程互相独立。冻结记录的 `validation_selection.endpoints` 分别保存两个步数、系数与模型哈希，`blend_sha256` 绑定完整的算术、输入与回载记录。脚本会检查教师、初始化、导出、配置、步数和系数。

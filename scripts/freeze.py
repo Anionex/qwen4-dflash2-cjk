@@ -100,6 +100,30 @@ def evidence(candidate, selection, model_sha, config_sha, init, step):
         require(audit["export_sha256"] == model_sha and audit["bitwise_equal"] is True
                 and audit["config_differences"] == {}, "failed roundtrip evidence")
         info["roundtrip_sha256"] = digest(raw)
+    recipe = checkpoint/"blend.json"
+    if recipe.is_file():
+        raw = recipe.read_bytes()
+        blend = json.loads(raw)
+        origin = blend["initialization"]
+        require(blend["format"] == "qwen4-dflash2-cjk/blend-v1"
+                and blend["teacher_revision"] == LOCK["teacher"]["revision"]
+                and (origin["alias"], origin["revision"], origin["model_sha256"])
+                == (init["alias"], init["revision"], init["sha256"])
+                and blend["candidate_sha256"] == model_sha and blend["config_sha256"] == config_sha
+                and blend["roundtrip_sha256"] == info.get("roundtrip_sha256") and blend["finite"] is True,
+                "blend provenance mismatch")
+        parts = []
+        for side in ("left", "right"):
+            parent, weight = blend[side], blend[side + "_weight"]
+            count = parent.get("step", 0)
+            require(type(count) is int and 0 <= weight <= 1
+                    and re.fullmatch("[0-9a-f]{64}", parent["model_sha256"])
+                    and ((parent == origin and count == 0) or (parent["kind"] == "checkpoint" and count > 0
+                         and parent["inputs_sha256"]["init"] == init["sha256"])), "invalid blend endpoint")
+            parts.append(dict(step=count, weight=weight, model_sha256=parent["model_sha256"]))
+        require(sum(p["step"] for p in parts) == step
+                and abs(sum(p["weight"] for p in parts) - 1) < 1e-12, "blend step or weight mismatch")
+        info.update(blend_sha256=digest(raw), endpoints=parts, step_definition="sum of endpoint steps")
     if "metadata" in report:
         require(report.get("split") == "validation"
                 and any(m.get("split") == "validation" and m.get("draft_sha256") == model_sha
