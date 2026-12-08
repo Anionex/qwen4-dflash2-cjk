@@ -1,0 +1,33 @@
+{
+  "command": [
+    "python",
+    "scripts/train.py",
+    "--base",
+    "models/original",
+    "--bindings",
+    "work/bindings.safetensors",
+    "--val",
+    "work/pilot/indices/val.jsonl",
+    "--out",
+    "work/pilot/runs/original",
+    "--chunk",
+    "32",
+    "--lr",
+    "1e-5",
+    "--seed",
+    "42",
+    "--anchors",
+    "48",
+    "--batch",
+    "4",
+    "--checkpoint-loss",
+    "--evaluate"
+  ],
+  "wall_seconds": 27.259226072579622,
+  "exit_code": 0,
+  "sampled_peak_gpu_bytes": 6689325056,
+  "sample_interval_seconds": 0.2,
+  "samples": 136,
+  "initial_gpu_bytes": 666107904,
+  "scope": "NVML whole physical GPU"
+}

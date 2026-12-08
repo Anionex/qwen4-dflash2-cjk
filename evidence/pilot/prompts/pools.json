@@ -1,0 +1,42 @@
+{
+  "train": {
+    "rows": 800,
+    "by_language": {
+      "zh": 481,
+      "ja": 80,
+      "ko": 79,
+      "en": 80,
+      "code": 80
+    }
+  },
+  "train_medium": {
+    "rows": 140,
+    "by_language": {
+      "zh": 84,
+      "ja": 14,
+      "ko": 14,
+      "en": 14,
+      "code": 14
+    }
+  },
+  "train_long": {
+    "rows": 80,
+    "by_language": {
+      "zh": 48,
+      "ja": 8,
+      "ko": 8,
+      "en": 8,
+      "code": 8
+    }
+  },
+  "validation": {
+    "rows": 98,
+    "by_language": {
+      "code": 17,
+      "en": 18,
+      "zh": 29,
+      "ko": 17,
+      "ja": 17
+    }
+  }
+}

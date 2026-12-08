@@ -1,0 +1,2 @@
+{"event": "alignment", "id": "bca2e553e4978e1fd131", "anchor": 51, "visible_context_end_exclusive": 51, "target_layer_ids": [19, 23, 27, 31, 35], "slots": 8, "supervised_slots": 7, "future_max_abs_diff": 0.0, "prefix_max_abs_diff": 47.203125}
+{"event": "validation", "step": 0, "examples": 98, "tokens": 16673, "walk_steps": 4952, "input_tokens": 318774, "anchors": 16575, "walk_proxy": 3.366922455573506, "prefix_proxy": 4.428114630467572, "token_ce": 2.619286331294789, "unary_top1": 0.574218852825818, "topk_recall": 0.8212991479989822}

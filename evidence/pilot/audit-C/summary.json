@@ -1,0 +1,249 @@
+{
+  "accepted": 965,
+  "accepted_cells": {
+    "long/code": 8,
+    "long/en": 7,
+    "long/ja": 8,
+    "long/ko": 8,
+    "long/zh": 48,
+    "medium/code": 14,
+    "medium/en": 11,
+    "medium/ja": 12,
+    "medium/ko": 14,
+    "medium/zh": 84,
+    "short/code": 80,
+    "short/en": 70,
+    "short/ja": 78,
+    "short/ko": 78,
+    "short/zh": 445
+  },
+  "available_shortfall": {
+    "long/code": 0,
+    "long/en": 0,
+    "long/ja": 0,
+    "long/ko": 0,
+    "long/zh": 0,
+    "medium/code": 0,
+    "medium/en": 0,
+    "medium/ja": 0,
+    "medium/ko": 0,
+    "medium/zh": 0,
+    "short/code": 0,
+    "short/en": 0,
+    "short/ja": 0,
+    "short/ko": 0,
+    "short/zh": 0
+  },
+  "available_tokens": {
+    "code": 35439,
+    "en": 28200,
+    "ja": 20952,
+    "ko": 36991,
+    "zh": 206841
+  },
+  "cells": {
+    "long/code": {
+      "available": 3072,
+      "records": 3,
+      "requested": 1500.0,
+      "selected": 1152
+    },
+    "long/en": {
+      "available": 2620,
+      "records": 4,
+      "requested": 1500.0,
+      "selected": 1494
+    },
+    "long/ja": {
+      "available": 3052,
+      "records": 3,
+      "requested": 1500.0,
+      "selected": 1135
+    },
+    "long/ko": {
+      "available": 3041,
+      "records": 3,
+      "requested": 1500.0,
+      "selected": 1135
+    },
+    "long/zh": {
+      "available": 17408,
+      "records": 25,
+      "requested": 9000.0,
+      "selected": 8961
+    },
+    "medium/code": {
+      "available": 5376,
+      "records": 6,
+      "requested": 2500.0,
+      "selected": 2304
+    },
+    "medium/en": {
+      "available": 4092,
+      "records": 6,
+      "requested": 2500.0,
+      "selected": 2304
+    },
+    "medium/ja": {
+      "available": 4483,
+      "records": 6,
+      "requested": 2500.0,
+      "selected": 2296
+    },
+    "medium/ko": {
+      "available": 5171,
+      "records": 6,
+      "requested": 2500.0,
+      "selected": 2231
+    },
+    "medium/zh": {
+      "available": 30385,
+      "records": 41,
+      "requested": 15000.0,
+      "selected": 14815
+    },
+    "short/code": {
+      "available": 26991,
+      "records": 18,
+      "requested": 6000.0,
+      "selected": 5987
+    },
+    "short/en": {
+      "available": 21488,
+      "records": 21,
+      "requested": 6000.0,
+      "selected": 5969
+    },
+    "short/ja": {
+      "available": 13417,
+      "records": 34,
+      "requested": 6000.0,
+      "selected": 5992
+    },
+    "short/ko": {
+      "available": 28779,
+      "records": 16,
+      "requested": 6000.0,
+      "selected": 5772
+    },
+    "short/zh": {
+      "available": 159048,
+      "records": 100,
+      "requested": 36000.0,
+      "selected": 35999
+    }
+  },
+  "common_budget": 100000,
+  "languages": {
+    "code": 102,
+    "en": 102,
+    "ja": 102,
+    "ko": 101,
+    "zh": 613
+  },
+  "markers": {
+    "code->no_marker": 102,
+    "en->no_marker": 102,
+    "ja->delimited": 1,
+    "ja->no_marker": 101,
+    "ko->no_marker": 101,
+    "zh->no_marker": 613
+  },
+  "min_tokens": 16,
+  "minimum_cover_tokens": 3649,
+  "missing_cells": [],
+  "observed_stream_tokens": {
+    "code": 47250,
+    "en": 32190,
+    "ja": 20952,
+    "ko": 36991,
+    "unknown": 4568,
+    "zh": 206841
+  },
+  "prompts_sha256": [
+    "6cced1c829058d333aa6b5cafc725bcca52584fa34a796e9c20dc4a31d4e3228"
+  ],
+  "realized_bucket_mix": {
+    "long": 0.1422610870768663,
+    "medium": 0.24552518811637586,
+    "short": 0.6122137248067578
+  },
+  "realized_mix": {
+    "code": 0.09680560966108298,
+    "en": 0.10012711951284523,
+    "ja": 0.09660057818875198,
+    "ko": 0.09367887970803518,
+    "zh": 0.6127878129292846
+  },
+  "rejected_reasons": {
+    "response_language": 54,
+    "stream_language": 55
+  },
+  "requested_bucket_mix": {
+    "long": 0.15,
+    "medium": 0.25,
+    "short": 0.6
+  },
+  "requested_mix": {
+    "code": 0.1,
+    "en": 0.1,
+    "ja": 0.1,
+    "ko": 0.1,
+    "zh": 0.6
+  },
+  "response_lang": {
+    "code->code": 102,
+    "en->code": 10,
+    "en->en": 88,
+    "en->unknown": 4,
+    "ja->en": 1,
+    "ja->ja": 99,
+    "ja->unknown": 2,
+    "ko->ko": 100,
+    "ko->unknown": 1,
+    "zh->code": 21,
+    "zh->en": 10,
+    "zh->unknown": 5,
+    "zh->zh": 577
+  },
+  "rows": 1020,
+  "selected": 292,
+  "selected_bucket_tokens": {
+    "long": 13877,
+    "medium": 23950,
+    "short": 59719
+  },
+  "selected_tokens": {
+    "code": 9443,
+    "en": 9767,
+    "ja": 9423,
+    "ko": 9138,
+    "zh": 59775
+  },
+  "stream_lang": {
+    "code->code": 102,
+    "en->code": 10,
+    "en->en": 88,
+    "en->unknown": 4,
+    "ja->en": 1,
+    "ja->ja": 98,
+    "ja->unknown": 3,
+    "ko->ko": 100,
+    "ko->unknown": 1,
+    "zh->code": 21,
+    "zh->en": 10,
+    "zh->unknown": 5,
+    "zh->zh": 577
+  },
+  "target_tokens": 100000,
+  "thought_lang": {
+    "code->unknown": 102,
+    "en->unknown": 102,
+    "ja->en": 1,
+    "ja->unknown": 101,
+    "ko->unknown": 101,
+    "zh->unknown": 613
+  },
+  "token_alignment_checked": true,
+  "tokens": 97546
+}
