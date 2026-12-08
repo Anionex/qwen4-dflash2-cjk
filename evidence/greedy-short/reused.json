@@ -1,0 +1,15 @@
+{
+  "recipe": "ea9314123eab0f2dc8cd7bffb9cf63ebeedd28a37ef9448b663fe2404dfa8073",
+  "validation": {
+    "rows": 98,
+    "by_language": {
+      "code": 17,
+      "en": 18,
+      "zh": 29,
+      "ko": 17,
+      "ja": 17
+    },
+    "prompt_tokens": 302101,
+    "supervised_tokens": 16673
+  }
+}

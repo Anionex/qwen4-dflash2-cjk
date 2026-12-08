@@ -169,6 +169,14 @@ We restarted C from Inco AI twice, with 200 updates and the same 38,400 anchors 
 
 The higher learning rate improved the long-document proxy by 2.74\%, compared with 1.69\% at the lower rate. Chinese moved in the opposite direction, losing 0.13\% at the higher rate and gaining 0.39\% at the lower one. We therefore prioritized the lower rate for the next comparison. Both schedules made 271,670 response-token visits to the same pool of 97,546 tokens. Additional steps increased reuse without adding new prompts.
 
+\subsection{Teacher generation policy}
+
+We regenerated responses to the same 800 short prompts using greedy decoding. One pair had exactly the same output IDs. On these prompts the sampled and greedy streams contained 268,212 and 267,181 output tokens, respectively. A cross-script heuristic flagged 67 sampled answers and 22 greedy answers. Of the 79 Korean prompts, 65 and 20 triggered that heuristic. It counts four or more Han characters outside code spans in a Korean response, which can include legitimate names and citations.
+
+Greedy generation also produced two responses ending in a short repeating cycle. The longest cycle spanned 275 tokens and occurred in a Korean request whose response failed the language filter. A single aggregate language label would miss the diversity of these failure modes.
+
+The greedy responses yielded 752 eligible records. We selected 317 of them, totaling 99,929 response tokens. We repeated arm B with 9,600 anchors, the same learning rate and the same validation continuations. The step-50 score was 0.9991, compared with 0.9996 for sampled training. The Chinese ratios were both 0.9974. Different response lengths and filtering change which prompts enter the optimizer, so this measures the effect of the full generation and selection policy. The result gave us little reason to replace sampling in the larger mixed-context run.
+
 \section{Limitations}
 
 The constructed long documents measure specific retrieval and transformation workloads. A public benchmark prompt used for timing says little about the correctness of the answer. Script detection can miss mixed-language artifacts even when it identifies the dominant language correctly. Finally, the server and Apple Silicon deployments use different target quantization and runtime implementations. Every comparison is local to its deployment.

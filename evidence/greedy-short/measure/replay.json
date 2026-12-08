@@ -1,0 +1,23 @@
+{
+  "command": [
+    "python",
+    "scripts/teacher.py",
+    "--server",
+    "configs/teacher-capture.json",
+    "--prompts",
+    "work/greedy-short/indices/replay.jsonl",
+    "--out",
+    "work/features",
+    "--stage",
+    "capture",
+    "--batch",
+    "16"
+  ],
+  "wall_seconds": 63.6903087683022,
+  "exit_code": 0,
+  "sampled_peak_gpu_bytes": 52921630720,
+  "sample_interval_seconds": 0.2,
+  "samples": 318,
+  "initial_gpu_bytes": 666107904,
+  "scope": "NVML whole physical GPU"
+}

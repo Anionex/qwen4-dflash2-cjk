@@ -1,0 +1,32 @@
+{
+  "command": [
+    "python",
+    "scripts/teacher.py",
+    "--stage",
+    "generate",
+    "--server",
+    "configs/teacher-generate.json",
+    "--prompts",
+    "work/greedy-short/prompts/training.jsonl",
+    "--validation",
+    "work/greedy-short/prompts/validation.jsonl",
+    "--out",
+    "work/greedy-short/generated",
+    "--max-tokens",
+    "384",
+    "--validation-tokens",
+    "192",
+    "--batch",
+    "32",
+    "--batch-tokens",
+    "57344",
+    "--greedy"
+  ],
+  "wall_seconds": 213.76910074800253,
+  "exit_code": 0,
+  "sampled_peak_gpu_bytes": 52766441472,
+  "sample_interval_seconds": 0.2,
+  "samples": 1067,
+  "initial_gpu_bytes": 666107904,
+  "scope": "NVML whole physical GPU"
+}

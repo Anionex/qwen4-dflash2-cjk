@@ -1,0 +1,152 @@
+{
+  "step": 25,
+  "schedule_sha256": "94f8fef9f5029734214da960c0263fa362aab715199d2d6cde81fb71f5b7301d",
+  "groups": {
+    "all": {
+      "unique_samples": 101,
+      "visits": 101,
+      "unique_response_tokens": 32253,
+      "unique_prompt_tokens": 9850,
+      "supervised_tokens": 32253,
+      "unique_anchors": 4800,
+      "unique_predicted_positions": 21008,
+      "input_tokens": 42103,
+      "anchors": 4800,
+      "prediction_slots": 33120
+    },
+    "zh": {
+      "unique_samples": 54,
+      "visits": 54,
+      "unique_response_tokens": 19230,
+      "unique_prompt_tokens": 5350,
+      "supervised_tokens": 19230,
+      "unique_anchors": 2592,
+      "unique_predicted_positions": 12143,
+      "input_tokens": 24580,
+      "anchors": 2592,
+      "prediction_slots": 17946
+    },
+    "le4096": {
+      "unique_samples": 101,
+      "visits": 101,
+      "unique_response_tokens": 32253,
+      "unique_prompt_tokens": 9850,
+      "supervised_tokens": 32253,
+      "unique_anchors": 4800,
+      "unique_predicted_positions": 21008,
+      "input_tokens": 42103,
+      "anchors": 4800,
+      "prediction_slots": 33120
+    },
+    "le4096/zh": {
+      "unique_samples": 54,
+      "visits": 54,
+      "unique_response_tokens": 19230,
+      "unique_prompt_tokens": 5350,
+      "supervised_tokens": 19230,
+      "unique_anchors": 2592,
+      "unique_predicted_positions": 12143,
+      "input_tokens": 24580,
+      "anchors": 2592,
+      "prediction_slots": 17946
+    },
+    "ja": {
+      "unique_samples": 16,
+      "visits": 16,
+      "unique_response_tokens": 3079,
+      "unique_prompt_tokens": 1094,
+      "supervised_tokens": 3079,
+      "unique_anchors": 768,
+      "unique_predicted_positions": 2485,
+      "input_tokens": 4173,
+      "anchors": 768,
+      "prediction_slots": 5236
+    },
+    "le4096/ja": {
+      "unique_samples": 16,
+      "visits": 16,
+      "unique_response_tokens": 3079,
+      "unique_prompt_tokens": 1094,
+      "supervised_tokens": 3079,
+      "unique_anchors": 768,
+      "unique_predicted_positions": 2485,
+      "input_tokens": 4173,
+      "anchors": 768,
+      "prediction_slots": 5236
+    },
+    "ko": {
+      "unique_samples": 9,
+      "visits": 9,
+      "unique_response_tokens": 3192,
+      "unique_prompt_tokens": 346,
+      "supervised_tokens": 3192,
+      "unique_anchors": 432,
+      "unique_predicted_positions": 2073,
+      "input_tokens": 3538,
+      "anchors": 432,
+      "prediction_slots": 3006
+    },
+    "le4096/ko": {
+      "unique_samples": 9,
+      "visits": 9,
+      "unique_response_tokens": 3192,
+      "unique_prompt_tokens": 346,
+      "supervised_tokens": 3192,
+      "unique_anchors": 432,
+      "unique_predicted_positions": 2073,
+      "input_tokens": 3538,
+      "anchors": 432,
+      "prediction_slots": 3006
+    },
+    "en": {
+      "unique_samples": 12,
+      "visits": 12,
+      "unique_response_tokens": 3378,
+      "unique_prompt_tokens": 656,
+      "supervised_tokens": 3378,
+      "unique_anchors": 528,
+      "unique_predicted_positions": 2078,
+      "input_tokens": 4034,
+      "anchors": 528,
+      "prediction_slots": 3610
+    },
+    "le4096/en": {
+      "unique_samples": 12,
+      "visits": 12,
+      "unique_response_tokens": 3378,
+      "unique_prompt_tokens": 656,
+      "supervised_tokens": 3378,
+      "unique_anchors": 528,
+      "unique_predicted_positions": 2078,
+      "input_tokens": 4034,
+      "anchors": 528,
+      "prediction_slots": 3610
+    },
+    "code": {
+      "unique_samples": 10,
+      "visits": 10,
+      "unique_response_tokens": 3374,
+      "unique_prompt_tokens": 2404,
+      "supervised_tokens": 3374,
+      "unique_anchors": 480,
+      "unique_predicted_positions": 2229,
+      "input_tokens": 5778,
+      "anchors": 480,
+      "prediction_slots": 3322
+    },
+    "le4096/code": {
+      "unique_samples": 10,
+      "visits": 10,
+      "unique_response_tokens": 3374,
+      "unique_prompt_tokens": 2404,
+      "supervised_tokens": 3374,
+      "unique_anchors": 480,
+      "unique_predicted_positions": 2229,
+      "input_tokens": 5778,
+      "anchors": 480,
+      "prediction_slots": 3322
+    }
+  },
+  "cuda_event_seconds": 3.272290343284607,
+  "scope": "Unique positions use (prompt ID, absolute index). All other counts include reuse."
+}
