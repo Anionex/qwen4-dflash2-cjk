@@ -1,0 +1,36 @@
+{
+  "repository": "sgl-project/sglang",
+  "pr": 55678,
+  "pr_head": "84700ac525c3689ec2abc9cd28eb883b9727fc98",
+  "pr_base": "291fbfccf25aa22cf2237de75536bd8eb658bb38",
+  "pr_parent": "e6c86665c8ab52bda185d86c2bc6458d4e2b92c3",
+  "engine": "3d4f0658d19e0db14c20b03f120ba74be814f361",
+  "pr_diff_sha256": "2e11fa51d4cac88f724b44d8af7d28af42e7403be3e073a6658acf546bc649d4",
+  "patch_sha256": "b3bf0da429511e6d522577b5676a6f39cb3f813496f2534d6d6fe8f533bcdb0e",
+  "files": {
+    "python/sglang/srt/layers/attention/qsa/graph_metadata.py": {
+      "before": "aa5925eb0f0984708c227d808b2e46f7507d87841d20b4282f0aeb5484b29683",
+      "after": "34c663ca1534dcc2fae53ec23c338623107fd84b1b7fa0e493d630fae185cbb9"
+    },
+    "python/sglang/srt/layers/attention/qsa/metadata.py": {
+      "before": "f4a806b9ca5864c0c01a50aa8aa6931a656dacb91a5d40f09d9aa9d2907de442",
+      "after": "f85056c2f1bdf758450dc1f94bf9f2b9020384f62edbad31b77c8f3cc82af84d"
+    },
+    "python/sglang/srt/layers/attention/qsa/qsa_indexer.py": {
+      "before": "b70fe30a4ebc5632d170acace906bb9b3cef5d6f0be39b8dbcfe000396d14765",
+      "after": "774acd898f42dd9d8a92199594e8c81ff729ed044d2a3d5eb4e1da13fd832314"
+    },
+    "python/sglang/srt/layers/attention/qwen_sparse_attn_backend.py": {
+      "before": "e9b378c8bcbfc048c5f2ec125d9aa884a64f6aac88d6fb53a69944e6e4ca3930",
+      "after": "e4867a3c5b9068c7a35d2de7961aeec2f377caeff4d729f9e083095e7c1a7395"
+    },
+    "python/sglang/srt/mem_cache/kv_cache_configurator.py": {
+      "before": "7fcf7b796f65441c79a0d8aeee9b3403617e043de4060da66df29741ceaf0d0f",
+      "after": "9381f0e81f97daeb5ab51d6cdbe45d0a7a694c80f6cb24e85929b00620c2ea99"
+    },
+    "python/sglang/srt/mem_cache/qsa_kv_pool.py": {
+      "before": "dde28020ea11c580018ac795dbcbe087690ee04671334b38b9dc0babba90e654",
+      "after": "c67311a984433baa7047f680343cc03cfbd544e4e5324bee41dbdd38f43b0f8f"
+    }
+  }
+}

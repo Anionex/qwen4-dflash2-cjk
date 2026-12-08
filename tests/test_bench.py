@@ -157,6 +157,12 @@ class BenchTest(unittest.TestCase):
             bench.dflash_width(dict(speculative_dflash_block_size=4, speculative_num_draft_tokens=8))
         with self.assertRaisesRegex(ValueError, "matching requested width"):
             bench.dflash_width(dict(speculative_num_draft_tokens=3))
+        mtp = FakeEngine(4)
+        actual = dict(mtp.get_server_info(), speculative_algorithm="EAGLE",
+                      speculative_use_rejection_sampling=True)
+        with patch.object(mtp, "get_server_info", return_value=actual):
+            with self.assertRaisesRegex(RuntimeError, "MTP verification width"):
+                bench.inspect_engine(mtp, dict(speculative_num_draft_tokens=8), "EAGLE")
 
     def test_batched_counter_probe(self):
         for width in (0, 4, 8):
@@ -184,10 +190,15 @@ class BenchTest(unittest.TestCase):
         server = dict(model_path="teacher", speculative_algorithm="DFLASH",
                       speculative_draft_model_path=str(folder))
         bench.atomic_json(self.server, server)
-        with patch.dict(bench.LOCK, {k: dict(files=files) for k in ("tc", "onpolicy", "added")}):
+        with patch.dict(bench.LOCK, {k: dict(files=files) for k in ("tc", "onpolicy", "added", "dmtp")}):
             for alias in ("tc", "onpolicy", "added"):
                 _, kind, digest, cfg = bench.configure(self.args(alias), freeze)
                 self.assertEqual((kind, digest, cfg), ("DFLASH", bench.sha(weights), bench.sha(config)))
+            bench.atomic_json(self.server, dict(server, speculative_num_draft_tokens=4))
+            self.assertEqual(bench.configure(self.args("tc"), freeze)[0]["speculative_dflash_block_size"], 4)
+            with self.assertRaisesRegex(ValueError, "DMTP dual-anchor"):
+                bench.configure(self.args("dmtp"), freeze)
+            bench.atomic_json(self.server, server)
             with self.assertRaisesRegex(ValueError, "frozen candidate"):
                 bench.configure(self.args("unlocked"), freeze)
             config.write_text("[]")
@@ -368,6 +379,60 @@ class BenchTest(unittest.TestCase):
         with patch.object(bench, "prompt_ids", return_value=[1] * (32768-15)):
             with self.assertRaisesRegex(ValueError, "does not fit"):
                 bench.plan(a, "greedy", Tokenizer())
+
+    def test_context_prewarm_is_an_independent_paired_plan(self):
+        ids = [7]*32636
+        fixture = self.root/"synthetic-warmup.jsonl"
+        bench.atomic_json(fixture, dict(prompt="catalogue", prompt_tokens=len(ids),
+                                        prompt_sha256=bench.token_hash(ids)))
+        with patch.object(bench, "PREWARM_SOURCE", fixture), patch.object(
+                bench, "PREWARM_SHA", bench.sha(fixture)), patch.object(
+                    bench, "prompt_ids", return_value=ids) as encode:
+            self.assertIsNone(bench.prewarm_plan(self.args(), None))
+            self.assertIsNone(bench.prewarm_plan(self.args("ar", "--prewarm-contexts", "off"), None))
+            encode.assert_not_called()
+            short = bench.prewarm_plan(self.args("ar", "--prewarm-contexts"), None)[1]
+            self.assertEqual(short["input_tokens"], [320, 768, 1536, 2304, 4064])
+            self.server.write_text(json.dumps(dict(model_path="teacher", context_length=32768)))
+            args = self.args("ar", "--prewarm-contexts", "auto")
+            plan = bench.prewarm_plan(args, None)
+            self.assertEqual(plan[1]["input_tokens"], list(bench.PREWARM_LENGTHS))
+            self.assertEqual(bench.prewarm_plan(self.args("candidate", "--prewarm-contexts"), None), plan)
+            custom = bench.prewarm_plan(self.args("ar", "--prewarm-contexts", "2052,513"), None)
+            self.assertEqual(custom[1]["input_tokens"], [2052, 513])
+            for invalid in ("32768", "32637", "0", "1,1", "bad"):
+                with self.assertRaises(ValueError):
+                    bench.prewarm_plan(self.args("ar", "--prewarm-contexts", invalid), None)
+            fixture.write_text("{}")
+            with self.assertRaisesRegex(ValueError, "source changed"):
+                bench.prewarm_plan(args, None)
+        for mode, width in (("ar", 0), ("candidate", 4)):
+            folder = self.root/mode
+            folder.mkdir()
+            engine = FakeEngine(width)
+            summary = bench.prewarm(engine, plan, width, 3, folder)
+            self.assertEqual(engine.calls, 9)
+            saved = bench.load(next(folder.glob("prewarm-*.json")))
+            self.assertTrue(saved["completed"])
+            self.assertEqual(summary, saved["plan"])
+            for row in saved["requests"]:
+                self.assertEqual(row["role"], "prewarm_context")
+                self.assertNotIn("input_ids", row)
+                self.assertEqual(row["params"], bench.params("greedy", 9))
+            a = self.args(mode, "--prewarm-contexts")
+            identity = dict(width=width, mode=mode, split="validation", prompts_sha256=bench.sha(a.prompts),
+                            freeze=None, target="revision", hardware={}, resolved=bench.FIXED, prewarm=summary)
+            bench.run_phase(a, "greedy", engine, Tokenizer(), identity)
+            self.assertEqual(len(report.completed(folder/"greedy")[1]), 15)
+            with self.assertRaisesRegex(ValueError, "cannot mix"):
+                bench.run_phase(a, "greedy", engine, Tokenizer(), dict(identity, prewarm=custom[1]))
+        result = report.compare(self.root, ["ar", "candidate"], "greedy", "ar", "candidate", 10)
+        self.assertEqual(result["groups"]["all"]["metrics"]["ar"]["prompts"], 5)
+        bench.atomic_json(self.root/"report-greedy.json", result)
+        out = self.root/"public"
+        report.publish(self.root, out, ["ar", "candidate"], ["greedy"], "ar", "candidate", 10)
+        self.assertFalse(list(out.rglob("prewarm-*.json")))
+        self.assertEqual(len(report.completed(out/"candidate/greedy")[1]), 15)
 
     def test_dmtp_witness_and_backend_gate(self):
         a = self.args("dmtp")

@@ -21,8 +21,9 @@ fi
 if [[ -n "${IDS:-}" ]]; then extra+=(--ids "@$IDS"); fi
 if [[ -n "${SAMPLE_IDS:-}" ]]; then extra+=(--sample-ids "@$SAMPLE_IDS"); fi
 python scripts/patch_dmtp.py "$SGLANG_SRC" --verify
+python scripts/patch_qsa.py "$SGLANG_SRC" --verify
 mkdir -p "$out"/{servers,measure}
-python scripts/servers.py --out "$out/servers" --candidate "$candidate" --width "${WIDTH:-4}"
+python scripts/servers.py --out "$out/servers" --candidate "$candidate" --width "${WIDTH:-8}"
 failure=0
 for mode in "$@"; do
   echo "$(date -Is) starting $mode"
@@ -30,7 +31,8 @@ for mode in "$@"; do
   if [[ ! -s "$cfg" ]]; then echo "Unknown mode $mode" >&2; exit 2; fi
   if python scripts/measure.py "$out/measure/$mode-$(date +%s).json" python scripts/bench.py \
       --server "$cfg" --mode "$mode" --split "$split" --out "$out" --prompts "$prompts" \
-      --phase "${PHASE:-all}" --natural-eos --max-new-tokens "${CAP:-128}" --repeats "${REPEATS:-3}" \
+      --phase "${PHASE:-all}" --prewarm-contexts "${PREWARM:-auto}" --natural-eos \
+      --max-new-tokens "${CAP:-128}" --repeats "${REPEATS:-3}" \
       --sample-repeats "${SAMPLE_REPEATS:-1}" --draws "${DRAWS:-128}" "${extra[@]}"; then
     echo "$(date -Is) completed $mode"
   else

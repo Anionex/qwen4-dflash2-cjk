@@ -13,7 +13,7 @@ import signal
 import time
 import uuid
 
-from common import LOCK, atomic_json, prompt_ids, read_rows, token_hash, tokenizer
+from common import LOCK, ROOT, atomic_json, prompt_ids, read_rows, token_hash, tokenizer
 from fetch import valid
 
 PHASES = ("greedy", "sample", "distribution")
@@ -21,6 +21,10 @@ EOS = frozenset((248046, 248044))  # pinned teacher generation_config.json
 COUNTERS = ("spec_verify_ct", "spec_num_correct_drafts", "spec_num_proposed_drafts",
             "spec_accept_length", "spec_accept_rate", "spec_correct_drafts_histogram")
 WARMUP = "请简要说明潮汐变化的原因，并给出一个生活中的例子。"
+PREWARM_SOURCE = ROOT / "data/probe32k_safe.jsonl"
+PREWARM_SHA = "93f5a8d621025888e439c51c2431e384080cb0964a38fbcdc8bb34abee81c035"
+PREWARM_LENGTHS = (320, 768, 1536, 2304, 4096, 4224, 4864, 8448, 32636)
+PREWARM_LIMIT = 9
 PROBES = [
     {"id": "probe-zh", "lang": "zh", "scenario": "distribution",
      "prompt": "写一句小说的开头。直接写第一句话，不要解释。"},
@@ -70,6 +74,8 @@ def args_for(argv=None):
                    help="Stop measured greedy/sample requests at the first teacher EOS or cap")
     p.add_argument("--probe-only", action="store_true",
                    help="Only check the resolved engine and batched request counters")
+    p.add_argument("--prewarm-contexts", nargs="?", const="auto", metavar="auto|N,N,...|off",
+                   help="Run unscored greedy prefixes of the pinned synthetic context before timing")
     p.add_argument("--repeats", type=int, default=3)
     p.add_argument("--sample-repeats", type=int, default=1)
     p.add_argument("--draws", type=int, default=128, help="Two-token draws per independent probe")
@@ -193,6 +199,8 @@ def configure(a, freeze):
         if not digest:
             raise ValueError("DFLASH requires a local draft path")
         server["speculative_dflash_block_size"] = dflash_width(server)
+        if label == "dmtp" and dflash_width(server) != 8:
+            raise ValueError("the locked DMTP dual-anchor layout requires width 8")
         server.setdefault("speculative_draft_kv_cache_dtype", "bf16")
     if kind in ("DFLASH", "EAGLE"):
         server.setdefault("speculative_use_block_verification", True)
@@ -309,6 +317,54 @@ def params(phase, n, natural=False):
                 frequency_penalty=0.0, presence_penalty=0.0, repetition_penalty=1.0)
 
 
+def prewarm_plan(a, tok):
+    """Use only synthetic, committed token prefixes, independent of split, mode and phase."""
+    if a.prewarm_contexts in (None, "off"):
+        return None
+    if sha(PREWARM_SOURCE) != PREWARM_SHA:
+        raise ValueError("synthetic prewarm source changed")
+    row = load(PREWARM_SOURCE)
+    ids = prompt_ids(tok, row["prompt"])
+    if len(ids) != row["prompt_tokens"] or token_hash(ids) != row["prompt_sha256"]:
+        raise ValueError("synthetic prewarm tokenization changed")
+    limit = min(len(ids), a.context_length - PREWARM_LIMIT)
+    if a.prewarm_contexts == "auto":
+        # Leave headroom for the last speculative window in a smaller server context.
+        cap = min(limit, a.context_length - 32)
+        lengths = list(dict.fromkeys(min(n, cap) for n in PREWARM_LENGTHS))
+    else:
+        lengths = [int(n) for n in a.prewarm_contexts.split(",")]
+    if not lengths or len(set(lengths)) != len(lengths) or not 1 <= min(lengths) <= max(lengths) <= limit:
+        raise ValueError("prewarm contexts must be distinct positive lengths within source and context limits")
+    settings = params("greedy", PREWARM_LIMIT)
+    summary = dict(source_sha256=PREWARM_SHA, seed=FIXED["random_seed"], params=settings,
+                   input_tokens=lengths, prompt_sha256=[token_hash(ids[:n]) for n in lengths])
+    return ids, summary
+
+
+def prewarm(engine, plan, width, timeout, folder):
+    """Run once per engine process. Keep diagnostics outside all phase ledgers."""
+    ids, summary = plan
+    session = uuid.uuid4().hex
+    path = folder/f"prewarm-{session}.json"
+    evidence = dict(plan=summary, completed=False, requests=[])
+    atomic_json(path, evidence)
+    for i, n in enumerate(summary["input_tokens"]):
+        job = dict(seq=i, role="prewarm_context", input_ids=ids[:n], input_tokens=n,
+                   prompt_sha256=summary["prompt_sha256"][i], params=summary["params"])
+        record = generate(engine, job, timeout, session)
+        del record["input_ids"]
+        evidence["requests"].append(record)
+        try:
+            record["audit"] = check_counts(record, width)
+        finally:
+            atomic_json(path, evidence)
+        print(f"prewarm {n}: {record['elapsed_ns']/1e9:.3f}s", flush=True)
+    evidence["completed"] = True
+    atomic_json(path, evidence)
+    return summary
+
+
 def plan(a, phase, tok):
     if phase == "distribution":
         rows = select(list(read_rows(a.probe_prompts)) if a.probe_prompts else PROBES, None)
@@ -412,9 +468,10 @@ def run_phase(a, phase, engine, tok, identity, witness_path=None):
     folder.mkdir(parents=True, exist_ok=True)
     schedule = plan(a, phase, tok)
     width = identity["width"]
+    paired = (identity["prewarm"], schedule) if "prewarm" in identity else schedule
     manifest = dict(**identity, phase=phase, requests=len(schedule),
                     stopping="natural_eos_or_cap" if a.natural_eos and phase != "distribution" else "fixed_length",
-                    schedule_sha256=hashlib.sha256(json.dumps(schedule, sort_keys=True).encode()).hexdigest())
+                    schedule_sha256=hashlib.sha256(json.dumps(paired, sort_keys=True).encode()).hexdigest())
     if (folder/"manifest.json").exists():
         if load(folder/"manifest.json") != manifest:
             raise ValueError(f"cannot mix changed inputs, runtime or request settings in {folder}")
@@ -474,7 +531,7 @@ def run_phase(a, phase, engine, tok, identity, witness_path=None):
     print(json.dumps(dict(mode=a.mode, phase=phase, rng_replays=replayed, **info)), flush=True)
 
 
-def engine_sources(sglang, require_dmtp=False):
+def engine_sources(sglang, require_dmtp=False, require_qsa=False):
     base = Path(sglang.__file__).resolve().parent / "srt"
     files = {"models/qwen4_exp.py", "speculative/dflash_worker_v2.py",
              "speculative/eagle_worker_v2.py", "speculative/spec_decoding_metrics.py"}
@@ -484,6 +541,17 @@ def engine_sources(sglang, require_dmtp=False):
             relative = path.removeprefix("python/sglang/srt/")
             if not (base/relative).is_file() or sha(base/relative) != item["after"]:
                 raise ValueError(f"DMTP engine source mismatch at {relative}")
+            files.add(relative)
+    if require_qsa or (base/"mem_cache/qsa_kv_pool.py").is_file():
+        from patch_qsa import manifest as qsa_manifest
+        state = None
+        for path, item in qsa_manifest()["files"].items():
+            relative = path.removeprefix("python/sglang/srt/")
+            digest = sha(base/relative) if (base/relative).is_file() else None
+            current = next((s for s in ("after", "before") if digest == item[s]), None)
+            if current is None or (state and current != state) or (require_qsa and current != "after"):
+                raise ValueError(f"QSA engine source mismatch at {relative}")
+            state = current
             files.add(relative)
     return {f: sha(base/f) for f in sorted(files) if (base/f).exists()}
 
@@ -508,9 +576,11 @@ def main():
         target = Path(server["model_path"])
         check_target(target, a.out)
         tok = tokenizer(target)
+        warm = prewarm_plan(a, tok)
         import sglang
         dmtp = a.mode.lower() == "dmtp"
-        sources = engine_sources(sglang, require_dmtp=dmtp)
+        sources = engine_sources(sglang, require_dmtp=dmtp, require_qsa=(
+            a.split == "test" or (kind == "DFLASH" and dflash_width(server) == 8)))
         witness = None
         if dmtp:
             witness = (folder/f"native-{uuid.uuid4().hex}.json").resolve()
@@ -528,6 +598,8 @@ def main():
                 atomic_json(folder/f"failed-counters-{uuid.uuid4().hex}.json", probe)
                 raise
             atomic_json(folder/f"counters-{uuid.uuid4().hex}.json", probe)
+            if warm:
+                prewarm(engine, warm, width, a.timeout, folder)
             if a.probe_only:
                 print(json.dumps(probe, ensure_ascii=False))
                 return
@@ -537,6 +609,8 @@ def main():
                             algorithm=kind, width=width, resolved=resolved, hardware=hardware(sources),
                             server_json_sha256=sha(a.server),
                             seed_policy="engine random_seed=42; fixed prompt order; no per-request seed")
+            if warm:
+                identity["prewarm"] = warm[1]
             for phase in (PHASES if a.phase == "all" else (a.phase,)):
                 run_phase(a, phase, engine, tok, identity, witness)
         finally:

@@ -13,4 +13,8 @@ if ! python scripts/patch_dmtp.py "$SGLANG_SRC" --verify 2>/dev/null; then
   python scripts/patch_dmtp.py "$SGLANG_SRC"
   python scripts/patch_dmtp.py "$SGLANG_SRC" --verify
 fi
+python scripts/patch_qsa.py "$SGLANG_SRC" --check
+python scripts/patch_qsa.py "$SGLANG_SRC"
+python scripts/patch_qsa.py "$SGLANG_SRC" --verify
+python scripts/patch_dmtp.py "$SGLANG_SRC" --verify
 python scripts/runtime_check.py work/runtime-eval.json

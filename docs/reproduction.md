@@ -15,7 +15,7 @@ bash scripts/profile.sh
 
 Setup fetches only the target and the two initializations. Optional SM120 kernels for CUDA 13.0 can be installed separately with `bash scripts/install_cache.sh` before starting a new process. The default path uses FlashInfer’s runtime compilation.
 
-The 32K probe compares one full prefill to a chunked replay of the exact same sequence. Check `work/compare32.json`, `work/train32/profile.json` and `work/measure/`. Device memory readings include the entire physical GPU. Training also records CUDA allocator peaks and event timings per update. The profile is a resource check and its weights are discarded.
+The 32K probe compares one full prefill to a chunked replay of the exact same sequence. Check `work/compare32.json`, `work/train32/profile.json` and `work/measure/`. Device memory readings include the entire physical GPU. Training also records CUDA allocator peaks and event timings per update. The profile weights are excluded from selection. In the 32,748-token trial, input IDs, positions and masks agreed across the two paths. Assistant-position mean cosine ranged from 0.916 to 0.946 across the five taps. Generation and offline feature replay use unchunked prefill, and only complete-prefix features enter the bank. To reproduce the device kernel checks, run `python scripts/qsa_probe.py --out work/qsa-probe.json --repeats 5` on an idle device.
 
 ## Teacher responses and controlled screening
 
@@ -34,7 +34,7 @@ The collector supports `generate`, `audit` and `capture` as separate phases. The
 
 ## Serving comparisons
 
-The exported draft has eight slots. At the pinned SGLang revision, the [QSA verifier](https://github.com/sgl-project/sglang/blob/3d4f0658d19e0db14c20b03f120ba74be814f361/python/sglang/srt/layers/attention/qwen_sparse_attn_backend.py#L415-L430) stores only one four-position group of pending keys. The stock verifier rejects width eight. The default server generator therefore requests four slots at inference, retaining the eight-slot weights and configuration. Keep the capture tree intact. Install the [DMTP compatibility patch](../patches/dmtp-55468.md) in a second SGLang tree and run every head-to-head mode from that same copy. The evaluation command checks the patched source hashes, the requested and resolved engine configuration, and speculative counters. Use an isolated GPU with no concurrent workloads.
+The exported draft has eight slots. At the pinned SGLang revision, the [QSA verifier](https://github.com/sgl-project/sglang/blob/3d4f0658d19e0db14c20b03f120ba74be814f361/python/sglang/srt/layers/attention/qwen_sparse_attn_backend.py#L415-L430) stores only one four-position group of pending keys. The stock verifier rejects width eight. The smoke test requests four slots on the original capture tree. For head-to-head comparisons, `prepare_eval.sh` installs the [DMTP compatibility patch](../patches/dmtp-55468.md) and the [upstream QSA ring expansion](../patches/qsa-55678.md) in a second SGLang tree. Every mode uses this evaluation tree. DFlash2 drafts use eight rows and BF16 draft KV. The runner warms nine fixed contexts from 320 to 32,636 tokens before measurement and logs those requests separately. The evaluation command checks the patched source hashes, the requested and resolved engine configuration, and speculative counters. Use an isolated GPU with no concurrent workloads.
 
 ```bash
 bash scripts/prepare_eval.sh

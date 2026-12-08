@@ -14,8 +14,8 @@
   "cuda_graph_max_bs_decode": 32,
   "disable_prefill_cuda_graph": true,
   "log_level": "info",
-  "max_prefill_tokens": 8192,
-  "chunked_prefill_size": 4096,
+  "max_prefill_tokens": 32768,
+  "chunked_prefill_size": -1,
   "qsa_indexer_dtype": "bfloat16",
   "ple_offload_embedding": false
 }
