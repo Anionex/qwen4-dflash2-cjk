@@ -138,6 +138,9 @@ class FreezeTest(unittest.TestCase):
         self.assertEqual(bench.configure(args, bench.check_freeze(args))[2:], (self.model_hash, self.cfg_hash))
         with self.assertRaisesRegex(ValueError, "precommitted"):
             bench.check_freeze(self.bench_args("ar", "--ids", rows[0]["id"]))
+        with self.assertRaisesRegex(ValueError, "sampling IDs"):
+            bench.check_freeze(self.bench_args("ar", "--ids", "@"+str(self.test/"ids/public.txt"),
+                                               "--sample-ids", "@"+str(self.test/"ids/original.txt")))
         ids = self.test/"ids/public.txt"
         ids.chmod(0o600)
         ids.write_text(rows[0]["id"]+"\n")
@@ -238,6 +241,20 @@ class FreezeTest(unittest.TestCase):
             manifest["splits"]["test_public"]["sha256"] = "f"*64
             write(self.manifest, manifest)
             with self.assertRaisesRegex(ValueError, "commitments changed"):
+                self.assemble()
+
+    def test_rehashed_incomplete_provenance_is_rejected(self):
+        self.seal()
+        path = self.frozen/freeze.SEAL
+        lock = bench.load(path)
+        path.chmod(0o600)
+        del lock["seal_sha256"]
+        for field in ("validation_selection", "step", "revision", "initialization", "quotas"):
+            altered = {k: v for k, v in lock.items() if k != field}
+            altered["seal_sha256"] = freeze.digest(freeze.canonical(altered))
+            write(path, altered)
+            with self.subTest(field=field), self.assertRaises(ValueError), patch.object(
+                    freeze, "read_source", side_effect=AssertionError("early input access")):
                 self.assemble()
 
 

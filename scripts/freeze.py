@@ -127,13 +127,18 @@ def publish(stage, out, marker):
     (stage/marker).rename(out/marker)
 
 
-def seal(a):
-    """Copy and seal the selected serving weights without accessing any test prompts."""
-    require(a.init in LOCK and a.init != "teacher" and a.step >= 1, "invalid initialization or step")
-    origin = LOCK[a.init]
+def initialization(alias):
+    require(alias in LOCK and alias != "teacher", "invalid initialization")
+    origin = LOCK[alias]
     weights = [entry for name, entry in origin["files"].items() if Path(name).name == MODEL]
     require(len(weights) == 1 and "sha256" in weights[0], "ambiguous initialization")
-    init = dict(alias=a.init, revision=origin["revision"], sha256=weights[0]["sha256"])
+    return dict(alias=alias, revision=origin["revision"], sha256=weights[0]["sha256"])
+
+
+def seal(a):
+    """Copy and seal the selected serving weights without accessing any test prompts."""
+    require(a.step >= 1, "invalid step")
+    init = initialization(a.init)
     revision = a.revision or subprocess.check_output(
         ["git", "-C", str(ROOT), "rev-parse", "--verify", "HEAD"], text=True).strip()
     require(re.fullmatch("[0-9a-f]{40}", revision), "expected a full Git commit ID")
@@ -177,6 +182,22 @@ def check_seal(lock):
             and lock.get("seal_sha256") == digest(canonical(base)), "invalid candidate seal")
     require(lock["sources"] == commitments() and lock["teacher_revision"] == LOCK["teacher"]["revision"]
             and lock["models_sha256"] == digest(canonical(LOCK)), "source or model commitments changed")
+    selection = lock.get("validation_selection", {})
+    require(selection.get("split") == "validation" and selection.get("kind") in ("online", "offline", "selection")
+            and re.fullmatch("[0-9a-f]{64}", selection.get("sha256", ""))
+            and all(re.fullmatch("[0-9a-f]{64}", lock.get(key, "")) for key in
+                    ("candidate_sha256", "config_sha256", "freeze_script_sha256"))
+            and re.fullmatch("[0-9a-f]{40}", lock.get("revision", ""))
+            and type(lock.get("step")) is int and lock["step"] > 0
+            and datetime.fromisoformat(lock.get("frozen_at", "")).utcoffset() == timedelta(hours=8),
+            "incomplete v1 provenance")
+    init = lock.get("initialization", {})
+    require(init == initialization(init.get("alias")), "different initialization")
+    quotas = lock.get("quotas", {})
+    defaults = plans([], lock["sources"])
+    options = [key+"="+",".join(f"{s}:{n}" for s, n in q.items())
+               for key, q in quotas.items() if key not in defaults]
+    require(quotas == plans(options, lock["sources"]), "invalid subset commitments")
 
 
 def read_seal(candidate, expected=None):
@@ -295,15 +316,20 @@ def verify_manifest(final, prompts, ids=None, sample_ids=None):
                 f"combined test does not reproduce {suite}")
         start += n
     require(final["subsets"].keys() == lock["quotas"].keys(), "unexpected subset names")
+    allowed = {}
     for name, quotas in lock["quotas"].items():
         selected = stratified(rows, quotas)
-        require(final["subsets"][name] == dict(rows=len(selected), ids_sha256=digest(id_bytes(selected))),
+        checksum = digest(id_bytes(selected))
+        require(final["subsets"][name] == dict(rows=len(selected), ids_sha256=checksum),
                 "subset differs from precommitment")
-    allowed = {s["ids_sha256"] for s in final["subsets"].values()}
+        allowed[checksum] = set(selected)
+    scope = {r["id"] for r in rows}
     for value in (ids, sample_ids):
         if value is not None:
-            require(value.startswith("@") and sha(Path(value[1:])) in allowed,
-                    "sealed runs require a precommitted @ids file")
+            checksum = sha(Path(value[1:])) if value.startswith("@") else None
+            require(checksum in allowed, "sealed runs require a precommitted @ids file")
+            require(allowed[checksum] <= scope, "sampling IDs must be a subset of the selected prompts")
+            scope = allowed[checksum]
     return lock
 
 

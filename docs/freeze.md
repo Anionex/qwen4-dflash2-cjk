@@ -10,12 +10,15 @@
 mkdir -p work
 RUN=work/train-B
 REV=$(git rev-parse HEAD)
+(
+set -C
 python scripts/freeze.py seal \
   --candidate "$RUN/step-000100/serving" --init incoai --step 100 \
   --selection "$RUN/step-000100/validation.json" --revision "$REV" \
   --subset fast=original:4,long:2,public:all \
   --subset sample=original:1,long:1,public:2 \
   --out work/frozen >work/seal.receipt.json
+)
 LOCK_SHA=$(python -c 'print(__import__("json").load(open("work/seal.receipt.json"))["lock_sha256"])')
 ```
 
