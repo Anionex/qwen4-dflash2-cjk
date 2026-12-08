@@ -1,0 +1,31 @@
+{
+  "command": [
+    "python",
+    "scripts/teacher.py",
+    "--stage",
+    "generate",
+    "--server",
+    "configs/teacher-generate.json",
+    "--prompts",
+    "work/scale/prompts/training.jsonl",
+    "--validation",
+    "work/scale/prompts/validation.jsonl",
+    "--out",
+    "work/scale/generated",
+    "--max-tokens",
+    "384",
+    "--validation-tokens",
+    "192",
+    "--batch",
+    "32",
+    "--batch-tokens",
+    "57344"
+  ],
+  "wall_seconds": 1763.9720852263272,
+  "exit_code": 0,
+  "sampled_peak_gpu_bytes": 71059898368,
+  "sample_interval_seconds": 0.2,
+  "samples": 8808,
+  "initial_gpu_bytes": 666107904,
+  "scope": "NVML whole physical GPU"
+}

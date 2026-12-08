@@ -1,0 +1,41 @@
+{
+  "train": {
+    "raw_sha256": "e49df3fbb2c603dee8425ac742dd16e304d1c6ab36c897224ba97d4437ef0824",
+    "ordered_streams_sha256": "bfcae70df8176378f4bae9a6a2c4fd07a2a49935391869d28b2e0efb26a43327",
+    "rows": 4960,
+    "policies": [
+      {
+        "sampling": {
+          "max_new_tokens": 384,
+          "min_new_tokens": 2,
+          "no_stop_trim": true,
+          "skip_special_tokens": false,
+          "temperature": 1.0,
+          "top_k": 20,
+          "top_p": 0.95
+        },
+        "rows": 4960
+      }
+    ]
+  },
+  "validation": {
+    "raw_sha256": "52e5df3f549b8b5bb6005cb863868d0892251ef0ba904ed39333f6cade3b05f8",
+    "ordered_streams_sha256": "e02a86ec3287feac13ad8f0d5534df9ca66febf6254fb175a529918f0101dee7",
+    "rows": 98,
+    "policies": [
+      {
+        "sampling": {
+          "max_new_tokens": 192,
+          "min_new_tokens": 2,
+          "no_stop_trim": true,
+          "skip_special_tokens": false,
+          "temperature": 0.0,
+          "top_k": 1,
+          "top_p": 1.0
+        },
+        "rows": 98
+      }
+    ]
+  },
+  "generation_code": "2101e4ca5589062f87a9f4c90f30578828764ce5"
+}

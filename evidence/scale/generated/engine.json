@@ -1,0 +1,21 @@
+{
+  "model_path": "models/teacher",
+  "trust_remote_code": true,
+  "tp_size": 1,
+  "context_length": 32768,
+  "max_running_requests": 32,
+  "max_total_tokens": 65536,
+  "mem_fraction_static": 0.8,
+  "disable_radix_cache": true,
+  "random_seed": 42,
+  "dtype": "bfloat16",
+  "kv_cache_dtype": "bf16",
+  "attention_backend": "triton",
+  "cuda_graph_max_bs_decode": 32,
+  "disable_prefill_cuda_graph": true,
+  "log_level": "info",
+  "max_prefill_tokens": 32768,
+  "chunked_prefill_size": -1,
+  "qsa_indexer_dtype": "bfloat16",
+  "ple_offload_embedding": false
+}

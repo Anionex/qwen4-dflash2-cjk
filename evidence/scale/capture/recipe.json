@@ -1,0 +1,63 @@
+{
+  "sha256": "7c9e3ec5dbc33abe20645b9d178559a2369d940f67054560b8f5f8fcbfde7dce",
+  "fields": {
+    "teacher": "b5e5f103d0413640b83981af5b9cb932fd0e6d53",
+    "engine": {
+      "model_path": "models/teacher",
+      "trust_remote_code": true,
+      "tp_size": 1,
+      "context_length": 32768,
+      "max_running_requests": 16,
+      "max_total_tokens": 65536,
+      "mem_fraction_static": 0.8,
+      "disable_radix_cache": true,
+      "random_seed": 42,
+      "dtype": "bfloat16",
+      "kv_cache_dtype": "bf16",
+      "attention_backend": "triton",
+      "cuda_graph_max_bs_decode": 1,
+      "disable_prefill_cuda_graph": true,
+      "log_level": "info",
+      "max_prefill_tokens": 32768,
+      "chunked_prefill_size": -1,
+      "qsa_indexer_dtype": "bfloat16",
+      "ple_offload_embedding": false,
+      "disable_cuda_graph": true,
+      "enable_return_aux_hidden_states": true,
+      "enable_return_hidden_states": true,
+      "speculative_algorithm": "DFLASH",
+      "return_aux_hidden_state_layer_ids": [
+        19,
+        23,
+        27,
+        31,
+        35
+      ],
+      "return_hidden_states_mode": "full"
+    },
+    "tap_ids": [
+      19,
+      23,
+      27,
+      31,
+      35
+    ],
+    "signal": "HC attention inputs at tap_id + 1",
+    "position_origin": 0,
+    "precision": "NVFP4 experts / FP8 PLE / BF16 taps",
+    "writer": "0e036a508648563fedd0e0232b655c9e05874d351c99bbfbb4355795bdd9f3c7",
+    "sglang": "3d4f0658d19e0db14c20b03f120ba74be814f361",
+    "capture_patch": "7bf1eb7a110e1658433142478990dc00d0ee1884424b7034b55bfd3ee1428aff",
+    "torch": "2.14.1+cu130",
+    "soft_targets": {
+      "tensor": "target_last_hidden_states",
+      "positions": "P-1..L-2",
+      "dtype": "BF16",
+      "width": 2048,
+      "signal": "terminal HC mix before the native LM head",
+      "full_prefix": true,
+      "writer_sha256": "adc42ddc36cbf39908824c9f15ed8310e8cd77c66d5c94962850bbcc2f55d65e",
+      "bindings_sha256": "86105f5ae1d542232444f42e3f45e75a705643c535207522b62461dca759a2db"
+    }
+  }
+}
