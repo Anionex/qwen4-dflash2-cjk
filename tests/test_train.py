@@ -180,6 +180,36 @@ class TestTrain(unittest.TestCase):
                 with self.assertRaises(SystemExit):
                     train.args_for(args + extra)
 
+    def test_deferred_validation_keeps_separation_and_resume_identity(self):
+        p = self.tmp
+        ledger = p/"ledger.jsonl"
+        records = index_records(p/"val.jsonl", self.config)
+        rows = [dict(id=r.id, lang=r.lang, scenario=r.scenario, path=f"absent/{r.id}",
+                     tokens=r.length, prompt_tokens=r.length-r.supervised,
+                     assistant_tokens=r.supervised, input_sha256=r.ids_hash) for r in records]
+        ledger.write_text("".join(json.dumps(r)+"\n" for r in rows))
+        options = ["--val", str(ledger), "--arm", "A", "--anchor-budget", "32",
+                   "--defer-validation", "--save-every", "1"]
+        self.invoke("deferred", *options, "--stop-after", "1")
+        self.invoke("deferred", *options, "--resume")
+        state = json.loads((p/"deferred/run.json").read_text())
+        self.assertEqual((state["val_rows"], state["deferred_validation_rows"]), (0, 5))
+        self.assertEqual(state["validation_sha256"], train.digest([
+            (r.id, r.ids_hash, r.supervised, r.lang, r.scenario) for r in records]))
+        self.assertFalse((p/"deferred/step-000002/validation.json").exists())
+        self.assertTrue((p/"deferred/step-000002/serving/model.safetensors").is_file())
+        ledger.write_text(json.dumps(rows[0]))
+        with self.assertRaisesRegex(ValueError, "changed inputs"):
+            self.invoke("deferred", *options, "--resume")
+        stream = index_records(p/"train.jsonl", self.config)[0].ids_hash
+        for change in ({"id": "train-0"}, {"input_sha256": stream}, {"path": "train-0.safetensors"}):
+            ledger.write_text(json.dumps(rows[0] | change))
+            with self.assertRaisesRegex(ValueError, "overlap"):
+                self.invoke("deferred", *options, "--resume")
+        ledger.write_text(json.dumps(rows[0] | {"prompt_tokens": 0}))
+        with self.assertRaisesRegex(ValueError, "invalid validation ledger"):
+            train.holdout_records(ledger)
+
     def test_data_and_sampling(self):
         records = index_records(self.tmp/"train.jsonl", self.config)
         with self.assertRaisesRegex(ValueError, "overlap"):

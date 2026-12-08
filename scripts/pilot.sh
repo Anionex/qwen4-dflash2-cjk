@@ -21,6 +21,7 @@ for mode in "$@"; do
       if [[ -n "${OBJECTIVE:-}" ]];then params+=(--objective "$OBJECTIVE");fi
       if [[ -n "${TEACHER_TEMPERATURE:-}" ]];then params+=(--teacher-temperature "$TEACHER_TEMPERATURE");fi
       if [[ -n "${SELECTOR_OBJECTIVE:-}" ]];then params+=(--selector-objective "$SELECTOR_OBJECTIVE");fi
+      if [[ "${DEFER_VALIDATION:-0}" == 1 ]];then params+=(--defer-validation);fi
       params+=(--train "$indices/$list.jsonl" --arm "$mode" --anchor-budget "${BUDGET:-9600}"
                --save-every "${INTERVAL:-25}")
       if [[ -f "$runs/$mode/last.pt" ]];then params+=(--resume);fi

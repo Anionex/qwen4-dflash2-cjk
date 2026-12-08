@@ -78,6 +78,30 @@ unset STUDY VAL_INDEX LR BUDGET INTERVAL
 
 The smoke test consumes 16 training sequences and exports a reloaded draft at step 10. Allow each process to exit before starting the next one. The target model is absent during optimization. The [selector sweep](selector_scale.md) and [committed-row capture](../scripts/live_capture.md) are independent diagnostics.
 
+### Training on a second host
+
+When only the primary host has validation features, copy its unchanged
+`work/pilot/indices/val.jsonl` to the training host. Set `DEFER_VALIDATION=1`
+and `VAL_INDEX=work/pilot/indices/val.jsonl` for `scripts/pilot.sh C`.
+The trainer checks IDs, feature paths and complete token-stream hashes against
+the ledger. It records zero locally evaluated rows, the number of deferred
+rows and the validation-set digest in `run.json`. The ledger hash is part of
+the resume check. Export and reload checks still run at every checkpoint.
+
+Transfer each selected `serving/` directory and its `roundtrip.json` back to
+the primary host. Check the weight SHA-256 against `export_sha256` and replay
+there using the same validation index.
+
+```bash
+python scripts/train.py --evaluate --base models/original --init PATH/serving \
+  --bindings work/bindings.safetensors --val work/pilot/indices/val.jsonl \
+  --out work/replay-NAME --chunk 32
+```
+
+Compare the
+replay and training `validation_sha256` fields before using any scores. Run
+online selection on the same host as the untouched references.
+
 ## Serving comparisons
 
 The exported draft has eight slots. At the pinned SGLang revision, the [QSA verifier](https://github.com/sgl-project/sglang/blob/3d4f0658d19e0db14c20b03f120ba74be814f361/python/sglang/srt/layers/attention/qwen_sparse_attn_backend.py#L415-L430) stores only one four-position group of pending keys. The stock verifier rejects width eight. The smoke test requests four slots on the original capture tree. For head-to-head comparisons, `prepare_eval.sh` installs the [DMTP compatibility patch](../patches/dmtp-55468.md) and the [upstream QSA ring expansion](../patches/qsa-55678.md) in a second SGLang tree. Every mode uses this evaluation tree. DFlash2 drafts use eight rows and BF16 draft KV. The runner warms nine fixed contexts from 320 to 32,636 tokens before measurement and logs those requests separately. The evaluation command checks the patched source hashes, the requested and resolved engine configuration, and speculative counters. Use an isolated GPU with no concurrent workloads.

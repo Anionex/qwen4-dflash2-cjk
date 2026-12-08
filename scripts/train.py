@@ -19,7 +19,7 @@ from specforge.optimizer import BF16Optimizer
 
 from common import LOCK
 from convert import EXPECTED, ROOT, draft_config, from_serving, sha, verify
-from train_data import LANGS, assert_disjoint, cpu_batch, index_records, parse_mix, to_device
+from train_data import LANGS, assert_disjoint, cpu_batch, holdout_records, index_records, parse_mix, to_device
 from train_schedule import batches, digest, schedule, summarize
 from validation import validate
 
@@ -36,6 +36,8 @@ def args_for(argv=None):
     mode.add_argument("--profile-32k", action="store_true",
                       help="One long training example for 1-2 optimizer updates, no candidate")
     p.add_argument("--resume", action="store_true", help="Restore this run's rolling last.pt")
+    p.add_argument("--defer-validation", action="store_true", default=argparse.SUPPRESS,
+                   help="Check --val as a holdout ledger only. Replay exported weights separately.")
     p.add_argument("--steps", type=int, help="Defaults to 500 outside controlled arms and profiles")
     p.add_argument("--anchor-budget", type=int, help="Exact effective training anchors for a controlled arm")
     p.add_argument("--stop-after", type=int, help="Save and exit early, keeping the original schedule")
@@ -66,6 +68,8 @@ def args_for(argv=None):
     p.add_argument("--backend", choices=("sdpa", "eager", "flex_attention"), default="sdpa")
     p.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
     a = p.parse_args(argv)
+    if hasattr(a, "defer_validation") and (not a.arm or not a.val):
+        p.error("--defer-validation requires a controlled training arm and --val index")
     if hasattr(a, "teacher_temperature") and (not needs_teacher(a) or a.evaluate
             or not math.isfinite(a.teacher_temperature) or a.teacher_temperature <= 0):
         p.error("--teacher-temperature needs a KL training term and a finite positive value")
@@ -365,8 +369,10 @@ def run(a):
     bindings_sha = sha(a.bindings)
     train = (index_records(a.train, config, soft=needs_teacher(a),
                            bindings_sha256=bindings_sha) if a.train else [])
-    val = index_records(a.val, config) if a.val else []
-    assert_disjoint(train, val)
+    deferred = getattr(a, "defer_validation", False)
+    holdout = (holdout_records(a.val) if deferred else index_records(a.val, config)) if a.val else []
+    assert_disjoint(train, holdout)
+    val = [] if deferred else holdout
     if a.smoke and len(train) != 16:
         raise ValueError("--smoke requires exactly 16 distinct records")
     if a.profile_32k and (len(train) != 1 or not 16384 < train[0].length <= 32768):
@@ -388,7 +394,9 @@ def run(a):
                     torch=str(torch.__version__), train_rows=len(train), val_rows=len(val),
                     schedule_sha256=digest(plan),
                     control_sha256=digest({k:v for k,v in options.items() if k != "arm"}),
-                    validation_sha256=digest([(r.id, r.ids_hash, r.supervised, r.lang, r.scenario) for r in val]))
+                    validation_sha256=digest([(r.id, r.ids_hash, r.supervised, r.lang, r.scenario) for r in holdout]))
+    if deferred:
+        identity["deferred_validation_rows"] = len(holdout)
     if a.resume:
         if (json.loads((a.out/"run.json").read_text()) != identity
                 or digest(json.loads((a.out/"schedule.json").read_text())) != identity["schedule_sha256"]):

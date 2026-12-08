@@ -104,6 +104,28 @@ def assert_disjoint(train, val):
             raise ValueError(f"train and validation overlap in {field}")
 
 
+def holdout_records(index):
+    """Read the validation ledger on a training host without its feature tensors."""
+    records, ids, streams = [], set(), set()
+    for line in index.read_text(encoding="utf-8").splitlines():
+        row = json.loads(line)
+        ident, stream = row["id"], row["input_sha256"]
+        n, labels = row["tokens"], row["assistant_tokens"]
+        if (not isinstance(ident, str) or not ident or ident in ids or stream in streams
+                or not isinstance(stream, str) or len(stream) != 64
+                or any(c not in "0123456789abcdef" for c in stream)
+                or row["lang"] not in LANGS or not 2 <= labels < n
+                or n - labels != row["prompt_tokens"]):
+            raise ValueError(f"invalid validation ledger row: {ident}")
+        ids.add(ident)
+        streams.add(stream)
+        records.append(Record(ident, row["lang"], row["scenario"],
+                              (index.parent / row["path"]).resolve(), n, labels, stream))
+    if not records:
+        raise ValueError("empty validation ledger")
+    return records
+
+
 def parse_mix(value):
     items = [float(v) for v in value.split(",")]
     if len(items) != 5 or any(not math.isfinite(v) or v <= 0 for v in items):
