@@ -18,6 +18,8 @@
 
 完整输入和因果特征保持不变，七个后继预测槽仍按原 CE、选择器 CE 和 D-PACE 训练，不会按该次真实接受数截断标签。上下文和语言混合沿用 C 的监督量调度，三档长度占 60%、25%、15%，每档中、日、韩、英、代码目标为 60%、10%、10%、10%、10%。
 
+以合成测试为例，每条回答有 168 个词，每四词一个可用验证块起点。原 C 每步取四条，各 48 个锚点。配对两组每步取五条，分别取 42、42、42、42、24 个锚点。总访问量从 800 次增至每组 1,000 次，各组仍为 38,400 个锚点。
+
 ## 运行
 
 从训练机项目根目录执行。应保留训练库的 `records/`、`taps/`、`qa.jsonl`、`recipe.json` 和 `summary.json`，以及同一次选样的 `indices/C.jsonl`、`indices/summary.json`。验证清单只读取元数据，两组都在训练时延后验证。示例对应全回答抽样、默认 38,400 个锚点的选样预演。预演的原 C 排程哈希必须匹配。
@@ -43,7 +45,7 @@ python scripts/measure.py work/measure/live-anchors.json \
 
 `pair.json` 记录两组按步访问序列的共同哈希、三种排程的独立哈希、样本访问、上下文输入、监督量及各语言和长度桶的预计覆盖。每组 `audit.json` 记录优化步耗时、CUDA 事件间隔、峰值内存、微批实际处理的填充量等。根目录 `progress.jsonl` 记录共同核验时间及每次调用中各组的墙钟时间。外层 `measure.py` 记录整个进程的墙钟和整卡峰值，使用实际租赁账单核算费用。
 
-每个导出旁的 `anchor-exposure.json` 逐步核对已执行日志、排程和导出哈希。重点看 `unique_anchors`、`unique_predicted_positions`、`prediction_slots`、`first_share`、`after_128`、`on_path_share` 和 `unique_on_path`。实验组的 `on_path_share` 必须为 1。`mean_observed_hits` 只在和原 IncoAI 路径重合的锚点上统计采集时已有的接受数，按可用后继标签截断。这些数描述样本偏差。微调后实际走过的路径会变化，需将两组相同步数的权重回传同一台验证机，比较 98 条固定续写、独立在线中文与整体 AL、端到端速度及英文和代码回退。
+每个导出旁的 `anchor-exposure.json` 逐步核对已执行日志、排程和导出哈希。`live_select.py check` 只适用于原 C 排程。重点看 `unique_anchors`、`unique_predicted_positions`、`prediction_slots`、`first_share`、`after_128`、`on_path_share` 和 `unique_on_path`。实验组的 `on_path_share` 必须为 1。`mean_observed_hits` 只在和原 IncoAI 路径重合的锚点上统计采集时已有的接受数，按可用后继标签截断。这些数描述样本偏差。微调后实际走过的路径会变化，需将两组相同步数的权重回传同一台验证机，比较 98 条固定续写、独立在线中文与整体 AL、端到端速度及英文和代码回退。
 
 ## CPU 自测
 
