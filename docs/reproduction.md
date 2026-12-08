@@ -114,6 +114,21 @@ python scripts/measure.py work/measure/live-anchors.json python scripts/live_anc
 
 The [selection audit](live-select.md) counts only answer tokens with aligned target states. The [paired experiment](live-anchors.md) compares positions visited by the live verifier with random eligible positions. Both paired arms share the per-visit anchor limit imposed by the observed trace. This limit can increase visits relative to ordinary training.
 
+The least populated cell in the 15-way split was long English. We also ran the same optimizer on all eligible answers. In this variant, the sampler controls the language and length shares during training. The bank itself retains its natural distribution. The second paired experiment records only the endpoint for each arm.
+
+```bash
+python scripts/live_select.py --bank work/live-train --all-eligible \
+  --prompts work/pilot/prompts/training.jsonl --val work/pilot/indices/val.jsonl \
+  --out work/live-broad/indices --anchor-budget 38400
+STUDY=work/live-broad VAL_INDEX=work/pilot/indices/val.jsonl DEFER_VALIDATION=1 \
+  BUDGET=38400 INTERVAL=100 LR=1e-5 bash scripts/pilot.sh C
+python scripts/live_select.py check --out work/live-broad/indices \
+  --run work/live-broad/runs/C --report work/live-broad/runs/C/live-exposure.json --hash-features
+python scripts/measure.py work/measure/live-complete.json python scripts/live_anchors.py \
+  --bank work/live-train --indices work/live-broad/indices \
+  --val work/pilot/indices/val.jsonl --out work/live-complete --save-every 200
+```
+
 ### Training on a second host
 
 When only the primary host has validation features, copy its unchanged
@@ -124,7 +139,7 @@ the ledger. It records zero locally evaluated rows, the number of deferred
 rows and the validation-set digest in `run.json`. The ledger hash is part of
 the resume check. Export and reload checks still run at every checkpoint.
 
-Transfer each selected `serving/` directory and its `roundtrip.json` back to
+Transfer each run's `run.json`, each selected `serving/` directory and its `roundtrip.json` back to
 the primary host. Check the weight SHA-256 against `export_sha256` and replay
 there using the same validation index.
 
@@ -134,9 +149,23 @@ python scripts/train.py --evaluate --base models/original --init PATH/serving \
   --out work/replay-NAME --chunk 32
 ```
 
-Compare the
-replay and training `validation_sha256` fields before using any scores. Run
-online selection on the same host as the untouched references.
+Compare the replay and training `validation_sha256` fields before using any scores.
+The [batch replay](../scripts/replay_live.sh) checks the frozen bindings, input streams,
+initialization and exported weights. It then replays the pilot continuations and a
+second set of captured validation states. Prepare that second set following the
+[live capture instructions](../scripts/live_capture.md) with the 98 validation
+prompts, a 128-token cap and the same Inco AI verifier. The script also expects
+the earlier C200 checkpoint from the learning-rate comparison. Run online
+selection on the same host as the untouched references.
+
+```bash
+export SGLANG_SRC="$PWD/src/sglang-eval"
+bash scripts/replay_live.sh work/replay-live \
+  Stream=work/live-study/runs/C Matched=work/live-anchors/matched-uniform \
+  Observed=work/live-anchors/live Broad=work/live-broad/runs/C
+bash scripts/replay_live.sh work/replay-complete \
+  FullMatched=work/live-complete/matched-uniform FullObserved=work/live-complete/live
+```
 
 ## Serving comparisons
 
