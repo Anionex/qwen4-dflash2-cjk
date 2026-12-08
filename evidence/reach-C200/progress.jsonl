@@ -1,0 +1,6 @@
+{"event": "cache_progress", "rows": 50, "unique_anchors": 5959}
+{"event": "cache_progress", "rows": 100, "unique_anchors": 11865}
+{"event": "cache_progress", "rows": 150, "unique_anchors": 17623}
+{"event": "cache_progress", "rows": 200, "unique_anchors": 23498}
+{"event": "cache_progress", "rows": 250, "unique_anchors": 29387}
+{"event": "cache", "unique_samples": 292, "unique_anchors": 34135, "unique_input_tokens": 1567518, "backbone_calls": 1082, "backbone_input_tokens": 5939260, "unique_slots": 238385, "unique_covered": 175348, "cache_bytes": 1029614005, "sha256": "f0eaf52e4d2a36bf0585f7579eaa586e3115684b2eae90ab0192f529bb8d4505", "seconds": 47.2449286095798, "cuda_event_seconds": 47.2443671875, "peak_bytes": 5240186368, "peak_reserved_bytes": 5486149632}
