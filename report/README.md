@@ -2,9 +2,7 @@
 
 [REPORT.tex](REPORT.tex) is the source for both the two-column PDF and the GitHub and Hugging Face Markdown edition. Edit the text, equations, bibliography and captions in that file. [paper.sty](paper.sty) defines the page layout and typography. [latex.py](latex.py) compiles the paper, exports Markdown and checks both editions. [build.py](build.py) forwards the same command-line options to the LaTeX builder.
 
-Run the commands below from the repository root.
-
-The model release includes a standalone copy of this directory for reading. Extract `reproduction.zip` or use the [source repository](https://github.com/Anionex/qwen4-dflash2-cjk) for the relative links to scripts, evidence and source manifests. Run the commands below from its project root.
+The model release includes a standalone copy of this directory for reading. Extract `reproduction.zip` or use the [source repository](https://github.com/Anionex/qwen4-dflash2-cjk) for the full scripts, evidence and source manifests. Run the commands below from its project root.
 
 ## Paper toolchain
 
@@ -61,11 +59,21 @@ uv pip sync --python "$PY" report/requirements.txt
 uv pip check --python "$PY"
 ```
 
-Run `"$PY" report/screening.py` to regenerate the two-panel screening figure from [the paired pilot estimates](../evidence/pilot/rank-early.json) and [the per-position replay](../evidence/vprefix/report-96-128-192.json). The figure records each source hash and all plotted counts in `figures/screening.values.json`. The `--clean` flag removes only its matching outputs after checksum verification.
+Run `"$PY" report/screening.py` to regenerate the two-panel screening figure from [the paired pilot estimates](https://github.com/Anionex/qwen4-dflash2-cjk/blob/v1.0.0/evidence/pilot/rank-early.json) and [the per-position replay](https://github.com/Anionex/qwen4-dflash2-cjk/blob/v1.0.0/evidence/vprefix/report-96-128-192.json). The figure records each source hash and all plotted counts in `figures/screening.values.json`. The `--clean` flag removes only its matching outputs after checksum verification.
 
-Run `"$PY" report/replay.py` to regenerate the comparison of [captured and recomputed states](../evidence/live-val128/README.md). The script pairs the requests, checks counts and replays 10,000 stratified bootstrap draws. The interval concerns the difference in mismatch rates, in percentage points. Run `"$PY" report/finalists.py evidence/online/selection.json` for the [online validation rule](../scripts/select_online.py). Both scripts accept `--clean` and verify their generated files before removal.
+Run `"$PY" report/replay.py` to regenerate the comparison of [captured and recomputed states](https://github.com/Anionex/qwen4-dflash2-cjk/blob/v1.0.0/evidence/live-val128/README.md). The script pairs the requests, checks counts and replays 10,000 stratified bootstrap draws. The interval concerns the difference in mismatch rates, in percentage points. Run `"$PY" report/finalists.py evidence/online/selection.json` for the [online validation rule](https://github.com/Anionex/qwen4-dflash2-cjk/blob/v1.0.0/scripts/select_online.py). Both scripts accept `--clean` and verify their generated files before removal.
 
-[plot.py](plot.py) accepts the JSON output of the [server reducer](../scripts/bench_report.py) or the [Mac reducer](../scripts/mac_report.py). Set `SERVER` or `MAC` to the corresponding timing summary. Choose modes present in that summary. Process each platform, sampling policy and context profile separately.
+Regenerate the release comparison charts with the confirmed test summaries. The desktop and mobile versions use separate axis scales for the two machines. Modes are ordered by within-device Chinese throughput. The five-mode language chart uses the original server reducer output.
+
+```sh
+"$PY" report/overview.py evidence/summary/results.json
+"$PY" report/overview.py evidence/summary/results.json --mobile
+"$PY" report/plot.py evidence/server/report-greedy.json --metric tokens_s \
+  --unit 'output tokens/s' --title 'End-to-end throughput' --groups zh ja ko en code \
+  --modes ar mtp original incoai candidate --out report/figures/throughput
+```
+
+[plot.py](plot.py) accepts the JSON output of the [server reducer](https://github.com/Anionex/qwen4-dflash2-cjk/blob/v1.0.0/scripts/bench_report.py) or the [Mac reducer](https://github.com/Anionex/qwen4-dflash2-cjk/blob/v1.0.0/scripts/mac_report.py). Set `SERVER` or `MAC` to the corresponding timing summary. Choose modes present in that summary. Process each platform, sampling policy and context profile separately.
 
 ```sh
 "$PY" report/plot.py "$SERVER" --metric tokens_s --unit 'output tokens/s' \
