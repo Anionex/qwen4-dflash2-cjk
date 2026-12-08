@@ -24,6 +24,10 @@ def pin_recipe(out, params):
                   writer=hashlib.sha256(Path(__file__).with_name("tap_writer.py").read_bytes()).hexdigest(),
                   sglang="3d4f0658d19e0db14c20b03f120ba74be814f361",
                   capture_patch=source_sha, torch=str(torch.__version__))
+    if params.get("moe_runner_backend") == "marlin":
+        from patch_marlin import RELATIVE, stamp
+        fields.update(expert_kernel=stamp(source.parents[1]/RELATIVE),
+                      precision="NVFP4 experts with BF16 activations / FP8 PLE / BF16 taps")
     key = hashlib.sha256(json.dumps(fields, sort_keys=True).encode()).hexdigest()
     manifest = out/"recipe.json"
     if manifest.exists() and json.loads(manifest.read_text())["sha256"] != key:

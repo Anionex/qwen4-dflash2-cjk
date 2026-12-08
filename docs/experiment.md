@@ -43,3 +43,30 @@
 [30 题子集](../configs/runtime-validation.txt)用于选择统一的服务配置。每种语言或任务组从公开验证题和原创短验证题各取两题，从中、长两桶各取一题。在各组内按题目 ID 的 UTF-8 字节计算 SHA-256，摘要升序取前若干题。子集在第一次八位置线上比较前固定。改变后端时另建目录，保存模型、引擎源码和解析后的参数。正式验收在同一 GPU 上对全部模式应用同一组目标设置。
 
 验证阶段用 [逐位置诊断](../scripts/parity_probe.py)重放贪心分歧。它分别检查打开打分前后的重现性、每个输出 token 是否属于本次目标前向的最高分集合、同一前缀下两侧目标分数的排序和重新预填充的结果。若重放前缀改变，单独记录该样本。诊断请求排除在计时之外。
+
+## 数值路径筛选
+
+同一张 RTX PRO 6000 上用 30 道验证题、单并发、32K 上下文、完整预填充、自然停止、96 token 上限和八位置草稿，各执行一轮。两条路径使用同一份 NVFP4 权重，专家计算的激活精度不同。每行只在同一计算路径内比较。下表中草稿均为未经微调的 IncoAI。
+
+| 专家计算 | 无草稿 token/s | 草稿 token/s | 草稿 AL | 首 token 一致 | 全文一致 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [FlashInfer CUTLASS，W4A4](../evidence/runtime-auto/report-greedy.json) | 109.06 | 160.87 | 3.371 | 26/30 | 1/30 |
+| [Marlin，W4A16](../evidence/runtime-marlin/report-greedy.json) | 114.40 | 164.71 | 3.579 | 26/30 | 5/30 |
+
+W4A4 下四个首 token 分歧均出现在超过 4,096 token 的输入。Marlin 的四个分歧有三个落在短题。两组均排除预热，包含预填充和引擎调用开销。这次筛选用于调查数值行为，各只有一轮，未进入封存验收。
+
+以下命令复现两组筛选。另有两个可选的诊断开关。[独立引擎副本](../scripts/patch_marlin.py)只对 NVFP4 专家关闭 Marlin 的原子加法归约。另设 `ROUND_BETA=1` 可在所有模式中请求 Triton GDN 的门控舍入选项。两者均需要新建输出目录。原始源码和结果保持不变。
+
+```bash
+for backend in auto marlin; do
+  IDS=configs/runtime-validation.txt PHASE=greedy CAP=96 REPEATS=1 \
+  WIDTH=8 PREFILL=-1 DRAFT_BACKEND=flashinfer MOE="$backend" \
+    bash scripts/compare.sh validation "work/runtime-$backend" \
+    work/pilot/prompts/validation.jsonl work/pilot/runs/C/step-000050/serving incoai ar
+  python scripts/bench_report.py --root "work/runtime-$backend" \
+    --modes ar incoai --candidate incoai --phase greedy --iterations 1000
+done
+python scripts/patch_marlin.py src/sglang-eval src/sglang-reduce
+```
+
+独立副本通过 `SGLANG_SRC="$PWD/src/sglang-reduce"` 选择。改变专家计算、预填充路径或门控舍入后，要另建训练特征库，并用配对的教师配置生成和采集。

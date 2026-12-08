@@ -25,6 +25,7 @@ python scripts/patch_qsa.py "$SGLANG_SRC" --verify
 mkdir -p "$out"/{servers,measure}
 modes=()
 drafts=()
+if [[ "${ROUND_BETA:-0}" == 1 ]];then drafts+=(--round-beta);fi
 for spec in "$@"; do
   if [[ "$spec" == *=* ]]; then
     [[ "$split" == validation ]] || { echo 'sweep aliases are validation only' >&2; exit 2; }

@@ -24,7 +24,10 @@ if [[ "$phase" == all || "$phase" == generate ]]; then
   reuse=()
   case "${TRAIN_SAMPLING:-sample}" in
     sample) reuse+=(--training);;
-    greedy) generation+=(--greedy);;
+    greedy)
+      generation+=(--greedy)
+      if [[ "${REUSE_GREEDY:-0}" == 1 ]];then reuse+=(--training);fi
+      ;;
     *) echo 'TRAIN_SAMPLING expects sample or greedy' >&2; exit 2;;
   esac
   if [[ -n "${SOURCE_STUDY:-}" ]]; then

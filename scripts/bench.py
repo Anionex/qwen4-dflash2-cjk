@@ -234,6 +234,9 @@ def inspect_engine(engine, server, kind):
         raise RuntimeError(f"resolved settings changed: { {k: info.get(k) for k in FIXED} }")
     if algorithm(info.get("speculative_algorithm")) != kind:
         raise RuntimeError("speculative algorithm was changed or silently disabled")
+    if "json_model_override_args" in server and (
+            json.loads(info.get("json_model_override_args") or "{}") != json.loads(server["json_model_override_args"])):
+        raise RuntimeError("model overrides changed")
     for field in ("moe_runner_backend", "chunked_prefill_size", "qsa_indexer_dtype"):
         if field in server and info.get(field) != server[field]:
             raise RuntimeError(f"resolved {field} differs from request: {info.get(field)!r}")
@@ -538,9 +541,13 @@ def run_phase(a, phase, engine, tok, identity, witness_path=None):
 
 
 def engine_sources(sglang, require_dmtp=False, require_qsa=False):
+    from patch_marlin import AFTER, RELATIVE, stamp
     base = Path(sglang.__file__).resolve().parent / "srt"
     files = {"models/qwen4_exp.py", "speculative/dflash_worker_v2.py",
              "speculative/eagle_worker_v2.py", "speculative/spec_decoding_metrics.py"}
+    # Preserve the original source ledger for older runs on the pinned engine.
+    if (base/RELATIVE).is_file() and stamp(base/RELATIVE) == AFTER:
+        files.add(RELATIVE)
     if require_dmtp or (base/"speculative/dmtp_worker.py").is_file():
         from patch_dmtp import manifest
         for path, item in manifest()["files"].items():
