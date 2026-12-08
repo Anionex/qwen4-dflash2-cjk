@@ -6,7 +6,7 @@ test -s work/smoke-train/reloaded.json
 if [[ ! -f work/full32/summary.json ]]; then
   python scripts/measure.py work/measure/full32.json python scripts/teacher.py \
     --server configs/teacher-long.json --prompts data/probe32k_safe.jsonl \
-    --out work/full32 --stage both --max-tokens 128 --greedy --batch 1
+    --out work/full32 --stage both --max-tokens 112 --greedy --batch 1
 fi
 if [[ ! -f work/chunk32/summary.json ]]; then
   python scripts/measure.py work/measure/chunk32.json python scripts/teacher.py \

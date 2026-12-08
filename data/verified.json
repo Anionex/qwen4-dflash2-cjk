@@ -1,0 +1,256 @@
+{
+  "revision": "b5e5f103d0413640b83981af5b9cb932fd0e6d53",
+  "splits": {
+    "smoke": {
+      "rows": 16,
+      "min": 56,
+      "max": 88,
+      "tokens": 1083,
+      "sha256": "1dd28ba2206871b1079035131a8ce535a35579ea2ca37b06f7a5b7fca45aeb81",
+      "languages": {
+        "zh": 9,
+        "ja": 2,
+        "ko": 2,
+        "code": 2,
+        "en": 1
+      },
+      "scenarios": {
+        "dialogue": 3,
+        "reasoning": 2,
+        "writing": 3,
+        "explanation": 2,
+        "planning": 2,
+        "analysis": 1,
+        "coding": 2,
+        "structured": 1
+      }
+    },
+    "test": {
+      "rows": 100,
+      "min": 47,
+      "max": 1978,
+      "tokens": 19000,
+      "sha256": "ce05e08abb15e9d533096846f216737268b308302c2fd13eeadcf37e8bbcd90c",
+      "languages": {
+        "zh": 40,
+        "ja": 15,
+        "ko": 15,
+        "en": 15,
+        "code": 15
+      },
+      "scenarios": {
+        "reasoning": 12,
+        "planning": 12,
+        "dialogue": 11,
+        "coding": 15,
+        "explanation": 11,
+        "writing": 12,
+        "structured": 13,
+        "analysis": 14
+      }
+    },
+    "train": {
+      "rows": 10154,
+      "min": 27,
+      "max": 721,
+      "tokens": 1023386,
+      "sha256": "9ad571ecf45207a70763cb84fb97ca99f96fc96ea1402ba7b34a3de2f0ee9f42",
+      "languages": {
+        "zh": 5103,
+        "ja": 1355,
+        "ko": 1457,
+        "en": 787,
+        "code": 1452
+      },
+      "scenarios": {
+        "analysis": 771,
+        "coding": 1452,
+        "dialogue": 1525,
+        "explanation": 3614,
+        "planning": 1317,
+        "reasoning": 287,
+        "structured": 75,
+        "writing": 1113
+      }
+    },
+    "validation": {
+      "rows": 50,
+      "min": 48,
+      "max": 1158,
+      "tokens": 6597,
+      "sha256": "0440fa6d06db10ca76b5ff8661bff03805849b4e8dade5539e2555d9eb787c83",
+      "languages": {
+        "zh": 18,
+        "ja": 8,
+        "ko": 8,
+        "en": 8,
+        "code": 8
+      },
+      "scenarios": {
+        "writing": 6,
+        "analysis": 9,
+        "structured": 5,
+        "planning": 5,
+        "coding": 8,
+        "reasoning": 6,
+        "dialogue": 6,
+        "explanation": 5
+      }
+    },
+    "test_long": {
+      "rows": 20,
+      "min": 6629,
+      "max": 25534,
+      "tokens": 318525,
+      "sha256": "7c15c8d8f4fe86729425dd73b9134d5683552adb93d181c8806b86d62e202b66",
+      "languages": {
+        "zh": 4,
+        "ja": 4,
+        "ko": 4,
+        "en": 4,
+        "code": 4
+      },
+      "scenarios": {
+        "writing": 8,
+        "coding": 4,
+        "reasoning": 8
+      }
+    },
+    "train_long": {
+      "rows": 500,
+      "min": 18684,
+      "max": 26606,
+      "tokens": 11256501,
+      "sha256": "ff70a043558a9bff6eaf8fa26e64a81811820f2cc1de6a47d06829a36462a4c9",
+      "languages": {
+        "zh": 300,
+        "ja": 50,
+        "ko": 50,
+        "en": 50,
+        "code": 50
+      },
+      "scenarios": {
+        "analysis": 75,
+        "writing": 76,
+        "structured": 76,
+        "planning": 76,
+        "coding": 50,
+        "retrieval": 73,
+        "reasoning": 74
+      }
+    },
+    "train_medium": {
+      "rows": 800,
+      "min": 6438,
+      "max": 12150,
+      "tokens": 7342762,
+      "sha256": "2cc6a483bdee15a90ce42240cf6baffdf79a7237a0b8f1a1d80fcce80afeb183",
+      "languages": {
+        "zh": 480,
+        "ja": 80,
+        "ko": 80,
+        "en": 80,
+        "code": 80
+      },
+      "scenarios": {
+        "retrieval": 120,
+        "analysis": 121,
+        "writing": 121,
+        "structured": 121,
+        "coding": 80,
+        "reasoning": 118,
+        "planning": 119
+      }
+    },
+    "validation_long": {
+      "rows": 20,
+      "min": 6816,
+      "max": 25527,
+      "tokens": 293027,
+      "sha256": "2ad733bee3bfe575dd4f24b86c0d9fc7ae570cb2dfb2a0632ce7d40e4e9a347d",
+      "languages": {
+        "zh": 4,
+        "ja": 4,
+        "ko": 4,
+        "en": 4,
+        "code": 4
+      },
+      "scenarios": {
+        "analysis": 8,
+        "coding": 4,
+        "structured": 8
+      }
+    },
+    "test_public": {
+      "rows": 80,
+      "min": 45,
+      "max": 326,
+      "tokens": 9863,
+      "sha256": "3359be5025f75b1350e311cb39bd0151b44f2782f50944609ea5a7b263951d1c",
+      "languages": {
+        "zh": 28,
+        "code": 12,
+        "ko": 14,
+        "en": 12,
+        "ja": 14
+      },
+      "scenarios": {
+        "reasoning": 36,
+        "coding": 12,
+        "multiple_choice": 28,
+        "writing": 4
+      }
+    },
+    "validation_public": {
+      "rows": 28,
+      "min": 50,
+      "max": 151,
+      "tokens": 2477,
+      "sha256": "762ef8e4917a1e7f9b9c41246e42c9e51104542e420e8a2b8ba18c0164101c5e",
+      "languages": {
+        "code": 5,
+        "en": 6,
+        "zh": 7,
+        "ko": 5,
+        "ja": 5
+      },
+      "scenarios": {
+        "coding": 5,
+        "reasoning": 18,
+        "multiple_choice": 5
+      }
+    },
+    "probe32k": {
+      "rows": 1,
+      "min": 32639,
+      "max": 32639,
+      "tokens": 32639,
+      "sha256": "d5528f73244cc1d1f462ec35c70e90217aeda691443129e13faca411708a8d1b",
+      "languages": {
+        "zh": 1
+      },
+      "scenarios": {
+        "retrieval": 1
+      }
+    },
+    "probe32k_safe": {
+      "rows": 1,
+      "min": 32636,
+      "max": 32636,
+      "tokens": 32636,
+      "sha256": "93f5a8d621025888e439c51c2431e384080cb0964a38fbcdc8bb34abee81c035",
+      "languages": {
+        "zh": 1
+      },
+      "scenarios": {
+        "retrieval": 1
+      }
+    }
+  },
+  "unique_ids": 11754,
+  "unique_token_streams": 11754,
+  "benchmark_groups": {
+    "test_public": 80,
+    "validation_public": 24
+  }
+}

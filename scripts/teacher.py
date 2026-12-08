@@ -15,12 +15,15 @@ from common import LOCK, MASK, TAPS, atomic_json, prompt_ids, read_rows, token_h
 
 def pin_recipe(out, params):
     # Include every relevant numerical and replay setting, even for resumed work.
+    source = Path(os.environ.get("SGLANG_SRC","src/sglang"))/"python/sglang/srt/models/qwen4_exp.py"
+    source_sha = (hashlib.sha256(source.read_bytes()).hexdigest() if source.is_file()
+                  else "unavailable")
     fields = dict(teacher=LOCK["teacher"]["revision"], engine=params,
                   tap_ids=TAPS, signal="HC attention inputs at tap_id + 1",
                   position_origin=0, precision="NVFP4 experts / FP8 PLE / BF16 taps",
                   writer=hashlib.sha256(Path(__file__).with_name("tap_writer.py").read_bytes()).hexdigest(),
                   sglang="3d4f0658d19e0db14c20b03f120ba74be814f361",
-                  capture_patch="f4f1eaf583ecb41d8327e91ac68e95421d66fca525ea080b0e16b854717190af")
+                  capture_patch=source_sha, torch=str(torch.__version__))
     key = hashlib.sha256(json.dumps(fields, sort_keys=True).encode()).hexdigest()
     manifest = out/"recipe.json"
     if manifest.exists() and json.loads(manifest.read_text())["sha256"] != key:
@@ -236,6 +239,8 @@ def main():
     ap.add_argument("--max-tokens", type=int, default=512)
     ap.add_argument("--greedy", action="store_true")
     ap.add_argument("--bindings", type=Path)
+    ap.add_argument("--validation", type=Path, help="Separate greedy validation prompts in a generation job")
+    ap.add_argument("--validation-tokens", type=int, default=192)
     args = ap.parse_args()
     params = json.loads(args.server.read_text())
     model = Path(params["model_path"]).resolve()
@@ -246,17 +251,25 @@ def main():
         raise ValueError("smoke needs 16 training samples")
     if not rows or len({r["id"] for r in rows}) != len(rows) or args.batch < 1:
         raise ValueError("empty, duplicate, or invalid batch")
+    val = list(read_rows(args.validation)) if args.validation else []
+    if args.validation and (not val or args.stage != "generate" or
+                            len({r["id"] for r in rows+val})!=len(rows)+len(val)):
+        raise ValueError("validation must be separate, nonempty and reserved for generation")
     if not params["disable_radix_cache"] or params.get("speculative_draft_model_path"):
         raise ValueError("teacher must be uncached and draft free")
     if params["dtype"] != "bfloat16" or params["tp_size"] != 1 or params["kv_cache_dtype"] != "bf16":
         raise ValueError("this capture recipe requires TP=1 and BF16 activations/KV")
+    for r in val:
+        r["prompt_ids"] = prompt_ids(tok,r["prompt"])
+        if len(r["prompt_ids"])+args.validation_tokens+6 > params["context_length"]:
+            raise ValueError("validation context overflow")
     for r in rows:
         ids = prompt_ids(tok, r["prompt"])
         if args.stage == "capture" and (ids != r["prompt_ids"] or r["teacher_revision"] != LOCK["teacher"]["revision"]):
             raise ValueError("teacher or exact tokenization drift")
         r["prompt_ids"] = ids
         new = len(r["output_ids"]) if args.stage == "capture" else args.max_tokens
-        if len(ids)+new+1 > params["context_length"]:
+        if len(ids)+new+6 > params["context_length"]:
             raise ValueError(f"context overflow: {r['id']}")
     out = args.out
     out.mkdir(parents=True, exist_ok=True)
@@ -276,6 +289,8 @@ def main():
         args.bindings.parent.mkdir(exist_ok=True, parents=True)
         extract_bindings(model, args.bindings)
     atomic_json(out/"engine.json", params)
+    from runtime_check import verify_engine
+    verify_engine()
     import sglang as sgl
     start = time.monotonic()
     engine = sgl.Engine(**params)
@@ -286,6 +301,12 @@ def main():
             probe(engine, tok, root, out)
             durations["canary"] = time.monotonic()-start
         if args.stage != "capture":
+            if val:
+                va = argparse.Namespace(**vars(args))
+                va.greedy, va.max_tokens = True, args.validation_tokens
+                start = time.monotonic()
+                val = run_generate(engine,tok,val,out/"validation.jsonl",va)
+                durations["validation"] = time.monotonic()-start
             start = time.monotonic()
             rows = run_generate(engine,tok,rows,out/"raw.jsonl",args)
             durations["generate"] = time.monotonic()-start
@@ -294,6 +315,7 @@ def main():
             run_capture(engine,rows,root,out,args.batch)
             durations["capture"] = time.monotonic()-start
         report = {"rows":len(rows), "output_tokens":compact(rows), "stage":args.stage,
+                  "validation_rows":len(val),"validation_tokens":compact(val),
                   "prompt_tokens":sum(len(r["prompt_ids"]) for r in rows),
                   "seconds":durations,
                   "teacher_revision":LOCK["teacher"]["revision"]}

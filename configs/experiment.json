@@ -23,5 +23,6 @@
     "Single real 32K generation, replay and train profile before expanding the long arm",
     "Use validation only for selection. Freeze model hash before unsealing final prompts"
   ],
-  "baselines": ["ar", "mtp", "original", "incoai", "dmtp"]
+  "baselines": ["ar", "mtp", "original", "incoai", "dmtp", "tc", "onpolicy", "be"],
+  "additional_transfer_probes": ["loop", "eight", "euro", "frost", "swift", "loop3"]
 }

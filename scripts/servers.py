@@ -2,7 +2,7 @@
 import argparse
 import json
 from pathlib import Path
-from common import atomic_json, ROOT
+from common import atomic_json, ROOT, LOCK
 
 
 def server(mode, candidate, ctx=32768):
@@ -15,13 +15,18 @@ def server(mode, candidate, ctx=32768):
     if mode=="mtp":
         return values | dict(speculative_algorithm="NEXTN", speculative_num_steps=3,
                              speculative_eagle_topk=1, speculative_num_draft_tokens=4)
-    if mode not in ("original","incoai","dmtp","candidate"):
+    if (mode not in LOCK or mode=="teacher") and mode!="candidate":
         raise ValueError(f"unknown mode {mode}")
-    weights = str(candidate) if mode=="candidate" else f"models/{mode}"
+    if mode == "candidate":
+        weights = str(candidate)
+    else:
+        [folder] = [Path(f).parent for f in LOCK[mode]["files"] if Path(f).name == "model.safetensors"]
+        weights = str(Path("models")/mode/folder)
     values.update(speculative_algorithm="DFLASH", speculative_draft_model_path=weights,
                   speculative_dflash_block_size=8, speculative_draft_kv_cache_dtype="bf16")
     if mode=="dmtp":
         values["speculative_draft_attention_backend"]="flashinfer"
+        values["speculative_num_draft_tokens"]=8
     return values
 
 
@@ -32,7 +37,7 @@ def main():
     ap.add_argument("--context",type=int,choices=(4096,32768),default=32768)
     args=ap.parse_args()
     args.out.mkdir(exist_ok=True,parents=True)
-    for mode in ("ar","mtp","original","incoai","dmtp","candidate"):
+    for mode in ["ar","mtp",*(key for key in LOCK if key!="teacher"),"candidate"]:
         atomic_json(args.out/(mode+".json"),server(mode,args.candidate,args.context))
 
 

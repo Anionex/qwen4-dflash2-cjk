@@ -206,5 +206,175 @@
         "sha256": "63b3df9128975077d50b8242fa595bb0608e8fea17b44f04013b424acfbe4c6a"
       }
     }
+  },
+  "tc": {
+    "repo": "momokokong/Qwen4-35B-A3B-Dflash2-TC-v1",
+    "revision": "8c944e52b120ba4387e089516abdd798d55b20cb",
+    "files": {
+      "README.md": {
+        "bytes": 17697,
+        "git": "4c79d19c929164711326b7e2bb8d09522382c78d"
+      },
+      "config.json": {
+        "bytes": 2103,
+        "git": "193a4ece13db15cac19c6fb0385264852cea0db9"
+      },
+      "model.safetensors": {
+        "bytes": 790326352,
+        "sha256": "52bd6a963f0a958ee312988fe5992b524235eff58135782eb41c2d20dbfad481"
+      }
+    }
+  },
+  "onpolicy": {
+    "repo": "shunmoridev/Qwen4-35B-A3B-DFlash2-OnPolicy-Distill",
+    "revision": "85c302b03cbc4ccfd607fa64af0f0a9691f819a1",
+    "files": {
+      "LICENSE": {
+        "bytes": 11539,
+        "git": "1c378baa9a808a6b8bf85301a1d9ca2cc0565281"
+      },
+      "README.md": {
+        "bytes": 10063,
+        "git": "a288af57e0cd6dae7a828dba68fd273a4261c060"
+      },
+      "config.json": {
+        "bytes": 2072,
+        "git": "b2daeb1fd1a7ba4cd3949be7a999338747fe97ee"
+      },
+      "model.safetensors": {
+        "bytes": 790326328,
+        "sha256": "8f0a2e99f477b5b44cddc02a69003b057ce8b279335942472b235e9c894e09d6"
+      }
+    }
+  },
+  "be": {
+    "repo": "BlackwellBoy/Qwen4-35B-A3B-BE-DFlash2",
+    "revision": "14b71c5b52cdb86c9b292becf24962f246e67927",
+    "files": {
+      "README.md": {
+        "bytes": 5152,
+        "git": "a82efb1ebb98647471530a60e42e8483f7a956df"
+      },
+      "config.json": {
+        "bytes": 2072,
+        "git": "b2daeb1fd1a7ba4cd3949be7a999338747fe97ee"
+      },
+      "model.safetensors": {
+        "bytes": 790326352,
+        "sha256": "3d235e14ccbd6d54ec4b82250d795a66e4ef271d169ec9c2f12001dcb8b47f16"
+      }
+    }
+  },
+  "euro": {
+    "repo": "RheinIndustries/Qwen4-35B-A3B-DFlash2-EuroPolyglot",
+    "revision": "b22f774e70f55385835d01e56c8db874d82edda5",
+    "files": {
+      "README.md": {
+        "bytes": 4219,
+        "git": "be4552c083510734a04515c695856790e81fad4c"
+      },
+      "config.json": {
+        "bytes": 2072,
+        "git": "b2daeb1fd1a7ba4cd3949be7a999338747fe97ee"
+      },
+      "model.safetensors": {
+        "bytes": 790326328,
+        "sha256": "dc230af491d3eb3f6819754fddb50bd4b1cce2324810120ed6a84c2de91ec200"
+      }
+    }
+  },
+  "loop": {
+    "repo": "Chris0105/Qwen4-35B-A3B-Loop-Dflash2",
+    "revision": "047225b045277feb375abc33abf2f25edb88d81f",
+    "files": {
+      "README.md": {
+        "bytes": 5320,
+        "git": "ba9b927f05d89e7549a482488468ffc581abb0e1"
+      },
+      "config.json": {
+        "bytes": 2072,
+        "git": "b2daeb1fd1a7ba4cd3949be7a999338747fe97ee"
+      },
+      "model.safetensors": {
+        "bytes": 790326328,
+        "sha256": "14371fc62edefac4cd1c2ac14c1c2bc6c01133607d37b9ba9e1f8e5d87626da5"
+      }
+    }
+  },
+  "frost": {
+    "repo": "Blackfrost-AI/Cyber-Frost-35B-DFlash2",
+    "revision": "25e32e51fafed76458fcd12c9581183178f2f0f5",
+    "files": {
+      "LICENSE": {
+        "bytes": 11544,
+        "git": "f938136e3adacfd92be087f6e113b5d6d97f678f"
+      },
+      "README.md": {
+        "bytes": 7723,
+        "git": "df9b67a276ec14f216d515993e66eadcb6a88bc5"
+      },
+      "config.json": {
+        "bytes": 2103,
+        "git": "193a4ece13db15cac19c6fb0385264852cea0db9"
+      },
+      "model.safetensors": {
+        "bytes": 790326352,
+        "sha256": "8d34d6f518801346f304962971b9242db37bf8854ad9d3eb19acca74829d8a9b"
+      }
+    }
+  },
+  "eight": {
+    "repo": "0xfaskety/Qwen4-35B-A3B-EXL3-2.65bpw-DFlash2-8L-sm89",
+    "revision": "d767482b11de4e3a40c65cc79eb70065b1e222f9",
+    "files": {
+      "README.md": {
+        "bytes": 29047,
+        "git": "b8f7ac2a4bd6a6beb9d5609cf6f15bbbe8cc5775"
+      },
+      "dflash2-v6-8L-Large-b8/config.json": {
+        "bytes": 2146,
+        "git": "c4d1070930410b4133e5695b3ebb851bb1195153"
+      },
+      "dflash2-v6-8L-Large-b8/model.safetensors": {
+        "bytes": 1086154088,
+        "sha256": "33afe053946478f96945328a5915b135844dff66257a19f1d4bbd81576edb769"
+      }
+    }
+  },
+  "swift": {
+    "repo": "Safasfly/Swiftfly-2.0-Qwen4-35B-A3B",
+    "revision": "afe5072d104ffe025e1596a66cfd3a16e437a503",
+    "files": {
+      "README.md": {
+        "bytes": 8438,
+        "git": "02f332437f476066b676067adf98d86bcf324c13"
+      },
+      "dflash2/config.json": {
+        "bytes": 2072,
+        "git": "b2daeb1fd1a7ba4cd3949be7a999338747fe97ee"
+      },
+      "dflash2/model.safetensors": {
+        "bytes": 790326328,
+        "sha256": "968eab75c16136732884cb9fe2ec0c8c92641db5ffdc5bc305521329dcec86c0"
+      }
+    }
+  },
+  "loop3": {
+    "repo": "SargeDev/DFlash2-Looped",
+    "revision": "b012719c04a36b76700d0704c40c0142455974f1",
+    "files": {
+      "README.md": {
+        "bytes": 2568,
+        "git": "a6a28b72822aa75d0838ff22f861f656f78d2f20"
+      },
+      "config.json": {
+        "bytes": 2072,
+        "git": "b2daeb1fd1a7ba4cd3949be7a999338747fe97ee"
+      },
+      "model.safetensors": {
+        "bytes": 790326352,
+        "sha256": "ce7d8ec7395bae490626d03ce689fe6d9bca97f9cc8a1ff31ded9b1b0c563b45"
+      }
+    }
   }
 }

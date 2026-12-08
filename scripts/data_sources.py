@@ -1,4 +1,5 @@
 """Pin publicly accessible training-only prompt sources. Requires Python 3.11+."""
+
 import hashlib
 import json
 from pathlib import Path
@@ -7,7 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / ".run/data/source"
-SOURCES = json.loads((ROOT/"data/sources.json").read_text())
+SOURCES = json.loads((ROOT / "data/sources.json").read_text())
 
 
 def file_sha256(path):
@@ -28,11 +29,27 @@ def fetch_file(spec, dest):
         if dest.stat().st_size == spec["bytes"] and file_sha256(dest) == spec["sha256"]:
             return dest
         raise ValueError(f"{dest} does not match the published checksum")
-    part = dest.with_name(dest.name+".part")
+    part = dest.with_name(dest.name + ".part")
     url = "https://huggingface.co/datasets/{repo}/resolve/{revision}/{file}".format(**spec)
-    subprocess.run(["curl", "-fsSL", "--retry", "2", "--connect-timeout", "15",
-                    "--max-time", "600", "--retry-max-time", "700", "-o", str(part), url],
-                   check=True, timeout=1350)
+    subprocess.run(
+        [
+            "curl",
+            "-fsSL",
+            "--retry",
+            "2",
+            "--connect-timeout",
+            "15",
+            "--max-time",
+            "600",
+            "--retry-max-time",
+            "700",
+            "-o",
+            str(part),
+            url,
+        ],
+        check=True,
+        timeout=1350,
+    )
     if part.stat().st_size != spec["bytes"] or file_sha256(part) != spec["sha256"]:
         raise ValueError(f"download mismatch: {dest.name}")
     part.replace(dest)

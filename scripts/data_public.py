@@ -3,6 +3,7 @@
 Only prompt fields enter the output. This is a custom, zero-shot timing subset.
 The selection algorithm never uses generated answers, labels or model scores.
 """
+
 import argparse
 import csv
 import hashlib
@@ -25,13 +26,22 @@ SEED = "cjk-public-v1"
 # Registration order also establishes precedence within translated source groups.
 PLAN = {
     "validation": [
-        ("zh", "MGSM", 7), ("ja", "MGSM", 5), ("ko", "KMMLU", 5),
-        ("en", "GSM8K", 6), ("code", "MBPP", 5),
+        ("zh", "MGSM", 7),
+        ("ja", "MGSM", 5),
+        ("ko", "KMMLU", 5),
+        ("en", "GSM8K", 6),
+        ("code", "MBPP", 5),
     ],
     "test": [
-        ("zh", "MGSM", 18), ("zh", "MMMLU", 10), ("ja", "MGSM", 10),
-        ("ja", "MMMLU", 4), ("ko", "KMMLU", 6), ("ko", "MMMLU", 8),
-        ("en", "GSM8K", 8), ("en", "MT-Bench", 4), ("code", "HumanEval", 12),
+        ("zh", "MGSM", 18),
+        ("zh", "MMMLU", 10),
+        ("ja", "MGSM", 10),
+        ("ja", "MMMLU", 4),
+        ("ko", "KMMLU", 6),
+        ("ko", "MMMLU", 8),
+        ("en", "GSM8K", 8),
+        ("en", "MT-Bench", 4),
+        ("code", "HumanEval", 12),
     ],
 }
 INSTRUCTIONS = {
@@ -43,7 +53,8 @@ INSTRUCTIONS = {
 MISSING_MEDIA = re.compile(
     r"如图|下图|图中|上图|图示|右图|左图|图表|下表|上表|下の図|図の|右図|左図|上の図|"
     r"グラフ|次の図|次の表|下の表|次のグラフ|그림|그래프|다음 표|아래 표|위의 표|도표|"
-    r"shown below|in the figure|in the diagram|\[image\]|<image>", re.I,
+    r"shown below|in the figure|in the diagram|\[image\]|<image>",
+    re.I,
 )
 
 
@@ -54,7 +65,7 @@ def sha(text):
 def fetch(pair):
     key, name = pair
     source = SOURCES[key]
-    spec = {**source["files"][name], "repo":source["repo"], "revision":source["revision"], "file":name}
+    spec = {**source["files"][name], "repo": source["repo"], "revision": source["revision"], "file": name}
     path = ROOT / ".run/data/public" / (key + "_" + name.replace("/", "_"))
     return fetch_file(spec, path)
 
@@ -67,6 +78,7 @@ def load_sources():
 
 def parquet(files, key, lang, split, *fields):
     import pyarrow.parquet as pq
+
     path = files[key, f"{lang}/{split}-00000-of-00001.parquet"]
     return pq.read_table(path, columns=list(fields)).to_pylist()
 
@@ -95,8 +107,14 @@ def candidates(files, split, lang, benchmark):
                 raise ValueError("MGSM translation row count mismatch")
             for i, x in enumerate(rows):
                 body, anchor = x["question"], english[i]["question"]
-                yield (f"{lang}/{which}/{i}", gsm_group(anchor), "reasoning", body,
-                       body + "\n\n" + INSTRUCTIONS[lang], anchor)
+                yield (
+                    f"{lang}/{which}/{i}",
+                    gsm_group(anchor),
+                    "reasoning",
+                    body,
+                    body + "\n\n" + INSTRUCTIONS[lang],
+                    anchor,
+                )
         else:
             translated = {gsm_group(x["question"]) for x in english}
             rows = parquet(files, "gsm8k", "main", which, "question")
@@ -107,23 +125,34 @@ def candidates(files, split, lang, benchmark):
                 body = x["question"]
                 group = gsm_group(body)
                 if group not in translated:
-                    yield (f"main/{which}/{i}", group, "reasoning", body,
-                           body + "\n\n" + INSTRUCTIONS[lang], "")
+                    yield (
+                        f"main/{which}/{i}",
+                        group,
+                        "reasoning",
+                        body,
+                        body + "\n\n" + INSTRUCTIONS[lang],
+                        "",
+                    )
     elif benchmark == "MMMLU":
-        region = {"zh":"ZH-CN", "ja":"JA-JP", "ko":"KO-KR"}[lang]
+        region = {"zh": "ZH-CN", "ja": "JA-JP", "ko": "KO-KR"}[lang]
         for x in csv_rows(files["mmmlu", f"test/mmlu_{region}.csv"]):
             if x["Subject"] == "elementary_mathematics":
                 sid = x["Subject"] + "/" + x[""]
                 body = choice(x, "Question")
-                yield (f"{region}/test/{sid}", "mmmlu/" + sid, "multiple_choice", body,
-                       body + "\n\n" + INSTRUCTIONS[lang], "")
+                yield (
+                    f"{region}/test/{sid}",
+                    "mmmlu/" + sid,
+                    "multiple_choice",
+                    body,
+                    body + "\n\n" + INSTRUCTIONS[lang],
+                    "",
+                )
     elif benchmark == "KMMLU":
-        for part in (["dev", "train"] if split == "validation" else ["test"]):
+        for part in ["dev", "train"] if split == "validation" else ["test"]:
             for i, x in enumerate(csv_rows(files["kmmlu", f"data/math-{part}.csv"])):
                 sid = f"math/{part}/{i}"
                 body = choice(x, "question")
-                yield (sid, "kmmlu/" + sid, "multiple_choice", body,
-                       body + "\n\n" + INSTRUCTIONS[lang], "")
+                yield (sid, "kmmlu/" + sid, "multiple_choice", body, body + "\n\n" + INSTRUCTIONS[lang], "")
     elif benchmark == "MT-Bench":
         for x in read_rows(files["mtbench", "raw/question.jsonl"]):
             if x["category"] == "writing":
@@ -154,6 +183,7 @@ def select(files, tok):
     chosen = defaultdict(list)
     for split, plan in PLAN.items():
         for lang, benchmark, quota in plan:
+
             def rank(item):
                 sid = item[0]
                 fallback = benchmark == "KMMLU" and "/train/" in sid
@@ -180,8 +210,13 @@ def select(files, tok):
                 groups[group] = split
                 key = benchmark.lower().replace("-", "")
                 obj = row(lang, scene, prompt, key)
-                obj.update(benchmark=benchmark, source_id=sid, source_group=group,
-                           prompt_tokens=len(ids), prompt_sha256=token_hash(ids))
+                obj.update(
+                    benchmark=benchmark,
+                    source_id=sid,
+                    source_group=group,
+                    prompt_tokens=len(ids),
+                    prompt_sha256=token_hash(ids),
+                )
                 chosen[split].append(obj)
                 count += 1
                 if count == quota:
@@ -189,7 +224,7 @@ def select(files, tok):
             if count != quota:
                 raise ValueError(f"insufficient eligible items: {split}/{lang}/{benchmark} {count}/{quota}")
     for rows in chosen.values():
-        rows.sort(key=lambda r:sha(SEED + "|" + r["id"]))
+        rows.sort(key=lambda r: sha(SEED + "|" + r["id"]))
     return chosen, dedup
 
 
@@ -235,17 +270,28 @@ def json_bytes(obj):
 def build(a):
     chosen, dedup = select(load_sources(), tokenizer(a.teacher))
     checked = screen_existing(a.data, a.reference_sealed, dedup)
-    ids = {name:[{k:r[k] for k in ("id","lang","benchmark","source_id","source_group")} for r in rows]
-           for name,rows in chosen.items()}
-    report = dict(seed=SEED, revision=LOCK["teacher"]["revision"], sources_sha256=file_sha256(SPEC),
-                  screened_sha256=checked, ids_sha256=hashlib.sha256(json_bytes(ids)).hexdigest(),
-                  splits={})
+    ids = {
+        name: [{k: r[k] for k in ("id", "lang", "benchmark", "source_id", "source_group")} for r in rows]
+        for name, rows in chosen.items()
+    }
+    report = dict(
+        seed=SEED,
+        revision=LOCK["teacher"]["revision"],
+        sources_sha256=file_sha256(SPEC),
+        screened_sha256=checked,
+        ids_sha256=hashlib.sha256(json_bytes(ids)).hexdigest(),
+        splits={},
+    )
     for name, rows in chosen.items():
         lengths = [r["prompt_tokens"] for r in rows]
         details = stats(rows)
-        details.update(min=min(lengths), max=max(lengths), tokens=sum(lengths),
-                       groups=len({r["source_group"] for r in rows}),
-                       by_language_benchmark=Counter(r["lang"] + "/" + r["benchmark"] for r in rows))
+        details.update(
+            min=min(lengths),
+            max=max(lengths),
+            tokens=sum(lengths),
+            groups=len({r["source_group"] for r in rows}),
+            by_language_benchmark=Counter(r["lang"] + "/" + r["benchmark"] for r in rows),
+        )
         report["splits"][name + "_public"] = details
     for expected, payload in [(a.ids, ids), (a.manifest, report)]:
         if expected and json.loads(expected.read_text()) != payload:
@@ -260,10 +306,10 @@ def build(a):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--teacher", type=Path, required=True)
-    p.add_argument("--data", type=Path, default=ROOT/"data")
-    p.add_argument("--reference-sealed", type=Path, default=ROOT/"data")
-    p.add_argument("--out", type=Path, default=ROOT/".run/data/public-rebuilt")
-    p.add_argument("--sealed", type=Path, default=ROOT/".run/data/public-rebuilt/sealed")
+    p.add_argument("--data", type=Path, default=ROOT / "data")
+    p.add_argument("--reference-sealed", type=Path, default=ROOT / "data")
+    p.add_argument("--out", type=Path, default=ROOT / ".run/data/public-rebuilt")
+    p.add_argument("--sealed", type=Path, default=ROOT / ".run/data/public-rebuilt/sealed")
     p.add_argument("--ids", type=Path, help="require exact equality with a published selection index")
     p.add_argument("--manifest", type=Path, help="require exact equality with a published manifest")
     build(p.parse_args())

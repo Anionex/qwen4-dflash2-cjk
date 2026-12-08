@@ -21,5 +21,5 @@ uv pip install --python env/train/bin/python --no-deps -r configs/requirements-l
 uv pip check --python env/train/bin/python
 source scripts/env.sh
 python scripts/patch_sglang.py src/sglang
-python scripts/fetch.py teacher original incoai dmtp --workers 6 "$@"
+python scripts/fetch.py teacher original incoai dmtp tc onpolicy be --workers 6 "$@"
 python scripts/runtime_check.py work/runtime.json

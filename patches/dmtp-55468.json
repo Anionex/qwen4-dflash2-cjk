@@ -1,0 +1,55 @@
+{
+  "repository": "sgl-project/sglang",
+  "pr": 55468,
+  "pr_head": "bade9865e9269944ff715d5a9b4577610f271c83",
+  "pr_base": "b69214f35e86050e9e7663fefb0836c2b630b323",
+  "engine": "3d4f0658d19e0db14c20b03f120ba74be814f361",
+  "pr_diff_sha256": "565ffdc0accbcf89a5d78d40664f963b53c2ec3c497b2f4b877c103be2050cf7",
+  "files": {
+    "python/sglang/srt/arg_groups/speculative_hook.py": {
+      "before": "9775dbc109781e212dece8079c385e1e284e602d508d002b9b4302ace597f162",
+      "after": "58ca93b4e87d12c485a91ccb4636019fb19fd0b446630f8b408adeda877580c9"
+    },
+    "python/sglang/srt/model_executor/pool_configurator.py": {
+      "before": "7332ce9d0bd73ab087b157f45ac3eb87aff824aa90fddd15b0c7d105a8511ab6",
+      "after": "789e8443195155baa511de02f33a9d6bfeec1309c6e023d708f3e3d62c26ab5b"
+    },
+    "python/sglang/srt/models/dflash.py": {
+      "before": "4bb8aec43b17d702116a82f981c6f90c6ee1101330dfed85d125db6c17766d6f",
+      "after": "a374b90799e710bf62f7cb4b19c5ef49445f715dd33cad98c55d69a382517b62"
+    },
+    "python/sglang/srt/models/qwen4_exp.py": {
+      "before": "f4f1eaf583ecb41d8327e91ac68e95421d66fca525ea080b0e16b854717190af",
+      "after": "50da4a045651a34699dfc99f83b6804b18ff2e727704ddb8a11bd6a616f684e3"
+    },
+    "python/sglang/srt/models/qwen4_exp_mtp.py": {
+      "before": "eb8b4dbfb749d97c713de6222b7615f875815f8f542555ce3000c1b194fccda0",
+      "after": "ce27a3106f08a09807c559c837593115e75a3921d0afa506584e27d826753f73"
+    },
+    "python/sglang/srt/speculative/dflash_draft_l2_prefetch.py": {
+      "before": "916c8f650de737b6d958bb693b64e468319bdf0d73ca6510feb4377368a66c95",
+      "after": "ab03896233a60680c8e402a773715b4904bca74302ae14f69a7b3653081854f5"
+    },
+    "python/sglang/srt/speculative/dflash_utils.py": {
+      "before": "f0c8ead6c08ff3b8b9440a123ee1d1de17ae4afa1d11e651cbc19b843d8ad5e3",
+      "after": "9a6a7046f1e4a7b3b674fde0287e9d9bdf2fd1626d49b5513cd221a1c9c0dd19"
+    },
+    "python/sglang/srt/speculative/dflash_worker_v2.py": {
+      "before": "337482adadd8af0693957f400c48e2a8b7e47d0694aa8123a39956933f347913",
+      "after": "e9c9f2d6cfd24b0f6b515206c359de3c2fde0a8866e655de892fc12d664fd4f3"
+    },
+    "python/sglang/srt/speculative/dmtp_worker.py": {
+      "before": null,
+      "after": "16ed12f61310cfea63c94585445f8d1e5af0f82f58e457a9435338bf1f3e1bba"
+    },
+    "python/sglang/srt/speculative/eagle_worker_v2.py": {
+      "before": "19a9248bce336f48c53c52b8992df93f677c5f7f6d844acafbb736e42b2ee6b5",
+      "after": "47efa1b1189ea6edda18e5796521dd3b87e88de9dfa2c9d6c9d5e82c12128c1b"
+    },
+    "python/sglang/srt/speculative/spec_info.py": {
+      "before": "2b8681917834a73a371af696ac6587fdf299640f63726d3b926b8fda87583d05",
+      "after": "5a2f755174c22324d085f493983690fcb8f567a2ee6623ae08a98f45ad6a5544"
+    }
+  },
+  "patch_sha256": "f70d1e125bc4846943c582656f4a9dd882a1a1db21cac36aecfdd126e0bde7bd"
+}
