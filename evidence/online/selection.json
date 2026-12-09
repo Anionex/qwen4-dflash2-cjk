@@ -42,7 +42,8 @@
     "LiveC200": "c713bde8dee04ffc060e41782cf2957a72147edc21a052816c85032c57beabe0",
     "LiveDeep": "1d3633b613638f6d9926df693d9817dd391c74ec7ef83cbdfd5f866523ee6f46",
     "Joint100": "a91975637dd5334a3734432d343c63604209fd99946593b25067e0ed581181fd",
-    "Joint200": "ccd04bcd1ba7a5ff26ab9f956ce8397d30dc55539f0092bbc46ceab01db31df2"
+    "Joint200": "ccd04bcd1ba7a5ff26ab9f956ce8397d30dc55539f0092bbc46ceab01db31df2",
+    "Greedy400": "8afe3be5342f9d112da99445889f27d193db5eb41dfb544370de900f58b1158e"
   },
   "ranking": [
     "MixEarly",
@@ -55,6 +56,7 @@
     "Observed200",
     "CE400",
     "FullObserved200",
+    "Greedy400",
     "Prefix500",
     "Joint100",
     "MixC200",
@@ -1017,6 +1019,41 @@
         ]
       },
       "weights": "41e88c6f62b7102c4ed814462bdecb2222fcd79d90acc89f9af8dec73ebfe178",
+      "config": "4dd6495fc03966f9696b1fbeefe54be7e34273cd7bf558cff2eea3953c534d74"
+    },
+    "Greedy400": {
+      "speed": 1.0085783148902558,
+      "al": 1.0100914076430216,
+      "score": 1.0093345777321439,
+      "speed_by_language": {
+        "code": 1.012073370216107,
+        "en": 1.000932131815716,
+        "ja": 1.0198350336950568,
+        "ko": 1.0167103313302897,
+        "zh": 1.0060635432510678
+      },
+      "al_by_language": {
+        "code": 1.0160688250428815,
+        "en": 1.0069025933090163,
+        "ja": 1.0221565531754142,
+        "ko": 1.0207747131936769,
+        "zh": 1.0058691230892556
+      },
+      "paired_95_intervals": {
+        "score": [
+          0.9953600449812783,
+          1.0214716567795479
+        ],
+        "speed": [
+          0.9976708297107378,
+          1.0189527770830487
+        ],
+        "al": [
+          0.9935470233772136,
+          1.0246584716353055
+        ]
+      },
+      "weights": "04d414b5a7358946358541bde5918234c506a167b905ade378fdff8d90743795",
       "config": "4dd6495fc03966f9696b1fbeefe54be7e34273cd7bf558cff2eea3953c534d74"
     }
   },

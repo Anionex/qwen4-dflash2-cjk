@@ -356,6 +356,19 @@ The prefix term increased training time from 150 to 171 seconds for 38,400 ancho
 
 The sampled continuation and the target's greedy answer can disagree at any token. We kept CE400's batches, anchor locations and learning-rate schedule. At each eligible offset we projected the saved target readout for the preceding position through the frozen output head and took the argmax. We included the first mismatch as a corrected training label. We then masked every later offset in that block because the saved target states already included the sampled token. This intervention varies both the labels and the number of supervised positions. A new anchor receives its own complete observed history. Across 76,800 anchors we retained 380,930 of 531,833 eligible offsets. We corrected 39,642 labels, including 1,811 at tied maxima. The run took 418 seconds.
 
+The corrected run improved Chinese throughput over Inco AI by 0.61\%, compared with 1.25\% for CE400. Across the five strata its overall selection gain was 0.93\%, placing it eleventh. Matching the deployment's greedy choice at an observed prefix did not compensate for the reduction in supervision.
+
+\subsection{Selecting one checkpoint}
+
+Figure~\ref{fig:finalists} shows all 28 entries from eleven stages of online selection. The highest scoring entry, MixEarly, combined the 400-update and 100-update runs. Relative to Inco AI, its weighted throughput gain was 1.57\% and its AL gain was 1.94\%. The joint score increased by 1.75\%, with a nominal paired 95\% interval of $[0.36,3.26]$\%. The next entry, C200, was only 0.05 percentage points behind. Overlapping intervals and the number of comparisons argue against treating the ranking as a reliable estimate of differences between these recipes.
+
+\begin{figure*}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/finalists.png}
+\caption{Selection on 98 validation prompts, ordered by the geometric mean of the two weighted ratios. Each point uses three measured generations per prompt. The left panel combines speed and acceptance. The middle and right panels separate them. Intervals resample prompts within language and source. We used the point estimate in the left panel to choose one model for the held-out study.}
+\label{fig:finalists}
+\end{figure*}
+
 \subsection{Verification width and branching}
 
 Motivated by confidence scheduling~\cite{dspark} and fork-aware draft trees~\cite{dfork}, we simulated two changes on the 29 Chinese validation prompts. First we kept the eight-row draft forward intact and compared verifying four or eight rows. We used the product of the first four selected conditional probabilities to decide which length to retain. This score measures confidence within the truncated candidate set and can be miscalibrated. Second we allowed the runner-up at each of the first two positions and recomputed each later selector decision given its own predecessor. We merged shared prefixes and ranked complete nodes by cumulative conditional probability, breaking ties in favor of shorter prefixes. Branches share backbone logits, so an early fork may invalidate later predictions.

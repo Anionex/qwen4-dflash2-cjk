@@ -471,6 +471,51 @@
       "manifest_sha256": "ce7cbbcfa4608789079e16bdc777d5d5c5857e1516b091b7e545ea6c470d8a46"
     },
     {
+      "alias": "Greedy400",
+      "label": "Greedy400",
+      "metrics": {
+        "score": {
+          "ratio": 1.0093345777321439,
+          "paired_95_ratio": [
+            0.9953600449812783,
+            1.0214716567795479
+          ],
+          "change_pct": 0.9334577732143856,
+          "paired_95_pct": [
+            -0.463995501872172,
+            2.1471656779547876
+          ]
+        },
+        "speed": {
+          "ratio": 1.0085783148902558,
+          "paired_95_ratio": [
+            0.9976708297107378,
+            1.0189527770830487
+          ],
+          "change_pct": 0.8578314890255845,
+          "paired_95_pct": [
+            -0.23291702892621613,
+            1.8952777083048655
+          ]
+        },
+        "al": {
+          "ratio": 1.0100914076430216,
+          "paired_95_ratio": [
+            0.9935470233772136,
+            1.0246584716353055
+          ],
+          "change_pct": 1.0091407643021633,
+          "paired_95_pct": [
+            -0.6452976622786433,
+            2.4658471635305546
+          ]
+        }
+      },
+      "weights_sha256": "04d414b5a7358946358541bde5918234c506a167b905ade378fdff8d90743795",
+      "config_sha256": "4dd6495fc03966f9696b1fbeefe54be7e34273cd7bf558cff2eea3953c534d74",
+      "manifest_sha256": "8afe3be5342f9d112da99445889f27d193db5eb41dfb544370de900f58b1158e"
+    },
+    {
       "alias": "Prefix500",
       "label": "Prefix500",
       "metrics": {
@@ -1236,11 +1281,11 @@
       "manifest_sha256": "274b1f68b164fcca0d49ffbe4daaacd6e53e8865e7a25306b3db395081eb0989"
     }
   ],
-  "selection_sha256": "18a9645d937251a63dee5d5c40a604c2357f32a274391cd5038a2bc779b0edc5",
+  "selection_sha256": "4c9cc46461afa82c23042a568db9cda1560a3fd37d21f4fafbf9e619406992dc",
   "script_sha256": "b5b36c38ddedf182ba6184cdd70275771759f3d60468a69b5218007ab7db347c",
   "artifacts_sha256": "12c05334367cb55d0f31c17ff0ff9635ab66dff8a6c728ef04b0c9d7b804175a",
   "files": {
-    "finalists.png": "5fe40913de9a04ca93b4f29af0dcd58eb7dfa385f66b88feacc8ddd3a985a118",
-    "finalists.svg": "4bfe5b8f30b9b1a363815414d213b3b34982c0f53c81d256125de98ccff46260"
+    "finalists.png": "11f8b39d457efdb9e14cf1c607a629e6d2a95c470b16d2f0d0fb0ee0e9d4f3d4",
+    "finalists.svg": "6857fb9fb1a0d49aa4d39f00d118d86db168979485dcc8d7dce870831a34f9cf"
   }
 }
