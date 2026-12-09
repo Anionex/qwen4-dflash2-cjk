@@ -1,0 +1,15 @@
+{
+  "winner": "MixEarly",
+  "checkpoint": "blends/CE-Early100",
+  "step": 500,
+  "sha256": "10e4fecdb3b8355d669fb64d0191fdde8ea1404f5ece6c6aae30ce24ba010c44",
+  "candidates": 28,
+  "release_checked": false,
+  "aggregate_roundoff": [
+    {
+      "field": "candidates.Broad200.al",
+      "computed": 0.9939783271051144,
+      "published": 0.9939783271051145
+    }
+  ]
+}

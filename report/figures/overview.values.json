@@ -1,0 +1,605 @@
+{
+  "tool": "qwen4-dflash2-cjk/report",
+  "synthetic": false,
+  "split": "test",
+  "phase": "greedy",
+  "panels": [
+    {
+      "platform": "server",
+      "package": "server",
+      "suite": null,
+      "target": "b5e5f103d0413640b83981af5b9cb932fd0e6d53",
+      "hardware": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "candidate": "candidate",
+      "labels": {
+        "ar": "AR · no draft",
+        "mtp": "Native MTP",
+        "original": "Original DFlash2",
+        "incoai": "IncoAI",
+        "candidate": "DFlash2-CJK",
+        "tc": "TC v1",
+        "onpolicy": "OnPolicy",
+        "be": "BE",
+        "dmtp": "DMTP",
+        "heretic": "Heretic FT2",
+        "dmtpft": "DMTP FT"
+      },
+      "context_limit": 32768,
+      "max_new_tokens": 128,
+      "stopping": "natural_eos_or_cap",
+      "timing": "Wall time around the SGLang Engine.generate call on tokenized inputs.",
+      "prompts": 200,
+      "draws": 2000,
+      "candidate_sha256": "0cce53cb7f633002eee65e2b2c382606040ce8eb29442c84b335adb34281bf9f",
+      "report_sha256": "a97fe79762cca75214efe07611e3ef1d837252682b46a28cff16cb395f262693",
+      "groups": {
+        "zh": {
+          "prompts": 100,
+          "trials": 3,
+          "modes": {
+            "ar": {
+              "outputs": 37545,
+              "seconds": 290.303231842,
+              "tokens_s": 129.33028599707146
+            },
+            "mtp": {
+              "outputs": 37452,
+              "seconds": 208.375261814,
+              "tokens_s": 179.7334274422192
+            },
+            "original": {
+              "outputs": 37510,
+              "seconds": 208.884294432,
+              "tokens_s": 179.57309859986134
+            },
+            "incoai": {
+              "outputs": 37559,
+              "seconds": 209.286290037,
+              "tokens_s": 179.46230492862145
+            },
+            "candidate": {
+              "outputs": 37559,
+              "seconds": 200.062409398,
+              "tokens_s": 187.73641741603194
+            },
+            "tc": {
+              "outputs": 37448,
+              "seconds": 207.918221868,
+              "tokens_s": 180.10927403839779
+            },
+            "onpolicy": {
+              "outputs": 37414,
+              "seconds": 210.833621874,
+              "tokens_s": 177.4574646465052
+            },
+            "be": {
+              "outputs": 37513,
+              "seconds": 210.842828357,
+              "tokens_s": 177.9192600114566
+            },
+            "dmtp": {
+              "outputs": 37477,
+              "seconds": 218.27697164,
+              "tokens_s": 171.6947038362347
+            },
+            "heretic": {
+              "outputs": 37446,
+              "seconds": 208.618667254,
+              "tokens_s": 179.49496319237952
+            },
+            "dmtpft": {
+              "outputs": 37534,
+              "seconds": 214.517658621,
+              "tokens_s": 174.9692787124502
+            }
+          },
+          "change_pct": 4.610501626345087,
+          "paired_95_pct": [
+            3.348780846039756,
+            5.8390145056421705
+          ]
+        },
+        "ja": {
+          "prompts": 26,
+          "trials": 3,
+          "modes": {
+            "ar": {
+              "outputs": 9101,
+              "seconds": 69.152205676,
+              "tokens_s": 131.60823882669874
+            },
+            "mtp": {
+              "outputs": 9106,
+              "seconds": 50.323487404,
+              "tokens_s": 180.94930359051793
+            },
+            "original": {
+              "outputs": 8964,
+              "seconds": 47.543458319,
+              "tokens_s": 188.5432889600645
+            },
+            "incoai": {
+              "outputs": 9194,
+              "seconds": 48.11203268,
+              "tokens_s": 191.09564672003378
+            },
+            "candidate": {
+              "outputs": 8951,
+              "seconds": 45.318487886,
+              "tokens_s": 197.51320967540897
+            },
+            "tc": {
+              "outputs": 8995,
+              "seconds": 48.378563773,
+              "tokens_s": 185.92945508275082
+            },
+            "onpolicy": {
+              "outputs": 9074,
+              "seconds": 47.975673963,
+              "tokens_s": 189.13752013151682
+            },
+            "be": {
+              "outputs": 9156,
+              "seconds": 48.200939135,
+              "tokens_s": 189.95480512020941
+            },
+            "dmtp": {
+              "outputs": 9165,
+              "seconds": 53.67399861,
+              "tokens_s": 170.75306922060525
+            },
+            "heretic": {
+              "outputs": 9068,
+              "seconds": 46.954860932,
+              "tokens_s": 193.12164534215682
+            },
+            "dmtpft": {
+              "outputs": 9008,
+              "seconds": 51.095574253,
+              "tokens_s": 176.29706939776898
+            }
+          },
+          "change_pct": 3.358298875733823,
+          "paired_95_pct": [
+            -0.06629581055961342,
+            6.7641010778768385
+          ]
+        },
+        "ko": {
+          "prompts": 26,
+          "trials": 3,
+          "modes": {
+            "ar": {
+              "outputs": 9791,
+              "seconds": 73.978097887,
+              "tokens_s": 132.34998303086337
+            },
+            "mtp": {
+              "outputs": 9789,
+              "seconds": 52.847838846,
+              "tokens_s": 185.2299018040341
+            },
+            "original": {
+              "outputs": 9773,
+              "seconds": 52.249719933,
+              "tokens_s": 187.0440647822027
+            },
+            "incoai": {
+              "outputs": 9696,
+              "seconds": 52.354400516,
+              "tokens_s": 185.1993319460665
+            },
+            "candidate": {
+              "outputs": 9865,
+              "seconds": 50.947401156,
+              "tokens_s": 193.63107393434169
+            },
+            "tc": {
+              "outputs": 9762,
+              "seconds": 53.518165317,
+              "tokens_s": 182.40535605392117
+            },
+            "onpolicy": {
+              "outputs": 9760,
+              "seconds": 52.705020614,
+              "tokens_s": 185.1815991398637
+            },
+            "be": {
+              "outputs": 9783,
+              "seconds": 51.973171699,
+              "tokens_s": 188.2317295672804
+            },
+            "dmtp": {
+              "outputs": 9813,
+              "seconds": 54.387543738,
+              "tokens_s": 180.42734283555743
+            },
+            "heretic": {
+              "outputs": 9782,
+              "seconds": 52.008481987,
+              "tokens_s": 188.08470515338442
+            },
+            "dmtpft": {
+              "outputs": 9719,
+              "seconds": 54.145073856,
+              "tokens_s": 179.4992472602012
+            }
+          },
+          "change_pct": 4.55279287439907,
+          "paired_95_pct": [
+            2.314454553158374,
+            6.688758351494095
+          ]
+        },
+        "en": {
+          "prompts": 24,
+          "trials": 3,
+          "modes": {
+            "ar": {
+              "outputs": 8461,
+              "seconds": 64.677879132,
+              "tokens_s": 130.81752391311542
+            },
+            "mtp": {
+              "outputs": 8480,
+              "seconds": 40.300321831,
+              "tokens_s": 210.4201558379858
+            },
+            "original": {
+              "outputs": 8386,
+              "seconds": 34.479379063,
+              "tokens_s": 243.21783709263661
+            },
+            "incoai": {
+              "outputs": 8542,
+              "seconds": 34.703957222,
+              "tokens_s": 246.1390770325449
+            },
+            "candidate": {
+              "outputs": 8396,
+              "seconds": 34.287744181,
+              "tokens_s": 244.86883580555025
+            },
+            "tc": {
+              "outputs": 8463,
+              "seconds": 34.502338822,
+              "tokens_s": 245.2877192952401
+            },
+            "onpolicy": {
+              "outputs": 8442,
+              "seconds": 34.646427511,
+              "tokens_s": 243.6614856559085
+            },
+            "be": {
+              "outputs": 8499,
+              "seconds": 34.831066923,
+              "tokens_s": 244.00630674875637
+            },
+            "dmtp": {
+              "outputs": 8457,
+              "seconds": 39.43716619,
+              "tokens_s": 214.44238562314408
+            },
+            "heretic": {
+              "outputs": 8598,
+              "seconds": 35.416919931,
+              "tokens_s": 242.7653228104196
+            },
+            "dmtpft": {
+              "outputs": 8443,
+              "seconds": 38.649969582,
+              "tokens_s": 218.44777864798272
+            }
+          },
+          "change_pct": -0.5160664622248068,
+          "paired_95_pct": [
+            -3.3735570818210214,
+            2.502577332198297
+          ]
+        },
+        "code": {
+          "prompts": 24,
+          "trials": 3,
+          "modes": {
+            "ar": {
+              "outputs": 8763,
+              "seconds": 66.467587153,
+              "tokens_s": 131.8386957514898
+            },
+            "mtp": {
+              "outputs": 8804,
+              "seconds": 37.007527477,
+              "tokens_s": 237.8975468023808
+            },
+            "original": {
+              "outputs": 8789,
+              "seconds": 27.402549318,
+              "tokens_s": 320.7365817685708
+            },
+            "incoai": {
+              "outputs": 8878,
+              "seconds": 27.558248089,
+              "tokens_s": 322.1540052665283
+            },
+            "candidate": {
+              "outputs": 8834,
+              "seconds": 27.186857643,
+              "tokens_s": 324.9364128801607
+            },
+            "tc": {
+              "outputs": 8839,
+              "seconds": 27.441948537,
+              "tokens_s": 322.0981188009434
+            },
+            "onpolicy": {
+              "outputs": 8741,
+              "seconds": 27.365189194,
+              "tokens_s": 319.4204117513108
+            },
+            "be": {
+              "outputs": 8819,
+              "seconds": 27.424932717,
+              "tokens_s": 321.5687014077279
+            },
+            "dmtp": {
+              "outputs": 8793,
+              "seconds": 30.58058517,
+              "tokens_s": 287.53537419637286
+            },
+            "heretic": {
+              "outputs": 8726,
+              "seconds": 27.51290468,
+              "tokens_s": 317.1602599395187
+            },
+            "dmtpft": {
+              "outputs": 8871,
+              "seconds": 30.319520855,
+              "tokens_s": 292.58377935537465
+            }
+          },
+          "change_pct": 0.8636886607479521,
+          "paired_95_pct": [
+            -0.9703291157331262,
+            2.5660947273407952
+          ]
+        }
+      },
+      "order": [
+        "candidate",
+        "tc",
+        "mtp",
+        "original",
+        "heretic",
+        "incoai",
+        "be",
+        "onpolicy",
+        "dmtpft",
+        "dmtp",
+        "ar"
+      ]
+    },
+    {
+      "platform": "mac",
+      "package": "mac",
+      "suite": "main",
+      "target": "Qwen4-35B-A3B-Hybrid-Q4-MLX",
+      "hardware": "Apple M5 Pro",
+      "candidate": "cjk",
+      "labels": {
+        "ar": "AR · no draft",
+        "mtp": "Native MTP",
+        "original": "Original DFlash2",
+        "incoai": "IncoAI",
+        "cjk": "DFlash2-CJK"
+      },
+      "context_limit": 4096,
+      "max_new_tokens": 128,
+      "stopping": "natural_eos_or_cap",
+      "timing": "Splash cold request through end, excluding external MTP reset.",
+      "prompts": 50,
+      "draws": 2000,
+      "candidate_sha256": "0cce53cb7f633002eee65e2b2c382606040ce8eb29442c84b335adb34281bf9f",
+      "report_sha256": "73c412c8c5b8cd5883e3dc28cebe1469a42251c44e9499df2eab334ddeb5bfa2",
+      "groups": {
+        "zh": {
+          "prompts": 10,
+          "trials": 3,
+          "modes": {
+            "ar": {
+              "outputs": 3840,
+              "seconds": 130.393392793,
+              "tokens_s": 29.449344922683423
+            },
+            "mtp": {
+              "outputs": 3840,
+              "seconds": 113.48999246,
+              "tokens_s": 33.83558247528674
+            },
+            "original": {
+              "outputs": 3840,
+              "seconds": 134.321441749,
+              "tokens_s": 28.588138647109094
+            },
+            "incoai": {
+              "outputs": 3840,
+              "seconds": 136.078611164,
+              "tokens_s": 28.218982889030862
+            },
+            "cjk": {
+              "outputs": 3840,
+              "seconds": 133.802898541,
+              "tokens_s": 28.698929857811294
+            }
+          },
+          "change_pct": 1.7007947120836642,
+          "paired_95_pct": [
+            -4.272101572436215,
+            7.679587174341984
+          ]
+        },
+        "ja": {
+          "prompts": 10,
+          "trials": 3,
+          "modes": {
+            "ar": {
+              "outputs": 3165,
+              "seconds": 102.702630041,
+              "tokens_s": 30.817127066137427
+            },
+            "mtp": {
+              "outputs": 3165,
+              "seconds": 102.366833167,
+              "tokens_s": 30.918217376488123
+            },
+            "original": {
+              "outputs": 3165,
+              "seconds": 112.696501001,
+              "tokens_s": 28.084279209093772
+            },
+            "incoai": {
+              "outputs": 3165,
+              "seconds": 117.930227085,
+              "tokens_s": 26.837903040064344
+            },
+            "cjk": {
+              "outputs": 3165,
+              "seconds": 109.812852123,
+              "tokens_s": 28.821763015998556
+            }
+          },
+          "change_pct": 7.392008134810868,
+          "paired_95_pct": [
+            3.1091404571018444,
+            12.240021245834853
+          ]
+        },
+        "ko": {
+          "prompts": 10,
+          "trials": 3,
+          "modes": {
+            "ar": {
+              "outputs": 3840,
+              "seconds": 121.559466543,
+              "tokens_s": 31.58947722628951
+            },
+            "mtp": {
+              "outputs": 3840,
+              "seconds": 110.28521708,
+              "tokens_s": 34.818809824842575
+            },
+            "original": {
+              "outputs": 3840,
+              "seconds": 134.919407958,
+              "tokens_s": 28.4614352976955
+            },
+            "incoai": {
+              "outputs": 3840,
+              "seconds": 133.629127417,
+              "tokens_s": 28.736249904685703
+            },
+            "cjk": {
+              "outputs": 3840,
+              "seconds": 128.313106922,
+              "tokens_s": 29.926794636297675
+            }
+          },
+          "change_pct": 4.143006605109756,
+          "paired_95_pct": [
+            -0.40392126316093346,
+            8.036921244838947
+          ]
+        },
+        "en": {
+          "prompts": 10,
+          "trials": 3,
+          "modes": {
+            "ar": {
+              "outputs": 3285,
+              "seconds": 122.625548375,
+              "tokens_s": 26.78887102673069
+            },
+            "mtp": {
+              "outputs": 3285,
+              "seconds": 106.079712708,
+              "tokens_s": 30.96727843751279
+            },
+            "original": {
+              "outputs": 3285,
+              "seconds": 114.987363377,
+              "tokens_s": 28.56835658740804
+            },
+            "incoai": {
+              "outputs": 3285,
+              "seconds": 115.683442917,
+              "tokens_s": 28.396457757199585
+            },
+            "cjk": {
+              "outputs": 3285,
+              "seconds": 115.654390454,
+              "tokens_s": 28.403590967059444
+            }
+          },
+          "change_pct": 0.025120069273598666,
+          "paired_95_pct": [
+            -2.8100418169724306,
+            2.9926379641303624
+          ]
+        },
+        "code": {
+          "prompts": 10,
+          "trials": 3,
+          "modes": {
+            "ar": {
+              "outputs": 3840,
+              "seconds": 159.538218288,
+              "tokens_s": 24.069467750153716
+            },
+            "mtp": {
+              "outputs": 3840,
+              "seconds": 129.171170623,
+              "tokens_s": 29.727995662495424
+            },
+            "original": {
+              "outputs": 3840,
+              "seconds": 107.59017604499999,
+              "tokens_s": 35.69099095435912
+            },
+            "incoai": {
+              "outputs": 3840,
+              "seconds": 110.446690165,
+              "tokens_s": 34.76790471731924
+            },
+            "cjk": {
+              "outputs": 3840,
+              "seconds": 105.144140793,
+              "tokens_s": 36.52129325551204
+            }
+          },
+          "change_pct": 5.043123974391728,
+          "paired_95_pct": [
+            -1.3858382426313098,
+            14.241551925529494
+          ]
+        }
+      },
+      "order": [
+        "mtp",
+        "ar",
+        "cjk",
+        "original",
+        "incoai"
+      ]
+    }
+  ],
+  "metric": "Pooled output tokens per engine second, including prefill. Independent device scales.",
+  "contrast": "DFlash2-CJK vs. IncoAI in each group. Prompt-paired 95% bootstrap intervals.",
+  "results_sha256": "7b00a494ed2bda7bb571b2e82d5b100968766580a49ba12ff4aa177b8863a238",
+  "model_lock_sha256": "4842ba8784e14541dec2bf4b7a1c7e75a196fde1f8e00a2a173e0901a3972069",
+  "script_sha256": "e21d32260b0ad17122b44628ece63e97dda4e706d69c45dbc4b63b19d2fdfee8",
+  "artifacts_sha256": "12c05334367cb55d0f31c17ff0ff9635ab66dff8a6c728ef04b0c9d7b804175a",
+  "layout": "wide",
+  "files": {
+    "overview.png": "6b815f319962b7e2a4f21699fc503de54184d37fb24a255a055d189d79a763bc",
+    "overview.svg": "ee95d19fc6cf2b96454fd66f6711ae712b78df1c9f6d99bf467a014721fc365e"
+  }
+}

@@ -28,7 +28,7 @@
 - [教师读出](../../scripts/soft_taps.py) 保存完整前缀最终读出，[批处理](../../scripts/train_data.py) 恢复其绝对位置。预测位置 j 读取 H[j−1]。五个教师特征层为 19、23、27、31、35。原生头与还原头在留存探针上逐位一致，未来 token 扰动的最大影响为零。
 - 逐组回载第 0、100、200、300、400 步权重，用历史批次只做前向，重算第 1、101、201、301、401 步更新前的损失和连续命中指标。**20 次两项均与原日志逐值相等**。导出回载逐张量一致。现有证据基本排除了损失没有接上、检查点导出丢失或整体移位一位。
 
-[20 次复算](../../.run/analysis/distill-audit/loss-check.json) · [39 份历史验证快照及运行参数](../../.run/analysis/distill-audit/history-summary.json) · [在线选型复核](../../.run/analysis/distill-audit/selection-audit.json)
+[20 次复算](../../evidence/diagnostics/distill-audit/loss-check.json) · [39 份历史验证快照及运行参数](../../evidence/diagnostics/distill-audit/history-summary.json) · [在线选型复核](../../evidence/diagnostics/distill-audit/selection-audit.json)
 
 ## 2　从验证器倒推，哪些变化才有速度价值
 
@@ -70,7 +70,7 @@ Dual 把括号内第二项换为教师和选择器在当前 16 个词内的 KL�
 
 原本接近零的概率上升一点，就能明显降低对数损失。对应的绝对概率增量很小。原本猜对的 11,006 处平均丢掉约 4.81 个百分点的正确词概率，足以让整体重合度下降。KL、概率重合度和贪心首选分别度量不同性质。
 
-[全词表复算](../../.run/analysis/distill-audit/soft-summary.json) · [概率及排序交换程序](order.py)
+[全词表复算](../../evidence/diagnostics/distill-audit/soft-summary.json) · [概率及排序交换程序](order.py)
 
 ## 3　中文占了六成，最关键的位置有多少
 
@@ -102,7 +102,7 @@ Dual 把括号内第二项换为教师和选择器在当前 16 个词内的 KL�
 
 在初始草稿的中文首位上，1,374 次教师首选已进入前 16，但采样词不在，选择器没有监督。另有 824 次采样词在、教师首选不在，选择器可更新却拿不到教师首选。Dual 同样受这个开关约束。对于最难的 1,028 处，979 处采样词已和教师首选相同，余下只有 49 处不同。**标签分歧能解释部分错配，解释不了高置信度下普遍缺词。**
 
-[训练曝光与权重](../../.run/analysis/distill-audit/credit-summary.json) · [同类难点与迁移](../../.run/analysis/distill-audit/transfer-summary.json) · [真实访问排程](../../.run/backup/cloud/work/scale/kl/C/schedule.json)
+[训练曝光与权重](../../evidence/diagnostics/distill-audit/credit-summary.json) · [同类难点与迁移](../../evidence/diagnostics/distill-audit/transfer-summary.json) · [真实访问排程](../../evidence/scale/kl/C/schedule.json)
 
 ## 4　D-PACE 到底把学习信号给了谁
 
@@ -164,7 +164,7 @@ KL500 对初始权重的新汉字首位增幅为 +0.71 个百分点，区间 +0.
 
 **精度边界。** 现场末尾没有保存下一步特征的 8 个中文新汉字位置被排除。七位置基线回放和既有离线逐位轨迹完全相同，对 15,765 个中英自然任务起点，离线与在线首位命中标志有 67 处差异。另用仅投影第一位的批次做全词表分析，KL500 的中文新汉字增幅为 +0.45 个百分点，区间 −0.15 至 +1.04。由此不宜依赖一个恰好不含零的小区间作决策。现场数据没有保留完整教师 logits，分布反事实在此只计算实际目标词的负对数概率，固定词序仍解释其降幅的约 87%。没有把它当作现场全词表 KL。
 
-[交叉诊断逐组统计](../../.run/analysis/distill-audit/cross-summary.json) · [检查点和接受路径](../../.run/analysis/distill-audit/controls-summary.json) · [原实验设计](../cross_language/protocol.md)
+[交叉诊断逐组统计](../../evidence/diagnostics/distill-audit/cross-summary.json) · [检查点和接受路径](../../evidence/diagnostics/distill-audit/controls-summary.json) · [原实验设计](../cross_language/protocol.md)
 
 ## 7　旧实验已经检验过哪些解释
 
@@ -189,4 +189,4 @@ KL500 对初始权重的新汉字首位增幅为 +0.71 个百分点，区间 +0.
 
 如果训练内排名也几乎不动，优先调查表征、输出头几何或有效步幅。如果只在原起点移动，优先调查语境覆盖与迁移。如果新题首位改善而连续接受长度不动，优先调查第二提议、路径变化和旧命中损失。所有方案先看独立验证的新增与丢失、前 16 覆盖和连续推进，最后才看相同引擎的实测速度。这些是待检验方案，本轮没有启动。
 
-[复算说明及代码位置](reproduction.md) · [原始文件校验清单](../../.run/analysis/distill-audit/raw.sha256) · [完整复核日志](../../.run/analysis/distill-audit/logs/verify-final.log)
+[复算说明及代码位置](reproduction.md) · [原始文件校验清单](../../evidence/diagnostics/distill-audit/raw.sha256) · [完整复核日志](../../evidence/diagnostics/distill-audit/verify-final.txt)

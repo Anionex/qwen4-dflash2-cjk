@@ -1,0 +1,98 @@
+{
+  "ledger_sha256": "d1e9e4866c226fbd4d99adaafb8d6e8e8b4b566f009011e6374a8302bcd060fe",
+  "pilot": {
+    "assumptions": "10k paired whole-scene draws. 80% power, two pairwise tests at two-sided alpha .025 each. Historical contrast, no seed variation.",
+    "baseline_out": 456,
+    "by_cell": {
+      "en-free": 239,
+      "en-rewrite": 16,
+      "zh-free": 192,
+      "zh-rewrite": 9
+    },
+    "by_cell_high": {
+      "en-free": 917,
+      "en-rewrite": 312,
+      "zh-free": 713,
+      "zh-rewrite": 75
+    },
+    "high": 2017,
+    "novel": 5938,
+    "scenes": 48,
+    "sensitivity": {
+      "kl_vs_ce": {
+        "high_novel_coverage_balanced": {
+          "different": 6,
+          "pilot_se_pp": 0.08604531350176568,
+          "rough_mde_pp": 0.2652797632730045
+        },
+        "high_out_recovery_pooled": {
+          "different": 2,
+          "pilot_se_pp": 0.30458022333159196,
+          "rough_mde_pp": 0.939028126632202
+        },
+        "novel_hit_balanced": {
+          "different": 48,
+          "pilot_se_pp": 0.27829911912496064,
+          "rough_mde_pp": 0.8580028526369455
+        }
+      },
+      "kl_vs_init": {
+        "high_novel_coverage_balanced": {
+          "different": 24,
+          "pilot_se_pp": 0.16273974933552718,
+          "rough_mde_pp": 0.5017305466375092
+        },
+        "high_out_recovery_pooled": {
+          "different": 13,
+          "pilot_se_pp": 0.7716217610043693,
+          "rough_mde_pp": 2.378928378142727
+        },
+        "novel_hit_balanced": {
+          "different": 188,
+          "pilot_se_pp": 0.3308489988763761,
+          "rough_mde_pp": 1.0200153910675747
+        }
+      }
+    }
+  },
+  "program_sha256": "246f3cec09bfbf52194a39e63689574206269a495c51cea93ad92a4205ad631f",
+  "training": {
+    "archive_hard_visits": 1028,
+    "matched_by_band": {
+      "129+": 207,
+      "17-32": 176,
+      "33-128": 202
+    },
+    "matched_prompts": 366,
+    "selected": {
+      "micro_dev": {
+        "anchors": 288,
+        "bands": {
+          "129+": 32,
+          "17-32": 32,
+          "33-128": 32
+        },
+        "prompts": 96,
+        "source": {
+          "aya": 18,
+          "oasst": 2,
+          "twllm": 76
+        }
+      },
+      "micro_fit": {
+        "anchors": 576,
+        "bands": {
+          "129+": 64,
+          "17-32": 64,
+          "33-128": 64
+        },
+        "prompts": 192,
+        "source": {
+          "aya": 36,
+          "twllm": 156
+        }
+      }
+    },
+    "valid_unique_outside": 930
+  }
+}

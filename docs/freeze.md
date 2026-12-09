@@ -1,5 +1,7 @@
 # 候选冻结与封存验收
 
+正式发布使用 [Tiled9600 独立分区](tiled-reproduction.md)，封存前已用 `--panel independent` 绑定[新面板](../data/independent-acceptance.json)。下文的 100 步示例与权重平均仅说明早期流程。
+
 先按验证集选定唯一的服务权重、步数和评测配额，再打开测试集。三个命令均从仓库根目录运行，使用 Python 3.11 或以上标准库。离线机器保留同一版本的 `scripts/{freeze,common,prompts_smoke}.py`、[模型锁](../configs/models.lock.json) 和 [数据承诺](../data/verified.json)。两个输出目录都必须是新目录。脚本最后写入完成标记，拒绝覆盖已有目录。
 
 ## 1. 依据验证集冻结候选

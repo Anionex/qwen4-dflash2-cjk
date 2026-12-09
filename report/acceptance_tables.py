@@ -23,7 +23,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from bench import params
 from chinese_speed import CONTROLS
 from common import LOCK
-from freeze import commitments
+from freeze import FOLLOWUP_SHA, commitments
 from mac_release import LANGS, MAIN, METHOD, PUBLIC
 from results import tables
 
@@ -105,7 +105,11 @@ def server_table(s, raw):
     check(all(m["hardware"] == hardware and m["target"] == s["target"] for m in metadata.values())
           and metadata["candidate"]["draft_sha256"] == s["candidate_sha256"],
           "server modes used different hardware, engines, targets or candidate weights")
-    sources = commitments()
+    lock = metadata["ar"].get("freeze") or {}
+    sources = commitments(lock.get("panel", "initial"))
+    if lock.get("panel") == "independent":
+        check(lock.get("panel_sha256") == FOLLOWUP_SHA and lock["sources"] == sources
+              and all(m["freeze"] == lock for m in metadata.values()), "changed independent server panel")
     counts = {lang: sum(v["languages"][lang] for v in sources.values()) for lang in LANGS}
     counts["all"] = sum(counts.values())
     check_groups(s, raw["groups"], counts, SERVER)
@@ -154,11 +158,12 @@ def mac_table(main, public, report):
           and main["candidate_sha256"] == public["candidate_sha256"] == report["candidate_sha256"]
           and report["public_supplement"] and report["suites"] == ["audit", "main", "public"],
           "Mac suites use different hardware, targets, candidates or comparison packages")
-    a, b = mac_entries(main, report, 12, MAIN), mac_entries(public, report, 4, PUBLIC)
+    quota = 10 if report.get("panel") == "independent" else 12
+    a, b = mac_entries(main, report, quota, MAIN), mac_entries(public, report, 4, PUBLIC)
     rows = [[NAMES[m], *a.get(m, ["n/r"] * 3), *b[m]] for m in PUBLIC]
     caption = (
         "Chinese throughput on Apple M5 Pro using Splash and the Hybrid Q4 target. The main suite "
-        "has 60 prompts (12 Chinese) and the public supplement has 20 (4 Chinese). Pooled throughput "
+        f"has {quota*5} prompts ({quota} Chinese) and the public supplement has 20 (4 Chinese). Pooled throughput "
         "includes prefill. The mean and sample SD summarize three greedy trial throughputs in tokens/s. "
         "Mac AL divides all visible output tokens by verification cycles. A dash marks undefined AL. "
         "The main suite omits the two modes marked n/r.")
@@ -190,6 +195,9 @@ def build(path):
     check(server["candidate_sha256"] == main["candidate_sha256"], "different candidate weights across devices")
     server_report = aggregate(path.parent, server["report"], "report-greedy.json")
     mac_report = aggregate(path.parent, main["report"], "comparisons.json")
+    lock = server_report["metadata"]["ar"].get("freeze") or {}
+    check((lock.get("panel"), lock.get("panel_sha256")) ==
+          (mac_report.get("panel"), mac_report.get("panel_sha256")), "acceptance panels differ across devices")
     comment = (f"% Paired aggregate SHA-256 {digest(raw)}\n% Server aggregate SHA-256 {server['report']['sha256']}\n"
                f"% Mac aggregate SHA-256 {main['report']['sha256']}\n% Candidate SHA-256 {main['candidate_sha256']}")
     body = "\n\n".join([comment, server_table(server, server_report), mac_table(main, public, mac_report)]) + "\n"

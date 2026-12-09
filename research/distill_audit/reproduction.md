@@ -1,6 +1,6 @@
 # 如何复核这次蒸馏诊断
 
-本文档对应 [诊断报告](README.md)。所有相对命令从项目根目录执行。本地原始数据位于 `.run`，沿用项目忽略规则，未把训练语料或模型上传到外部。
+本文档对应 [诊断报告](README.md)。所有相对命令从项目根目录执行。[公开诊断目录](../../evidence/diagnostics/distill-audit/)提供汇总表、起点清单、文件摘要和当次校验输出。历史脚本还依赖本地 `.run` 内的原始特征与数组，公开包未收录这些缓存。独立验收的逐题复算不依赖这些缓存，见[发布版本的复现](../../docs/tiled-reproduction.md)。
 
 ## 已完成实验的本地复算
 
@@ -14,7 +14,7 @@ bash research/distill_audit/verify.sh
 
 | 材料 | 用途 |
 |---|---|
-| [计划](../../.run/analysis/distill-audit/plan.json) 和 [生成程序](plan.py) | 在读取模型结果之前，以语言、来源和场景匹配 395 对中文与 73 对英文回答。C 与 AB 差集的完整提示 ID 序列无交集。|
+| [计划](../../evidence/diagnostics/distill-audit/plan.json) 和 [生成程序](plan.py) | 在读取模型结果之前，以语言、来源和场景匹配 395 对中文与 73 对英文回答。C 与 AB 差集的完整提示 ID 序列无交集。|
 | [历史对照](history.py) 和 [损失复算](loss_check.py) | 检查实际训练排程、混合来源、验证题顺序、日志与检查点。损失只计算前向值。 |
 | [冻结回放](frozen.py) | 对照全词表投影、原始序列标签、重算教师首选、候选选择器、D-PACE。 |
 | [交换概率和排序](order.py) | 比较单独交换概率、单独交换词序、两种替换顺序平均及并列敏感性。 |
@@ -25,7 +25,7 @@ bash research/distill_audit/verify.sh
 
 - 项目历史代码为 `3426a60ae7b1ffd84acd68a6f670036b08283193`。[训练配置](../../scripts/train.py#L230) 与[分母归并](../../scripts/train.py#L323)以该提交为准。本地工作树另有尚未在这些历史组启用的参数。可用 `git show 3426a60:scripts/train.py | shasum -a 256` 核对 GPU 实际程序摘要 `e4b92d76a369539bf59e2ec48d26350752148f8ac1b61f5c7f1ef9364f98c0b5`。
 - [教师读出检查](../../scripts/train_data.py#L34) 和 [H 的绝对位置](../../scripts/train_data.py#L154) 绑定完整 token 流、教师版本、层号、读出位置及冻结输出头。生成配置来自历史索引，不从命令默认值推断。原始 [抽起点程序](../../scripts/train_schedule.py#L53) 与实际排程逐项对照。
-- 本地 SpecForge 为 `daeb05c5538010166febac668a4d0370effa4599`，已比对 GPU 侧相关文件摘要。见 [选择器门控](../../.run/SpecForge/specforge/algorithms/objectives/protocols/dflash2.py#L130)、[标签解析](../../.run/SpecForge/specforge/algorithms/objectives/execution.py#L86)、[D-PACE 概率和默认参数](../../.run/SpecForge/specforge/algorithms/objectives/losses.py#L610)、[位置权重](../../.run/SpecForge/specforge/losses/position_weights.py#L17)、[归一化](../../.run/SpecForge/specforge/algorithms/objectives/execution.py#L305) 和 [前向 KL](../../.run/SpecForge/specforge/losses/fused.py#L658)。
+- 本地 SpecForge 为 `daeb05c5538010166febac668a4d0370effa4599`，已比对 GPU 侧相关文件摘要。见 [选择器门控](https://github.com/sgl-project/SpecForge/blob/daeb05c5538010166febac668a4d0370effa4599/specforge/algorithms/objectives/protocols/dflash2.py#L130)、[标签解析](https://github.com/sgl-project/SpecForge/blob/daeb05c5538010166febac668a4d0370effa4599/specforge/algorithms/objectives/execution.py#L86)、[D-PACE 概率和默认参数](https://github.com/sgl-project/SpecForge/blob/daeb05c5538010166febac668a4d0370effa4599/specforge/algorithms/objectives/losses.py#L610)、[位置权重](https://github.com/sgl-project/SpecForge/blob/daeb05c5538010166febac668a4d0370effa4599/specforge/losses/position_weights.py#L17)、[归一化](https://github.com/sgl-project/SpecForge/blob/daeb05c5538010166febac668a4d0370effa4599/specforge/algorithms/objectives/execution.py#L305) 和 [前向 KL](https://github.com/sgl-project/SpecForge/blob/daeb05c5538010166febac668a4d0370effa4599/specforge/losses/fused.py#L658)。
 - 教师为 RadixArk/Qwen4-35B-A3B-NVFP4，版本 `b5e5f103d0413640b83981af5b9cb932fd0e6d53`。初始草稿为 incoai/Qwen4-35B-A3B-DFlash2，版本 `c5a9152602aa9af9165e518f1df3aa09688217fe`。绑定表摘要 `86105f5ae1d542232444f42e3f45e75a705643c535207522b62461dca759a2db`。
 
 ## 冻结前向的复现顺序

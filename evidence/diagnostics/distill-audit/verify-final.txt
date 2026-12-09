@@ -1,0 +1,69 @@
+raw.sha256: OK
+control-CE400.json: OK
+control-Dual300.json: OK
+control-Greedy400.json: OK
+control-KL400.json: OK
+credit-init.json: OK
+credit-init.npz: OK
+credit-kl.json: OK
+credit-kl.npz: OK
+cross-ce.json: OK
+cross-ce.npz: OK
+cross-dual.json: OK
+cross-dual.npz: OK
+cross-init.json: OK
+cross-init.npz: OK
+cross-kl.json: OK
+cross-kl.npz: OK
+cross-mix.json: OK
+cross-mix.npz: OK
+cross-order.json: OK
+cross-order.npz: OK
+cross-sharp.json: OK
+cross-sharp.npz: OK
+loss-check.json: OK
+plan.json: OK
+soft-ce.json: OK
+soft-ce.npz: OK
+soft-dual.json: OK
+soft-dual.npz: OK
+soft-init.json: OK
+soft-init.npz: OK
+soft-kl.json: OK
+soft-kl.npz: OK
+soft-order.json: OK
+soft-order.npz: OK
+soft-sharp.json: OK
+soft-sharp.npz: OK
+walk-ce.json: OK
+walk-dual.json: OK
+walk-init.json: OK
+walk-kl.json: OK
+walk-mix.json: OK
+walk-sharp.json: OK
+soft [('seen', 1.69923), ('unused', 1.80411), ('val', 0.81727)]
+cross {'init': {'hit': 78, 'raw': 68, 'covered': 32}, 'live': {'hit': 67, 'covered': 50}, 'ce': {'hit': 91, 'raw': 67, 'covered': 32}, 'kl': {'hit': 102, 'raw': 70, 'covered': 33}, 'dual': {'hit': 82, 'raw': 65, 'covered': 23}, 'sharp': {'hit': 89, 'raw': 60, 'covered': 36}, 'mix': {'hit': 82, 'raw': 66, 'covered': 34}}
+{'all_tokens': 598834, 'zh_tokens': 359705, 'zh_han': 163064, 'zh_zh': 910, 'zh_synth_tokens': 143707, 'zh_mixed': 87, 'zh_unique': 233887, 'zh_first_unique': 53020}
+zh 374450 [0.55987, 0.5664, 1.58348, 0.7283, 0.86355, 0.2703]
+zh_1 53974 [0.17354, 0.14759, 3.40411, 0.89997, 0.86532, 0.27091]
+zh_long 148966 [0.36774, 0.15519, 2.6192, 0.91029, 0.93862, 0.06784]
+zh_actual_novel_1 14912 [0.02175, 0.08273, 1.54359, 0.7105, 0.69769, 0.91604]
+zh_teacher_novel_1 14622 [0.02159, 0.08288, 1.56197, 0.72056, 0.71153, 1.0]
+zh_novel_hi_out_1 1028 [0.00116, 0.00749, 1.19876, 0.01946, 0.95233, 1.0]
+zh_novel_miss_1 9776 [0.01201, 0.06451, 1.29758, 0.60771, 0.64914, 1.0]
+zh_hard_0 7933 [0.00875, 0.04801, 1.16662, 0.32144, 0.55704, 0.68625]
+zh_hard_1 30542 [0.13834, 0.01372, 4.79654, 1.0, 0.99181, 0.0459]
+verified 39 historical snapshots [('ce', 500), ('kl', 500), ('dual', 500), ('sharp', 500)]
+transfer {'total': 1028, 'distinct': 905, 'initial_hit': 0, 'final_hit': 5, 'initial_in': 0, 'final_in': 62, 'median_rank': [80.5, 75.5], 'recovered': 5, 'lost': 0, 'sampled_diff': 49, 'all': {'n': 5938, 'absent': 4821, 'median': 0.0}, 'out': {'n': 2157, 'absent': 1867, 'median': 0.0}, 'high_out': {'n': 456, 'absent': 377, 'median': 0.0}}
+init 0.35539 0.74495 0.0 [0.0, 0.0, 0.0]
+ce 0.35929 0.74847 0.00389 [0.00302, -0.00158, 0.0074]
+kl 0.36247 0.74926 0.00708 [0.00217, -0.00267, 0.00675]
+dual 0.35902 0.74743 0.00363 [0.00302, -0.00148, 0.0073]
+sharp 0.35643 0.74724 0.00104 [0.00339, -0.00133, 0.00799]
+mix 0.35841 0.74842 0.00302 [0.00217, -0.0017, 0.00596]
+CE400 0.35752 0.74858 0.00213 [0.00254, -0.00179, 0.0065]
+KL400 0.36119 0.74744 0.00579 [0.00145, -0.00298, 0.00565]
+Greedy400 0.3586 0.74795 0.0032 [0.00205, -0.00206, 0.00579]
+Dual300 0.35772 0.74875 0.00233 [0.00169, -0.00262, 0.00583]
+Raw evidence 42 d8283e28b9ab873aaabf8593f4cd476bd08af1ecf9fa6bfa111cca25e945cff4
+raw.sha256: OK

@@ -1,0 +1,302 @@
+{
+  "all_zh": {
+    "total": 374450,
+    "distinct": 19449,
+    "initial_hit": 209972,
+    "final_hit": 213665,
+    "initial_in": 275838,
+    "final_in": 277524,
+    "median_rank": [
+      2.0,
+      2.0
+    ],
+    "recovered": 7391,
+    "lost": 3698,
+    "sampled_diff": 51092,
+    "all": {
+      "n": 5938,
+      "absent": 850,
+      "median": 12.0
+    },
+    "out": {
+      "n": 2157,
+      "absent": 429,
+      "median": 7.0
+    },
+    "high_out": {
+      "n": 456,
+      "absent": 73,
+      "median": 8.0
+    }
+  },
+  "zh_first": {
+    "total": 53974,
+    "distinct": 9339,
+    "initial_hit": 38754,
+    "final_hit": 39175,
+    "initial_in": 49125,
+    "final_in": 49264,
+    "median_rank": [
+      1.0,
+      1.0
+    ],
+    "recovered": 850,
+    "lost": 429,
+    "sampled_diff": 7269,
+    "all": {
+      "n": 5938,
+      "absent": 1972,
+      "median": 2.0
+    },
+    "out": {
+      "n": 2157,
+      "absent": 912,
+      "median": 1.0
+    },
+    "high_out": {
+      "n": 456,
+      "absent": 182,
+      "median": 1.0
+    }
+  },
+  "zh_new": {
+    "total": 14622,
+    "distinct": 6949,
+    "initial_hit": 4846,
+    "final_hit": 5010,
+    "initial_in": 10721,
+    "final_in": 10817,
+    "median_rank": [
+      3.0,
+      3.0
+    ],
+    "recovered": 348,
+    "lost": 184,
+    "sampled_diff": 4218,
+    "all": {
+      "n": 5938,
+      "absent": 2174,
+      "median": 1.0
+    },
+    "out": {
+      "n": 2157,
+      "absent": 991,
+      "median": 1.0
+    },
+    "high_out": {
+      "n": 456,
+      "absent": 196,
+      "median": 1.0
+    }
+  },
+  "zh_new90_out": {
+    "total": 1028,
+    "distinct": 905,
+    "initial_hit": 0,
+    "final_hit": 5,
+    "initial_in": 0,
+    "final_in": 62,
+    "median_rank": [
+      80.5,
+      75.5
+    ],
+    "recovered": 5,
+    "lost": 0,
+    "sampled_diff": 49,
+    "all": {
+      "n": 5938,
+      "absent": 4821,
+      "median": 0.0
+    },
+    "out": {
+      "n": 2157,
+      "absent": 1867,
+      "median": 0.0
+    },
+    "high_out": {
+      "n": 456,
+      "absent": 377,
+      "median": 0.0
+    }
+  },
+  "zh_new99_out": {
+    "total": 482,
+    "distinct": 441,
+    "initial_hit": 0,
+    "final_hit": 5,
+    "initial_in": 0,
+    "final_in": 30,
+    "median_rank": [
+      97.0,
+      90.0
+    ],
+    "recovered": 5,
+    "lost": 0,
+    "sampled_diff": 3,
+    "all": {
+      "n": 5938,
+      "absent": 5295,
+      "median": 0.0
+    },
+    "out": {
+      "n": 2157,
+      "absent": 1986,
+      "median": 0.0
+    },
+    "high_out": {
+      "n": 456,
+      "absent": 401,
+      "median": 0.0
+    }
+  },
+  "zh_new90": {
+    "total": 5501,
+    "distinct": 3324,
+    "initial_hit": 2763,
+    "final_hit": 2853,
+    "initial_in": 4473,
+    "final_in": 4506,
+    "median_rank": [
+      2.0,
+      2.0
+    ],
+    "recovered": 151,
+    "lost": 61,
+    "sampled_diff": 196,
+    "all": {
+      "n": 5938,
+      "absent": 3278,
+      "median": 0.0
+    },
+    "out": {
+      "n": 2157,
+      "absent": 1405,
+      "median": 0.0
+    },
+    "high_out": {
+      "n": 456,
+      "absent": 271,
+      "median": 0.0
+    }
+  },
+  "zh_new90_wrong": {
+    "total": 2738,
+    "distinct": 2085,
+    "initial_hit": 0,
+    "final_hit": 151,
+    "initial_in": 1710,
+    "final_in": 1746,
+    "median_rank": [
+      7.0,
+      7.0
+    ],
+    "recovered": 151,
+    "lost": 0,
+    "sampled_diff": 140,
+    "all": {
+      "n": 5938,
+      "absent": 3880,
+      "median": 0.0
+    },
+    "out": {
+      "n": 2157,
+      "absent": 1597,
+      "median": 0.0
+    },
+    "high_out": {
+      "n": 456,
+      "absent": 307,
+      "median": 0.0
+    }
+  },
+  "zh_new90_correct": {
+    "total": 2763,
+    "distinct": 1791,
+    "initial_hit": 2763,
+    "final_hit": 2702,
+    "initial_in": 2763,
+    "final_in": 2760,
+    "median_rank": [
+      1.0,
+      1.0
+    ],
+    "recovered": 0,
+    "lost": 61,
+    "sampled_diff": 56,
+    "all": {
+      "n": 5938,
+      "absent": 4096,
+      "median": 0.0
+    },
+    "out": {
+      "n": 2157,
+      "absent": 1691,
+      "median": 0.0
+    },
+    "high_out": {
+      "n": 456,
+      "absent": 350,
+      "median": 0.0
+    }
+  },
+  "zh_new_out": {
+    "total": 3901,
+    "distinct": 3019,
+    "initial_hit": 0,
+    "final_hit": 6,
+    "initial_in": 0,
+    "final_in": 192,
+    "median_rank": [
+      75.0,
+      70.0
+    ],
+    "recovered": 6,
+    "lost": 0,
+    "sampled_diff": 1550,
+    "all": {
+      "n": 5938,
+      "absent": 3670,
+      "median": 0.0
+    },
+    "out": {
+      "n": 2157,
+      "absent": 1462,
+      "median": 0.0
+    },
+    "high_out": {
+      "n": 456,
+      "absent": 297,
+      "median": 0.0
+    }
+  },
+  "zh_new_in": {
+    "total": 10721,
+    "distinct": 5227,
+    "initial_hit": 4846,
+    "final_hit": 5004,
+    "initial_in": 10721,
+    "final_in": 10625,
+    "median_rank": [
+      2.0,
+      2.0
+    ],
+    "recovered": 342,
+    "lost": 184,
+    "sampled_diff": 2668,
+    "all": {
+      "n": 5938,
+      "absent": 2619,
+      "median": 1.0
+    },
+    "out": {
+      "n": 2157,
+      "absent": 1193,
+      "median": 0.0
+    },
+    "high_out": {
+      "n": 456,
+      "absent": 247,
+      "median": 0.0
+    }
+  }
+}

@@ -1,5 +1,7 @@
 # 复现实验
 
+复现正式发布的 Tiled9600 请先看[完整训练与验收入口](tiled-reproduction.md)。本文还保留早期训练实验。
+
 从仓库根目录或解压后的 `qwen4-dflash2-cjk/` 运行以下 Bash 命令。只核查已发布的验证结果，可直接从第一节开始。自行训练从第二节开始。[研究笔记](research-notes.md)记录各轮选择的依据，[实验约定](experiment.md)定义指标和验收条件。
 
 ## 直接生成
@@ -9,7 +11,7 @@
 ```bash
 env -u SGLANG_SRC bash scripts/setup.sh --inference
 HF_HUB_OFFLINE=0 env/train/bin/hf download Anionex/Qwen4-35B-A3B-DFlash2-CJK \
-  model.safetensors config.json candidate.lock.json --revision d4ce890a05d102b848d33585e4a2747510a419b1 --local-dir models/cjk
+  model.safetensors config.json candidate.lock.json --revision 227507484d1781b39a6488a7ba32d9c4279d5390 --local-dir models/cjk
 cmp evidence/release/candidate.lock.json models/cjk/candidate.lock.json
 bash scripts/infer.sh '请用两句话解释为什么海边每天会有涨潮和退潮。'
 ```
@@ -144,13 +146,14 @@ python scripts/supervision.py --run work/pilot/runs/C --step 50 \
 
 ## 8. 在本地核对发行结果
 
-从完整发行包的根目录运行。以下命令只需 Python 3.12 标准库。第一次复算会读取每种模式的请求日志，并重新执行配对重采样和分布检验。输出单独保存在 `work/recheck-release/`。
+从完整发行包的根目录运行。以下命令需要 Python 3.12 与 NumPy。第一次复算会读取每种模式的请求日志，并重新执行配对重采样和分布检验。输出单独保存在 `work/recheck-release/`。
 
 ```bash
 set -euo pipefail
 R=work/recheck-release
 mkdir -p "$R"
 python3 scripts/check_selection.py
+python3 research/capacity_design/expanded_validation.py --release
 python3 scripts/mac_release.py verify --root evidence/mac
 python3 scripts/chinese_speed.py --out "$R/chinese_speed.json"
 cmp "$R/chinese_speed.json" evidence/summary/chinese_speed.json
@@ -159,6 +162,6 @@ for script in results paired_results; do
 done
 ```
 
-`scripts/check_selection.py` 从验证请求重算排序，逐个核对导出、权重平均的两端及最终冻结收据。跨平台计算对数与指数时，数值库可能有末位舍入差异。脚本只在加权几何平均值与对应区间上容许最多两个浮点间距，所有差异均列入 `aggregate_roundoff`。排名、逐语言比值、样本量与哈希严格比较。
+`scripts/check_selection.py` 从验证请求重算排序，逐个核对导出、权重平均的两端及首轮冻结收据。第二条选择命令复算扩展验证排名与正式发布收据。跨平台计算对数与指数时，数值库可能有末位舍入差异。脚本只在加权几何平均值与对应区间上容许最多两个浮点间距，所有差异均列入 `aggregate_roundoff`。排名、逐语言比值、样本量与哈希严格比较。
 
 `chinese_speed.py` 单独重算[中文主比较](experiment.md#封存集上的主比较)。`results.py` 汇总两端的独立实验，`paired_results.py` 按对照补充逐题配对区间。复算目录不同会改变表内的相对链接，引用的源文件摘要应相同。如果跨平台的 `cmp` 检查未通过，请逐项核查差异和输入摘要，尤其留意区间端点使用的指数运算。

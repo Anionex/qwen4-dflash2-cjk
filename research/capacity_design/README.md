@@ -10,7 +10,7 @@
 
 ### 已完成的可行性核查
 
-从上一轮信用分配[逐位置记录](../../.run/analysis/distill-audit/credit-init.json)出发，只读取初始 IncoAI 的结果。限定中文首位、目标含汉字且未在前缀出现、教师最高概率至少 0.90。排除长文本合成任务、采样词与教师首选冲突、候选边界并列的缺词位置，按回答和绝对位置去重。原 1,028 次高置信缺词访问中有 930 个位置满足这些条件。
+从上一轮信用分配[逐位置记录](../../evidence/diagnostics/distill-audit/credit-init.json)出发，只读取初始 IncoAI 的结果。限定中文首位、目标含汉字且未在前缀出现、教师最高概率至少 0.90。排除长文本合成任务、采样词与教师首选冲突、候选边界并列的缺词位置，按回答和绝对位置去重。原 1,028 次高置信缺词访问中有 930 个位置满足这些条件。
 
 366 条回答可以在同一条回答里配齐下表三类。按缺词组的原始排名分为 17–32、33–128、129 以后，每档确定性抽 96 题。每题各取一处缺词、一处排错、一处原先正确。抽样只依赖初始模型，未按其他检查点是否修好筛选。
 
@@ -22,7 +22,7 @@
 
 共 288 题，完整提示 ID 互不重复。192 题用于微型拟合，96 题用于微型留出。三个嵌套规模分别取拟合清单前 12、48、192 题，对应 36、144、576 个位置，每档均衡。留出共 288 个位置。此前其他研究用过这个训练池，微型实验全部从原始 IncoAI 开始，不能用见过这些数据的历史微调权重起步。
 
-[确定性样本清单](../../.run/analysis/capacity-design/micro.json) · [分档、来源和精度初估](../../.run/analysis/capacity-design/feasibility.json) · [本地统计程序](prepare.py)
+[确定性样本清单](../../evidence/diagnostics/capacity-design/micro.json) · [分档、来源和精度初估](../../evidence/diagnostics/capacity-design/feasibility.json) · [本地统计程序](prepare.py)
 
 ## 实验一　给原架构找一个可以直接核验的解
 
@@ -38,7 +38,7 @@
 
 ### 为什么只看现有的最后一层就能提供证据
 
-[当前配置](../../configs/draft.yaml)的最后一个前馈层将 6,144 维激活投到 2,048 维。固定其他参数，只让这个已有的下投影矩阵 W 改变。核查了 [前馈层](../../.run/SpecForge/specforge/modeling/draft/layers/mlp/dense.py)、[解码层](../../.run/SpecForge/specforge/modeling/draft/layers/decoder.py)、[分组因果卷积](../../.run/SpecForge/specforge/modeling/draft/layers/conv/grouped_causal.py)、[标准残差](../../.run/SpecForge/specforge/modeling/draft/layers/residual/standard.py) 和 [输出头](../../.run/SpecForge/specforge/modeling/draft/models/dflash2.py)。
+[当前配置](../../configs/draft.yaml)的最后一个前馈层将 6,144 维激活投到 2,048 维。固定其他参数，只让这个已有的下投影矩阵 W 改变。核查了 [前馈层](https://github.com/sgl-project/SpecForge/blob/daeb05c5538010166febac668a4d0370effa4599/specforge/modeling/draft/layers/mlp/dense.py)、[解码层](https://github.com/sgl-project/SpecForge/blob/daeb05c5538010166febac668a4d0370effa4599/specforge/modeling/draft/layers/decoder.py)、[分组因果卷积](https://github.com/sgl-project/SpecForge/blob/daeb05c5538010166febac668a4d0370effa4599/specforge/modeling/draft/layers/conv/grouped_causal.py)、[标准残差](https://github.com/sgl-project/SpecForge/blob/daeb05c5538010166febac668a4d0370effa4599/specforge/modeling/draft/layers/residual/standard.py) 和 [输出头](https://github.com/sgl-project/SpecForge/blob/daeb05c5538010166febac668a4d0370effa4599/specforge/modeling/draft/models/dflash2.py)。
 
 在实数算术下，最后一次 RMSNorm 前的第一提议向量满足
 

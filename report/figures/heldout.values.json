@@ -1,0 +1,78 @@
+{
+  "tool": "qwen4-dflash2-cjk/report",
+  "changes": {
+    "Chinese": {
+      "prompts": 100,
+      "pct": [
+        4.545958654063642,
+        3.313769559992452,
+        5.770532269673412
+      ]
+    },
+    "Japanese": {
+      "prompts": 26,
+      "pct": [
+        4.7574860737920055,
+        2.3942339543525426,
+        7.460744679847986
+      ]
+    },
+    "Korean": {
+      "prompts": 26,
+      "pct": [
+        3.5216349472564135,
+        0.6320076703211885,
+        6.340075159610659
+      ]
+    },
+    "English": {
+      "prompts": 24,
+      "pct": [
+        0.6788148158248797,
+        -2.132680698196343,
+        3.6871179709681012
+      ]
+    },
+    "Code": {
+      "prompts": 24,
+      "pct": [
+        1.309433145552541,
+        -0.6921220395921468,
+        3.2749909570190416
+      ]
+    }
+  },
+  "survival": {
+    "original": [
+      59.04317386231038,
+      36.865519253208866,
+      25.28442240373396,
+      18.436406067677947,
+      14.439906651108519,
+      11.581096849474912,
+      9.349474912485414
+    ],
+    "candidate": [
+      60.9978375038616,
+      39.589125733704044,
+      28.475440222428173,
+      21.53228297806611,
+      16.78251467408094,
+      13.53877046648131,
+      10.874266295953044
+    ]
+  },
+  "weights": "0cce53cb7f633002eee65e2b2c382606040ce8eb29442c84b335adb34281bf9f",
+  "sources": {
+    "evidence/release/freeze.json": "173be678cdf6e77aaed636ed775cb5b7894f471ba93481371d3b6e6ec4c51933",
+    "evidence/server/report-greedy.json": "a97fe79762cca75214efe07611e3ef1d837252682b46a28cff16cb395f262693",
+    "evidence/summary/positions.json": "4ef8d0ef99123d4de987518c722f41352deae4842dfec6e487f39e067b18dd46",
+    "evidence/summary/chinese_speed.json": "4238bd37bdd63f5f47152bc9c480f8b09761b016027f7c4cd9bc533f897537d5",
+    "report/heldout.py": "7b025adfd86d603cc88b633cc3b464bfd13a85f129be6e55369c7df5654881b3",
+    "report/artifacts.py": "12c05334367cb55d0f31c17ff0ff9635ab66dff8a6c728ef04b0c9d7b804175a"
+  },
+  "files": {
+    "heldout.png": "5f597563007a2380f3f6f70688077e03195b17118fbf2678edfcdca6867957bd",
+    "heldout.svg": "2559557ec82e3cda48f8a0d19aa22ac7fd8c396cb4f6391141ae75600ef46b05"
+  }
+}

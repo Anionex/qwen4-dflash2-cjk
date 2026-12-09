@@ -1,5 +1,7 @@
 # 提示数据与复现
 
+正式发布在初始分区之外单独保留 120 个扩展验证输入，并从未使用的题库与公开源组生成独立测试面板。见[划分收据](independent-acceptance.json)、[3,545 条训练记录的来源索引](../evidence/capacity/tiled-sources.jsonl)与[重建步骤](../docs/tiled-reproduction.md)。
+
 本目录记录供教师采样和解码测速使用的提示。文件行数描述候选池，实际训练语言占比按通过审计且进入训练的助手输出 token 统计。应结合具体跑次的审计清单和训练步骤记录判断用量。
 
 ## 数据分区
@@ -73,7 +75,7 @@ MGSM 按英文原题对应到 GSM8K，选英文题时排除同分区 MGSM 的英
 
 数学题额外要求用相应语言简要解释计算并给出答案，编程题要求返回 Python 源码，MT-Bench 只取首轮。计时使用自定义零样本子集，按实际输出长度统计，允许提前 EOS。结果只适用于所测任务与运行配置。该协议不计算官方准确率、通过率或多轮偏好分。
 
-[服务端导出](../scripts/bench_report.py)移除 `input_ids`，保留可解码的 `output_ids`。回答可能复述题面。发布前用 [echo_audit.py](../scripts/echo_audit.py) 的 `--public-only` 检查私有原始记录，按来源许可复核命中片段。默认阈值为连续 16 个 token，短片段和改写可能漏检。
+[初步导出](../scripts/bench_report.py)只移除 `input_ids`。正式发布再用[等价类编码](../scripts/export_engine_study.py)处理第三方基准和长文，移除题面，并把原始 `output_ids` 替换为每道题内一致的编号。回答可能复述题面。发布前用 [echo_audit.py](../scripts/echo_audit.py) 的 `--public-only` 检查私有原始记录，按来源许可复核命中片段。默认阈值为连续 16 个 token，短片段和改写可能漏检。
 
 [Mac 预检](../evidence/mac-preflight/)保留[五道预检题](../scripts/mac_pilot.jsonl)的输入和输出 token 序列。[Mac 正式验收包](../scripts/mac_release.md)保留计时、计数、摘要和差异记录，省略输入及输出 token 序列。
 

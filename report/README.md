@@ -63,14 +63,14 @@ Run `"$PY" report/screening.py` to regenerate the two-panel screening figure fro
 
 Run `"$PY" report/replay.py` to regenerate the comparison of [captured and recomputed states](https://github.com/Anionex/qwen4-dflash2-cjk/blob/v1.0.0/evidence/live-val128/README.md). The script pairs the requests, checks counts and replays 10,000 stratified bootstrap draws. The interval concerns the difference in mismatch rates, in percentage points. Run `"$PY" report/finalists.py evidence/online/selection.json` for the [online validation rule](https://github.com/Anionex/qwen4-dflash2-cjk/blob/v1.0.0/scripts/select_online.py). Both scripts accept `--clean` and verify their generated files before removal.
 
-Regenerate the release comparison charts with the confirmed test summaries. The desktop and mobile versions use separate axis scales for the two machines. Modes are ordered by within-device Chinese throughput. The five-mode language chart uses the original server reducer output.
+The held-out chart reads the independent acceptance evidence. The transfer chart compares training and validation replay with FLORES-200 continuation. The overview places each device on its own axis. Rebuild the figures and the LaTeX comparison tables with the following commands. Keep the reviewed table block in `REPORT.tex` in sync with the generated fragment.
 
 ```sh
 "$PY" report/overview.py evidence/summary/results.json
-"$PY" report/overview.py evidence/summary/results.json --mobile
-"$PY" report/plot.py evidence/server/report-greedy.json --metric tokens_s \
-  --unit 'output tokens/s' --title 'End-to-end throughput' --groups zh ja ko en code \
-  --modes ar mtp original incoai candidate --out report/figures/throughput
+"$PY" report/heldout.py
+"$PY" report/transfer.py
+mkdir -p work/recheck
+python3 report/acceptance_tables.py --input evidence/summary/paired_results.json --out work/recheck/acceptance.tex
 ```
 
 [plot.py](plot.py) accepts the JSON output of the [server reducer](https://github.com/Anionex/qwen4-dflash2-cjk/blob/v1.0.0/scripts/bench_report.py) or the [Mac reducer](https://github.com/Anionex/qwen4-dflash2-cjk/blob/v1.0.0/scripts/mac_report.py). Set `SERVER` or `MAC` to the corresponding timing summary. Choose modes present in that summary. Process each platform, sampling policy and context profile separately.
