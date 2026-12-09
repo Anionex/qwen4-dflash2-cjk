@@ -51,7 +51,7 @@ class ParityTest(unittest.TestCase):
         self.prompts = self.root/"synthetic.jsonl"
         self.prompts.write_text('{"id":"fixture","lang":"zh","scenario":"qa","prompt":"synthetic"}\n')
 
-    def ledger(self, mode):
+    def ledger(self, mode, split="validation"):
         file = self.root/"servers"/f"{mode}.json"
         server = dict(model_path="teacher")
         if mode != "ar":
@@ -68,7 +68,7 @@ class ParityTest(unittest.TestCase):
         server, kind, draft, cfg = bench.configure(args, None)
         engine = TraceEngine(**server)
         resolved, width = bench.inspect_engine(engine, server, kind)
-        identity = dict(mode=mode, split="validation", server_json_sha256=bench.sha(file),
+        identity = dict(mode=mode, split=split, server_json_sha256=bench.sha(file),
                         prompts_sha256=bench.sha(self.prompts), target=bench.LOCK["teacher"]["revision"],
                         width=width, hardware={}, algorithm=kind, resolved=resolved,
                         draft_sha256=draft, draft_config_sha256=cfg)
@@ -137,6 +137,18 @@ class ParityTest(unittest.TestCase):
         self.assertEqual(probe.summarize(records, self.modes)["outcomes"], {"prefix_changed": 1})
         self.assertEqual(probe.first_diff([1,2], [1,2,3]), 2)
         self.assertIsNone(probe.first_diff([1,2], [1,2]))
+
+    def test_flores_keeps_diagnostic_label(self):
+        for mode in self.modes:
+            self.ledger(mode, "flores200_diagnostic")
+        plan, _, _ = probe.prepare(self.root, self.modes, 2)
+        self.assertEqual(plan["split"], "flores200_diagnostic")
+
+    def test_refuse_mixed_splits(self):
+        self.ledger("ar")
+        self.ledger("candidate", "flores200_diagnostic")
+        with self.assertRaisesRegex(ValueError, "mixed diagnostic panels"):
+            probe.prepare(self.root, self.modes, 2)
 
     def test_refuse_test_ledger_before_raw_read(self):
         folder = self.root/"ar/greedy"

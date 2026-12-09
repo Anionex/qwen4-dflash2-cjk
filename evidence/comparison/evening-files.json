@@ -1,0 +1,100 @@
+[
+  {
+    "id": "aiguancez/Qwen4-35B-A3B-Uncensored-IQ4XS-Q8-1M",
+    "revision": "1af6a9ce06f1f266b90dd7156d12a66b9d053f85",
+    "path": "DFlash2/model.safetensors",
+    "bytes": 790326352,
+    "sha256": "50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d",
+    "duplicate": "original",
+    "sources": {
+      "DFlash2/README.md": {
+        "url": "https://huggingface.co/aiguancez/Qwen4-35B-A3B-Uncensored-IQ4XS-Q8-1M/raw/1af6a9ce06f1f266b90dd7156d12a66b9d053f85/DFlash2/README.md",
+        "sha256": "326c15966794cc99291f2d9236fdd29912b8cea5ef6c1b1098c8bac00447ce13"
+      },
+      "DFlash2/config.json": {
+        "url": "https://huggingface.co/aiguancez/Qwen4-35B-A3B-Uncensored-IQ4XS-Q8-1M/raw/1af6a9ce06f1f266b90dd7156d12a66b9d053f85/DFlash2/config.json",
+        "sha256": "62812584d0cb5a1824a8141d7996cd546a97df952fe785a8e6e0c07e96a0801f"
+      },
+      "README.md": {
+        "url": "https://huggingface.co/aiguancez/Qwen4-35B-A3B-Uncensored-IQ4XS-Q8-1M/raw/1af6a9ce06f1f266b90dd7156d12a66b9d053f85/README.md",
+        "sha256": "f6a2d09ef05ef27542dc35f1262b6cf8e247ed723d1ee9b2cef8db7a34c9e9ee"
+      }
+    }
+  },
+  {
+    "id": "aiguancez/Qwen4-35B-A3B-Uncensored-Q6K-Q8-1M",
+    "revision": "5f8b51a9e0ce1097effe62fb0c3ad52eb47a1261",
+    "path": "DFlash2/model.safetensors",
+    "bytes": 790326352,
+    "sha256": "50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d",
+    "duplicate": "original",
+    "sources": {
+      "DFlash2/README.md": {
+        "url": "https://huggingface.co/aiguancez/Qwen4-35B-A3B-Uncensored-Q6K-Q8-1M/raw/5f8b51a9e0ce1097effe62fb0c3ad52eb47a1261/DFlash2/README.md",
+        "sha256": "326c15966794cc99291f2d9236fdd29912b8cea5ef6c1b1098c8bac00447ce13"
+      },
+      "DFlash2/config.json": {
+        "url": "https://huggingface.co/aiguancez/Qwen4-35B-A3B-Uncensored-Q6K-Q8-1M/raw/5f8b51a9e0ce1097effe62fb0c3ad52eb47a1261/DFlash2/config.json",
+        "sha256": "62812584d0cb5a1824a8141d7996cd546a97df952fe785a8e6e0c07e96a0801f"
+      },
+      "README.md": {
+        "url": "https://huggingface.co/aiguancez/Qwen4-35B-A3B-Uncensored-Q6K-Q8-1M/raw/5f8b51a9e0ce1097effe62fb0c3ad52eb47a1261/README.md",
+        "sha256": "b43d59cfbf9adfc69c8b72d506451c434ae28a69e6793e8d3423f5da5837c78c"
+      }
+    }
+  },
+  {
+    "id": "rezraf/Qwen4-35B-A3B-Cyber",
+    "revision": "b04d71db10e4983accc65057c94fe262b24ea419",
+    "path": "dflash2/model.safetensors",
+    "bytes": 790326352,
+    "sha256": "50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d",
+    "duplicate": "original",
+    "sources": {
+      "README.md": {
+        "url": "https://huggingface.co/rezraf/Qwen4-35B-A3B-Cyber/raw/b04d71db10e4983accc65057c94fe262b24ea419/README.md",
+        "sha256": "9d3559181a9f89d8e535fac8961c8fd8239e5c7aa225d80211cb4d6d76d2d925"
+      },
+      "dflash2/config.json": {
+        "url": "https://huggingface.co/rezraf/Qwen4-35B-A3B-Cyber/raw/b04d71db10e4983accc65057c94fe262b24ea419/dflash2/config.json",
+        "sha256": "62812584d0cb5a1824a8141d7996cd546a97df952fe785a8e6e0c07e96a0801f"
+      }
+    }
+  },
+  {
+    "id": "saddestmartiian/Qwen4-35B-A3B-Abliterated-v3-dmtp",
+    "revision": "5c774535dd1dd562dd93007620f52226827669f7",
+    "path": "model.safetensors",
+    "bytes": 717727840,
+    "sha256": "967114ec0869b964694b5d778bd5ce8b360ecdbd2adb023a7d9f87d43036b696",
+    "duplicate": "dmtpft",
+    "sources": {
+      "README.md": {
+        "url": "https://huggingface.co/saddestmartiian/Qwen4-35B-A3B-Abliterated-v3-dmtp/raw/5c774535dd1dd562dd93007620f52226827669f7/README.md",
+        "sha256": "557774609d4a0967cb74301911456b94ece13d40d11488e195072b023bb8389e"
+      },
+      "config.json": {
+        "url": "https://huggingface.co/saddestmartiian/Qwen4-35B-A3B-Abliterated-v3-dmtp/raw/5c774535dd1dd562dd93007620f52226827669f7/config.json",
+        "sha256": "2c94bf59925f95942182737c0875e79b4a50ddf47cdbf02ad842a7db7e57eaaa"
+      }
+    }
+  },
+  {
+    "id": "san-digital/Qwen4-35B-A3B-tokspur-DFlash2",
+    "revision": "84fb99ec6b85c4a41d8007d53a6d41d835ae1d00",
+    "path": "model.safetensors",
+    "bytes": 790326320,
+    "sha256": "4e93d283fbfb702637ba32ad0461fafc34c51957245129fe4e2ac9d49640fee2",
+    "duplicate": null,
+    "sources": {
+      "README.md": {
+        "url": "https://huggingface.co/san-digital/Qwen4-35B-A3B-tokspur-DFlash2/raw/84fb99ec6b85c4a41d8007d53a6d41d835ae1d00/README.md",
+        "sha256": "ff54f8ee0c519f9167ef1aef75a1ee49434117298d39d5d5bfb9dea0196eba24"
+      },
+      "config.json": {
+        "url": "https://huggingface.co/san-digital/Qwen4-35B-A3B-tokspur-DFlash2/raw/84fb99ec6b85c4a41d8007d53a6d41d835ae1d00/config.json",
+        "sha256": "62812584d0cb5a1824a8141d7996cd546a97df952fe785a8e6e0c07e96a0801f"
+      }
+    }
+  }
+]

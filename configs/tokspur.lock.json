@@ -1,0 +1,15 @@
+{
+  "repo": "san-digital/Qwen4-35B-A3B-tokspur-DFlash2",
+  "revision": "84fb99ec6b85c4a41d8007d53a6d41d835ae1d00",
+  "files": {
+    "model.safetensors": {
+      "bytes": 790326320,
+      "sha256": "4e93d283fbfb702637ba32ad0461fafc34c51957245129fe4e2ac9d49640fee2"
+    },
+    "config.json": {
+      "bytes": 2072,
+      "sha256": "62812584d0cb5a1824a8141d7996cd546a97df952fe785a8e6e0c07e96a0801f"
+    }
+  },
+  "scope": "secondary control added after model selection and before its own test run"
+}

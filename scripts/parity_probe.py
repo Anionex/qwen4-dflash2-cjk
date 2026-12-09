@@ -1,4 +1,4 @@
-"""Replay first greedy disagreements on validation only, without changing the timed ledgers.
+"""Replay first greedy disagreements on validation or FLORES, never the sealed test.
 
 python scripts/parity_probe.py plan --root work/val --modes ar original candidate
 python scripts/parity_probe.py run --root work/val --modes ar original candidate --mode ar --out work/parity
@@ -43,8 +43,11 @@ def prepare(root, modes, limit):
     for mode in modes:
         folder = root/mode/"greedy"
         header = bench.load(folder/"manifest.json")
-        require(header.get("split") == "validation" and header.get("phase") == "greedy"
-                and header.get("mode") == mode, "only validation greedy ledgers are eligible")
+        require(header.get("split") in ("validation", "flores200_diagnostic")
+                and header.get("phase") == "greedy" and header.get("mode") == mode
+                and not header.get("freeze"), "only validation or FLORES greedy ledgers are eligible")
+        if mode != base:
+            require(header["split"] == meta[base]["split"], "mixed diagnostic panels")
         meta[mode], runs[mode] = completed(folder)
         require(meta[mode] == header and runs[mode].keys() == runs[base].keys()
                 and all(header[k] == meta[base][k] for k in ("target", "schedule_sha256", "prompts_sha256")),
@@ -79,7 +82,7 @@ def prepare(root, modes, limit):
                             eligible_prompts=len(choices))
     cases = [bank[i] for i in range(max(map(len, banks.values()))) for bank in banks.values()
              if i < len(bank)][:limit]
-    return dict(modes=modes, split="validation", counts=counts, repeat_stability=stability,
+    return dict(modes=modes, split=meta[base]["split"], counts=counts, repeat_stability=stability,
                 complete_sha256=provenance, cases=cases), meta, runs
 
 
