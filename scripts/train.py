@@ -55,6 +55,9 @@ def args_for(argv=None):
     p.add_argument("--warmup", type=float, default=0.05)
     p.add_argument("--clip", type=float, default=1.0)
     p.add_argument("--selector", type=float, default=1.0, help="Covered-candidate CE coefficient")
+    p.add_argument("--prefix-objective", type=float, default=argparse.SUPPRESS, metavar="WEIGHT",
+                   help="Add a differentiable selector prefix loss, T=0.5 with double credit on "
+                        "the first two draft positions. Default 0 leaves the original recipe intact.")
     p.add_argument("--objective", choices=("ce", "kl"), default=argparse.SUPPRESS,
                    help="Token loss, default ce. kl requires verified teacher head states.")
     p.add_argument("--selector-objective", choices=("ce", "kl"), default=argparse.SUPPRESS,
@@ -68,6 +71,13 @@ def args_for(argv=None):
     p.add_argument("--backend", choices=("sdpa", "eager", "flex_attention"), default="sdpa")
     p.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
     a = p.parse_args(argv)
+    if hasattr(a, "prefix_objective"):
+        if not math.isfinite(a.prefix_objective) or a.prefix_objective < 0:
+            p.error("--prefix-objective needs a finite nonnegative weight")
+        if a.prefix_objective == 0:
+            del a.prefix_objective
+        elif a.evaluate or a.selector <= 0:
+            p.error("--prefix-objective requires training with an active selector")
     if hasattr(a, "defer_validation") and (not a.arm or not a.val):
         p.error("--defer-validation requires a controlled training arm and --val index")
     if hasattr(a, "teacher_temperature") and (not needs_teacher(a) or a.evaluate
@@ -211,7 +221,7 @@ def runtime_for(model, a):
     head = model.lm_head if needs_teacher(a) else None
     if head is not None and getattr(a, "teacher_temperature", 1.) != 1.:
         head = TemperatureHead(head, a.teacher_temperature)
-    return build_objective_model(
+    runtime = build_objective_model(
         model, name="dflash2", options={"num_anchors": a.anchors},
         target_head=head,
         loss={"terms": {"token": {"kind": objective}, "selector": selector},
@@ -219,6 +229,10 @@ def runtime_for(model, a):
         weighting={"kind": a.weighting}, attention_backend=a.backend,
         anchor_sampling="host", anchor_seed=a.seed,
     )
+    if hasattr(a, "prefix_objective"):
+        from prefix_objective import PrefixObjective
+        runtime.objective = PrefixObjective(runtime.objective, a.prefix_objective)
+    return runtime
 
 
 def snapshot(out, step, identity, model, opt, totals):
@@ -296,6 +310,7 @@ def update_once(a, runtime, opt, step, update, records):
     gpu = a.device == "cuda"
     timers = []
     numerator = denominator = accepted = chains = 0
+    prefix_metrics = {}
     parts = list(batches(update, a))
     padded = 0
     now = time.monotonic()
@@ -327,6 +342,10 @@ def update_once(a, runtime, opt, step, update, records):
         hits, active = result.ratios["accepted_draft_tokens"]
         accepted += hits.detach()
         chains += active.detach()
+        if hasattr(a, "prefix_objective"):
+            for key in ("prefix_loss", "prefix_hit_1", "prefix_hit_2"):
+                pair = torch.stack(result.ratios[key]).detach()
+                prefix_metrics[key] = prefix_metrics.get(key, 0) + pair
         del result, batch
         if gpu:
             end.record()
@@ -349,7 +368,13 @@ def update_once(a, runtime, opt, step, update, records):
         torch.cuda.synchronize()
     if not 0 < norm < math.inf:
         raise FloatingPointError(f"invalid gradient at step {step}")
-    return dict(loss=float(loss), lr=lr, grad_norm=norm, sampled_prefix_proxy=1 + float(accepted / chains),
+    extra = {}
+    if prefix_metrics:
+        for name, (total, count) in zip(prefix_metrics, torch.stack(list(prefix_metrics.values())).tolist()):
+            extra[name] = total / count if count else None
+            if name != "prefix_loss":
+                extra[name + "_counts"] = [int(total), int(count)]
+    return dict(**extra, loss=float(loss), lr=lr, grad_norm=norm, sampled_prefix_proxy=1 + float(accepted / chains),
                 anchors=int(chains), microbatches=len(parts), padded_tokens=padded,
                 input_tokens=sum(r["input_tokens"] for r in update),
                 prompt_tokens=sum(r["prompt_tokens"] for r in update),
@@ -389,6 +414,8 @@ def run(a, *, schedule_fn=schedule):
     files = {"base": a.base/"model.safetensors", "config": ROOT/"configs/draft.yaml",
              "train": a.train, "val": a.val,
              "init": a.init/"model.safetensors" if a.init else None}
+    if hasattr(a, "prefix_objective"):
+        files["prefix_objective"] = ROOT / "scripts/prefix_objective.py"
     identity = dict(options=options, sha256={"bindings": bindings_sha,
                     **{k: sha(v) for k,v in files.items() if v is not None}},
                     torch=str(torch.__version__), train_rows=len(train), val_rows=len(val),
