@@ -1,0 +1,695 @@
+{
+  "schema": "qwen4-engine-screen/v1",
+  "split": "validation",
+  "lang": "zh",
+  "mode": "MixEarly",
+  "prompts": 29,
+  "repeats": 3,
+  "cap": 128,
+  "weights_sha256": "10e4fecdb3b8355d669fb64d0191fdde8ea1404f5ece6c6aae30ce24ba010c44",
+  "prompts_sha256": "bc9277f5945ee2db560b45d1e95da5a1d02c3839f3461cb7ad2c5d7e3bebee50",
+  "schedule_sha256": "dd991c57e2a81ae084a7abd5e0919e7396b403e441479a161e570cd8359db14b",
+  "reference": {
+    "raw.jsonl": "0bad431cd34b4324723bebc092d784a6c71449d957383ceb498b747ddccd49c9",
+    "manifest.json": "7e4a2f27ce1c7ec0242e02e358fd6b344295b08d5a7ced766ac5136f2bb5c36c",
+    "complete.json": "5c212355eb963d4cda24373d10dc75f77c3cb804f964aca2364a0bc426a2a343"
+  },
+  "first_choice": "cover-branch",
+  "rule": "Highest pooled output tokens divided by pooled end-to-end seconds. Break equal rates by name.",
+  "selection_bias": "中文验证集反复用于引擎搜索。配对区间按题抽样，未校正多次比较和运行顺序。该排名仅覆盖此权重、此设备和本次中文贪心请求。",
+  "ranking": [
+    {
+      "name": "cover-branch",
+      "preset": "variants/cover-branch/variant-MixEarly.json",
+      "preset_sha256": "e7929bd690ee1bcf8b5d7cabf681b5ea5cb8461f04575bc53f8bd05a084bdc61",
+      "tokens_s": 208.5169013038861,
+      "al": 2.9978684531059683,
+      "outputs": 9845,
+      "seconds": 47.214398154,
+      "verifies": 3284,
+      "source_sha256": "9a461aa24f963c9944ee7cf586b6f4deb81a89e4a1c4fb1ea2f2f3aa0dc0824f",
+      "weights_sha256": "10e4fecdb3b8355d669fb64d0191fdde8ea1404f5ece6c6aae30ce24ba010c44",
+      "patches": [
+        "hotpath-qsa8",
+        "hotpath-head",
+        "hotpath-gdn8",
+        "hotpath-combine8"
+      ],
+      "speedup_ci95": [
+        1.0877078947647594,
+        1.1559057720367552
+      ],
+      "files_sha256": {
+        "MixEarly/greedy/complete.json": "241a93a921ff6a5f3191d7cf1c2d235d62d4807937106e96123a80296866143e",
+        "MixEarly/greedy/manifest.json": "0c19fe8162fd0f0f472ef0804b53cf9620e97d0cad489ce2d375011953cea6af",
+        "MixEarly/greedy/raw.jsonl": "b7440346d4f18bde217f413fd6a4ef472b65a9cee7cee4e9a381dfbe6f0feac7",
+        "vs-plain-MixEarly.json": "eed129e0070365eee027d108d28072b2845badde860d2a7e629329b1c8346efe",
+        "coverage.jsonl": "00bf8d639787f6d83b461045b3ef62f1e599e59b8bdf73513ff5bc8e4e78b4ae",
+        "routes.json": "d3ff7d0749db03529b0868bfdc95f280cdd97a456f3a5c257cb79fe66af82134"
+      }
+    },
+    {
+      "name": "cover-aux",
+      "preset": "variants/cover-aux/variant-MixEarly.json",
+      "preset_sha256": "9d7047900f9fb1661c0646615dd2a777343f7f20bbdfe487a437c66f9ab1f4b4",
+      "tokens_s": 206.9352891909771,
+      "al": 2.9876282438141217,
+      "outputs": 9901,
+      "seconds": 47.845875098,
+      "verifies": 3314,
+      "source_sha256": "c064db02ee7f328c185cf94e846822331d5e9e7ed80610c76cfc666a491d2c7f",
+      "weights_sha256": "10e4fecdb3b8355d669fb64d0191fdde8ea1404f5ece6c6aae30ce24ba010c44",
+      "patches": [
+        "hotpath-qsa8",
+        "hotpath-head",
+        "hotpath-gdn8",
+        "hotpath-combine8"
+      ],
+      "speedup_ci95": [
+        1.0848829744858886,
+        1.1424216596085335
+      ],
+      "files_sha256": {
+        "MixEarly/greedy/complete.json": "dfe30e1b5dd9e930bb52f63d8e19b1619ddb8d917ffea6c3c6a8d1bf91b986bb",
+        "MixEarly/greedy/manifest.json": "324e0afa05d7fbc47218f64fb60100fda6c084f9b6e8ab2a97a42370a29b38a4",
+        "MixEarly/greedy/raw.jsonl": "260222cafab8b2d1b751718af20ad25ed97df672e8adba40c70805ec815113b0",
+        "vs-plain-MixEarly.json": "b027f0123c1011faa92884f9fd51a3b5af03cf10839d00de5af9f4a68532cd8b",
+        "coverage.jsonl": "ac7159ea80945fb00467b06acb7ba80863e87725c81bd7280f4317e4e953e295",
+        "routes.json": "ccdb852ca9869042b964e0ee3e0affe78ff9da82b86df0d5cc7cfedefc723eca"
+      }
+    },
+    {
+      "name": "linear-tiles",
+      "preset": "variants/linear-tiles/variant-MixEarly.json",
+      "preset_sha256": "4bb5c022562105938ab0928e16939425c4711580b408135b6a22c386857bf052",
+      "tokens_s": 206.15598255982943,
+      "al": 2.887812041116006,
+      "outputs": 9833,
+      "seconds": 47.696893769,
+      "verifies": 3405,
+      "source_sha256": "1be7f0315acb293ea9965d9f897a07c695a0245de5bef8dad4d418b90b99cc66",
+      "weights_sha256": "10e4fecdb3b8355d669fb64d0191fdde8ea1404f5ece6c6aae30ce24ba010c44",
+      "patches": [
+        "hotpath-qsa8",
+        "hotpath-head",
+        "hotpath-gdn8",
+        "hotpath-gdn4",
+        "hotpath-combine8",
+        "dynamic"
+      ],
+      "speedup_ci95": [
+        1.076792794957232,
+        1.140600609725007
+      ],
+      "files_sha256": {
+        "MixEarly/greedy/complete.json": "4587e57da91b5927c9ccd958f701ffe5aa6b2d43f9437c50d95faf561a3e2287",
+        "MixEarly/greedy/manifest.json": "11a164043dabef4f2476c26250c8b3da1aa3af6fa86e40f1f7a3315b616e6bfe",
+        "MixEarly/greedy/raw.jsonl": "a253b3aaf5918299e418295e2782b3eb34de36e63e5fe602125da32ccbb014ea",
+        "vs-plain-MixEarly.json": "951deded184d8cc1db40cc39e50b8417dd3ff2adb085d3af0eb88262e9ae87a9",
+        "verify.jsonl": "242cae4f07da4ec014764fd0ad17f2d23b50be60c7bd12ee7fbe6e154f214d4d",
+        "physical.json": "806dff7ca5695c75d41f9966bc9555b9d74efbaff5153eee6ed1643eaab59043"
+      },
+      "physical": {
+        "verify": 3405,
+        "launched": 3470,
+        "teacher_rows": 20372,
+        "settled_rows": 19884,
+        "switches": 789,
+        "short": 1847,
+        "wide": 1623,
+        "extra_rows": 488,
+        "graph_launches": 3470,
+        "nominal_proposals": 23835,
+        "verified_proposals": 16479,
+        "truncated_tail": 153,
+        "confidence_fallbacks": 87
+      }
+    },
+    {
+      "name": "quad-tiles",
+      "preset": "variants/quad-tiles/variant-MixEarly.json",
+      "preset_sha256": "b79304559d6b8dc18d17640a2246fe1098e6625a8fdf5a21213acd0e3346e4ec",
+      "tokens_s": 204.79851575971034,
+      "al": 2.8692620569436373,
+      "outputs": 9876,
+      "seconds": 48.223005735,
+      "verifies": 3442,
+      "source_sha256": "916e097428abc99bcd4a52495be420db8d1d11f5c9668b92fbf4f3904aeee387",
+      "weights_sha256": "10e4fecdb3b8355d669fb64d0191fdde8ea1404f5ece6c6aae30ce24ba010c44",
+      "patches": [
+        "hotpath-qsa8",
+        "hotpath-head",
+        "hotpath-gdn8",
+        "hotpath-gdn4",
+        "hotpath-combine8",
+        "dynamic"
+      ],
+      "speedup_ci95": [
+        1.0717655599945073,
+        1.1334836629690228
+      ],
+      "files_sha256": {
+        "MixEarly/greedy/complete.json": "dd861be8c75dd10fff54c1477eaca76d656f4282e31c90b32a94ba239104b944",
+        "MixEarly/greedy/manifest.json": "0ce2d138de7fd3e29342155d9cdbaa59c4da4bcd1089c0ead2098b255604f75b",
+        "MixEarly/greedy/raw.jsonl": "011ee00f415d1533495b88649fa896f90efae7bc6651c9fb39e44f79fe6d9ea0",
+        "vs-plain-MixEarly.json": "b487a00ce2766bbf54ad3c95ba341703a859011a8b9f3c742db8eeb4b2fc2833",
+        "coverage.jsonl": "6ecc07d1c9f870c79ca15767081796a6905433d4140c99857644ef08898904f4",
+        "routes.json": "9124c0396423c8eaac70b06f7427c661d1951311c1bb736bbe1cb862fbae3b1c",
+        "verify.jsonl": "7e842daa464cad27e80a29636723a7a3fd3a8a4727a49c1f16a44753949fcf13",
+        "physical.json": "46d38b1165c7ecac3ac82479753ba70431f6e188dfc1765a2171bdec85d9678d"
+      },
+      "physical": {
+        "verify": 3442,
+        "launched": 3508,
+        "teacher_rows": 20600,
+        "settled_rows": 20096,
+        "switches": 836,
+        "short": 1866,
+        "wide": 1642,
+        "extra_rows": 504,
+        "graph_launches": 3508,
+        "nominal_proposals": 24094,
+        "verified_proposals": 16654,
+        "truncated_tail": 149,
+        "confidence_fallbacks": 87
+      }
+    },
+    {
+      "name": "linear-aux",
+      "preset": "variants/linear-aux/variant-MixEarly.json",
+      "preset_sha256": "01737228119ee6c963d8d0babf684fff1c701ecb663abf360c6dbaa79ab9976e",
+      "tokens_s": 204.2319149382711,
+      "al": 2.93646080760095,
+      "outputs": 9890,
+      "seconds": 48.425340393,
+      "verifies": 3368,
+      "source_sha256": "c66de09d0545766fbb34efddc29839543df8a45ab1f3f42d13b36fef3ab011e9",
+      "weights_sha256": "10e4fecdb3b8355d669fb64d0191fdde8ea1404f5ece6c6aae30ce24ba010c44",
+      "patches": [
+        "hotpath-qsa8",
+        "hotpath-head",
+        "hotpath-gdn8",
+        "hotpath-combine8"
+      ],
+      "speedup_ci95": [
+        1.0715034218880064,
+        1.1252893741046615
+      ],
+      "files_sha256": {
+        "MixEarly/greedy/complete.json": "ed521bcdf604228f115f23ff692eeb6c7859dc02201b76165943882df963111f",
+        "MixEarly/greedy/manifest.json": "c6bf3ca40ff8db10e8e0ae23c2ffa3a1a87a8eba9f60435e68fc6576ae8aaefb",
+        "MixEarly/greedy/raw.jsonl": "f273ed805c723736ae576f3c0bdee4ffb039c19017a681f1444013f6f453ed6b",
+        "vs-plain-MixEarly.json": "45fb162581ab874f4119b39543327fc421332ee2b90d029898f5165d5f856cfd"
+      }
+    },
+    {
+      "name": "linear-stack",
+      "preset": "variants/linear-stack/variant-MixEarly.json",
+      "preset_sha256": "354e961707b806195addae49356ec0ca09f9c4ffd082dabd5f12d95cfe381dc2",
+      "tokens_s": 204.09736833803026,
+      "al": 2.954873646209386,
+      "outputs": 9822,
+      "seconds": 48.124089399,
+      "verifies": 3324,
+      "source_sha256": "48919a26ab972e1a1741beff120ba2b5a9952d4dded10d177e576d71d57acb83",
+      "weights_sha256": "10e4fecdb3b8355d669fb64d0191fdde8ea1404f5ece6c6aae30ce24ba010c44",
+      "patches": [
+        "hotpath-qsa8",
+        "hotpath-head",
+        "hotpath-gdn8"
+      ],
+      "speedup_ci95": [
+        1.0709344254467648,
+        1.124644003758906
+      ],
+      "files_sha256": {
+        "MixEarly/greedy/complete.json": "584bad52f2a34f541525f80c32cdaaad6886c797190a7ce46af17b7d936f0988",
+        "MixEarly/greedy/manifest.json": "00ce9ab54175da8dca5ce8f72feda7b60e1ce3b8df67d62cf6baf70997a704ca",
+        "MixEarly/greedy/raw.jsonl": "d3ceafc3f86ecb2b637e8a2249e5239ebf6e40e10de75ac0254c58cd4a5e6238",
+        "vs-plain-MixEarly.json": "ef542b0c703cabcc8ba4bc9afd9bde86d62938d711c72d17b510a78484a0d697"
+      }
+    },
+    {
+      "name": "quad-lag",
+      "preset": "variants/quad-lag/variant-MixEarly.json",
+      "preset_sha256": "48d890bbd9679f5f4432504d7fd5884e3a2215b411df256d856ab48b82ea6754",
+      "tokens_s": 203.88562239534684,
+      "al": 2.893258426966292,
+      "outputs": 9785,
+      "seconds": 47.9925945,
+      "verifies": 3382,
+      "source_sha256": "25725155f78e66b2b3704ec9ad08dfcdd1bd63fece17ef0dadc33e59d93f91da",
+      "weights_sha256": "10e4fecdb3b8355d669fb64d0191fdde8ea1404f5ece6c6aae30ce24ba010c44",
+      "patches": [
+        "hotpath-qsa8",
+        "hotpath-head",
+        "hotpath-gdn8",
+        "dynamic"
+      ],
+      "speedup_ci95": [
+        1.068228737942909,
+        1.1241507015943444
+      ],
+      "files_sha256": {
+        "MixEarly/greedy/complete.json": "335d025a7a241c93b4293d9a57a01bbc26aa3b35b24a3e3e1e5668a8990c3cb1",
+        "MixEarly/greedy/manifest.json": "e27bcfb508cdd6fadf13b25d8437c307b96bd1dc2bf77fc0cd3f8ff46005ea5f",
+        "MixEarly/greedy/raw.jsonl": "de55e2c371e37b59dc4c748bf4e811707fd16e3d26e405f1d6da639fd6781ef0",
+        "vs-plain-MixEarly.json": "b9f8d259c1160d59f4b99741b6844926007b831bf9b71afef06daa6d3ad7f565",
+        "coverage.jsonl": "e97c9ff3637f6d599b350b4ac971d4fa66f7980aae9d6c30a3b39d310961502b",
+        "routes.json": "c843eef0051c7d94d09ea9ea432d0f73dfb77de2ecbdf024d5f7735e205f9973",
+        "verify.jsonl": "42904e4504e76e62e3dd52eb6140dfa01af8dbb11bd0aeae51ad27f22ca3915c",
+        "physical.json": "41be213b5dd9401cdca1330c57ee4aca25bd283e20506b782f0e0afac781dda1"
+      },
+      "physical": {
+        "verify": 3382,
+        "launched": 3454,
+        "teacher_rows": 19792,
+        "settled_rows": 19248,
+        "switches": 801,
+        "short": 1960,
+        "wide": 1494,
+        "extra_rows": 544,
+        "graph_launches": 3454,
+        "nominal_proposals": 23674,
+        "verified_proposals": 15866,
+        "truncated_tail": 158,
+        "confidence_fallbacks": 87
+      }
+    },
+    {
+      "name": "lag-stack",
+      "preset": "variants/lag-stack/variant-MixEarly.json",
+      "preset_sha256": "15a15a883237f4950ce1cbed5c0453c7f593580de1c4a5c59d361e4aeca865f5",
+      "tokens_s": 203.301145161958,
+      "al": 2.896004700352526,
+      "outputs": 9858,
+      "seconds": 48.489643244,
+      "verifies": 3404,
+      "source_sha256": "a1ce4f1ec5f995bcca04272b79d1eb2af36cd9e9e99a337031b2effd75b6b93e",
+      "weights_sha256": "10e4fecdb3b8355d669fb64d0191fdde8ea1404f5ece6c6aae30ce24ba010c44",
+      "patches": [
+        "hotpath-qsa8",
+        "hotpath-head",
+        "hotpath-gdn8",
+        "dynamic"
+      ],
+      "speedup_ci95": [
+        1.0660414132889364,
+        1.1211350370441209
+      ],
+      "files_sha256": {
+        "MixEarly/greedy/complete.json": "8f9f7559d7e1e92ef20093b9d9fd449c02ac93dbafd19967aa882c3db3948a2b",
+        "MixEarly/greedy/manifest.json": "8429b2baebc1ac094985388aebd94874dfa0c5c2bba38f584616e2f91413d815",
+        "MixEarly/greedy/raw.jsonl": "132f6a3004bb86ad5ae22583b06437403e7845e5cf71e57da2120259b1690c47",
+        "vs-plain-MixEarly.json": "65e43631d17dabbdf1075db55d820c3f3ef961de71499be90b73005af8b429b3",
+        "verify.jsonl": "ee9b5de87c6b4ae7aaa681cfb486c8f07718e4500c8157b7b0406558e8d31415",
+        "physical.json": "dc8a33a8140c4d0f50455f03f74a291e640e59419d86aa1d6780eb1f02f69329"
+      },
+      "physical": {
+        "verify": 3404,
+        "launched": 3472,
+        "teacher_rows": 20512,
+        "settled_rows": 19980,
+        "switches": 863,
+        "short": 1816,
+        "wide": 1656,
+        "extra_rows": 532,
+        "graph_launches": 3472,
+        "nominal_proposals": 23828,
+        "verified_proposals": 16576,
+        "truncated_tail": 174,
+        "confidence_fallbacks": 87
+      }
+    },
+    {
+      "name": "linear-branch",
+      "preset": "variants/linear-branch/variant-MixEarly.json",
+      "preset_sha256": "36a1f32f30fafba25afe74064c9f1be33f8ade19eb3cd60dbc62a1b24512afcf",
+      "tokens_s": 202.6410791868448,
+      "al": 2.9305637982195845,
+      "outputs": 9876,
+      "seconds": 48.736416326,
+      "verifies": 3370,
+      "source_sha256": "f00086c841b17fceadd2ce56cbe752b1940117e4748f835a042fe76d8942c6c8",
+      "weights_sha256": "10e4fecdb3b8355d669fb64d0191fdde8ea1404f5ece6c6aae30ce24ba010c44",
+      "patches": [
+        "hotpath-qsa8",
+        "hotpath-head",
+        "hotpath-gdn8",
+        "hotpath-combine8"
+      ],
+      "speedup_ci95": [
+        1.0584785962822252,
+        1.1178795863533362
+      ],
+      "files_sha256": {
+        "MixEarly/greedy/complete.json": "e7da4718fc56617f68da9951d80c1295bdaf76c5bbf74bca7949bc1d7d59feca",
+        "MixEarly/greedy/manifest.json": "a6fa639bb344f100b2841065fffa4d712bedef46d76ed1d5aa6adb63672ad701",
+        "MixEarly/greedy/raw.jsonl": "19da7f042874684af5269f302204c452a99e499d593fa4cd5236d18b9bc567c0",
+        "vs-plain-MixEarly.json": "64accec4a2fe4ee8aa8a1348089f2334635e83ed25e56254bb1b24bc2408694d"
+      }
+    },
+    {
+      "name": "cover-stack",
+      "preset": "variants/cover-stack/variant-MixEarly.json",
+      "preset_sha256": "8b58914075f9eb5a374ac6d3e1107814e2a4d9648c31a204efea0271a499bd96",
+      "tokens_s": 202.37018431538698,
+      "al": 2.972382397572079,
+      "outputs": 9794,
+      "seconds": 48.396457379,
+      "verifies": 3295,
+      "source_sha256": "6c6c772f19cf81536408707c71036fe9f12dffd9edb96c9703cb1942ce1027ea",
+      "weights_sha256": "10e4fecdb3b8355d669fb64d0191fdde8ea1404f5ece6c6aae30ce24ba010c44",
+      "patches": [
+        "hotpath-qsa8",
+        "hotpath-head",
+        "hotpath-gdn8"
+      ],
+      "speedup_ci95": [
+        1.0629927052506543,
+        1.1142040292457813
+      ],
+      "files_sha256": {
+        "MixEarly/greedy/complete.json": "859b2137a6887f3842f3d03e049f8f6b12a2cec200d3cb745a293a1c16a97ca7",
+        "MixEarly/greedy/manifest.json": "05f383a8e60ebf93ef675c74b7b1866f3783450b653c0d4ae491d581b60ac89b",
+        "MixEarly/greedy/raw.jsonl": "67ed85038b049b588006caf2fccf77f3113bf77bb1b95d8825f5029d255aec6c",
+        "vs-plain-MixEarly.json": "d81a418fb478237b4dcff60502aa32c75e09c57541cdc60e744503765756f907",
+        "coverage.jsonl": "017fab9aa1ad12e37102a5b1d6bb2516ea82cf6dddcf0616771c33505b7cfc9c",
+        "routes.json": "f6c6ac5c2e4dc0838a073233b54da44285356ccfc413144a6f5113ec67f44e6e"
+      }
+    },
+    {
+      "name": "cover-head",
+      "preset": "variants/cover-head/variant-MixEarly.json",
+      "preset_sha256": "3971f9681ea0491db7686cbc05175758e9a166a67705a4d103837da52f343c86",
+      "tokens_s": 197.1920144219061,
+      "al": 2.9531390808050464,
+      "outputs": 9831,
+      "seconds": 49.854960044,
+      "verifies": 3329,
+      "source_sha256": "61ff9bd72804050c05b287c8c829dc66c841334d3d5ef2de9a91defc99e3ee03",
+      "weights_sha256": "10e4fecdb3b8355d669fb64d0191fdde8ea1404f5ece6c6aae30ce24ba010c44",
+      "patches": [
+        "hotpath-qsa8",
+        "hotpath-head"
+      ],
+      "speedup_ci95": [
+        1.0405762524261921,
+        1.0806241945749697
+      ],
+      "files_sha256": {
+        "MixEarly/greedy/complete.json": "413ced1a35c874af603d9fc204981bb35badc93e97b77d9c79ec849de0f8ef4e",
+        "MixEarly/greedy/manifest.json": "89b9056c07626e07a0bf05176207fbd71ede7cdf24ecd8a3bac0cdbe5bc513ce",
+        "MixEarly/greedy/raw.jsonl": "91ec6ead26dd04f391fee0b28f0dfb352e8e08a371a24ef79722ae339353b980",
+        "vs-plain-MixEarly.json": "2565cde8f6b560cd909e78b45363974ca5ce3d88ae4af5ae5e8a461faa6d7b92",
+        "coverage.jsonl": "75da300a871e7a06cdf7f4acb5c417c24285eab14ab6aee6ad7e1991d797fa16",
+        "routes.json": "77007677c2c7a3b8f967ffbb43a1ad3c82511489892d0cf36ab1373bddb434a2"
+      }
+    },
+    {
+      "name": "gdn-first",
+      "preset": "variants/gdn-first/variant-MixEarly.json",
+      "preset_sha256": "359b4a9797cfcfa25b5bc33a428809771aa855cfef60084b29593cc618570652",
+      "tokens_s": 195.39271366890668,
+      "al": 3.0201773158055643,
+      "outputs": 9879,
+      "seconds": 50.559715429,
+      "verifies": 3271,
+      "source_sha256": "65ee8eb52a7952ee18b4af6e584e33cd42aa06b8722977170c46e7805ec1278b",
+      "weights_sha256": "10e4fecdb3b8355d669fb64d0191fdde8ea1404f5ece6c6aae30ce24ba010c44",
+      "patches": [
+        "hotpath-gdn8"
+      ],
+      "speedup_ci95": [
+        1.0259776932165627,
+        1.0748429686196272
+      ],
+      "files_sha256": {
+        "MixEarly/greedy/complete.json": "87dbdd05e997edfbaf8be8fb5c8228d96eb2498a37612fbeb36af2f448fbd4e9",
+        "MixEarly/greedy/manifest.json": "8907d3341efc3bf68eb4b5f6914947ef35e8ea9deb2bbd07fd0604c30d710062",
+        "MixEarly/greedy/raw.jsonl": "98423618e7d9fdac34037f56b889be3cd8c9a54ac31d97b7e9ebbf295fae5c56",
+        "vs-plain-MixEarly.json": "fbfe2372b9b7dcdfff5ee5ea8ab22780fb85d11ab1e64853766d682b20d761d7"
+      }
+    },
+    {
+      "name": "dyn-lag",
+      "preset": "variants/dyn-lag/variant-MixEarly.json",
+      "preset_sha256": "ea409a1ca873423d2907dcdaecfd59b91080cba9906d60274f2eff4a4c9ae3fb",
+      "tokens_s": 193.11568801788755,
+      "al": 2.950029922202274,
+      "outputs": 9859,
+      "seconds": 51.052299796,
+      "verifies": 3342,
+      "source_sha256": "ee1dd63472cffa78ad6a51349e58fd2de3dfb779443f5e302c9274df12c0cb78",
+      "weights_sha256": "10e4fecdb3b8355d669fb64d0191fdde8ea1404f5ece6c6aae30ce24ba010c44",
+      "patches": [
+        "dynamic"
+      ],
+      "speedup_ci95": [
+        1.0108633833488292,
+        1.065415792143211
+      ],
+      "files_sha256": {
+        "MixEarly/greedy/complete.json": "3423000d6bcd21685fc4d95256d14bdbfe4e6c38e7eb504caf9b1357b744b185",
+        "MixEarly/greedy/manifest.json": "bbe7c503413279da9757f10cfa6d5f640cf84dc5551bf54dfb9f2de399e34a00",
+        "MixEarly/greedy/raw.jsonl": "6c04f264af56e1d8d5bd4322fd4427a1d16f7f7c401c1e4cf065f72f13fdcaf2",
+        "vs-plain-MixEarly.json": "bc7b8dff9227d62ef680a00beb8f22956d33b5c01f68c0ce3f674f2c06db084f",
+        "verify.jsonl": "41690796edd5bb29a714f375ce617eb49000460869da9e8297b7a3f8045e5560",
+        "physical.json": "593078c1a5246cbe7476063707c5b7b95dbcb0b9f71bd96102eadbb4146b9a33"
+      },
+      "physical": {
+        "verify": 3342,
+        "launched": 3408,
+        "teacher_rows": 19672,
+        "settled_rows": 19184,
+        "switches": 839,
+        "short": 1898,
+        "wide": 1510,
+        "extra_rows": 488,
+        "graph_launches": 3408,
+        "nominal_proposals": 23394,
+        "verified_proposals": 15842,
+        "truncated_tail": 191,
+        "confidence_fallbacks": 87
+      }
+    },
+    {
+      "name": "dyn-ready",
+      "preset": "variants/dyn-ready/variant-MixEarly.json",
+      "preset_sha256": "1915e622ed12e6ec271a6e6200d4c99fe078524020ebbfd8c387e72fba630035",
+      "tokens_s": 192.2209683675936,
+      "al": 2.9822021116138764,
+      "outputs": 9886,
+      "seconds": 51.430393281,
+      "verifies": 3315,
+      "source_sha256": "31fc22231b581b86302c46aac4bfb48ea9e0324b77f83fbd7ace5af535273dcd",
+      "weights_sha256": "10e4fecdb3b8355d669fb64d0191fdde8ea1404f5ece6c6aae30ce24ba010c44",
+      "patches": [
+        "dynamic",
+        "dynamic-ready"
+      ],
+      "speedup_ci95": [
+        1.0055540754542893,
+        1.0589619319884218
+      ],
+      "files_sha256": {
+        "MixEarly/greedy/complete.json": "32cc23066a4050e6156c4736a3c7078df02c89eff674bf923dd09840f46b6325",
+        "MixEarly/greedy/manifest.json": "454aa6b536364ba4054dabfe32a8eab1b1b845a826fa30b27548788222ea9145",
+        "MixEarly/greedy/raw.jsonl": "e0868a02d939b226cf18434b36d62313e65084bd35647c371b0c64a8798b0a18",
+        "vs-plain-MixEarly.json": "30cdde7d84162bcf22af1ec383fe29b7952d48802c6f74d56ef14de8d0073ca8",
+        "verify.jsonl": "615be21db758a67de1384da3772a5aad8f1e848136f882efd930c431a6a1b3bc",
+        "physical.json": "151c0ebb2017643a601f28cc5afe7d3d26ef69dc94608ef8676bf8426c85d417"
+      },
+      "physical": {
+        "verify": 3315,
+        "launched": 3381,
+        "teacher_rows": 19116,
+        "settled_rows": 18720,
+        "switches": 735,
+        "short": 1983,
+        "wide": 1398,
+        "extra_rows": 396,
+        "graph_launches": 3381,
+        "nominal_proposals": 23205,
+        "verified_proposals": 15405,
+        "truncated_tail": 158,
+        "confidence_fallbacks": 0
+      }
+    },
+    {
+      "name": "cover-again",
+      "preset": "variants/cover-again/variant-MixEarly.json",
+      "preset_sha256": "db46cf3bf8ad146954a54bc00b0e31585e7fcc4be412ea8e601a5cc36872cfb2",
+      "tokens_s": 190.9749165497045,
+      "al": 3.0203955500618047,
+      "outputs": 9774,
+      "seconds": 51.179496117,
+      "verifies": 3236,
+      "source_sha256": "14c9fe8e4623c7e1bbcbbc3c2329e68eefd2e84a02f42d9c2aaff072cdee90b6",
+      "weights_sha256": "10e4fecdb3b8355d669fb64d0191fdde8ea1404f5ece6c6aae30ce24ba010c44",
+      "patches": [
+        "hotpath-qsa8"
+      ],
+      "speedup_ci95": [
+        1.0061639919115868,
+        1.0470067597823305
+      ],
+      "files_sha256": {
+        "MixEarly/greedy/complete.json": "c3ea60084c60992d40c72ec5ecd5acab482d322d9bbce064ba00d832a7a7b8c7",
+        "MixEarly/greedy/manifest.json": "6bdab0829b6e961184250ba4bfcf512042c3029befe9ac646cb634e657cc2ece",
+        "MixEarly/greedy/raw.jsonl": "b3b8482ec5d251717c0830d0cd665fd8752108190a03d451f2d076a70e8d8792",
+        "vs-plain-MixEarly.json": "eec7b6ae4946319b3b3d18a7b383b88e328314a31cae55b6baf4876785f4f5ee",
+        "coverage.jsonl": "8ca4caf29750f95166b40c1c24cbfa5757f04d12df8fac21fa544449bad9bfd4",
+        "routes.json": "3903b09e578da44fbdcf1c39e96fca136911e5b7d06c7bfaf74f833040befc7f"
+      }
+    },
+    {
+      "name": "head-first",
+      "preset": "variants/head-first/variant-MixEarly.json",
+      "preset_sha256": "dc202b276fcd3a24f2c98241cf9f9e850cc97938ee9a2bd3d78be6d53d9ae6dc",
+      "tokens_s": 190.69943260971147,
+      "al": 2.949238578680203,
+      "outputs": 9877,
+      "seconds": 51.793546865,
+      "verifies": 3349,
+      "source_sha256": "94d7b9c50b45b241ccea8d369a8d0cf90211d7c92ecd22eee44dcdd0a9223bc4",
+      "weights_sha256": "10e4fecdb3b8355d669fb64d0191fdde8ea1404f5ece6c6aae30ce24ba010c44",
+      "patches": [
+        "hotpath-head"
+      ],
+      "speedup_ci95": [
+        1.0067977166526099,
+        1.044405566694434
+      ],
+      "files_sha256": {
+        "MixEarly/greedy/complete.json": "c2fe0e02bef92dff127004d9dd56a860001d018153426b2cbdce57ee2254dc4b",
+        "MixEarly/greedy/manifest.json": "e03c12a56421bd5485fb876908c8b640582bcf3bcacb74390791257d657d1eed",
+        "MixEarly/greedy/raw.jsonl": "eca2d644ebf616368ac639bdb503ae2dbafbec156a677fc736768ac7f0b6f0cc",
+        "vs-plain-MixEarly.json": "9f0dc89851fad8353de58d9a18ff0a7a13c419f02fffbdbde882580a4c7a32fb"
+      }
+    },
+    {
+      "name": "qsa-first",
+      "preset": "variants/qsa-first/variant-MixEarly.json",
+      "preset_sha256": "26328beec83ec52869b114c53e813d0b70c75379eb7ae5689f5c0b1be44b812c",
+      "tokens_s": 189.69752768957323,
+      "al": 2.987908101571947,
+      "outputs": 9884,
+      "seconds": 52.104000091,
+      "verifies": 3308,
+      "source_sha256": "1f06cd4bfada4474240aef438a71ccc9d4f4d5af517813a4b1786abdf3394e14",
+      "weights_sha256": "10e4fecdb3b8355d669fb64d0191fdde8ea1404f5ece6c6aae30ce24ba010c44",
+      "patches": [
+        "hotpath-qsa8"
+      ],
+      "speedup_ci95": [
+        0.999997816279862,
+        1.0409687499530496
+      ],
+      "files_sha256": {
+        "MixEarly/greedy/complete.json": "04b90b5b64d6e6a4bac413b74d8be40bbe6b52e167b576847775d9c8260f0046",
+        "MixEarly/greedy/manifest.json": "ee2eaa7f2d273223d7ea66bd137cbbda79e72bb2bf6e4c1bfb7063f0d1f50956",
+        "MixEarly/greedy/raw.jsonl": "cfcee6afab07023cf5effceb83b600e14fc679f71b83da3b5e9d62e82cf6e227",
+        "vs-plain-MixEarly.json": "31595549b7ab1149f00e8da12ec307c6e17a90b1226e25367cb9731d9f158fc6"
+      }
+    },
+    {
+      "name": "dyn-over",
+      "preset": "variants/dyn-over/variant-MixEarly.json",
+      "preset_sha256": "b867abf1305044c92b5c27a37256f29b0b1ac17ac6d5402e4ac5c94ec1ed1c64",
+      "tokens_s": 187.41094218091465,
+      "al": 2.9786401925391095,
+      "outputs": 9901,
+      "seconds": 52.830426467,
+      "verifies": 3324,
+      "source_sha256": "02119648c1dfa07cf9974f5e7ee1076e36379f4969611570ea2875c36facbc96",
+      "weights_sha256": "10e4fecdb3b8355d669fb64d0191fdde8ea1404f5ece6c6aae30ce24ba010c44",
+      "patches": [
+        "dynamic"
+      ],
+      "speedup_ci95": [
+        0.9825408841084761,
+        1.0310643759950933
+      ],
+      "files_sha256": {
+        "MixEarly/greedy/complete.json": "099af9ac6409f86858bba0ff007f6ef8d8a993ea491ff964cab14b699cbd9175",
+        "MixEarly/greedy/manifest.json": "2f1995b74e5d7f623a5d94d9c14c0153b66dccbfca703c48cca5b843cd425f2b",
+        "MixEarly/greedy/raw.jsonl": "586a8a15d3eaaba0121541fe2fb3a3d6f68837f44ca610ed84ae8bef013a3ea1",
+        "vs-plain-MixEarly.json": "66dfa460ef54fb9192dd7ec2884dfc03c41633ee11fabb0c0ead5890580357d8",
+        "verify.jsonl": "e3a623116419b7aacb6619e42c098d8e226efd7d49755ff61b4517afc36edc15",
+        "physical.json": "9d8df4645c606be5bab9f2781d5421c64f89b5528fc2fe8851c39dd233dcfecd"
+      },
+      "physical": {
+        "verify": 3324,
+        "launched": 3394,
+        "teacher_rows": 19252,
+        "settled_rows": 18828,
+        "switches": 765,
+        "short": 1975,
+        "wide": 1419,
+        "extra_rows": 424,
+        "graph_launches": 3394,
+        "nominal_proposals": 23268,
+        "verified_proposals": 15504,
+        "truncated_tail": 170,
+        "confidence_fallbacks": 0
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "name": "branch-first",
+      "preset": "variants/branch-first/variant-MixEarly.json",
+      "preset_sha256": "4b2f8698243437affc7427141ebb2d1a030058c49a78f41ae751d68998f6d754",
+      "reason": "alternative proposal policy"
+    },
+    {
+      "name": "dyn-first",
+      "preset": "variants/dyn-first/variant-MixEarly.json",
+      "preset_sha256": "9d6390f71a1fc4bb8a588f57604d9014672cbee8b51c648c9d125acef4baa0ce",
+      "reason": "synchronous scheduler"
+    },
+    {
+      "name": "plain-sync",
+      "preset": "variants/plain-sync/variant-MixEarly.json",
+      "preset_sha256": "604c19d59533e454436d3c09b11d28deed96ce638bc28ae3ba00c75fafeb541d",
+      "reason": "synchronous scheduler"
+    },
+    {
+      "name": "tree-dual",
+      "preset": "variants/tree-dual/variant-MixEarly.json",
+      "preset_sha256": "62f8b4068afabea972225c828203f7f8ef3188a0cc2139fdca2ea0a3fc5ee3e5",
+      "reason": "tree verifier"
+    },
+    {
+      "name": "tree-fast",
+      "preset": "variants/tree-fast/variant-MixEarly.json",
+      "preset_sha256": "62f8b4068afabea972225c828203f7f8ef3188a0cc2139fdca2ea0a3fc5ee3e5",
+      "reason": "tree verifier"
+    },
+    {
+      "name": "tree-first",
+      "preset": "variants/tree-first/variant-MixEarly.json",
+      "preset_sha256": "62f8b4068afabea972225c828203f7f8ef3188a0cc2139fdca2ea0a3fc5ee3e5",
+      "reason": "tree verifier"
+    },
+    {
+      "name": "tree-gdn-main",
+      "preset": "variants/tree-gdn-main/variant-MixEarly.json",
+      "preset_sha256": "62f8b4068afabea972225c828203f7f8ef3188a0cc2139fdca2ea0a3fc5ee3e5",
+      "reason": "tree verifier"
+    },
+    {
+      "name": "tree-pages",
+      "preset": "variants/tree-pages/variant-MixEarly.json",
+      "preset_sha256": "62f8b4068afabea972225c828203f7f8ef3188a0cc2139fdca2ea0a3fc5ee3e5",
+      "reason": "tree verifier"
+    },
+    {
+      "name": "tree-shortlist",
+      "preset": "variants/tree-shortlist/variant-MixEarly.json",
+      "preset_sha256": "2b11b787696d72701f29bdc288cb6c7f2038befb92e97d539d4f605ac54b5d3c",
+      "reason": "tree verifier"
+    }
+  ]
+}

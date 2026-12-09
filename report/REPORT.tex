@@ -434,6 +434,8 @@ On the eight-row path we tiled the value dimension of the recurrent GDN update w
 
 A separate change to the residual combine reduced its isolated median time from 3.38 to 1.72\,$\mu$s, matching the reference bitwise in six test cases. Applied with the short-request graph, it raised throughput to 208.52 tokens/s. Against the ordinary verifier on the same weights, this was a 12.07\% gain ($[8.77,15.59]$\%). Against the ordinary verifier and untuned IncoAI draft, the combined difference was 12.94\% ($[10.07,15.96]$\%). These estimates come from the same 29 validation prompts used to explore the settings.
 
+We made a further five-pass check on 15 validation requests, holding the forced commit boundaries and all eight input rows fixed. The stock chain differed from its own second pass at 130/1,724 target decisions. The stock and tree implementations differed at 123/1,724 when the tree copied a single chain. Within one tree calculation, 13 of 587 pairs of cloned prefixes disagreed on the top token. Retaining all eight full-precision GDN states and reusing the immediately preceding parent in registers improved the tree system to 202.64 tokens/s on all 29 prompts. The stock-chain path with tuned kernels remained faster in this workload.
+
 \section{Limitations}
 
 The constructed long documents measure specific retrieval and transformation workloads. A public benchmark prompt used for timing says little about the correctness of the answer. Script detection can miss mixed-language artifacts even when it identifies the dominant language correctly. Finally, the server and Apple Silicon deployments use different target quantization and runtime implementations. Every comparison is local to its deployment.

@@ -48,3 +48,18 @@ bash scripts/engine_study.sh test work/engine-test work/frozen work/acceptance
 ```
 
 检查公开题的重合长度之后，输出才会排除输入 token 并再次核对逐题计数。可使用相同路径恢复中断的测量。若运行中发现检查失败，应保留失败记录并查明原因。封存数据只用于核算已冻结方案。
+
+## 复算选择并生成一个回答
+
+[中文筛选清单](../evidence/engine/screen.json)按相同 MixEarly 权重、同一张卡、相同的 29 道中文验证题和三轮实测排序。对照组均开启重叠调度，使用自然结束和 128 token 上限。胜出的[配置](../configs/engine-study.json)固定八行验证、提议词表、QSA 图路由、GDN 分块及四路残差合并。在 Blackwell 服务器上按[安装说明](reproduce.md)准备主模型、草稿和引擎后，可以用同一配置运行一个贪心请求。
+
+```bash
+python3 scripts/engine_screen.py --out work/check-engine-screen.json
+cmp evidence/engine/screen.json work/check-engine-screen.json
+export SGLANG_SRC="$PWD/src/sglang-eval"
+source scripts/env.sh
+python scripts/engine_study.py --arm optimized --mode candidate --draft models/cjk \
+  --out work/example-optimized --prompt '请用两句话解释潮汐。' --max-new-tokens 128
+```
+
+代码在单独的临时目录中准备新引擎，按摘要核对每个补丁。教师仍使用完整词表。这一配置只覆盖已测试的单请求、纯文本、贪心生成。采样及 Apple Silicon 使用各自的常规路径。文件名中的 `cover-branch` 指四路残差合并，目标验证沿单条链进行。
