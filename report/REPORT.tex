@@ -438,6 +438,8 @@ We made a further five-pass check on 15 validation requests, holding the forced 
 
 \section{Limitations}
 
+The tuned linear kernels matched their isolated reference cases, but the full runtime showed numerical variation even across repeated greedy inference. We replayed each of 29 Chinese validation requests twice on the same ordinary eight-row verifier. Every four tokens we forced the recorded prefix and zero-filled unused lookahead rows. Ordinary recordings differed from the replay at 452/6,618 target decisions (6.83\%); the selected optimized recordings differed at 445/6,568 (6.78\%). Comparing the two forced passes directly gave 214/3,309 (6.47\%) and 217/3,284 (6.61\%), respectively. The comparison changes verification boundaries and cannot establish bitwise equality. The optimized preset is limited to single-request greedy inference.
+
 The constructed long documents measure specific retrieval and transformation workloads. A public benchmark prompt used for timing says little about the correctness of the answer. Script detection can miss mixed-language artifacts even when it identifies the dominant language correctly. Finally, the server and Apple Silicon deployments use different target quantization and runtime implementations. Every comparison is local to its deployment.
 
 \begin{thebibliography}{99}
