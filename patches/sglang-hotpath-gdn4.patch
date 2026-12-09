@@ -1,0 +1,53 @@
+diff --git a/python/sglang/kernels/ops/attention/linear/fused_sigmoid_gating_recurrent.py b/python/sglang/kernels/ops/attention/linear/fused_sigmoid_gating_recurrent.py
+index 3cbc655..b1249b0 100644
+--- a/python/sglang/kernels/ops/attention/linear/fused_sigmoid_gating_recurrent.py
++++ b/python/sglang/kernels/ops/attention/linear/fused_sigmoid_gating_recurrent.py
+@@ -37,6 +37,23 @@ def _q4_tile(value):
+ _Q4_TILE = _q4_tile(os.getenv("SGLANG_Q4_HOTPATH_GDN8", "0"))
+ _Q4_HITS = 0
+ _Q4_SM120 = is_cuda() and get_device_sm() == 120
++_Q4_TILE4 = _q4_tile(os.getenv("SGLANG_Q4_HOTPATH_GDN4", "0"))
++_Q4_HITS4 = set()
++
++
++def _q4_tuple_pitch(u, key, gate):
++    # Slot pitch can exceed the current graph's four input rows. A narrowed
++    # view with a larger backing stride is not a valid dense ring here.
++    if u is None or key is None or gate is None or u.ndim != 4:
++        return 0
++    slots, pitch, heads, dim = u.shape
++    if (
++        slots > 0 and pitch in (4, 8) and (heads, dim) == (32, 128)
++        and key.shape == u.shape and gate.shape == u.shape[:-1]
++        and all(t.is_contiguous() and t.dtype == torch.float32 for t in (u, key, gate))
++    ):
++        return pitch
++    return 0
+ 
+ 
+ def _select_recurrent_launch_config(
+@@ -789,6 +806,24 @@ def fused_sigmoid_gating_delta_rule_update(
+             print(f"[q4-hotpath] GDN8 tile={_Q4_TILE} lossless tuple verify", flush=True)
+         _Q4_HITS += 1
+         BV, force_fma = _Q4_TILE
++    elif (
++        _Q4_TILE4[0] and _Q4_SM120 and use_pdl
++        and (B, N, T, H, HV, K, V) == (1, 1, 4, 16, 32, 128, 128)
++        and cache_steps in (4, 8)
++        and q.dtype == k.dtype == v.dtype == torch.bfloat16
++        and not (is_kda or cache_ring or match_cutedsl_decode or round_beta_to_input_dtype)
++        and disable_state_update and use_qk_l2norm_in_kernel
++        and retrieve_parent_token is None and cu_seqlens is not None
++        and intermediate_states_buffer is None and initial_state_source is not None
++        and initial_state_source.dtype == torch.float32
++        and (BV, num_warps) == (32, 1)
++    ):
++        pitch = _q4_tuple_pitch(u_states_buffer, k_states_buffer, g_states_buffer)
++        if pitch >= cache_steps:
++            if (cache_steps, pitch) not in _Q4_HITS4:
++                print(f"[q4-hotpath] GDN4 tile={_Q4_TILE4} cache_steps={cache_steps} pitch={pitch}", flush=True)
++                _Q4_HITS4.add((cache_steps, pitch))
++            BV, force_fma = _Q4_TILE4
+     BK = triton.next_power_of_2(K)
+     NK, NV = triton.cdiv(K, BK), triton.cdiv(V, BV)
+     assert NK == 1, "NK > 1 is not supported yet"

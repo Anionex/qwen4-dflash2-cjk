@@ -92,7 +92,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--base", type=Path, default=ROOT/"src/sglang-eval")
     p.add_argument("--patch", choices=("dynamic", "dynamic-ready", "hotpath-qsa8", "hotpath-head",
-                                        "hotpath-hc8", "hotpath-gdn8", "hotpath-gemv8", "hotpath-combine8"),
+                                        "hotpath-hc8", "hotpath-gdn8", "hotpath-gdn4",
+                                        "hotpath-gemv8", "hotpath-combine8"),
                    action="append", default=[])
     p.add_argument("--full-cover", action="store_true",
                    help="capture a second linear target graph for fully covered QSA requests")
@@ -116,6 +117,8 @@ def main():
     check(len(set(ids)) == len(ids) == 29, "incorrect Chinese validation inventory")
     check("dynamic-ready" not in a.patch or ("dynamic" in a.patch and
           a.patch.index("dynamic") < a.patch.index("dynamic-ready")), "apply dynamic before dynamic-ready")
+    check("hotpath-gdn4" not in a.patch or ("hotpath-gdn8" in a.patch and
+          a.patch.index("hotpath-gdn8") < a.patch.index("hotpath-gdn4")), "apply gdn8 before gdn4")
     if a.full_cover:
         check("hotpath-qsa8" in a.patch and os.getenv("SGLANG_Q4_HOTPATH_QSA8") == "strict"
               and not a.branch and "dynamic" not in a.patch, "full coverage requires the strict linear QSA8 kernel")
@@ -170,9 +173,10 @@ def main():
             branch_bench.main(["--policy", a.branch, *sys.argv[1:]])
         elif a.full_cover:
             import sglang
+            from sglang.srt.entrypoints.engine import Engine
             from cover_qsa import engine_class
             from unittest.mock import patch
-            with patch.object(sglang, "Engine", engine_class(sglang.Engine)):
+            with patch.object(sglang, "Engine", engine_class(Engine)):
                 bench.main()
         else:
             bench.main()

@@ -371,7 +371,7 @@ Figure~\ref{fig:finalists} shows all 28 entries from eleven stages of online sel
 
 \subsection{Verification width and branching}
 
-Motivated by confidence scheduling~\cite{dspark} and fork-aware draft trees~\cite{dfork}, we simulated two changes on the 29 Chinese validation prompts. First we kept the eight-row draft forward intact and compared verifying four or eight rows. We used the product of the first four selected conditional probabilities to decide which length to retain. This score measures confidence within the truncated candidate set and can be miscalibrated. Second we allowed the runner-up at each of the first two positions and recomputed each later selector decision given its own predecessor. We merged shared prefixes and ranked complete nodes by cumulative conditional probability, breaking ties in favor of shorter prefixes. Branches share backbone logits, so an early fork may invalidate later predictions.
+Motivated by confidence scheduling~\cite{dspark} and probability-ranked draft trees~\cite{ddtree,dfork}, we simulated two changes on the 29 Chinese validation prompts. First we kept the eight-row draft forward intact and compared verifying four or eight rows. We used the product of the first four selected conditional probabilities to decide which length to retain. This score measures confidence within the truncated candidate set and can be miscalibrated. Second we allowed the runner-up at each of the first two positions and recomputed each later selector decision given its own predecessor. We merged shared prefixes and ranked complete nodes by cumulative conditional probability, breaking ties in favor of shorter prefixes. Branches share backbone logits, so an early fork may invalidate later predictions.
 
 Each simulated path advances by its own accepted prefix plus a target token. We check the unmodified path against the stored seven-position masks before counting any alternative. On two versions of the same recorded continuations, a threshold of 0.25 saved 27.6--28.3\% of target rows at a cost of 0.36--0.64\% more calls. Allocating two fixed leaves saved only 8 and 17 calls. Ranking a seven-node tree by path probability saved 78 and 82 calls. These calculations omit graph dispatch, cache updates and all changes in the continuation induced by fresh generation.
 
@@ -385,11 +385,15 @@ The average cost per verification, including amortized prefill and host time, is
 
 With a synchronous scheduler, 1,822 of 3,227 calls took the four-row graph and 1,405 took the eight-row graph. The target processed 18,528 rows, 28.2\% fewer than eight times the observed call count. All 737 width changes used captured graphs. The resulting rate was 184.00 tokens/s. Synchronizing on the current draft's confidence can consume the time saved by skipping target rows.
 
+The matching synchronous control reached 183.94 tokens/s. Under overlap scheduling, reading the current confidence yielded 187.41 tokens/s. We then queried the previous block's completion event without waiting. The scheduler used the wide graph when the score was unavailable, including the first block of each request. In 87 requests we observed 87 such fallbacks. This variant reached 193.12 tokens/s, 3.80\% above the ordinary overlapped chain. Its AL was 2.95, below the control's 2.98. The target processed 19,672 rows in 3,408 launches, including 488 rows discarded after request completion.
+
 \subsection{Committing a noncontiguous path}
 
 We implemented a greedy tree verifier for requests whose prompt, generation budget and two speculative windows fit within 2,048 positions. Each tree node uses its depth for rotary position encoding. Sparse attention sees the input prefix, ancestors and current node. The gated delta network (GDN) keeps a separate FP32 recurrent snapshot for each node. Token n-grams and convolution history follow the same ancestry. At the first disagreement the rejected subtree becomes unreachable. We gather the winning KV rows and five sets of target features into contiguous positions and commit the recurrent state at the winning endpoint.
 
 In 2,750 measured tree calls, 1,901 trees contained forks. Alternative paths won 348 times and contributed 529 accepted tokens. Of the 2,750 commits, 399 required noncontiguous rows. On these 25 prompts AL rose from 2.82 to 3.03. Throughput rose by 1.68\% with a paired interval of $[-1.08,4.37]$\%. Four longer prompts exposed a severe limitation of this implementation. Its eager linear fallback lowered their throughput from 148.16 to 43.16 tokens/s, bringing the full 29-prompt rate down to 127.55.
+
+We replaced 40 separate index and write operations on the 20 KV tensors with one kernel, and fused the ancestry and acceptance calculations. The kernels matched a PyTorch reference on 40 test paths. With the same eligibility rule, throughput on short requests reached 208.73 tokens/s, 6.90\% above the stock chain. The full workload still reached only 132.73 tokens/s. This result motivated a second graph for the long requests.
 
 \begin{table}[t]
 \centering
@@ -440,6 +444,7 @@ The constructed long documents measure specific retrieval and transformation wor
 \bibitem{vat} G. Gu et al. \emph{Verification-Aware Training for Speculative Decoding}. 2026. \url{https://arxiv.org/abs/2608.30135}
 \bibitem{dreal} M. Wei et al. \emph{D-REAL: Acceptance-Length Optimization with Unbiased Gradients for Speculative Decoding}. 2026. \url{https://arxiv.org/abs/2611.10432}
 \bibitem{dspark} X. Cheng et al. \emph{DSpark: Confidence-Scheduled Speculative Decoding with Semi-Autoregressive Generation}. 2026. \url{https://arxiv.org/abs/2607.05147}
+\bibitem{ddtree} L. Ringel and Y. Romano. \emph{Accelerating Speculative Decoding with Block Diffusion Draft Trees}. 2026. \url{https://arxiv.org/abs/2604.12989}
 \bibitem{dfork} Z. Zheng, C. Cheng, C. Tang, and T. Zhao. \emph{DForkTree: Accelerating Speculative Decoding with Fork-Aware Block Diffusion Draft Trees}. 2026. \url{https://arxiv.org/abs/2611.12356}
 \end{thebibliography}
 \end{document}

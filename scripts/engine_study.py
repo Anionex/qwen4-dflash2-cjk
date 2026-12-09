@@ -14,7 +14,7 @@ from continuation_audit import nonsealed
 from engine_variant import check, FLAGS, options, PATCHES, PROMPTS, sources, digest
 from servers import server
 
-OPT = ("hotpath-head", "hotpath-qsa8", "hotpath-gdn8", "hotpath-gemv8",
+OPT = ("hotpath-head", "hotpath-qsa8", "hotpath-gdn8", "hotpath-gdn4", "hotpath-gemv8",
        "hotpath-combine8", "hotpath-hc8", "dynamic", "dynamic-ready")
 DEFAULTS = {"SGLANG_OPT_DFLASH_AUX_GRAPH":"0", "SGLANG_OPT_DFLASH_COMMIT_METADATA":"0"}
 
@@ -88,8 +88,9 @@ def overlay(plan_path, arm, output):
         stack.enter_context(patch.object(bench,"engine_sources",verified))
         if cover:
             import sglang
+            from sglang.srt.entrypoints.engine import Engine
             from cover_qsa import engine_class
-            stack.enter_context(patch.object(sglang,"Engine",engine_class(sglang.Engine)))
+            stack.enter_context(patch.object(sglang,"Engine",engine_class(Engine)))
         yield ledger
 
 
