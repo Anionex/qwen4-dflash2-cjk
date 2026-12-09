@@ -1,0 +1,235 @@
+{
+  "format": "hex, most significant bit first, right padded with zero bits",
+  "rows": {
+    "initial-fit": {
+      "hit": "2492492492492492492492492c9249249249249249249249249649249249249249249249249249249249249249249249249249249249249249249249249249249249249249249249",
+      "covered": "6db6db6db6db6db6db6cb6db6db6db6db6db6db6db6db6db6db6db6db6fb6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db",
+      "raw": "24100924b2592412482492112c820920b4cb05920164925920905824824024925920804924824b64125925b04964924124b20824b2412596596492890492492410c8249249609249"
+    },
+    "initial-dev": {
+      "hit": "249249249249249249249249249249249249249249249249249249249249249249249249",
+      "covered": "6db6db6db6db6db6db6cb6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db",
+      "raw": "2c92082480492c92480c925961921b24964924924924924924b240249209249249249248"
+    },
+    "adam2-direct-576-lr0.0001-ep12-s719-fit": {
+      "hit": "fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffdffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "covered": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "raw": "ffffffffffffffffffffffffffffff7fffffffffffffffffffffffffdffffffffffffffffffffffffffffdffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    "adam2-direct-576-lr0.0001-ep12-s719-dev": {
+      "hit": "25924b249249269248a492492c921924924924924964924b04b64ba41249349249243243",
+      "covered": "6db6fb6db6db6fb3daecbefb6db6db6fb6cb6db6db6cbedb6db7dba5b6db7dbedf2fb6db",
+      "raw": "25924b2404492492480c12492c921b24964924924964924a04a24a24120924924924924a"
+    },
+    "adam2-direct-576-lr0.0001-ep36-s719-fit": {
+      "hit": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "covered": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "raw": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    "adam2-direct-576-lr0.0001-ep36-s719-dev": {
+      "hit": "25924b249249269248a492492c821924924924924964924b04b24ba41249349249243243",
+      "covered": "6db6fb6db6db6fb3daecbefb6db6db6fb6cb6db6db6cbedb6db7dba5b6db7dbedb2fb6db",
+      "raw": "25924b2404492492480c12492c921b24964924924964924a04a24a24120924924924924a"
+    },
+    "adam2-direct-576-lr1e-05-ep12-s719-fit": {
+      "hit": "2c92592c9ad92d924b2492492d9a592cb2cb2592596592d92c97d92d92492d96592692496cb2e924b2d92db3492c924b2592db2592db2d96497c92c92492492c92c924925b64965b",
+      "covered": "edf6fb7dbedf6fb7dbedb6fb7dbedf6fb7dbedf6db7db6df6db7dbfdf6fb7dbedf6fb7dbedb6fb7dbedf6fb7dbedf6db6dbedf6fb7db6df6fb7fbedf6fb7db6df6fb7dbedf6df7db",
+      "raw": "24924924b25924b2492492912d825928b6cb0d960b6492592c90582c924025965b20824964824b64125965b0496c964124b24a24b25125965b65b2890492492492c824924964964b"
+    },
+    "adam2-direct-576-lr1e-05-ep12-s719-dev": {
+      "hit": "25b24924924926924924924924920924924924924924924b249649249249249249241243",
+      "covered": "6db6db6db6db6fb6db6cf6fb6db6db6db6cb6db6db6cb6db6db6db6db6db6db6db6db6db",
+      "raw": "2c92492480492c92480c925920921b24964924924924924a24a24824920924924924924a"
+    },
+    "adam2-joint-576-lr0.0001-ep12-s719-fit": {
+      "hit": "ffffffffffffffffffffffffffffdffffffffffffffffffffffffffffffffffffffffffffffffffffffffdffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "covered": "ffffffffffffffffffffffffffffdfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "raw": "fdfffffffffffdffffffffffffffdf7ffffffdfffffffffffff7ffffdeffffffdffffffffffffffffffffdffffefffffffffffffffffffffff7fffffffffffffffffffbffffffffb"
+    },
+    "adam2-joint-576-lr0.0001-ep12-s719-dev": {
+      "hit": "25924b249249269248a492492c921924924924924964924904b649a41249349249243243",
+      "covered": "6db6fb6db6db6fb7daecb2fb6d96db6fb6db6db6db7db6db6db6dbedb6db7dbedb6fb6df",
+      "raw": "25924b2484492c92480c125944921b20964924924924924a04b248240209249249041248"
+    },
+    "adam2-joint-576-lr0.0001-ep36-s719-fit": {
+      "hit": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "covered": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "raw": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    "adam2-joint-576-lr0.0001-ep36-s719-dev": {
+      "hit": "25924b2492492492488492496c929924924924124124924905b249241249349049241241",
+      "covered": "6db6db6db6db6db7dadcb6db6d96db6db6db6db2db7cb6db6db6cbadbadb7dbedb6db6df",
+      "raw": "25924b2410492c92580c324944929920964924124924924a04b648240209249249041240"
+    },
+    "adam2-joint-576-lr1e-05-ep12-s719-fit": {
+      "hit": "2492592c9ad92d924b2492492d92592cb2cb2592596592d92c97d92d92596d96596492496cb2eb64b2d92db3492d924b2592db2592db2d96497cb2c92492492c96c924925b64965b",
+      "covered": "edf6db7dbedf6fb7dbedb6fb6dbedf6fb7dbedf6db7db6df6db7db7df6fb7dbedb6db7dbedb6fb7dbedf6fb7dbedf6db6dbedb6fb6db6df6fb7dbedf6fb6db6df6fb7dbedf6df7db",
+      "raw": "24924924b25924b2492492992d825b28b6cb2d965b6596592c94592c92432d965b2082496482cb64125965b0496d964124b24a24b25125965b65b2892492492492c824925964964b"
+    },
+    "adam2-joint-576-lr1e-05-ep12-s719-dev": {
+      "hit": "25b24924924926924924924924920924924924924924924b249249249249249249241243",
+      "covered": "6db6db6db6db6fb6db6cf6fb6db6db6db6db6db6db6dbedb6db6cb6db6db6db6db6db6db",
+      "raw": "2d92492480492c92480c925920921b24964924924924924a24b24824920924924924924a"
+    },
+    "adam2-kl-576-lr0.0001-ep12-s719-fit": {
+      "hit": "fdfeffffbfdffdffdbfdfefb6fbfdf7ffffbfdfeffffbedfeff7dffdf7ff7fbedfeffffffff7ffffbfffedfffbeffefffdbfffeffffbffffff7fffffeffffffff7ff7fbfdfeffffb",
+      "covered": "fdffffffffdffffffffffeff7fffdf7ffffffdfefffffffffff7fffdffffffffdfffffffffffffffffffeffffbeffffffdffffefffffffffff7fffffefffffffffffffbfdfeffffb",
+      "raw": "fdfeffffbedffdffdbedfefb7fb7df6ffffbfdfeffefb6dfedf7df7dd6ff7fbfdf6fbeffefb6ffffbfffedffdbeffefbfdbfff6ffffbfffeff7fffffeffffbfff7ff7fbfdfefffdb"
+    },
+    "adam2-kl-576-lr0.0001-ep12-s719-dev": {
+      "hit": "25924b249249269248a492492c921924924924924964924b05b649a41249349049241243",
+      "covered": "6db6fb6db6db6fb7daecb2fb6d96db6fb6db6db6db7db6db6db6dbedb6db7dbedb6fb6db",
+      "raw": "25924b2480492c92480c925944921b20964924924924924a04b248240209249249041248"
+    },
+    "adam2-kl-576-lr0.0001-ep36-s719-fit": {
+      "hit": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "covered": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "raw": "fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffdffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    "adam2-kl-576-lr0.0001-ep36-s719-dev": {
+      "hit": "25924b2492492492488492496c929924924924124124924905b249241249349049241241",
+      "covered": "6db6db6db6db6db7dadcb6db6d96db6db6db6db2db7cb6db6db6cbadbadb7dbedb6db6df",
+      "raw": "25924b2410492c92580c324944929920964924124924924a04b648240209249249041240"
+    },
+    "adam2-kl-576-lr1e-05-ep12-s719-fit": {
+      "hit": "2492592c9ad92d924b2492492d92592cb2cb2592596592592497d92d92496d96596492496cb24b64b2d92db34965924b25925b2592db2596596cb2492492492c96c924925b64965b",
+      "covered": "edf6db7dbedb6db7db6db6db6dbedb6db7db6df6db6db6df6db7db6db6fb6dbedb6db6dbedb6fb7dbedf6fb7db6db6db6dbedb6db6db6df6fb7db6db6fb6db6db6db6dbedb6db7db",
+      "raw": "24920924b25924324b2492992d825b28b6cb2d965b6492592cb4592c92432d965b24824964824b64125965b0496d964124b24a24b25125965b65b2892492492492c824925b64964b"
+    },
+    "adam2-kl-576-lr1e-05-ep12-s719-dev": {
+      "hit": "25b24924924926924924924924920924924924924924924b249249249249249249249243",
+      "covered": "6db6db6db6db6fb6db6cb6fb6db6db6db6db6db6db6dbedb6db6db6db6db6db6db6db6db",
+      "raw": "2c92492480492c92480c925920921b24964924924924924a24b24824920924924924924a"
+    },
+    "adam2-rank-576-lr0.0001-ep12-s719-fit": {
+      "hit": "fdffffffffdffdffffffffffffffdffffffffffffffffffffff7ffffffffffffdffffffffffffffffffffdffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "covered": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "raw": "fdfffffffffffdffffffffffffffdf7fffffffffffffffffffffffffdffffffffffffffffffffffffffffdffffffffffffffffffffffffffff7fffffffffffffffffffbfffffffff"
+    },
+    "adam2-rank-576-lr0.0001-ep12-s719-dev": {
+      "hit": "25924b249249269248a492492c921924924924924964924905b249a41249349249241243",
+      "covered": "6db6fb6db6db6fb3daecb2fb6d96db6fb6db6db6db7db6db6db6dbedb6db7dbedb6fb6df",
+      "raw": "25924b2404492c92480c125944921b20964924924924924a04b248240209249249041248"
+    },
+    "adam2-rank-576-lr0.0001-ep36-s719-fit": {
+      "hit": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "covered": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "raw": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    "adam2-rank-576-lr0.0001-ep36-s719-dev": {
+      "hit": "25924b2492492492488492496c929924924924124124924905b249241249349049241241",
+      "covered": "6db6db6db6db6db7dadcb6db6d96db6db6db65b2db7cb6db6db6cbadbadb7dbedb6db6df",
+      "raw": "25924b2410492c92580c324944929920964924124924924a04b648240209249249041240"
+    },
+    "adam2-rank-576-lr1e-05-ep12-s719-fit": {
+      "hit": "2492592c92d92d924b2492492d92592cb2cb2592592592592497d92592492d96496692496cb2496492d92d934925924b2492db2592dba596496492492492492c92c924925b64965b",
+      "covered": "edf6fb7dbedf6fb7dbedb6fb6dbedf6fb7dbedf6db7db6df6db7db7df6fb7dbedf6fb7dbedb6fb7dbedf6fb7dbedfedb6dbedb6fb7dbedf6fb7fbedf6fb7db6df6fb7dbedf6df7db",
+      "raw": "24924924b25924b2492492992d825b28b6cb2d965b6596592c94592c924325965b2882496482cb64125965b0496d964124b25a24b25925965b65b2892492492492c924925964964b"
+    },
+    "adam2-rank-576-lr1e-05-ep12-s719-dev": {
+      "hit": "25b24924924926924924924924920924924924924924924b249249249249249249241243",
+      "covered": "6db6db6db6db6fb6db6cf6fb6db6db6db6db6db6db6db6db6db6cb6db6db6db6db6db6db",
+      "raw": "2d92492480492c92480c925920921b24964924924924924a24b24824920924924924924a"
+    },
+    "margin-joint-144-0.5-fit": {
+      "hit": "ffffffffffffffffffffffffffffffffffff",
+      "covered": "ffffffffffffffffffffffffffffffffffff",
+      "raw": "ff7dbfffffffff7ffeffffb7ffefbffbfdff"
+    },
+    "margin-joint-144-0.5-dev": {
+      "hit": "24b24b24924926924924924924920924924924924924924b249249249249349249249343",
+      "covered": "6db6db6db6db6fb6db6cf6fb6db6db6db6cb6db6db6dbedb6db6dbedb6db7db6db6db7db",
+      "raw": "2c924b2480492c92480c925920921b24964924924924924b24b240249209249249249248"
+    },
+    "margin-joint-36-0.5-fit": {
+      "hit": "fffffffff0",
+      "covered": "fffffffff0",
+      "raw": "ff7dbffff0"
+    },
+    "margin-joint-36-0.5-dev": {
+      "hit": "24924924924926924924924924924924924924924924924b249249249249349249249349",
+      "covered": "6db6db6db6db6fb6db6cb6fb6db6db6db6db6db6db6db6db6db6db6db6db7db6db6db7db",
+      "raw": "2c92082480492c92480c925920921b24964924924924924924b240249209249249249248"
+    },
+    "margin-joint-576-0.5-fit": {
+      "hit": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "covered": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "raw": "ff7dbfffffffff7ffeffffb7ffefbffbfdffdfffb7fffffffbfdfeffeff6fffffffbedffffefffff7ffffffdfffffff7ffffbefffff7ffffffffffbfdfffffff7dfefffffffbffff"
+    },
+    "margin-joint-576-0.5-dev": {
+      "hit": "25b24b249249269249a4924924920924924924924924924b249249249249249249241241",
+      "covered": "6db6db6db6db6fb3dbecf2fb6db6db6db6cb6db6db6cbedb6db6dbe5b6db7dbedb6db6db",
+      "raw": "2d924b2400492c92480c925921921b24964924924924924a24b248249209249249249248"
+    },
+    "margin-joint-576-2.0-fit": {
+      "hit": "fffffffffffffffffffffffffffffffffffffffff7ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "covered": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "raw": "ff7dbfffffffff7ffeffffb7ffefbffbfdffdfffb7fffffffbfdfeffeff6fffffffbedffffefffff7ffffffdfffffff7ffffbefffff7ffffffffffbfdfffffff7dfefffffffbffff"
+    },
+    "margin-joint-576-2.0-dev": {
+      "hit": "25b24b249249269249a492492c920924924924924964924b249249249249349249241241",
+      "covered": "6db6db6db6db6fb3dbecf2fb6db6db6fb6cb6db6db6cbedb6db7dbe5b6db7dbedb6db6db",
+      "raw": "2d924b2404492c92480c925921921b24964924924924924a24b248249209249249249248"
+    },
+    "margin-raw-144-0.5-fit": {
+      "hit": "fcfe5ffddfcfedd6cffdb34fedba5dbddb59",
+      "covered": "ffffffffffffffffffffffffffffffffffff",
+      "raw": "ff7dbfffffffff7ffeffffb7ffefbffbfdff"
+    },
+    "margin-raw-144-0.5-dev": {
+      "hit": "24b24b24924926924924924924920924924924924924924b249249249249349249249343",
+      "covered": "6db6db6db6db6fb6db6cf6fb6db6db6db6cb6db6db6dbedb6db6dbedb6db7db6db6db7db",
+      "raw": "2c924b2480492c92480c925920921b24964924924924924924b248249209249249249248"
+    },
+    "margin-raw-36-0.5-fit": {
+      "hit": "fcfe5ffdd0",
+      "covered": "fffffffff0",
+      "raw": "ff7dbffff0"
+    },
+    "margin-raw-36-0.5-dev": {
+      "hit": "24924924924924924924924924924924924924924924924b249249249249349249249349",
+      "covered": "6db6db6db6db6db6db6cb6fb6db6db6db6db6db6db6db6db6db6db6db6db7db6db6db7db",
+      "raw": "2c92082480492c92480c925920921b24964924924924924924b240249209249249249248"
+    },
+    "margin-raw-576-0.5-fit": {
+      "hit": "fcfe5feddfcffdd6cffcb34fedba5dbddb5b64f7d9bd9ac926b7cdb7b7ddedda4df6fbc93dbb69f6b7c93e97f9b5b24ff797d97d9bfbbdbb4dbe9b6bbdb7cb3cd35d76b7ff66d65f",
+      "covered": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "raw": "ff7dbfffffffff7ffeffffb7ffefbffbfdffdfffb7fffffffbfdfeffeff6fffffffbedffffefffff7ffffffdfffffff7fffffefffff7ffffffffffbfdfffffff7dfefffffffbffff"
+    },
+    "margin-raw-576-0.5-dev": {
+      "hit": "25b24b249249269249a4924925920924924924924924924b259649249249249249241241",
+      "covered": "6db6db6db6db6fb3dbecf2fb6db6db6db6cb6db6db6cbedb6db6db65b6db7dbedb6db6db",
+      "raw": "2d924b2400492c92480c925921921b24964924924924924824b248249209249249249248"
+    },
+    "teacher-144-fit": {
+      "hit": "fffffffffffbf7ffffb7ff6fffffefbffffb",
+      "covered": "ffffffffffffffffffffffffffffffffffff",
+      "raw": "ff7dbfffffffff7ffeffffb7ffefbffbfdff"
+    },
+    "teacher-144-dev": {
+      "hit": "60b24b24165924b24a00924b2492810492492402012082490592432016090494c9041243",
+      "covered": "6dba5b7db65b6cb2da4cb65b6db2db6db64bedbadb64b6df6fb7cba5b61b7d96df4eb65b",
+      "raw": "08924b2492592492480c905904929b2096090412012092410492402092093494c904124a"
+    },
+    "teacher-36-fit": {
+      "hit": "fffffffff0",
+      "covered": "fffffffff0",
+      "raw": "ff7dbffff0"
+    },
+    "teacher-36-dev": {
+      "hit": "21b2492492492692488c92592492d1241609248241209a49259249241209349649241242",
+      "covered": "6db65b6db6db6eb2dbccb6db6db6db6fb7db6dbedb6cbedf6db6cfadb21b7db6db6db6db",
+      "raw": "2492082480492492480c12592492d360960924924920924a04b2c82492092492c904124a"
+    },
+    "teacher-576-fit": {
+      "hit": "fffffffffffbf7ffffb7ff6fffffefbffffbffffffffffffffffffffffffbfffffeebedf7fbfffbfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffefffff",
+      "covered": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "raw": "ff7dbfffffffff7ffeffffb7ffefbffbfdffdfffb7fffffffbfdfeffeff6fffffffbedffffefffff7ffffffdfffffff7ffffbefffff7ffffffffffbfdfffffff7dfefffffffbffff"
+    },
+    "teacher-576-dev": {
+      "hit": "24924824165b04935a0c00492092990012490482532492c90492412410412418c9041240",
+      "covered": "edb2db7f965b6db3fa0cb27b6db2df28b64b24b2db64badf6d97cf65965b3d9edb4eb7ce",
+      "raw": "2c924a2410512c92580c124900929b0096010482022092c02482402010012410c9001248"
+    }
+  }
+}

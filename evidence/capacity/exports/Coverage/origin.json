@@ -1,0 +1,12 @@
+{
+  "arm": "B",
+  "step": 4800,
+  "tag": "coverage6400-03",
+  "base": "c5a9152602aa9af9165e518f1df3aa09688217fe",
+  "target": "b5e5f103d0413640b83981af5b9cb932fd0e6d53",
+  "canonical": "617ffec26c00a3194d652148d1c70ba1304121d7a4dce116b780f7303f509da8",
+  "protocol": "385730c1c709d684dbbbc71f939c96318b846f998df6605f66b876f7936e9170",
+  "schedule": "6b6aafb1785968cd6dfd6a59896e22a118f9ec836bf3f460dc6381c977f71798",
+  "validation": "5bfa970337dc305c1d4450e8aba1d388f6e1a3aad09730e9cde2b371f93449a3",
+  "driver": "01bc770bc7b3ab54badfeda958f837c416c4c10d0ec396e883f91b2dbf8d02cd"
+}

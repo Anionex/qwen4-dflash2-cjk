@@ -583,8 +583,7 @@ def hardware(engine_source):
                 cuda=torch.version.cuda, engine_source=engine_source)
 
 
-def main():
-    a = args_for()
+def run(a):
     freeze = check_freeze(a)
     server, kind, digest, config_hash = configure(a, freeze)
     folder = a.out/a.mode
@@ -633,6 +632,10 @@ def main():
                 run_phase(a, phase, engine, tok, identity, witness)
         finally:
             engine.shutdown()
+
+
+def main():
+    run(args_for())
 
 
 if __name__ == "__main__":

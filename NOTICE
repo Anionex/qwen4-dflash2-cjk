@@ -23,5 +23,8 @@ project-specific modifications.
 The upstream dataset license labels and revisions are in data/sources.json
 and data/public_sources.json. See data/README.md for attribution, prompt
 transformations and the fields retained in public benchmark records.
+See data/benchmark-notices.md for the seven evaluation sources, including
+OpenAI, the MMLU authors, LMSYS, Google Research and HAERAE. Copies of
+upstream notices and license texts are included in data/licenses/.
 The repository license does not replace the terms of the original datasets,
 target model or any third-party runtime.

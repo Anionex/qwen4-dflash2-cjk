@@ -1,0 +1,12 @@
+{
+  "arm": "B",
+  "step": 9600,
+  "tag": "full9600-tile",
+  "base": "c5a9152602aa9af9165e518f1df3aa09688217fe",
+  "target": "b5e5f103d0413640b83981af5b9cb932fd0e6d53",
+  "canonical": "877a81e06e032edc8cbbe516b1f1aa1f71408950b2bb55c3fbec6090b44426ae",
+  "protocol": "bd46ec8990c54a6c9c4c67182c33ae27260fe3a273b3788cd15956dc021ee6f1",
+  "schedule": "d8972f304137d3856835f7ef36f85ba43b808a39dd94df9b00c9b2d44f21584c",
+  "validation": "7eeada7500dd8a24849ab0bcdd7afe999044f7c86ee102ca9ffcf86179128e12",
+  "driver": "01bc770bc7b3ab54badfeda958f837c416c4c10d0ec396e883f91b2dbf8d02cd"
+}

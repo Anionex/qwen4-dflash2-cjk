@@ -67,6 +67,11 @@ def schedule(records, args, config, *, sampler=None):
             raise ValueError("supply either an anchor prefix or a custom sampler")
         from train_prefix import PrefixSampler
         sampler = PrefixSampler(args.seed, args.anchor_prefix)
+    if getattr(args, "contiguous_anchors", False):
+        if sampler is not None:
+            raise ValueError("cannot combine an anchor window and a custom sampler")
+        from verify_cost import WindowSampler
+        sampler = WindowSampler(args.seed)
     counts, steps, remaining = Counter(), [], args.anchor_budget
     for _ in range(args.steps):
         need = min(remaining, args.anchors * args.batch) if args.arm else None

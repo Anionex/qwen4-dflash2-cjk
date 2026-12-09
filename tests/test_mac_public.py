@@ -45,8 +45,9 @@ class MacPublicTest(unittest.TestCase):
             source.write_text("".join(json.dumps(r)+"\n" for r in fixture()))
             args = ["mac_public.py", "--runner", "test", "--input", str(source), "--candidate", "candidate",
                     "--out", str(out), "--sha256", public.sha(source)]
+            seal = {"sources": {"public": {"sha256": public.sha(source)}}}
             with patch.object(sys, "argv", args), patch.object(public.subprocess, "run", fake_run), \
-                    patch.object(public, "PUBLIC_SHA256", public.sha(source)):
+                    patch("freeze.read_seal", return_value=seal):
                 public.main()
             results = json.loads((out/"by-benchmark.json").read_text())
             self.assertEqual(set(results), set("abcd"))
@@ -57,7 +58,7 @@ class MacPublicTest(unittest.TestCase):
             self.assertEqual(public_row["prompt_tokens"], 11)
             extra = args + ["--tc", "t", "--onpolicy", "o", "--per-lang", "3", "--out", str(Path(d)/"extended")]
             with patch.object(sys, "argv", extra), patch.object(public.subprocess, "run", fake_run), \
-                    patch.object(public, "PUBLIC_SHA256", public.sha(source)):
+                    patch("freeze.read_seal", return_value=seal):
                 public.main()
             rows = list(public.read_rows(Path(d)/"extended/release/raw.jsonl"))
             self.assertEqual(len(rows), 315)

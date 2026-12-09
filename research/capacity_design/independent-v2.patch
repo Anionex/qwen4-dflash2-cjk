@@ -1,0 +1,41 @@
+--- a/stage.py
++++ b/stage.py
+@@ -65,7 +65,6 @@
+     p=argparse.ArgumentParser()
+     p.add_argument('--count',type=int,required=True)
+     p.add_argument('--long',action='store_true')
+-    p.add_argument('--independent',action='store_true')
+     opt=p.parse_args()
+     live_soft.configure()
+     lex=lexicon().tolist()
+@@ -75,7 +74,7 @@
+     (dest/'taps').mkdir(exist_ok=True,parents=True)
+     tr=verify_recipe(train,'train',FRESH)
+     va=verify_recipe(valid,'reserve_validation',RESERVE)
+-    assert len(tr['fields']['plan'])==(600 if opt.independent else 2640) and len(va['fields']['plan'])==120
++    assert len(tr['fields']['plan'])==2640 and len(va['fields']['plan'])==120
+     tset,vset=[{tuple(x) for x in r['fields']['plan']} for r in (tr,va)]
+     for j in (0,1):assert not {r[j] for r in tset}&{r[j] for r in vset}
+     assert tr['fields']['engine']==va['fields']['engine']
+--- a/factor_train.py
++++ b/factor_train.py
+@@ -70,11 +70,6 @@
+         if step in spec['checkpoints']:
+             path=stepdir/f'step-{step:04}.safetensors'
+             event.update(displacement=displacement(),peak_allocated=torch.cuda.max_memory_allocated(),sha256=save(path,m))
+-        elif spec.get('rolling') and step%spec['rolling']==0:
+-            home=root.parent/'rolling'
+-            home.mkdir(exist_ok=True)
+-            receipt=save(home/'draft.safetensors',m)
+-            e.atomic_json(home/'receipt.json',dict(tag=root.name,arm=arm,step=step,sha256=receipt))
+         details.append(event)
+         with (stepdir/'progress.jsonl').open('a') as out:print(json.dumps(event,allow_nan=False),file=out)
+         if step in spec['checkpoints'] or step%20==0 or step==1:
+@@ -103,7 +98,6 @@
+     p.add_argument('--arms',nargs='+',default=list(ARMS),choices=list(ARMS))
+     p.add_argument('--save',nargs='+',type=int,default=[16,32,64])
+     p.add_argument('--exclusive',action='store_true')
+-    p.add_argument('--rolling',type=int,default=0)
+     p.add_argument('--calibration',default='stage200')
+     a=p.parse_args()
+     assert e.sha(e.BIND)==e.BIND_SHA and e.sha(e.BASE/'model.safetensors')==e.bench.locked_draft('incoai')[1]

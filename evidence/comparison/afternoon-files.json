@@ -1,0 +1,150 @@
+[
+  {
+    "id": "Pilcothink/Qwen4-35B-A3B-DFlash2-NVFP4-Quarter-dome",
+    "revision": "47d602cb22fe764263b2464f863cfba5d94a4282",
+    "path": "model.safetensors",
+    "bytes": 421041928,
+    "sha256": "4c51b3e75f55e9c1209ffe207e745ac257565a908ba1a0555241c162f3157998",
+    "duplicate": null,
+    "sources": {
+      "README.md": {
+        "url": "https://huggingface.co/Pilcothink/Qwen4-35B-A3B-DFlash2-NVFP4-Quarter-dome/raw/47d602cb22fe764263b2464f863cfba5d94a4282/README.md",
+        "sha256": "e118bcd4e01672e0bd9fd90854093fbb543da8fa878220cbff92371d5b92fa27"
+      },
+      "config.json": {
+        "url": "https://huggingface.co/Pilcothink/Qwen4-35B-A3B-DFlash2-NVFP4-Quarter-dome/raw/47d602cb22fe764263b2464f863cfba5d94a4282/config.json",
+        "sha256": "dd8bd3ac1471d71340fcd1cfae051056520b182fee100604aa5280d0de292442"
+      }
+    }
+  },
+  {
+    "id": "chrizzn/Qwen4-35B-A3B-RTX3090-GPTQ-INT4",
+    "revision": "f48e834003e693021fc94b65fab314bffdf67159",
+    "path": "dflash2-int8/model.safetensors",
+    "bytes": 559812168,
+    "sha256": "53e594926a6b506ffd234ccea478c232f4e9aaf4578172332a61bc47faeb7151",
+    "duplicate": null,
+    "sources": {
+      "README.md": {
+        "url": "https://huggingface.co/chrizzn/Qwen4-35B-A3B-RTX3090-GPTQ-INT4/raw/f48e834003e693021fc94b65fab314bffdf67159/README.md",
+        "sha256": "43148e2268c66b419388101f496bd7226c53006f89e6466e32a25bc970cfdc31"
+      },
+      "dflash2-int8/config.json": {
+        "url": "https://huggingface.co/chrizzn/Qwen4-35B-A3B-RTX3090-GPTQ-INT4/raw/f48e834003e693021fc94b65fab314bffdf67159/dflash2-int8/config.json",
+        "sha256": "0a549bb167c684f2fc4fa327f85b9394242d965fbabe23c8386528d8fa0e4696"
+      }
+    }
+  },
+  {
+    "id": "jnjn/Qwen4-35B-A3B-Spark-UC-NVFP4",
+    "revision": "7eab17d1e0812ed32c1fbc2ba87a8c36d7e4051d",
+    "path": "dflash2/model.safetensors",
+    "bytes": 790326352,
+    "sha256": "50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d",
+    "duplicate": "original",
+    "sources": {
+      "README.md": {
+        "url": "https://huggingface.co/jnjn/Qwen4-35B-A3B-Spark-UC-NVFP4/raw/7eab17d1e0812ed32c1fbc2ba87a8c36d7e4051d/README.md",
+        "sha256": "8ec80f90be449d417877c5b93cefd72c7c67063416ec9b254335443907b3cd37"
+      },
+      "dflash2/README.md": {
+        "url": "https://huggingface.co/jnjn/Qwen4-35B-A3B-Spark-UC-NVFP4/raw/7eab17d1e0812ed32c1fbc2ba87a8c36d7e4051d/dflash2/README.md",
+        "sha256": "dce531bc72d258a325776ff616c6f74fcb790dc8a4f66a6fc18218dabb4c420a"
+      },
+      "dflash2/config.json": {
+        "url": "https://huggingface.co/jnjn/Qwen4-35B-A3B-Spark-UC-NVFP4/raw/7eab17d1e0812ed32c1fbc2ba87a8c36d7e4051d/dflash2/config.json",
+        "sha256": "62812584d0cb5a1824a8141d7996cd546a97df952fe785a8e6e0c07e96a0801f"
+      }
+    }
+  },
+  {
+    "id": "karwin7664/Qwen4-35B-A3B-KO-DMTP-v3",
+    "revision": "f748332d395c223a70c077d3788a7294b21ed7b9",
+    "path": "model.safetensors",
+    "bytes": 807112064,
+    "sha256": "560a19528524636d1ae7c2e2b3523dea473bb167baeaba62ab253a0843dbd002",
+    "duplicate": null,
+    "sources": {
+      "README.md": {
+        "url": "https://huggingface.co/karwin7664/Qwen4-35B-A3B-KO-DMTP-v3/raw/f748332d395c223a70c077d3788a7294b21ed7b9/README.md",
+        "sha256": "f115a4528d546f53361a1b5c1da7090934b4bd76a85a8ebe30a71906414e8858"
+      },
+      "config.json": {
+        "url": "https://huggingface.co/karwin7664/Qwen4-35B-A3B-KO-DMTP-v3/raw/f748332d395c223a70c077d3788a7294b21ed7b9/config.json",
+        "sha256": "19695cf0954ba55017305c0ec52f6eca0b636dd7df002bca90ab1ca849ad287a"
+      }
+    }
+  },
+  {
+    "id": "karwin7664/Qwen4-35B-A3B-KO-DMTP-v4",
+    "revision": "d0bafc2d0e9457fef04a3c7808d9a0bd0da71ee4",
+    "path": "model.safetensors",
+    "bytes": 807112064,
+    "sha256": "1029e3e17626756e78e2c12d14d06fdec2b18e9a6054c2528713d58004b6c68b",
+    "duplicate": null,
+    "sources": {
+      "README.md": {
+        "url": "https://huggingface.co/karwin7664/Qwen4-35B-A3B-KO-DMTP-v4/raw/d0bafc2d0e9457fef04a3c7808d9a0bd0da71ee4/README.md",
+        "sha256": "68fbf372532365bff68e95cad89fa9a00be0a3bcbf6113100a1b6b8fd872561d"
+      },
+      "config.json": {
+        "url": "https://huggingface.co/karwin7664/Qwen4-35B-A3B-KO-DMTP-v4/raw/d0bafc2d0e9457fef04a3c7808d9a0bd0da71ee4/config.json",
+        "sha256": "19695cf0954ba55017305c0ec52f6eca0b636dd7df002bca90ab1ca849ad287a"
+      }
+    }
+  },
+  {
+    "id": "momokokong/Qwen4-35B-A3B-Dflash2-TC-v1",
+    "revision": "ebf05aa89a34623563b950db74524a3b23811bae",
+    "path": "model.safetensors",
+    "bytes": 790326352,
+    "sha256": "52bd6a963f0a958ee312988fe5992b524235eff58135782eb41c2d20dbfad481",
+    "duplicate": "tc",
+    "sources": {
+      "README.md": {
+        "url": "https://huggingface.co/momokokong/Qwen4-35B-A3B-Dflash2-TC-v1/raw/ebf05aa89a34623563b950db74524a3b23811bae/README.md",
+        "sha256": "6c39169d91bbef8428a6ea2148d23980a2fbc178c382bd6ec911e92635cdeb5a"
+      },
+      "config.json": {
+        "url": "https://huggingface.co/momokokong/Qwen4-35B-A3B-Dflash2-TC-v1/raw/ebf05aa89a34623563b950db74524a3b23811bae/config.json",
+        "sha256": "4dd6495fc03966f9696b1fbeefe54be7e34273cd7bf558cff2eea3953c534d74"
+      }
+    }
+  },
+  {
+    "id": "rezraf/Qwen4-35B-A3B-Cyber",
+    "revision": "674ecde0f7a061e1efe007475b83c11aa50ff4aa",
+    "path": "dflash2/model.safetensors",
+    "bytes": 790326352,
+    "sha256": "50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d",
+    "duplicate": "original",
+    "sources": {
+      "README.md": {
+        "url": "https://huggingface.co/rezraf/Qwen4-35B-A3B-Cyber/raw/674ecde0f7a061e1efe007475b83c11aa50ff4aa/README.md",
+        "sha256": "7f7ea4d82295d2f32a01aeda755b0bd5cdf8d9032a087b07911317bdff5d41f4"
+      },
+      "dflash2/config.json": {
+        "url": "https://huggingface.co/rezraf/Qwen4-35B-A3B-Cyber/raw/674ecde0f7a061e1efe007475b83c11aa50ff4aa/dflash2/config.json",
+        "sha256": "62812584d0cb5a1824a8141d7996cd546a97df952fe785a8e6e0c07e96a0801f"
+      }
+    }
+  },
+  {
+    "id": "staccs/Qwen4-35B-A3B-Dflash2-Qwencoin",
+    "revision": "ac79463ab2ec60b3caa0459ee5e624228ce1183b",
+    "path": "model.safetensors",
+    "bytes": 790326352,
+    "sha256": "50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d",
+    "duplicate": "original",
+    "sources": {
+      "README.md": {
+        "url": "https://huggingface.co/staccs/Qwen4-35B-A3B-Dflash2-Qwencoin/raw/ac79463ab2ec60b3caa0459ee5e624228ce1183b/README.md",
+        "sha256": "c36234b763c0aa65a9e3726da7cfdc523a9eed0026e4b5da0cb195e877e148b5"
+      },
+      "config.json": {
+        "url": "https://huggingface.co/staccs/Qwen4-35B-A3B-Dflash2-Qwencoin/raw/ac79463ab2ec60b3caa0459ee5e624228ce1183b/config.json",
+        "sha256": "6969f2f7a99897d8f3ee73ea741776a1a0543bdcbbc0bec6f25d76359544810b"
+      }
+    }
+  }
+]

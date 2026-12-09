@@ -1,0 +1,25 @@
+{
+  "sha256": "fd89b72b76e0496accdff834703a67d1998c50b01c135b1bc3812de3dd00eff1",
+  "entries": {
+    "c/factor/mixed400-B/B/final.json": "ab91458a92d2072d598d8c25016ef0966d1fd6b1016f9e21da0e03abf3b59d45",
+    "c/factor/mixed400-B/B/progress.jsonl": "5a4a45781ea3d41c155bceb92c67a3b0629eace9a23e6bbeec8a331eeba8e8a5",
+    "c/factor/mixed400-B/evaluation/B-1600-dev.json": "5f408a402aceb3917f5efa26c89fe2c3ff48559d00ff50fae23be2e0c0377cca",
+    "c/factor/mixed400-B/evaluation/B-1600-training.json": "ef4a251b93872c85912509019ddbe3a80acb17d3111022b3ac7e2519556847e7",
+    "c/factor/mixed400-B/evaluation/B-800-dev.json": "a0b7835633d9665ea39a224364426dfd59d154e29f95aed76da0ee5fcbd8c37e",
+    "c/factor/mixed400-B/evaluation/B-800-training.json": "0c02567712fe6c8d46aa0cacc80eec0b64fc364a95d3405e005ac31c524796f4",
+    "c/factor/mixed400-B/evaluation/base-dev.json": "5ef84e4557dcf04ce7b6e255965486b2abbf07e41d120a293e057e564554c421",
+    "c/factor/mixed400-B/evaluation/base-training.json": "a58ef37bd364b8b45b79bc68476537e6d124cbf2eb0709bc05bbbd579c0f0f05",
+    "c/factor/mixed400-B/protocol.json": "6fd2dff5a5ba00053821d967fe84eb7b6bb5e0c307d4c8bdae30f523dab73fcf",
+    "c/factor/mixed400-B/schedule.json": "dbd950bf5eb2fa5a7f458f82c44a6ab3f93504291530dc11d59ec94351a18069",
+    "c/factor/mixed400-C/B/final.json": "d2692795ec5bf58739c95082833e7cfe28237a4810a8702c0fc14e91dce65c22",
+    "c/factor/mixed400-C/B/progress.jsonl": "87924fbd75107c9c13869abbd05efcd442ea9b55046abbaff2d90a43dc7bf4f2",
+    "c/factor/mixed400-C/evaluation/B-1600-dev.json": "1f9c8672733c3356d647d0a163c125cd0841df2bcf7c44181812b205af93a9e1",
+    "c/factor/mixed400-C/evaluation/B-1600-training.json": "2666cefb7355cdb52f39039d31ffec59c37937c3e785514570f2afea5ba86140",
+    "c/factor/mixed400-C/evaluation/B-800-dev.json": "69fb8637fcade27253bf37c9970b6b3de94c4254abf951a97780192707e0b975",
+    "c/factor/mixed400-C/evaluation/B-800-training.json": "6d5278011869af60772695952c8d2d4c901df1c53275c8d36768eb1f8438b3e5",
+    "c/factor/mixed400-C/evaluation/base-dev.json": "1fcfaa04cb9c0b7c82672d0cb37e21a63ad4f29ca7f57fd65a345ea67bf89c68",
+    "c/factor/mixed400-C/evaluation/base-training.json": "724a66ecbd38ce5f1a962cb9105cc5d78ec037819b7fd01c452dd8558c01ccbf",
+    "c/factor/mixed400-C/protocol.json": "293aed6e007616f6b0e2d60196ba3d4da8ec038ebc17d2975b2e2098aa344102",
+    "c/factor/mixed400-C/schedule.json": "edfcde88c4c6c6f32155aeea7c3733767250ece51c6066f1567845e87108b088"
+  }
+}

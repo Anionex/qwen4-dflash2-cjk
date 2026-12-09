@@ -74,8 +74,9 @@ def analyze(root, freeze):
     summary = bench_report.compare(root, MODES, "greedy", "ar", "candidate", 0)
     meta = summary["metadata"]
     seal = bench.load(freeze)
+    sources = commitments(seal.get("panel", "initial"))
     require(summary["split"] == "test" and not summary["settings_differences"]
-            and summary["stopping"] == "natural_eos_or_cap" and seal["sources"] == commitments()
+            and summary["stopping"] == "natural_eos_or_cap" and seal["sources"] == sources
             and meta["ar"]["freeze"] == seal and meta["ar"]["prompts_sha256"] == seal["test_sha256"]
             and meta["ar"]["target"] == LOCK["teacher"]["revision"]
             and meta["candidate"]["draft_sha256"] == seal["candidate_sha256"]
@@ -88,7 +89,7 @@ def analyze(root, freeze):
                 and all(meta[mode][k] == meta["ar"][k] for k in ("seed_policy", "prewarm")),
                 "width, seed policy or warmup changed")
     runs = {m: bench_report.completed(root/m/"greedy")[1] for m in MODES}
-    expected = {(s, g): n for s, data in commitments().items() for g, n in data["languages"].items()}
+    expected = {(s, g): n for s, data in sources.items() for g, n in data["languages"].items()}
     result = estimate(clusters(runs, expected))
     return dict(result, candidate_sha256=seal["candidate_sha256"], freeze_file_sha256=bench.sha(freeze),
                 ledgers={m: bench.sha(root/m/"greedy/raw.jsonl") for m in MODES})

@@ -70,13 +70,16 @@ def check(root, records, proof, stage, *, release=False):
                         "different source run " + name)
     winner = plan[decision["winner"]]
     if release:
-        lock = load(root / "release/candidate.lock.json")
-        receipt = load(root / "release/freeze.json")
+        location = root / "release"
+        if load(location / "candidate.lock.json").get("panel") == "independent":
+            location = root / "initial-release"
+        lock = load(location / "candidate.lock.json")
+        receipt = load(location / "freeze.json")
         require(lock["candidate_sha256"] == decision["candidate_sha256"] == receipt["candidate_sha256"]
                 and lock["config_sha256"] == decision["config_sha256"] == receipt["config_sha256"]
                 and lock["validation_selection"]["sha256"] == sha(proof)
                 and lock["step"] == winner["step"]
-                and receipt["lock_sha256"] == sha(root / "release/candidate.lock.json"),
+                and receipt["lock_sha256"] == sha(location / "candidate.lock.json"),
                 "release does not match the decision")
     return dict(winner=winner["alias"], checkpoint=winner["checkpoint"], step=winner["step"],
                 sha256=decision["candidate_sha256"], candidates=len(plan), release_checked=release,

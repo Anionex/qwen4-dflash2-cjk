@@ -1,0 +1,144 @@
+{
+  "schema": "qwen4-continuation-pools/v1",
+  "prior_counts": {
+    "train": 4000,
+    "train_medium": 610,
+    "train_long": 350
+  },
+  "smoke_excluded": 16,
+  "pools": {
+    "validation": {
+      "rows": 218,
+      "sha256": "1af5ddcc79da230706d5fdd2ca9a2cefd50161eef04f28d90431a2714e8c1f81",
+      "ids_sha256": "adce211ccd9551d353af38467d35e33eb45f6fb60107217a655c72c4b713c923",
+      "languages": {
+        "code": 29,
+        "en": 30,
+        "zh": 101,
+        "ko": 29,
+        "ja": 29
+      },
+      "scenarios": {
+        "coding": 29,
+        "reasoning": 31,
+        "multiple_choice": 5,
+        "writing": 14,
+        "analysis": 25,
+        "structured": 18,
+        "planning": 20,
+        "dialogue": 36,
+        "explanation": 39,
+        "retrieval": 1
+      }
+    },
+    "new_validation": {
+      "rows": 120,
+      "sha256": "b6c33b0fa12324d54800244b7e72aceb9bd2d32455b1ee5b0056439e75fb3177",
+      "ids_sha256": "58a6cda3855b0ce72dd46cab66e4ec4715719b3732c77a24c46bc8174a06220a",
+      "languages": {
+        "zh": 72,
+        "code": 12,
+        "en": 12,
+        "ko": 12,
+        "ja": 12
+      },
+      "scenarios": {
+        "dialogue": 30,
+        "coding": 12,
+        "writing": 8,
+        "explanation": 34,
+        "planning": 15,
+        "analysis": 8,
+        "retrieval": 1,
+        "structured": 5,
+        "reasoning": 7
+      }
+    },
+    "chinese": {
+      "rows": 101,
+      "sha256": "3d42baebe68360c90152ba2850e0c6a8d779c136c7de7f86b7f963241cf72889",
+      "ids_sha256": "8b737567c0d91022a5fc8230391fec15e71a1766e9c2373ba4eeeed1cdd155e7",
+      "languages": {
+        "zh": 101
+      },
+      "scenarios": {
+        "reasoning": 16,
+        "writing": 9,
+        "planning": 15,
+        "explanation": 10,
+        "dialogue": 33,
+        "analysis": 9,
+        "structured": 9
+      }
+    },
+    "fresh": {
+      "rows": 2640,
+      "sha256": "468229dd53a16c01a7b5aa563323fd4e4cc9932090d4748647ca519a1b941bc2",
+      "ids_sha256": "b8c582b921841064fe8eebe20caf5ee7a5678b7bf584898a753c430a4c68ae69",
+      "languages": {
+        "ja": 264,
+        "ko": 264,
+        "code": 264,
+        "en": 264,
+        "zh": 1584
+      },
+      "scenarios": {
+        "explanation": 860,
+        "writing": 323,
+        "analysis": 154,
+        "coding": 264,
+        "planning": 423,
+        "dialogue": 485,
+        "reasoning": 55,
+        "retrieval": 39,
+        "structured": 37
+      }
+    },
+    "remaining": {
+      "rows": 3718,
+      "sha256": "0f6232b53f41996ea8b12bd9ec97483a38640e5c8eb4edc4f69b15bcc654dd93",
+      "ids_sha256": "147be1fcfeb927e4767b299cc4e5a90b25d337459f14bcbe8bb5098ca9dfa160",
+      "languages": {
+        "code": 808,
+        "ko": 814,
+        "ja": 711,
+        "zh": 1241,
+        "en": 144
+      },
+      "scenarios": {
+        "coding": 808,
+        "explanation": 1609,
+        "analysis": 251,
+        "writing": 263,
+        "retrieval": 9,
+        "planning": 318,
+        "dialogue": 417,
+        "reasoning": 32,
+        "structured": 11
+      }
+    },
+    "prior": {
+      "rows": 4960,
+      "sha256": "ec0f0abcba005007b67a80b7f3fd480454398a4cd72e7c4107fa0b4077dae444",
+      "ids_sha256": "aa8ecaa222fb4e4fd8a909308dc70cae1167eef2a2d45cee7c54b9ce899205aa",
+      "languages": {
+        "zh": 2977,
+        "ja": 496,
+        "ko": 495,
+        "en": 496,
+        "code": 496
+      },
+      "scenarios": {
+        "analysis": 553,
+        "coding": 496,
+        "dialogue": 590,
+        "explanation": 1109,
+        "planning": 754,
+        "reasoning": 383,
+        "structured": 218,
+        "writing": 713,
+        "retrieval": 144
+      }
+    }
+  }
+}

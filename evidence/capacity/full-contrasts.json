@@ -1,0 +1,4880 @@
+{
+  "controls": {
+    "random": {
+      "unique": {
+        "2400": {
+          "total": 202483,
+          "by_group": {
+            "le4096/zh": 116651,
+            "le4096/ko": 20019,
+            "le4096/ja": 18027,
+            "4097-16384/ja": 503,
+            "4097-16384/zh": 3018,
+            "4097-16384/code": 534,
+            "le4096/code": 18920,
+            "le4096/en": 19944,
+            "4097-16384/en": 312,
+            "4097-16384/ko": 633,
+            "16385-32768/code": 495,
+            "16385-32768/zh": 2355,
+            "16385-32768/ko": 417,
+            "16385-32768/ja": 487,
+            "16385-32768/en": 168
+          }
+        },
+        "4800": {
+          "total": 356753,
+          "by_group": {
+            "le4096/zh": 208285,
+            "le4096/ko": 35207,
+            "le4096/ja": 28920,
+            "4097-16384/ja": 869,
+            "4097-16384/zh": 5784,
+            "4097-16384/code": 1039,
+            "le4096/code": 33177,
+            "le4096/en": 34493,
+            "4097-16384/en": 458,
+            "4097-16384/ko": 1003,
+            "16385-32768/code": 874,
+            "16385-32768/zh": 4671,
+            "16385-32768/ko": 797,
+            "16385-32768/ja": 887,
+            "16385-32768/en": 289
+          }
+        },
+        "7200": {
+          "total": 475753,
+          "by_group": {
+            "le4096/zh": 281788,
+            "le4096/ko": 47570,
+            "le4096/ja": 36456,
+            "4097-16384/ja": 1224,
+            "4097-16384/zh": 7524,
+            "4097-16384/code": 1277,
+            "le4096/code": 44001,
+            "le4096/en": 44838,
+            "4097-16384/en": 550,
+            "4097-16384/ko": 1147,
+            "16385-32768/code": 1086,
+            "16385-32768/zh": 5926,
+            "16385-32768/ko": 986,
+            "16385-32768/ja": 1051,
+            "16385-32768/en": 329
+          }
+        },
+        "9600": {
+          "total": 566685,
+          "by_group": {
+            "le4096/zh": 337165,
+            "le4096/ko": 57853,
+            "le4096/ja": 41014,
+            "4097-16384/ja": 1504,
+            "4097-16384/zh": 9535,
+            "4097-16384/code": 1699,
+            "le4096/code": 52269,
+            "le4096/en": 52492,
+            "4097-16384/en": 676,
+            "4097-16384/ko": 1422,
+            "16385-32768/code": 1254,
+            "16385-32768/zh": 6982,
+            "16385-32768/ko": 1221,
+            "16385-32768/ja": 1231,
+            "16385-32768/en": 368
+          }
+        }
+      },
+      "supervision": {
+        "all": {
+          "visits": 38400,
+          "input_tokens": 40942676,
+          "prompt_tokens": 28827926,
+          "supervised_tokens": 12114750,
+          "anchors": 921600,
+          "prediction_slots": 6440547,
+          "unique_samples": 3545,
+          "supervised_fraction": 1.0
+        },
+        "le4096": {
+          "visits": 36712,
+          "input_tokens": 15406156,
+          "prompt_tokens": 3615150,
+          "supervised_tokens": 11791006,
+          "anchors": 881088,
+          "prediction_slots": 6157483,
+          "unique_samples": 3334,
+          "supervised_fraction": 0.9732768732330424
+        },
+        "zh": {
+          "visits": 23040,
+          "input_tokens": 26038182,
+          "prompt_tokens": 18140957,
+          "supervised_tokens": 7897225,
+          "anchors": 552960,
+          "prediction_slots": 3865191,
+          "unique_samples": 2107,
+          "supervised_fraction": 0.6518685899420128
+        },
+        "le4096/zh": {
+          "visits": 21968,
+          "input_tokens": 9867838,
+          "prompt_tokens": 2176221,
+          "supervised_tokens": 7691617,
+          "anchors": 527232,
+          "prediction_slots": 3685446,
+          "unique_samples": 1973,
+          "supervised_fraction": 0.6523291566470241
+        },
+        "ko": {
+          "visits": 3840,
+          "input_tokens": 4208683,
+          "prompt_tokens": 2915403,
+          "supervised_tokens": 1293280,
+          "anchors": 92160,
+          "prediction_slots": 644176,
+          "unique_samples": 378,
+          "supervised_fraction": 0.10675251243319095
+        },
+        "le4096/ko": {
+          "visits": 3664,
+          "input_tokens": 1400715,
+          "prompt_tokens": 141171,
+          "supervised_tokens": 1259544,
+          "anchors": 87936,
+          "prediction_slots": 614660,
+          "unique_samples": 356,
+          "supervised_fraction": 0.10682243737302823
+        },
+        "ja": {
+          "visits": 3840,
+          "input_tokens": 3596017,
+          "prompt_tokens": 2925842,
+          "supervised_tokens": 670175,
+          "anchors": 92160,
+          "prediction_slots": 642971,
+          "unique_samples": 377,
+          "supervised_fraction": 0.05531892940423863
+        },
+        "le4096/ja": {
+          "visits": 3664,
+          "input_tokens": 851345,
+          "prompt_tokens": 214922,
+          "supervised_tokens": 636423,
+          "anchors": 87936,
+          "prediction_slots": 613464,
+          "unique_samples": 355,
+          "supervised_fraction": 0.05397529269343091
+        },
+        "4097-16384": {
+          "visits": 968,
+          "input_tokens": 9132936,
+          "prompt_tokens": 8947272,
+          "supervised_tokens": 185664,
+          "anchors": 23232,
+          "prediction_slots": 162331,
+          "unique_samples": 121,
+          "supervised_fraction": 0.01532545038073423
+        },
+        "4097-16384/ja": {
+          "visits": 96,
+          "input_tokens": 886200,
+          "prompt_tokens": 867784,
+          "supervised_tokens": 18416,
+          "anchors": 2304,
+          "prediction_slots": 16113,
+          "unique_samples": 12,
+          "supervised_fraction": 0.09918993450534298
+        },
+        "4097-16384/zh": {
+          "visits": 616,
+          "input_tokens": 5863480,
+          "prompt_tokens": 5745328,
+          "supervised_tokens": 118152,
+          "anchors": 14784,
+          "prediction_slots": 103284,
+          "unique_samples": 77,
+          "supervised_fraction": 0.6363753877973113
+        },
+        "code": {
+          "visits": 3840,
+          "input_tokens": 4818752,
+          "prompt_tokens": 3715985,
+          "supervised_tokens": 1102767,
+          "anchors": 92160,
+          "prediction_slots": 644109,
+          "unique_samples": 345,
+          "supervised_fraction": 0.09102680616603727
+        },
+        "4097-16384/code": {
+          "visits": 112,
+          "input_tokens": 985160,
+          "prompt_tokens": 963680,
+          "supervised_tokens": 21480,
+          "anchors": 2688,
+          "prediction_slots": 18778,
+          "unique_samples": 14,
+          "supervised_fraction": 0.1156928645294726
+        },
+        "le4096/code": {
+          "visits": 3648,
+          "input_tokens": 1966936,
+          "prompt_tokens": 901001,
+          "supervised_tokens": 1065935,
+          "anchors": 87552,
+          "prediction_slots": 611894,
+          "unique_samples": 321,
+          "supervised_fraction": 0.09040237957643309
+        },
+        "en": {
+          "visits": 3840,
+          "input_tokens": 2281042,
+          "prompt_tokens": 1129739,
+          "supervised_tokens": 1151303,
+          "anchors": 92160,
+          "prediction_slots": 644100,
+          "unique_samples": 338,
+          "supervised_fraction": 0.09503316205452031
+        },
+        "le4096/en": {
+          "visits": 3768,
+          "input_tokens": 1319322,
+          "prompt_tokens": 181835,
+          "supervised_tokens": 1137487,
+          "anchors": 90432,
+          "prediction_slots": 632019,
+          "unique_samples": 329,
+          "supervised_fraction": 0.09647073371008377
+        },
+        "4097-16384/en": {
+          "visits": 48,
+          "input_tokens": 457120,
+          "prompt_tokens": 447912,
+          "supervised_tokens": 9208,
+          "anchors": 1152,
+          "prediction_slots": 8049,
+          "unique_samples": 6,
+          "supervised_fraction": 0.04959496725267149
+        },
+        "4097-16384/ko": {
+          "visits": 96,
+          "input_tokens": 940976,
+          "prompt_tokens": 922568,
+          "supervised_tokens": 18408,
+          "anchors": 2304,
+          "prediction_slots": 16107,
+          "unique_samples": 12,
+          "supervised_fraction": 0.09914684591520165
+        },
+        "16385-32768": {
+          "visits": 720,
+          "input_tokens": 16403584,
+          "prompt_tokens": 16265504,
+          "supervised_tokens": 138080,
+          "anchors": 17280,
+          "prediction_slots": 120733,
+          "unique_samples": 90,
+          "supervised_fraction": 0.011397676386223405
+        },
+        "16385-32768/code": {
+          "visits": 80,
+          "input_tokens": 1866656,
+          "prompt_tokens": 1851304,
+          "supervised_tokens": 15352,
+          "anchors": 1920,
+          "prediction_slots": 13437,
+          "unique_samples": 10,
+          "supervised_fraction": 0.1111819235225956
+        },
+        "16385-32768/zh": {
+          "visits": 456,
+          "input_tokens": 10306864,
+          "prompt_tokens": 10219408,
+          "supervised_tokens": 87456,
+          "anchors": 10944,
+          "prediction_slots": 76461,
+          "unique_samples": 57,
+          "supervised_fraction": 0.6333719582850521
+        },
+        "16385-32768/ko": {
+          "visits": 80,
+          "input_tokens": 1866992,
+          "prompt_tokens": 1851664,
+          "supervised_tokens": 15328,
+          "anchors": 1920,
+          "prediction_slots": 13409,
+          "unique_samples": 10,
+          "supervised_fraction": 0.11100811123986096
+        },
+        "16385-32768/ja": {
+          "visits": 80,
+          "input_tokens": 1858472,
+          "prompt_tokens": 1843136,
+          "supervised_tokens": 15336,
+          "anchors": 1920,
+          "prediction_slots": 13394,
+          "unique_samples": 10,
+          "supervised_fraction": 0.11106604866743916
+        },
+        "16385-32768/en": {
+          "visits": 24,
+          "input_tokens": 504600,
+          "prompt_tokens": 499992,
+          "supervised_tokens": 4608,
+          "anchors": 576,
+          "prediction_slots": 4032,
+          "unique_samples": 3,
+          "supervised_fraction": 0.03337195828505214
+        }
+      }
+    },
+    "tile": {
+      "unique": {
+        "2400": {
+          "total": 228364,
+          "by_group": {
+            "le4096/zh": 130043,
+            "le4096/ko": 22170,
+            "le4096/ja": 21772,
+            "4097-16384/ja": 528,
+            "4097-16384/zh": 3380,
+            "4097-16384/code": 599,
+            "le4096/code": 21614,
+            "le4096/en": 22797,
+            "4097-16384/en": 360,
+            "4097-16384/ko": 695,
+            "16385-32768/code": 550,
+            "16385-32768/zh": 2634,
+            "16385-32768/ko": 480,
+            "16385-32768/ja": 575,
+            "16385-32768/en": 167
+          }
+        },
+        "4800": {
+          "total": 451632,
+          "by_group": {
+            "le4096/zh": 259845,
+            "le4096/ko": 43198,
+            "le4096/ja": 39883,
+            "4097-16384/ja": 1102,
+            "4097-16384/zh": 7256,
+            "4097-16384/code": 1410,
+            "le4096/code": 42782,
+            "le4096/en": 44681,
+            "4097-16384/en": 669,
+            "4097-16384/ko": 1247,
+            "16385-32768/code": 1077,
+            "16385-32768/zh": 5929,
+            "16385-32768/ko": 1050,
+            "16385-32768/ja": 1145,
+            "16385-32768/en": 358
+          }
+        },
+        "7200": {
+          "total": 662529,
+          "by_group": {
+            "le4096/zh": 389551,
+            "le4096/ko": 64230,
+            "le4096/ja": 50601,
+            "4097-16384/ja": 1723,
+            "4097-16384/zh": 10306,
+            "4097-16384/code": 1815,
+            "le4096/code": 63008,
+            "le4096/en": 65512,
+            "4097-16384/en": 931,
+            "4097-16384/ko": 1673,
+            "16385-32768/code": 1482,
+            "16385-32768/zh": 8336,
+            "16385-32768/ko": 1381,
+            "16385-32768/ja": 1502,
+            "16385-32768/en": 478
+          }
+        },
+        "9600": {
+          "total": 847916,
+          "by_group": {
+            "le4096/zh": 515479,
+            "le4096/ko": 86308,
+            "le4096/ja": 51630,
+            "4097-16384/ja": 2290,
+            "4097-16384/zh": 14692,
+            "4097-16384/code": 2671,
+            "le4096/code": 77395,
+            "le4096/en": 76847,
+            "4097-16384/en": 1145,
+            "4097-16384/ko": 2289,
+            "16385-32768/code": 1909,
+            "16385-32768/zh": 10875,
+            "16385-32768/ko": 1906,
+            "16385-32768/ja": 1907,
+            "16385-32768/en": 573
+          }
+        }
+      },
+      "supervision": {
+        "all": {
+          "visits": 38400,
+          "input_tokens": 40942676,
+          "prompt_tokens": 28827926,
+          "supervised_tokens": 12114750,
+          "anchors": 921600,
+          "prediction_slots": 6372734,
+          "unique_samples": 3545,
+          "supervised_fraction": 1.0
+        },
+        "le4096": {
+          "visits": 36712,
+          "input_tokens": 15406156,
+          "prompt_tokens": 3615150,
+          "supervised_tokens": 11791006,
+          "anchors": 881088,
+          "prediction_slots": 6093581,
+          "unique_samples": 3334,
+          "supervised_fraction": 0.9732768732330424
+        },
+        "zh": {
+          "visits": 23040,
+          "input_tokens": 26038182,
+          "prompt_tokens": 18140957,
+          "supervised_tokens": 7897225,
+          "anchors": 552960,
+          "prediction_slots": 3827897,
+          "unique_samples": 2107,
+          "supervised_fraction": 0.6518685899420128
+        },
+        "le4096/zh": {
+          "visits": 21968,
+          "input_tokens": 9867838,
+          "prompt_tokens": 2176221,
+          "supervised_tokens": 7691617,
+          "anchors": 527232,
+          "prediction_slots": 3650615,
+          "unique_samples": 1973,
+          "supervised_fraction": 0.6523291566470241
+        },
+        "ko": {
+          "visits": 3840,
+          "input_tokens": 4208683,
+          "prompt_tokens": 2915403,
+          "supervised_tokens": 1293280,
+          "anchors": 92160,
+          "prediction_slots": 638127,
+          "unique_samples": 378,
+          "supervised_fraction": 0.10675251243319095
+        },
+        "le4096/ko": {
+          "visits": 3664,
+          "input_tokens": 1400715,
+          "prompt_tokens": 141171,
+          "supervised_tokens": 1259544,
+          "anchors": 87936,
+          "prediction_slots": 609021,
+          "unique_samples": 356,
+          "supervised_fraction": 0.10682243737302823
+        },
+        "ja": {
+          "visits": 3840,
+          "input_tokens": 3596017,
+          "prompt_tokens": 2925842,
+          "supervised_tokens": 670175,
+          "anchors": 92160,
+          "prediction_slots": 632541,
+          "unique_samples": 377,
+          "supervised_fraction": 0.05531892940423863
+        },
+        "le4096/ja": {
+          "visits": 3664,
+          "input_tokens": 851345,
+          "prompt_tokens": 214922,
+          "supervised_tokens": 636423,
+          "anchors": 87936,
+          "prediction_slots": 603435,
+          "unique_samples": 355,
+          "supervised_fraction": 0.05397529269343091
+        },
+        "4097-16384": {
+          "visits": 968,
+          "input_tokens": 9132936,
+          "prompt_tokens": 8947272,
+          "supervised_tokens": 185664,
+          "anchors": 23232,
+          "prediction_slots": 160083,
+          "unique_samples": 121,
+          "supervised_fraction": 0.01532545038073423
+        },
+        "4097-16384/ja": {
+          "visits": 96,
+          "input_tokens": 886200,
+          "prompt_tokens": 867784,
+          "supervised_tokens": 18416,
+          "anchors": 2304,
+          "prediction_slots": 15876,
+          "unique_samples": 12,
+          "supervised_fraction": 0.09918993450534298
+        },
+        "4097-16384/zh": {
+          "visits": 616,
+          "input_tokens": 5863480,
+          "prompt_tokens": 5745328,
+          "supervised_tokens": 118152,
+          "anchors": 14784,
+          "prediction_slots": 101871,
+          "unique_samples": 77,
+          "supervised_fraction": 0.6363753877973113
+        },
+        "code": {
+          "visits": 3840,
+          "input_tokens": 4818752,
+          "prompt_tokens": 3715985,
+          "supervised_tokens": 1102767,
+          "anchors": 92160,
+          "prediction_slots": 637140,
+          "unique_samples": 345,
+          "supervised_fraction": 0.09102680616603727
+        },
+        "4097-16384/code": {
+          "visits": 112,
+          "input_tokens": 985160,
+          "prompt_tokens": 963680,
+          "supervised_tokens": 21480,
+          "anchors": 2688,
+          "prediction_slots": 18522,
+          "unique_samples": 14,
+          "supervised_fraction": 0.1156928645294726
+        },
+        "le4096/code": {
+          "visits": 3648,
+          "input_tokens": 1966936,
+          "prompt_tokens": 901001,
+          "supervised_tokens": 1065935,
+          "anchors": 87552,
+          "prediction_slots": 605388,
+          "unique_samples": 321,
+          "supervised_fraction": 0.09040237957643309
+        },
+        "en": {
+          "visits": 3840,
+          "input_tokens": 2281042,
+          "prompt_tokens": 1129739,
+          "supervised_tokens": 1151303,
+          "anchors": 92160,
+          "prediction_slots": 637029,
+          "unique_samples": 338,
+          "supervised_fraction": 0.09503316205452031
+        },
+        "le4096/en": {
+          "visits": 3768,
+          "input_tokens": 1319322,
+          "prompt_tokens": 181835,
+          "supervised_tokens": 1137487,
+          "anchors": 90432,
+          "prediction_slots": 625122,
+          "unique_samples": 329,
+          "supervised_fraction": 0.09647073371008377
+        },
+        "4097-16384/en": {
+          "visits": 48,
+          "input_tokens": 457120,
+          "prompt_tokens": 447912,
+          "supervised_tokens": 9208,
+          "anchors": 1152,
+          "prediction_slots": 7938,
+          "unique_samples": 6,
+          "supervised_fraction": 0.04959496725267149
+        },
+        "4097-16384/ko": {
+          "visits": 96,
+          "input_tokens": 940976,
+          "prompt_tokens": 922568,
+          "supervised_tokens": 18408,
+          "anchors": 2304,
+          "prediction_slots": 15876,
+          "unique_samples": 12,
+          "supervised_fraction": 0.09914684591520165
+        },
+        "16385-32768": {
+          "visits": 720,
+          "input_tokens": 16403584,
+          "prompt_tokens": 16265504,
+          "supervised_tokens": 138080,
+          "anchors": 17280,
+          "prediction_slots": 119070,
+          "unique_samples": 90,
+          "supervised_fraction": 0.011397676386223405
+        },
+        "16385-32768/code": {
+          "visits": 80,
+          "input_tokens": 1866656,
+          "prompt_tokens": 1851304,
+          "supervised_tokens": 15352,
+          "anchors": 1920,
+          "prediction_slots": 13230,
+          "unique_samples": 10,
+          "supervised_fraction": 0.1111819235225956
+        },
+        "16385-32768/zh": {
+          "visits": 456,
+          "input_tokens": 10306864,
+          "prompt_tokens": 10219408,
+          "supervised_tokens": 87456,
+          "anchors": 10944,
+          "prediction_slots": 75411,
+          "unique_samples": 57,
+          "supervised_fraction": 0.6333719582850521
+        },
+        "16385-32768/ko": {
+          "visits": 80,
+          "input_tokens": 1866992,
+          "prompt_tokens": 1851664,
+          "supervised_tokens": 15328,
+          "anchors": 1920,
+          "prediction_slots": 13230,
+          "unique_samples": 10,
+          "supervised_fraction": 0.11100811123986096
+        },
+        "16385-32768/ja": {
+          "visits": 80,
+          "input_tokens": 1858472,
+          "prompt_tokens": 1843136,
+          "supervised_tokens": 15336,
+          "anchors": 1920,
+          "prediction_slots": 13230,
+          "unique_samples": 10,
+          "supervised_fraction": 0.11106604866743916
+        },
+        "16385-32768/en": {
+          "visits": 24,
+          "input_tokens": 504600,
+          "prompt_tokens": 499992,
+          "supervised_tokens": 4608,
+          "anchors": 576,
+          "prediction_slots": 3969,
+          "unique_samples": 3,
+          "supervised_fraction": 0.03337195828505214
+        }
+      }
+    },
+    "ordered_replies": "899b43323e2559718cadf2369e8a2d02bc130041edc72f1f72f0bcd9e66b1d75"
+  },
+  "pairs": [
+    {
+      "left": "full9600-random",
+      "right": "full9600-tile",
+      "protocols": [
+        "0da48343449e1d7cfdd9aaaa4e6e507d7dd4060ad2f32d7097467bedccc521b2",
+        "bd46ec8990c54a6c9c4c67182c33ae27260fe3a273b3788cd15956dc021ee6f1"
+      ],
+      "results": {
+        "2400": {
+          "dev": {
+            "all": {
+              "counts": {
+                "rows": 120,
+                "anchors": 8993,
+                "tokens": 21948,
+                "ref_calls": 8782,
+                "calls": 8769,
+                "gains": 227,
+                "losses": 239,
+                "focus": 1213,
+                "focus_gains": 37,
+                "focus_losses": 49,
+                "other_gains": 190,
+                "other_losses": 190,
+                "hit2_diff": 22,
+                "fixed_accept_diff": 144,
+                "fixed_first_diff": -12,
+                "fixed_later_diff": 156,
+                "kl_diff": -130.5410071511536,
+                "coverage_diff": -15,
+                "focus_coverage_diff": -7
+              },
+              "al_percent": [
+                0.14824951533811692,
+                -0.4573382095196596,
+                0.7762685311296844
+              ],
+              "first_pp": [
+                -0.13343711775825642,
+                -0.5371438568077322,
+                0.2767039799822575
+              ],
+              "focus_coverage_pp": [
+                -0.5770816158285244,
+                -1.7327448653956306,
+                0.43266211385463216
+              ],
+              "focus_hit_pp": [
+                -0.9892827699917559,
+                -2.2041397341854894,
+                0.3375885003218188
+              ],
+              "kl_change": -0.014515846452924896,
+              "row_diff_sha256": "49c9e816291446b29a4e847d217a7aca057cb0d1df477f8b0af42092dac4d787"
+            },
+            "actual_zh": {
+              "counts": {
+                "rows": 69,
+                "anchors": 5624,
+                "tokens": 12994,
+                "ref_calls": 5482,
+                "calls": 5447,
+                "gains": 149,
+                "losses": 154,
+                "focus": 1213,
+                "focus_gains": 37,
+                "focus_losses": 49,
+                "other_gains": 112,
+                "other_losses": 105,
+                "hit2_diff": 14,
+                "fixed_accept_diff": 111,
+                "fixed_first_diff": -5,
+                "fixed_later_diff": 116,
+                "kl_diff": -77.3896118198428,
+                "coverage_diff": -14,
+                "focus_coverage_diff": -7
+              },
+              "al_percent": [
+                0.6425555351569745,
+                -0.1814643440391961,
+                1.5021041136549333
+              ],
+              "first_pp": [
+                -0.08890469416785206,
+                -0.5878374729632347,
+                0.3937072499883672
+              ],
+              "focus_coverage_pp": [
+                -0.5770816158285244,
+                -1.6625103906899419,
+                0.44248603990464674
+              ],
+              "focus_hit_pp": [
+                -0.9892827699917559,
+                -2.284054475812172,
+                0.32653728157929834
+              ],
+              "kl_change": -0.013760599541223826,
+              "row_diff_sha256": "0453dc0edcf35f9f948abac1c7192a61b553f433fee8e016cf65ea347963c59f"
+            },
+            "prompt_zh": {
+              "counts": {
+                "rows": 72,
+                "anchors": 5863,
+                "tokens": 13569,
+                "ref_calls": 5717,
+                "calls": 5686,
+                "gains": 153,
+                "losses": 160,
+                "focus": 1213,
+                "focus_gains": 37,
+                "focus_losses": 49,
+                "other_gains": 116,
+                "other_losses": 111,
+                "hit2_diff": 15,
+                "fixed_accept_diff": 109,
+                "fixed_first_diff": -7,
+                "fixed_later_diff": 116,
+                "kl_diff": -90.38260726043632,
+                "coverage_diff": -11,
+                "focus_coverage_diff": -7
+              },
+              "al_percent": [
+                0.5451987337319775,
+                -0.23589194183429446,
+                1.3789299503585317
+              ],
+              "first_pp": [
+                -0.11939280231963159,
+                -0.6055080003365555,
+                0.3632396949939944
+              ],
+              "focus_coverage_pp": [
+                -0.5770816158285244,
+                -1.6584017143718637,
+                0.5003797915087931
+              ],
+              "focus_hit_pp": [
+                -0.9892827699917559,
+                -2.2422550606985365,
+                0.25843711794499696
+              ],
+              "kl_change": -0.01541576108825453,
+              "row_diff_sha256": "db845ffc42d0186d74359a47773779a7abfafcccaf025101f66dff927f1a4e63"
+            },
+            "prompt_ja": {
+              "counts": {
+                "rows": 12,
+                "anchors": 845,
+                "tokens": 1757,
+                "ref_calls": 820,
+                "calls": 830,
+                "gains": 24,
+                "losses": 30,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 24,
+                "other_losses": 30,
+                "hit2_diff": 0,
+                "fixed_accept_diff": -1,
+                "fixed_first_diff": -6,
+                "fixed_later_diff": 5,
+                "kl_diff": 0.9002697417966488,
+                "coverage_diff": 0,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                -1.2048192771084376,
+                -3.2419114341254494,
+                0.7742185546386656
+              ],
+              "first_pp": [
+                -0.7100591715976331,
+                -2.380952380952381,
+                0.9582032633495028
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": 0.0010654079784575725,
+              "row_diff_sha256": "4d5067b04ed78baf7de37ffba6085545cfdbf6cb514feb3998df819c1d46842c"
+            },
+            "prompt_ko": {
+              "counts": {
+                "rows": 12,
+                "anchors": 1136,
+                "tokens": 2298,
+                "ref_calls": 1101,
+                "calls": 1106,
+                "gains": 26,
+                "losses": 34,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 26,
+                "other_losses": 34,
+                "hit2_diff": -3,
+                "fixed_accept_diff": 16,
+                "fixed_first_diff": -8,
+                "fixed_later_diff": 24,
+                "kl_diff": -26.54549764912872,
+                "coverage_diff": -4,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                -0.4520795660036159,
+                -1.6226316191428323,
+                0.8790357548501946
+              ],
+              "first_pp": [
+                -0.7042253521126761,
+                -1.252413505979461,
+                -0.18778462716316655
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.02336751553620486,
+              "row_diff_sha256": "0b859e2223a377f5bc2bbf3ffaa731868034dfa85c4c4db1e7d9ece6af2d7ecc"
+            },
+            "prompt_en": {
+              "counts": {
+                "rows": 12,
+                "anchors": 715,
+                "tokens": 2023,
+                "ref_calls": 714,
+                "calls": 720,
+                "gains": 16,
+                "losses": 12,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 16,
+                "other_losses": 12,
+                "hit2_diff": 7,
+                "fixed_accept_diff": -2,
+                "fixed_first_diff": 4,
+                "fixed_later_diff": -6,
+                "kl_diff": -14.992547365544965,
+                "coverage_diff": 0,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                -0.8333333333333304,
+                -2.6033890058703437,
+                0.9961513032277155
+              ],
+              "first_pp": [
+                0.5594405594405595,
+                -1.3416278096604495,
+                2.3890886923475274
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.020968597714048902,
+              "row_diff_sha256": "815db4b2d98a827ab15078b360147565c6dc03a30c065c2384f0d8f9460b4b39"
+            },
+            "prompt_code": {
+              "counts": {
+                "rows": 12,
+                "anchors": 434,
+                "tokens": 2301,
+                "ref_calls": 430,
+                "calls": 427,
+                "gains": 8,
+                "losses": 3,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 8,
+                "other_losses": 3,
+                "hit2_diff": 3,
+                "fixed_accept_diff": 22,
+                "fixed_first_diff": 5,
+                "fixed_later_diff": 17,
+                "kl_diff": 0.4793753821597555,
+                "coverage_diff": 0,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                0.7025761124121788,
+                -1.6018306636155555,
+                3.051882724920961
+              ],
+              "first_pp": [
+                1.1520737327188941,
+                -0.2380952380952381,
+                2.3758206274191136
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": 0.0011045515717966717,
+              "row_diff_sha256": "2ff21e0b4183884a5b01cfb0941ea781701835d02d7568a59f93b5c7a7c056e2"
+            },
+            "short_zh": {
+              "counts": {
+                "rows": 57,
+                "anchors": 5216,
+                "tokens": 10693,
+                "ref_calls": 5100,
+                "calls": 5076,
+                "gains": 147,
+                "losses": 153,
+                "focus": 1211,
+                "focus_gains": 37,
+                "focus_losses": 49,
+                "other_gains": 110,
+                "other_losses": 104,
+                "hit2_diff": 7,
+                "fixed_accept_diff": 30,
+                "fixed_first_diff": -6,
+                "fixed_later_diff": 36,
+                "kl_diff": -65.67672944891459,
+                "coverage_diff": -15,
+                "focus_coverage_diff": -7
+              },
+              "al_percent": [
+                0.47281323877068626,
+                -0.3654840891190733,
+                1.3346411254490853
+              ],
+              "first_pp": [
+                -0.11503067484662577,
+                -0.6439951593501149,
+                0.4250448022382295
+              ],
+              "focus_coverage_pp": [
+                -0.5780346820809248,
+                -1.6679759642501981,
+                0.49180327868852464
+              ],
+              "focus_hit_pp": [
+                -0.990916597853014,
+                -2.2518950157579694,
+                0.32495891955111805
+              ],
+              "kl_change": -0.012591397517046509,
+              "row_diff_sha256": "1534527888537be24f4ea68056e717e3037bc9ca07ca80a09b24164df9ac1ae5"
+            },
+            "long_zh": {
+              "counts": {
+                "rows": 12,
+                "anchors": 408,
+                "tokens": 2301,
+                "ref_calls": 382,
+                "calls": 371,
+                "gains": 2,
+                "losses": 1,
+                "focus": 2,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 2,
+                "other_losses": 1,
+                "hit2_diff": 7,
+                "fixed_accept_diff": 81,
+                "fixed_first_diff": 1,
+                "fixed_later_diff": 80,
+                "kl_diff": -11.71288237092822,
+                "coverage_diff": 1,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                2.96495956873315,
+                0.0,
+                6.4676952166391795
+              ],
+              "first_pp": [
+                0.24509803921568626,
+                0.0,
+                0.744463168030813
+              ],
+              "focus_coverage_pp": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "focus_hit_pp": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "kl_change": -0.028708045026784854,
+              "row_diff_sha256": "b5dc5bbed57b15b1f5d6c6b363a37b01749d0c289287884e67ed6c3fc793db12"
+            },
+            "zh_short": {
+              "counts": {
+                "rows": 60,
+                "anchors": 5455,
+                "tokens": 11268,
+                "ref_calls": 5335,
+                "calls": 5315,
+                "gains": 151,
+                "losses": 159,
+                "focus": 1211,
+                "focus_gains": 37,
+                "focus_losses": 49,
+                "other_gains": 114,
+                "other_losses": 110,
+                "hit2_diff": 8,
+                "fixed_accept_diff": 28,
+                "fixed_first_diff": -8,
+                "fixed_later_diff": 36,
+                "kl_diff": -78.6697248895081,
+                "coverage_diff": -12,
+                "focus_coverage_diff": -7
+              },
+              "al_percent": [
+                0.37629350893697566,
+                -0.43928605045378044,
+                1.2450601145922027
+              ],
+              "first_pp": [
+                -0.1466544454628781,
+                -0.6667112299465241,
+                0.3845449551364219
+              ],
+              "focus_coverage_pp": [
+                -0.5780346820809248,
+                -1.6793258478532935,
+                0.4996149563733056
+              ],
+              "focus_hit_pp": [
+                -0.990916597853014,
+                -2.2762237053690098,
+                0.341086670393667
+              ],
+              "kl_change": -0.014421581097984987,
+              "row_diff_sha256": "d0c8cb13d3bfa96e3d949498c9c75b80b1a642e838e7d9085a8f64e3f0bb8c0e"
+            },
+            "ja_short": {
+              "counts": {
+                "rows": 10,
+                "anchors": 705,
+                "tokens": 1374,
+                "ref_calls": 685,
+                "calls": 698,
+                "gains": 18,
+                "losses": 28,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 18,
+                "other_losses": 28,
+                "hit2_diff": -2,
+                "fixed_accept_diff": -16,
+                "fixed_first_diff": -10,
+                "fixed_later_diff": -6,
+                "kl_diff": 1.0013647938030772,
+                "coverage_diff": -1,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                -1.862464183381085,
+                -4.081632653061229,
+                0.28373860182370797
+              ],
+              "first_pp": [
+                -1.4184397163120568,
+                -3.1165905957305187,
+                0.2649985758028897
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": 0.001420375594046918,
+              "row_diff_sha256": "c012936e8404c82d3833fddcd421eee9e00dd96979154c8166dd438f5a905ab8"
+            },
+            "ko_short": {
+              "counts": {
+                "rows": 10,
+                "anchors": 1068,
+                "tokens": 1914,
+                "ref_calls": 1030,
+                "calls": 1037,
+                "gains": 26,
+                "losses": 32,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 26,
+                "other_losses": 32,
+                "hit2_diff": 0,
+                "fixed_accept_diff": 7,
+                "fixed_first_diff": -6,
+                "fixed_later_diff": 13,
+                "kl_diff": -24.876661565983795,
+                "coverage_diff": -3,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                -0.6750241080038522,
+                -1.7489786920059034,
+                0.4793978870194014
+              ],
+              "first_pp": [
+                -0.5617977528089888,
+                -0.9839218421436156,
+                -0.09496450910113154
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.023292754275265726,
+              "row_diff_sha256": "3ecf582cc3baac4b471231cd41309e4068ef84d9f7892afcaa8b8de92e0d9126"
+            },
+            "en_short": {
+              "counts": {
+                "rows": 10,
+                "anchors": 638,
+                "tokens": 1639,
+                "ref_calls": 636,
+                "calls": 642,
+                "gains": 16,
+                "losses": 11,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 16,
+                "other_losses": 11,
+                "hit2_diff": 7,
+                "fixed_accept_diff": -6,
+                "fixed_first_diff": 5,
+                "fixed_later_diff": -11,
+                "kl_diff": -14.58979284152872,
+                "coverage_diff": 0,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                -0.9345794392523366,
+                -2.963072865150021,
+                1.1967871485943702
+              ],
+              "first_pp": [
+                0.7836990595611284,
+                -1.2822061191626408,
+                2.7642463751826454
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.022868013858195486,
+              "row_diff_sha256": "4e0006686b499070b4d2b010f89031b3cc84a9e15fdf3e725f1f74bf44f8fa54"
+            },
+            "code_short": {
+              "counts": {
+                "rows": 10,
+                "anchors": 330,
+                "tokens": 1918,
+                "ref_calls": 329,
+                "calls": 331,
+                "gains": 6,
+                "losses": 3,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 6,
+                "other_losses": 3,
+                "hit2_diff": 2,
+                "fixed_accept_diff": 3,
+                "fixed_first_diff": 3,
+                "fixed_later_diff": 0,
+                "kl_diff": 0.5706080030779184,
+                "coverage_diff": 0,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                -0.6042296072507503,
+                -2.4539877300613466,
+                1.4970059880239583
+              ],
+              "first_pp": [
+                0.9090909090909091,
+                -0.6042753822210015,
+                2.312138728323699
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": 0.0017291151608421769,
+              "row_diff_sha256": "493365742629f40185235798acad9cb300b59e522b1878c68516729af4d0e148"
+            },
+            "zh_medium": {
+              "counts": {
+                "rows": 6,
+                "anchors": 210,
+                "tokens": 1150,
+                "ref_calls": 193,
+                "calls": 190,
+                "gains": 1,
+                "losses": 1,
+                "focus": 1,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 1,
+                "other_losses": 1,
+                "hit2_diff": 4,
+                "fixed_accept_diff": 43,
+                "fixed_first_diff": 0,
+                "fixed_later_diff": 43,
+                "kl_diff": -0.9123665986225902,
+                "coverage_diff": 0,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                1.5789473684210575,
+                -2.020202020202022,
+                4.419889502762442
+              ],
+              "first_pp": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "focus_coverage_pp": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "focus_hit_pp": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "kl_change": -0.004344602850583763,
+              "row_diff_sha256": "2ebbadb739bf0cb0f8fb3766c88942202da570cd19806d30d79aa8ba2805e5a7"
+            },
+            "ja_medium": {
+              "counts": {
+                "rows": 1,
+                "anchors": 40,
+                "tokens": 191,
+                "ref_calls": 38,
+                "calls": 37,
+                "gains": 1,
+                "losses": 0,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 1,
+                "other_losses": 0,
+                "hit2_diff": 0,
+                "fixed_accept_diff": 4,
+                "fixed_first_diff": 1,
+                "fixed_later_diff": 3,
+                "kl_diff": -0.3319339019068934,
+                "coverage_diff": 0,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                2.7027027027026973,
+                2.7027027027026973,
+                2.7027027027026973
+              ],
+              "first_pp": [
+                2.5,
+                2.5,
+                2.5
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.008298347547672336,
+              "row_diff_sha256": "0c2b199514c95ef4daad205dd300557108665316b4c08f5fc5d5dfbfa6f6bfff"
+            },
+            "ko_medium": {
+              "counts": {
+                "rows": 1,
+                "anchors": 37,
+                "tokens": 192,
+                "ref_calls": 40,
+                "calls": 37,
+                "gains": 0,
+                "losses": 2,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 0,
+                "other_losses": 2,
+                "hit2_diff": -2,
+                "fixed_accept_diff": 14,
+                "fixed_first_diff": -2,
+                "fixed_later_diff": 16,
+                "kl_diff": -1.1453620207253152,
+                "coverage_diff": -1,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                8.108108108108114,
+                8.108108108108114,
+                8.108108108108114
+              ],
+              "first_pp": [
+                -5.405405405405405,
+                -5.405405405405405,
+                -5.405405405405405
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.030955730289873383,
+              "row_diff_sha256": "dde45c3d9eba6298e7dae87a6eb8f73c8ee199db6123f139f48146a6f6ac7006"
+            },
+            "en_medium": {
+              "counts": {
+                "rows": 1,
+                "anchors": 38,
+                "tokens": 192,
+                "ref_calls": 39,
+                "calls": 39,
+                "gains": 0,
+                "losses": 0,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 0,
+                "other_losses": 0,
+                "hit2_diff": 1,
+                "fixed_accept_diff": 5,
+                "fixed_first_diff": 0,
+                "fixed_later_diff": 5,
+                "kl_diff": -0.21509237806435522,
+                "coverage_diff": 0,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "first_pp": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.005660325738535664,
+              "row_diff_sha256": "6fc5f61233d3eb3fc032b8310f73e912ff70c97bc7dbfa1b1a18c94535713d7b"
+            },
+            "code_medium": {
+              "counts": {
+                "rows": 1,
+                "anchors": 61,
+                "tokens": 191,
+                "ref_calls": 60,
+                "calls": 56,
+                "gains": 2,
+                "losses": 0,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 2,
+                "other_losses": 0,
+                "hit2_diff": 1,
+                "fixed_accept_diff": 16,
+                "fixed_first_diff": 2,
+                "fixed_later_diff": 14,
+                "kl_diff": 0.5120311811424472,
+                "coverage_diff": 0,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                7.14285714285714,
+                7.14285714285714,
+                7.14285714285714
+              ],
+              "first_pp": [
+                3.278688524590164,
+                3.278688524590164,
+                3.278688524590164
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": 0.008393953789220445,
+              "row_diff_sha256": "decc6904009ca498b8e623c67b8d81041e4daa8aee3aa12292b35f59ba242a59"
+            },
+            "zh_long": {
+              "counts": {
+                "rows": 6,
+                "anchors": 198,
+                "tokens": 1151,
+                "ref_calls": 189,
+                "calls": 181,
+                "gains": 1,
+                "losses": 0,
+                "focus": 1,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 1,
+                "other_losses": 0,
+                "hit2_diff": 3,
+                "fixed_accept_diff": 38,
+                "fixed_first_diff": 1,
+                "fixed_later_diff": 37,
+                "kl_diff": -10.80051577230563,
+                "coverage_diff": 1,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                4.419889502762442,
+                0.5649717514124353,
+                10.000000000000009
+              ],
+              "first_pp": [
+                0.5050505050505051,
+                0.0,
+                1.4218009478672986
+              ],
+              "focus_coverage_pp": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "focus_hit_pp": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "kl_change": -0.05454805945608904,
+              "row_diff_sha256": "2e6e4122c1c65de5352b681c7bd8d3df01d7591185b2f9b2272957f77d927d9e"
+            },
+            "ja_long": {
+              "counts": {
+                "rows": 1,
+                "anchors": 100,
+                "tokens": 192,
+                "ref_calls": 97,
+                "calls": 95,
+                "gains": 5,
+                "losses": 2,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 5,
+                "other_losses": 2,
+                "hit2_diff": 2,
+                "fixed_accept_diff": 11,
+                "fixed_first_diff": 3,
+                "fixed_later_diff": 8,
+                "kl_diff": 0.230838849900465,
+                "coverage_diff": 1,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                2.1052631578947434,
+                2.1052631578947434,
+                2.1052631578947434
+              ],
+              "first_pp": [
+                3.0,
+                3.0,
+                3.0
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": 0.00230838849900465,
+              "row_diff_sha256": "29a19605775c6b55798a4b9ee8b3bdfeb58044e84707b76b4a353bb69a227c2f"
+            },
+            "ko_long": {
+              "counts": {
+                "rows": 1,
+                "anchors": 31,
+                "tokens": 192,
+                "ref_calls": 31,
+                "calls": 32,
+                "gains": 0,
+                "losses": 0,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 0,
+                "other_losses": 0,
+                "hit2_diff": -1,
+                "fixed_accept_diff": -5,
+                "fixed_first_diff": 0,
+                "fixed_later_diff": -5,
+                "kl_diff": -0.5234740624196093,
+                "coverage_diff": 0,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                -3.125,
+                -3.125,
+                -3.125
+              ],
+              "first_pp": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.016886260078051912,
+              "row_diff_sha256": "97d6e900a209b69aa1e0a1905f8a925e281314abcdf91fea9c9c59b20055f2f1"
+            },
+            "en_long": {
+              "counts": {
+                "rows": 1,
+                "anchors": 39,
+                "tokens": 192,
+                "ref_calls": 39,
+                "calls": 39,
+                "gains": 0,
+                "losses": 1,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 0,
+                "other_losses": 1,
+                "hit2_diff": -1,
+                "fixed_accept_diff": -1,
+                "fixed_first_diff": -1,
+                "fixed_later_diff": 0,
+                "kl_diff": -0.18766214595189012,
+                "coverage_diff": 0,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "first_pp": [
+                -2.564102564102564,
+                -2.564102564102564,
+                -2.564102564102564
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.004811849896202311,
+              "row_diff_sha256": "7f76a0122ad7cf31f0b1a32d25d067842713df6d2af99c73fab6a34b58bc6cca"
+            },
+            "code_long": {
+              "counts": {
+                "rows": 1,
+                "anchors": 43,
+                "tokens": 192,
+                "ref_calls": 41,
+                "calls": 40,
+                "gains": 0,
+                "losses": 0,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 0,
+                "other_losses": 0,
+                "hit2_diff": 0,
+                "fixed_accept_diff": 3,
+                "fixed_first_diff": 0,
+                "fixed_later_diff": 3,
+                "kl_diff": -0.60326380206061,
+                "coverage_diff": 0,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                2.499999999999991,
+                2.499999999999991,
+                2.499999999999991
+              ],
+              "first_pp": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.014029390745595583,
+              "row_diff_sha256": "6bbde9556a506f74dd950defddc3c387b54c73d23a345e8b57b5fd6168494e0b"
+            }
+          },
+          "gpu_seconds": [
+            405.6636493988034,
+            621.7445693130494
+          ],
+          "training": {
+            "all": {
+              "counts": {
+                "rows": 32,
+                "anchors": 3296,
+                "tokens": 7488,
+                "ref_calls": 3126,
+                "calls": 3127,
+                "gains": 116,
+                "losses": 112,
+                "focus": 505,
+                "focus_gains": 22,
+                "focus_losses": 16,
+                "other_gains": 94,
+                "other_losses": 96,
+                "hit2_diff": 9,
+                "fixed_accept_diff": 5,
+                "fixed_first_diff": 4,
+                "fixed_later_diff": 1,
+                "kl_diff": 24.39732986178342,
+                "coverage_diff": -12,
+                "focus_coverage_diff": -1
+              },
+              "al_percent": [
+                -0.03197953309881374,
+                -1.152667320454606,
+                0.9693634276036238
+              ],
+              "first_pp": [
+                0.12135922330097086,
+                -0.9585935524001671,
+                1.103407691048646
+              ],
+              "focus_coverage_pp": [
+                -0.19801980198019803,
+                -2.1739130434782608,
+                1.545614971557864
+              ],
+              "focus_hit_pp": [
+                1.188118811881188,
+                -1.4837162499632754,
+                3.6978980588305324
+              ],
+              "kl_change": 0.007402102506609047,
+              "row_diff_sha256": "bc3b33d40c805c02a6ef31a2ae9ea444f598880f3d46d289674be70f20d8f698"
+            },
+            "actual_zh": {
+              "counts": {
+                "rows": 16,
+                "anchors": 2228,
+                "tokens": 4062,
+                "ref_calls": 2121,
+                "calls": 2126,
+                "gains": 80,
+                "losses": 78,
+                "focus": 505,
+                "focus_gains": 22,
+                "focus_losses": 16,
+                "other_gains": 58,
+                "other_losses": 62,
+                "hit2_diff": 1,
+                "fixed_accept_diff": -6,
+                "fixed_first_diff": 2,
+                "fixed_later_diff": -8,
+                "kl_diff": 31.935087215029398,
+                "coverage_diff": -10,
+                "focus_coverage_diff": -1
+              },
+              "al_percent": [
+                -0.235183443085607,
+                -1.5467049671170474,
+                0.8806444658197591
+              ],
+              "first_pp": [
+                0.08976660682226212,
+                -1.4151000948460823,
+                1.3393044089495092
+              ],
+              "focus_coverage_pp": [
+                -0.19801980198019803,
+                -2.1532391311830916,
+                1.4219702098848994
+              ],
+              "focus_hit_pp": [
+                1.188118811881188,
+                -1.3699975778453588,
+                3.62977903960995
+              ],
+              "kl_change": 0.01433352208933097,
+              "row_diff_sha256": "8f87e65ea68e896934278832d5dc3f9a087fd437f986cc28ade1a733d3bd3dd9"
+            }
+          }
+        },
+        "4800": {
+          "dev": {
+            "all": {
+              "counts": {
+                "rows": 120,
+                "anchors": 8993,
+                "tokens": 21948,
+                "ref_calls": 8719,
+                "calls": 8684,
+                "gains": 252,
+                "losses": 219,
+                "focus": 1213,
+                "focus_gains": 47,
+                "focus_losses": 42,
+                "other_gains": 205,
+                "other_losses": 177,
+                "hit2_diff": 21,
+                "fixed_accept_diff": 121,
+                "fixed_first_diff": 33,
+                "fixed_later_diff": 88,
+                "kl_diff": -159.67658942789785,
+                "coverage_diff": 1,
+                "focus_coverage_diff": -11
+              },
+              "al_percent": [
+                0.40304007369875716,
+                -0.1685139359088067,
+                0.9582829912035282
+              ],
+              "first_pp": [
+                0.3669520738352052,
+                -0.09318792429048013,
+                0.8083918274449292
+              ],
+              "focus_coverage_pp": [
+                -0.9068425391591096,
+                -2.0735644550353,
+                0.2390629329205955
+              ],
+              "focus_hit_pp": [
+                0.4122011541632316,
+                -1.19171243709762,
+                1.910851442487823
+              ],
+              "kl_change": -0.01775565322227264,
+              "row_diff_sha256": "57168e790b08f6526461bed8cef045a7b325c9d0715e9bb2be345058c0b6c390"
+            },
+            "actual_zh": {
+              "counts": {
+                "rows": 69,
+                "anchors": 5624,
+                "tokens": 12994,
+                "ref_calls": 5428,
+                "calls": 5408,
+                "gains": 160,
+                "losses": 149,
+                "focus": 1213,
+                "focus_gains": 47,
+                "focus_losses": 42,
+                "other_gains": 113,
+                "other_losses": 107,
+                "hit2_diff": 25,
+                "fixed_accept_diff": 82,
+                "fixed_first_diff": 11,
+                "fixed_later_diff": 71,
+                "kl_diff": -117.31799659063543,
+                "coverage_diff": -7,
+                "focus_coverage_diff": -11
+              },
+              "al_percent": [
+                0.36982248520709415,
+                -0.40440222005487386,
+                1.1466766006850146
+              ],
+              "first_pp": [
+                0.19559032716927452,
+                -0.38946634448970896,
+                0.7623445497110758
+              ],
+              "focus_coverage_pp": [
+                -0.9068425391591096,
+                -2.0495980282192794,
+                0.2425222312045271
+              ],
+              "focus_hit_pp": [
+                0.4122011541632316,
+                -1.1700485571178023,
+                1.9398480371464746
+              ],
+              "kl_change": -0.020860241214551108,
+              "row_diff_sha256": "b2d164e0accea757598f3418ce6c3c2bdcfa48c8c1bb55afca11d98acc6391e0"
+            },
+            "prompt_zh": {
+              "counts": {
+                "rows": 72,
+                "anchors": 5863,
+                "tokens": 13569,
+                "ref_calls": 5662,
+                "calls": 5639,
+                "gains": 166,
+                "losses": 152,
+                "focus": 1213,
+                "focus_gains": 47,
+                "focus_losses": 42,
+                "other_gains": 119,
+                "other_losses": 110,
+                "hit2_diff": 26,
+                "fixed_accept_diff": 95,
+                "fixed_first_diff": 14,
+                "fixed_later_diff": 81,
+                "kl_diff": -119.56455474350528,
+                "coverage_diff": -6,
+                "focus_coverage_diff": -11
+              },
+              "al_percent": [
+                0.40787373647810377,
+                -0.3283325621172953,
+                1.1423836616638987
+              ],
+              "first_pp": [
+                0.23878560463926318,
+                -0.3081431965297241,
+                0.8052340211373931
+              ],
+              "focus_coverage_pp": [
+                -0.9068425391591096,
+                -2.108188087190651,
+                0.2377320691968695
+              ],
+              "focus_hit_pp": [
+                0.4122011541632316,
+                -1.0933850511948249,
+                1.9376746619954053
+              ],
+              "kl_change": -0.02039306749846585,
+              "row_diff_sha256": "51527bd67bf100f5d541884126ad88236127fec83a8d0f2a64697005a9326d56"
+            },
+            "prompt_ja": {
+              "counts": {
+                "rows": 12,
+                "anchors": 845,
+                "tokens": 1757,
+                "ref_calls": 820,
+                "calls": 815,
+                "gains": 28,
+                "losses": 20,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 28,
+                "other_losses": 20,
+                "hit2_diff": 6,
+                "fixed_accept_diff": 11,
+                "fixed_first_diff": 8,
+                "fixed_later_diff": 3,
+                "kl_diff": -7.592890768697657,
+                "coverage_diff": 1,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                0.6134969325153339,
+                -1.6692591704295427,
+                2.807603177276636
+              ],
+              "first_pp": [
+                0.9467455621301776,
+                -0.8572130572130573,
+                2.586346540552616
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.008985669548754623,
+              "row_diff_sha256": "db09d8f729f700195794122a0b7737b8fde97c1e2008919df0cb2fe81bec37f2"
+            },
+            "prompt_ko": {
+              "counts": {
+                "rows": 12,
+                "anchors": 1136,
+                "tokens": 2298,
+                "ref_calls": 1099,
+                "calls": 1088,
+                "gains": 31,
+                "losses": 28,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 31,
+                "other_losses": 28,
+                "hit2_diff": -8,
+                "fixed_accept_diff": 26,
+                "fixed_first_diff": 3,
+                "fixed_later_diff": 23,
+                "kl_diff": -12.941750144032426,
+                "coverage_diff": 0,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                1.0110294117646967,
+                -0.0019747235387039745,
+                2.0054831769693746
+              ],
+              "first_pp": [
+                0.2640845070422535,
+                -0.9424330731996443,
+                1.3428927430884963
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.011392385690169388,
+              "row_diff_sha256": "e68cba0fa6450f39b66aa3aab95ffcc7b38f4555efb4d9affab3537a07eb825f"
+            },
+            "prompt_en": {
+              "counts": {
+                "rows": 12,
+                "anchors": 715,
+                "tokens": 2023,
+                "ref_calls": 710,
+                "calls": 712,
+                "gains": 18,
+                "losses": 15,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 18,
+                "other_losses": 15,
+                "hit2_diff": -2,
+                "fixed_accept_diff": -11,
+                "fixed_first_diff": 3,
+                "fixed_later_diff": -14,
+                "kl_diff": -13.896009685512126,
+                "coverage_diff": 6,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                -0.2808988764044895,
+                -2.0311240589254216,
+                1.8836424140604706
+              ],
+              "first_pp": [
+                0.4195804195804196,
+                -0.9925866559807655,
+                2.161402757224083
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.019434978581135843,
+              "row_diff_sha256": "44c848fb2d7bf6f931eb4b44d2e5f090430519dd67cfcd6622861c4b4cfbde9e"
+            },
+            "prompt_code": {
+              "counts": {
+                "rows": 12,
+                "anchors": 434,
+                "tokens": 2301,
+                "ref_calls": 428,
+                "calls": 430,
+                "gains": 9,
+                "losses": 4,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 9,
+                "other_losses": 4,
+                "hit2_diff": -1,
+                "fixed_accept_diff": 0,
+                "fixed_first_diff": 5,
+                "fixed_later_diff": -5,
+                "kl_diff": -5.681384086150372,
+                "coverage_diff": 0,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                -0.46511627906976605,
+                -2.8235294117647025,
+                2.3749563584956377
+              ],
+              "first_pp": [
+                1.1520737327188941,
+                -0.7059239733629301,
+                2.7779158383035103
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.013090746742281962,
+              "row_diff_sha256": "72ace6ecf15842e88b05f085957cc780d94fe2303ec47830f98d968284a5f566"
+            },
+            "short_zh": {
+              "counts": {
+                "rows": 57,
+                "anchors": 5216,
+                "tokens": 10693,
+                "ref_calls": 5059,
+                "calls": 5046,
+                "gains": 154,
+                "losses": 148,
+                "focus": 1211,
+                "focus_gains": 47,
+                "focus_losses": 42,
+                "other_gains": 107,
+                "other_losses": 106,
+                "hit2_diff": 16,
+                "fixed_accept_diff": 22,
+                "fixed_first_diff": 6,
+                "fixed_later_diff": 16,
+                "kl_diff": -106.96752019104682,
+                "coverage_diff": -8,
+                "focus_coverage_diff": -11
+              },
+              "al_percent": [
+                0.2576298057867632,
+                -0.5578073434324456,
+                1.0749011605042684
+              ],
+              "first_pp": [
+                0.11503067484662577,
+                -0.5193317931926582,
+                0.727899640352022
+              ],
+              "focus_coverage_pp": [
+                -0.9083402146985963,
+                -2.068425767860288,
+                0.24616968479995333
+              ],
+              "focus_hit_pp": [
+                0.41288191577208916,
+                -1.1514234956613412,
+                1.9180925634558028
+              ],
+              "kl_change": -0.020507576723743638,
+              "row_diff_sha256": "552ee536410e6dd58897b2d595bec4931f86d1bb20fd4fa2f5ff86c0da0734f2"
+            },
+            "long_zh": {
+              "counts": {
+                "rows": 12,
+                "anchors": 408,
+                "tokens": 2301,
+                "ref_calls": 369,
+                "calls": 362,
+                "gains": 6,
+                "losses": 1,
+                "focus": 2,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 6,
+                "other_losses": 1,
+                "hit2_diff": 9,
+                "fixed_accept_diff": 60,
+                "fixed_first_diff": 5,
+                "fixed_later_diff": 55,
+                "kl_diff": -10.3504763995886,
+                "coverage_diff": 1,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                1.9337016574585641,
+                -0.29673590504450953,
+                4.120949926362304
+              ],
+              "first_pp": [
+                1.2254901960784315,
+                0.0,
+                2.4283769194824427
+              ],
+              "focus_coverage_pp": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "focus_hit_pp": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "kl_change": -0.02536881470487402,
+              "row_diff_sha256": "c5609065903b77b2f01694f226a6706df714223c15dac432bbe4909e3d813e98"
+            },
+            "zh_short": {
+              "counts": {
+                "rows": 60,
+                "anchors": 5455,
+                "tokens": 11268,
+                "ref_calls": 5293,
+                "calls": 5277,
+                "gains": 160,
+                "losses": 151,
+                "focus": 1211,
+                "focus_gains": 47,
+                "focus_losses": 42,
+                "other_gains": 113,
+                "other_losses": 109,
+                "hit2_diff": 17,
+                "fixed_accept_diff": 35,
+                "fixed_first_diff": 9,
+                "fixed_later_diff": 26,
+                "kl_diff": -109.21407834391667,
+                "coverage_diff": -7,
+                "focus_coverage_diff": -11
+              },
+              "al_percent": [
+                0.3032025772219171,
+                -0.46568614129819635,
+                1.0763645887137168
+              ],
+              "first_pp": [
+                0.16498625114573787,
+                -0.4316848897296,
+                0.7616217269091465
+              ],
+              "focus_coverage_pp": [
+                -0.9083402146985963,
+                -2.0885216935429067,
+                0.17287960362047414
+              ],
+              "focus_hit_pp": [
+                0.41288191577208916,
+                -1.115546398098593,
+                1.9476675800716072
+              ],
+              "kl_change": -0.02002091262033303,
+              "row_diff_sha256": "5e26d8cd443f7215a2fe925ac8fcf688a533e119810d97bdda194984eb703a10"
+            },
+            "ja_short": {
+              "counts": {
+                "rows": 10,
+                "anchors": 705,
+                "tokens": 1374,
+                "ref_calls": 685,
+                "calls": 687,
+                "gains": 18,
+                "losses": 17,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 18,
+                "other_losses": 17,
+                "hit2_diff": 1,
+                "fixed_accept_diff": -9,
+                "fixed_first_diff": 1,
+                "fixed_later_diff": -10,
+                "kl_diff": -3.9555976800911594,
+                "coverage_diff": 0,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                -0.29112081513827937,
+                -2.7027027027026973,
+                1.876185182763364
+              ],
+              "first_pp": [
+                0.14184397163120568,
+                -1.6293777389420663,
+                1.6166536476022277
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.005610776851193134,
+              "row_diff_sha256": "ed8b580f68c531f6cc2fe271be392ecd8baa25b8b42ba712b19dc0fbddf7c219"
+            },
+            "ko_short": {
+              "counts": {
+                "rows": 10,
+                "anchors": 1068,
+                "tokens": 1914,
+                "ref_calls": 1031,
+                "calls": 1021,
+                "gains": 31,
+                "losses": 25,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 31,
+                "other_losses": 25,
+                "hit2_diff": -5,
+                "fixed_accept_diff": 24,
+                "fixed_first_diff": 6,
+                "fixed_later_diff": 18,
+                "kl_diff": -13.88868685239845,
+                "coverage_diff": 1,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                0.9794319294809117,
+                -0.10112249978186078,
+                2.0270612904994145
+              ],
+              "first_pp": [
+                0.5617977528089888,
+                -0.39606910045522925,
+                1.5829046634768071
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.013004388438575328,
+              "row_diff_sha256": "2da9a75c80b7c4175cad44db415527b98007ddd0da425525ae21e555368616f3"
+            },
+            "en_short": {
+              "counts": {
+                "rows": 10,
+                "anchors": 638,
+                "tokens": 1639,
+                "ref_calls": 633,
+                "calls": 637,
+                "gains": 18,
+                "losses": 15,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 18,
+                "other_losses": 15,
+                "hit2_diff": -2,
+                "fixed_accept_diff": -10,
+                "fixed_first_diff": 3,
+                "fixed_later_diff": -13,
+                "kl_diff": -14.118478438038778,
+                "coverage_diff": 7,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                -0.6279434850863463,
+                -2.500078222778475,
+                1.7007769016697485
+              ],
+              "first_pp": [
+                0.4702194357366771,
+                -1.1688501556922608,
+                2.5180990342860827
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.02212927654865012,
+              "row_diff_sha256": "e9ad455ab6ca5998dc5f55b860675624af9fa1831232bfa6ed92606d1948bec6"
+            },
+            "code_short": {
+              "counts": {
+                "rows": 10,
+                "anchors": 330,
+                "tokens": 1918,
+                "ref_calls": 330,
+                "calls": 329,
+                "gains": 6,
+                "losses": 3,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 6,
+                "other_losses": 3,
+                "hit2_diff": 3,
+                "fixed_accept_diff": 18,
+                "fixed_first_diff": 3,
+                "fixed_later_diff": 15,
+                "kl_diff": -5.096244666501532,
+                "coverage_diff": 0,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                0.3039513677811634,
+                -2.7273969200198662,
+                3.492225461613224
+              ],
+              "first_pp": [
+                0.9090909090909091,
+                -1.1766446223459799,
+                2.9512331565889904
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.015443165656065247,
+              "row_diff_sha256": "7fe4dd52c528808e031abab8c1c1fec6a8103b569368adf6c239bddba86931b8"
+            },
+            "zh_medium": {
+              "counts": {
+                "rows": 6,
+                "anchors": 210,
+                "tokens": 1150,
+                "ref_calls": 189,
+                "calls": 185,
+                "gains": 3,
+                "losses": 1,
+                "focus": 1,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 3,
+                "other_losses": 1,
+                "hit2_diff": 4,
+                "fixed_accept_diff": 23,
+                "fixed_first_diff": 2,
+                "fixed_later_diff": 21,
+                "kl_diff": -1.4006478691412099,
+                "coverage_diff": 0,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                2.1621621621621623,
+                -2.197802197802201,
+                5.747126436781613
+              ],
+              "first_pp": [
+                0.9523809523809524,
+                0.0,
+                2.5423728813559325
+              ],
+              "focus_coverage_pp": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "focus_hit_pp": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "kl_change": -0.006669751757815285,
+              "row_diff_sha256": "c7bacff26c0eb28f63329e5d81471772d1a06ebbf086c74ea898ce91105eaa7e"
+            },
+            "ja_medium": {
+              "counts": {
+                "rows": 1,
+                "anchors": 40,
+                "tokens": 191,
+                "ref_calls": 39,
+                "calls": 36,
+                "gains": 2,
+                "losses": 0,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 2,
+                "other_losses": 0,
+                "hit2_diff": 1,
+                "fixed_accept_diff": 4,
+                "fixed_first_diff": 2,
+                "fixed_later_diff": 2,
+                "kl_diff": 0.9876105875290477,
+                "coverage_diff": 0,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                8.333333333333325,
+                8.333333333333325,
+                8.333333333333325
+              ],
+              "first_pp": [
+                5.0,
+                5.0,
+                5.0
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": 0.024690264688226195,
+              "row_diff_sha256": "0aa1fbd5ae7d72489750d340b48fb7aad7dfdfaa0a7f18f36e43b82c37493267"
+            },
+            "ko_medium": {
+              "counts": {
+                "rows": 1,
+                "anchors": 37,
+                "tokens": 192,
+                "ref_calls": 37,
+                "calls": 36,
+                "gains": 0,
+                "losses": 3,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 0,
+                "other_losses": 3,
+                "hit2_diff": -3,
+                "fixed_accept_diff": 4,
+                "fixed_first_diff": -3,
+                "fixed_later_diff": 7,
+                "kl_diff": 0.5212872155990453,
+                "coverage_diff": -1,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                2.777777777777768,
+                2.777777777777768,
+                2.777777777777768
+              ],
+              "first_pp": [
+                -8.108108108108109,
+                -8.108108108108109,
+                -8.108108108108109
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": 0.014088843664839062,
+              "row_diff_sha256": "7a5bd5bb22bb25d2572683215d0908fc1234e47497d4378ec26313b56dfc0468"
+            },
+            "en_medium": {
+              "counts": {
+                "rows": 1,
+                "anchors": 38,
+                "tokens": 192,
+                "ref_calls": 39,
+                "calls": 37,
+                "gains": 0,
+                "losses": 0,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 0,
+                "other_losses": 0,
+                "hit2_diff": 0,
+                "fixed_accept_diff": 7,
+                "fixed_first_diff": 0,
+                "fixed_later_diff": 7,
+                "kl_diff": -0.32568019811662907,
+                "coverage_diff": 0,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                5.405405405405395,
+                5.405405405405395,
+                5.405405405405395
+              ],
+              "first_pp": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.008570531529384976,
+              "row_diff_sha256": "645926ebb685039243f681988c5ccaa47942e16b9b85ca1415a1a5579cc207e2"
+            },
+            "code_medium": {
+              "counts": {
+                "rows": 1,
+                "anchors": 61,
+                "tokens": 191,
+                "ref_calls": 57,
+                "calls": 59,
+                "gains": 3,
+                "losses": 1,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 3,
+                "other_losses": 1,
+                "hit2_diff": -3,
+                "fixed_accept_diff": -13,
+                "fixed_first_diff": 2,
+                "fixed_later_diff": -15,
+                "kl_diff": -0.4132501310969019,
+                "coverage_diff": 0,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                -3.3898305084745783,
+                -3.3898305084745783,
+                -3.3898305084745783
+              ],
+              "first_pp": [
+                3.278688524590164,
+                3.278688524590164,
+                3.278688524590164
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.006774592313063966,
+              "row_diff_sha256": "01ff02895cc82ae1a8d11a15ab28604c28e5e64730b7b4ec1799fcc94548bfcd"
+            },
+            "zh_long": {
+              "counts": {
+                "rows": 6,
+                "anchors": 198,
+                "tokens": 1151,
+                "ref_calls": 180,
+                "calls": 177,
+                "gains": 3,
+                "losses": 0,
+                "focus": 1,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 3,
+                "other_losses": 0,
+                "hit2_diff": 5,
+                "fixed_accept_diff": 37,
+                "fixed_first_diff": 3,
+                "fixed_later_diff": 34,
+                "kl_diff": -8.949828530447391,
+                "coverage_diff": 1,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                1.6949152542372836,
+                0.0,
+                3.9772727272727293
+              ],
+              "first_pp": [
+                1.5151515151515151,
+                0.0,
+                3.30188679245283
+              ],
+              "focus_coverage_pp": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "focus_hit_pp": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "kl_change": -0.04520115419417874,
+              "row_diff_sha256": "6e4880e3fe819220ed71abd7be7936c366f261598e12e4d94b372c832b08d8c6"
+            },
+            "ja_long": {
+              "counts": {
+                "rows": 1,
+                "anchors": 100,
+                "tokens": 192,
+                "ref_calls": 96,
+                "calls": 92,
+                "gains": 8,
+                "losses": 3,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 8,
+                "other_losses": 3,
+                "hit2_diff": 4,
+                "fixed_accept_diff": 16,
+                "fixed_first_diff": 5,
+                "fixed_later_diff": 11,
+                "kl_diff": -4.6249036761355455,
+                "coverage_diff": 1,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                4.347826086956519,
+                4.347826086956519,
+                4.347826086956519
+              ],
+              "first_pp": [
+                5.0,
+                5.0,
+                5.0
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.04624903676135546,
+              "row_diff_sha256": "8541ab163a9ea6dce8fe445c6e477316f8c1d0976f13d23b791a401709ac0d0c"
+            },
+            "ko_long": {
+              "counts": {
+                "rows": 1,
+                "anchors": 31,
+                "tokens": 192,
+                "ref_calls": 31,
+                "calls": 31,
+                "gains": 0,
+                "losses": 0,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 0,
+                "other_losses": 0,
+                "hit2_diff": 0,
+                "fixed_accept_diff": -2,
+                "fixed_first_diff": 0,
+                "fixed_later_diff": -2,
+                "kl_diff": 0.42564949276697917,
+                "coverage_diff": 0,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "first_pp": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": 0.013730628798934812,
+              "row_diff_sha256": "105a8bf4f46b048c9bc2104b4543039ac01fcd490f77304c0302e2fcf3999972"
+            },
+            "en_long": {
+              "counts": {
+                "rows": 1,
+                "anchors": 39,
+                "tokens": 192,
+                "ref_calls": 38,
+                "calls": 38,
+                "gains": 0,
+                "losses": 0,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 0,
+                "other_losses": 0,
+                "hit2_diff": 0,
+                "fixed_accept_diff": -8,
+                "fixed_first_diff": 0,
+                "fixed_later_diff": -8,
+                "kl_diff": 0.5481489506432808,
+                "coverage_diff": -1,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "first_pp": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": 0.014055101298545663,
+              "row_diff_sha256": "4d5c0545f36948124123c832dca72cb44399ecc6e83ae9f641a83c188531cebd"
+            },
+            "code_long": {
+              "counts": {
+                "rows": 1,
+                "anchors": 43,
+                "tokens": 192,
+                "ref_calls": 41,
+                "calls": 42,
+                "gains": 0,
+                "losses": 0,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 0,
+                "other_losses": 0,
+                "hit2_diff": -1,
+                "fixed_accept_diff": -5,
+                "fixed_first_diff": 0,
+                "fixed_later_diff": -5,
+                "kl_diff": -0.17188928855193808,
+                "coverage_diff": 0,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                -2.3809523809523836,
+                -2.3809523809523836,
+                -2.3809523809523836
+              ],
+              "first_pp": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.003997425315161351,
+              "row_diff_sha256": "9ceedcc1ac6820cd4f4d6201e47aba70f456efd81b811fd3b53763dbf9d3ee2f"
+            }
+          },
+          "gpu_seconds": [
+            843.5614617614739,
+            1004.6353644866957
+          ],
+          "training": {
+            "all": {
+              "counts": {
+                "rows": 32,
+                "anchors": 3296,
+                "tokens": 7488,
+                "ref_calls": 3031,
+                "calls": 3012,
+                "gains": 128,
+                "losses": 105,
+                "focus": 505,
+                "focus_gains": 24,
+                "focus_losses": 14,
+                "other_gains": 104,
+                "other_losses": 91,
+                "hit2_diff": 3,
+                "fixed_accept_diff": -26,
+                "fixed_first_diff": 23,
+                "fixed_later_diff": -49,
+                "kl_diff": -48.75734137484427,
+                "coverage_diff": 10,
+                "focus_coverage_diff": 2
+              },
+              "al_percent": [
+                0.6308100929614868,
+                -0.4806449804259074,
+                1.8369697437778847
+              ],
+              "first_pp": [
+                0.6978155339805826,
+                -0.031348840070767645,
+                1.436580959690353
+              ],
+              "focus_coverage_pp": [
+                0.39603960396039606,
+                -0.7648305498107465,
+                1.8276762402088773
+              ],
+              "focus_hit_pp": [
+                1.9801980198019802,
+                -1.1206059888744229,
+                4.401106801937253
+              ],
+              "kl_change": -0.014792882698678482,
+              "row_diff_sha256": "1dce4c9d75d22f7c1fb19775b46d981244abe4ea2f4b6c26c422e7d68097a233"
+            },
+            "actual_zh": {
+              "counts": {
+                "rows": 16,
+                "anchors": 2228,
+                "tokens": 4062,
+                "ref_calls": 2072,
+                "calls": 2049,
+                "gains": 94,
+                "losses": 65,
+                "focus": 505,
+                "focus_gains": 24,
+                "focus_losses": 14,
+                "other_gains": 70,
+                "other_losses": 51,
+                "hit2_diff": 13,
+                "fixed_accept_diff": 27,
+                "fixed_first_diff": 29,
+                "fixed_later_diff": -2,
+                "kl_diff": -48.33383315039441,
+                "coverage_diff": 13,
+                "focus_coverage_diff": 2
+              },
+              "al_percent": [
+                1.1224987798926334,
+                0.09731377427684873,
+                2.6390660556382413
+              ],
+              "first_pp": [
+                1.3016157989228008,
+                0.5813758737808615,
+                2.060847124893237
+              ],
+              "focus_coverage_pp": [
+                0.39603960396039606,
+                -0.7299270072992701,
+                1.8867924528301887
+              ],
+              "focus_hit_pp": [
+                1.9801980198019802,
+                -1.1673720618017158,
+                4.308835819971522
+              ],
+              "kl_change": -0.021693820983121368,
+              "row_diff_sha256": "9e00a6c4bd3ef567f8d900a70587af55bf9789993fb0f2a8e32e184cf43c0334"
+            }
+          }
+        },
+        "7200": {
+          "dev": {
+            "all": {
+              "counts": {
+                "rows": 120,
+                "anchors": 8993,
+                "tokens": 21948,
+                "ref_calls": 8662,
+                "calls": 8608,
+                "gains": 204,
+                "losses": 152,
+                "focus": 1213,
+                "focus_gains": 34,
+                "focus_losses": 32,
+                "other_gains": 170,
+                "other_losses": 120,
+                "hit2_diff": 45,
+                "fixed_accept_diff": 300,
+                "fixed_first_diff": 52,
+                "fixed_later_diff": 248,
+                "kl_diff": -199.01674263744255,
+                "coverage_diff": 22,
+                "focus_coverage_diff": -2
+              },
+              "al_percent": [
+                0.6273234200743438,
+                0.03314084147745755,
+                1.221973213128096
+              ],
+              "first_pp": [
+                0.5782275102857779,
+                0.17839569501452754,
+                0.9665720772256428
+              ],
+              "focus_coverage_pp": [
+                -0.16488046166529266,
+                -1.249224820340714,
+                0.9488343079781241
+              ],
+              "focus_hit_pp": [
+                0.16488046166529266,
+                -1.1542347707003333,
+                1.5373558327319252
+              ],
+              "kl_change": -0.022130183769314193,
+              "row_diff_sha256": "50279a8ea0e43cdda93d6aa1b61374932bb418761dd1dff49a30885378841d20"
+            },
+            "actual_zh": {
+              "counts": {
+                "rows": 69,
+                "anchors": 5624,
+                "tokens": 12994,
+                "ref_calls": 5396,
+                "calls": 5349,
+                "gains": 133,
+                "losses": 106,
+                "focus": 1213,
+                "focus_gains": 34,
+                "focus_losses": 32,
+                "other_gains": 99,
+                "other_losses": 74,
+                "hit2_diff": 42,
+                "fixed_accept_diff": 220,
+                "fixed_first_diff": 27,
+                "fixed_later_diff": 193,
+                "kl_diff": -119.06509070066355,
+                "coverage_diff": 12,
+                "focus_coverage_diff": -2
+              },
+              "al_percent": [
+                0.8786689100766409,
+                0.14875349234598878,
+                1.6263385816751597
+              ],
+              "first_pp": [
+                0.48008534850640117,
+                -0.03518897155630558,
+                0.9964499990680833
+              ],
+              "focus_coverage_pp": [
+                -0.16488046166529266,
+                -1.2727337019416227,
+                0.9219873018137718
+              ],
+              "focus_hit_pp": [
+                0.16488046166529266,
+                -1.15428238311764,
+                1.520972171116289
+              ],
+              "kl_change": -0.02117089094962012,
+              "row_diff_sha256": "e8628d2a45deaa25020389e5c03d478bd61632926a222f504f010d2950b6f388"
+            },
+            "prompt_zh": {
+              "counts": {
+                "rows": 72,
+                "anchors": 5863,
+                "tokens": 13569,
+                "ref_calls": 5629,
+                "calls": 5585,
+                "gains": 137,
+                "losses": 108,
+                "focus": 1213,
+                "focus_gains": 34,
+                "focus_losses": 32,
+                "other_gains": 103,
+                "other_losses": 76,
+                "hit2_diff": 42,
+                "fixed_accept_diff": 218,
+                "fixed_first_diff": 29,
+                "fixed_later_diff": 189,
+                "kl_diff": -122.32369736290096,
+                "coverage_diff": 11,
+                "focus_coverage_diff": -2
+              },
+              "al_percent": [
+                0.7878245299910436,
+                0.05402145486295751,
+                1.510918032256789
+              ],
+              "first_pp": [
+                0.4946273238956166,
+                0.01656219960438876,
+                0.9955493760422194
+              ],
+              "focus_coverage_pp": [
+                -0.16488046166529266,
+                -1.3000172149961744,
+                0.9516445753559153
+              ],
+              "focus_hit_pp": [
+                0.16488046166529266,
+                -1.1263527000193834,
+                1.5217908902691504
+              ],
+              "kl_change": -0.020863670026078963,
+              "row_diff_sha256": "6cb1865a49b865b92322d95c7ef0487a762bce8c04a75b7f6fce126c4bcabf62"
+            },
+            "prompt_ja": {
+              "counts": {
+                "rows": 12,
+                "anchors": 845,
+                "tokens": 1757,
+                "ref_calls": 822,
+                "calls": 809,
+                "gains": 23,
+                "losses": 8,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 23,
+                "other_losses": 8,
+                "hit2_diff": 8,
+                "fixed_accept_diff": 24,
+                "fixed_first_diff": 15,
+                "fixed_later_diff": 9,
+                "kl_diff": -13.462784656298027,
+                "coverage_diff": 2,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                1.606922126081578,
+                -0.5682466791199716,
+                4.281356125500536
+              ],
+              "first_pp": [
+                1.7751479289940828,
+                0.4906341448922296,
+                3.167951882023924
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.015932289534080504,
+              "row_diff_sha256": "e008fb5c51403621a0ca02eb9e1eb655c3e5f2722447dbe6671af032b965bf97"
+            },
+            "prompt_ko": {
+              "counts": {
+                "rows": 12,
+                "anchors": 1136,
+                "tokens": 2298,
+                "ref_calls": 1082,
+                "calls": 1081,
+                "gains": 26,
+                "losses": 25,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 26,
+                "other_losses": 25,
+                "hit2_diff": -14,
+                "fixed_accept_diff": -2,
+                "fixed_first_diff": 1,
+                "fixed_later_diff": -3,
+                "kl_diff": -36.31518884673528,
+                "coverage_diff": 7,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                0.09250693802034249,
+                -1.278057671827645,
+                1.5561786825726063
+              ],
+              "first_pp": [
+                0.08802816901408451,
+                -1.0891143035872213,
+                1.3251011473120577
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.0319675958157881,
+              "row_diff_sha256": "7f561976922cd666a84bf9bea8e8cdfb8d0b003e6280eb25e5eafc5e48568c52"
+            },
+            "prompt_en": {
+              "counts": {
+                "rows": 12,
+                "anchors": 715,
+                "tokens": 2023,
+                "ref_calls": 709,
+                "calls": 709,
+                "gains": 12,
+                "losses": 10,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 12,
+                "other_losses": 10,
+                "hit2_diff": 11,
+                "fixed_accept_diff": 36,
+                "fixed_first_diff": 2,
+                "fixed_later_diff": 34,
+                "kl_diff": -25.003228989227182,
+                "coverage_diff": 2,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                0.0,
+                -2.020265869823394,
+                2.2422363792594235
+              ],
+              "first_pp": [
+                0.27972027972027974,
+                -0.7732458243426836,
+                1.4944002450051437
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.03496955103388417,
+              "row_diff_sha256": "36c0ad636c1c92934d0d8456831d7bd940777ac65f54a6d96d6aef542a2a4fb7"
+            },
+            "prompt_code": {
+              "counts": {
+                "rows": 12,
+                "anchors": 434,
+                "tokens": 2301,
+                "ref_calls": 420,
+                "calls": 424,
+                "gains": 6,
+                "losses": 1,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 6,
+                "other_losses": 1,
+                "hit2_diff": -2,
+                "fixed_accept_diff": 24,
+                "fixed_first_diff": 5,
+                "fixed_later_diff": 19,
+                "kl_diff": -1.9118427822811217,
+                "coverage_diff": 0,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                -0.9433962264150941,
+                -3.4229828850855792,
+                1.573033707865168
+              ],
+              "first_pp": [
+                1.1520737327188941,
+                0.44150110375275936,
+                1.9047619047619049
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.0044051677011085755,
+              "row_diff_sha256": "e9fc0e8ddc87d654a9e14029e3072409df9c94886487e8405ff999e28a370ec4"
+            },
+            "short_zh": {
+              "counts": {
+                "rows": 57,
+                "anchors": 5216,
+                "tokens": 10693,
+                "ref_calls": 5028,
+                "calls": 4989,
+                "gains": 130,
+                "losses": 102,
+                "focus": 1211,
+                "focus_gains": 34,
+                "focus_losses": 32,
+                "other_gains": 96,
+                "other_losses": 70,
+                "hit2_diff": 40,
+                "fixed_accept_diff": 167,
+                "fixed_first_diff": 28,
+                "fixed_later_diff": 139,
+                "kl_diff": -107.2314821913669,
+                "coverage_diff": 11,
+                "focus_coverage_diff": -2
+              },
+              "al_percent": [
+                0.7817197835237488,
+                0.03916730839611193,
+                1.5387732414896176
+              ],
+              "first_pp": [
+                0.5368098159509203,
+                0.0,
+                1.113059528563158
+              ],
+              "focus_coverage_pp": [
+                -0.16515276630883566,
+                -1.285361627821055,
+                0.9408188898749351
+              ],
+              "focus_hit_pp": [
+                0.16515276630883566,
+                -1.1179437139517134,
+                1.5050299731275407
+              ],
+              "kl_change": -0.020558182935461446,
+              "row_diff_sha256": "0fe87223fb700e20eaab8e95362415cc9e1eeb0a1f0be1544da0e8d6993152c5"
+            },
+            "long_zh": {
+              "counts": {
+                "rows": 12,
+                "anchors": 408,
+                "tokens": 2301,
+                "ref_calls": 368,
+                "calls": 360,
+                "gains": 3,
+                "losses": 4,
+                "focus": 2,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 3,
+                "other_losses": 4,
+                "hit2_diff": 2,
+                "fixed_accept_diff": 53,
+                "fixed_first_diff": -1,
+                "fixed_later_diff": 54,
+                "kl_diff": -11.833608509296653,
+                "coverage_diff": 1,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                2.2222222222222143,
+                -0.7538163107730064,
+                5.36723163841808
+              ],
+              "first_pp": [
+                -0.24509803921568626,
+                -1.0443864229765014,
+                0.5208333333333333
+              ],
+              "focus_coverage_pp": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "focus_hit_pp": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "kl_change": -0.029003942424746697,
+              "row_diff_sha256": "f5640e9a0a7d105bd9af2ff5513176c4da7a2aa075607caf45b9ea0d682d4368"
+            },
+            "zh_short": {
+              "counts": {
+                "rows": 60,
+                "anchors": 5455,
+                "tokens": 11268,
+                "ref_calls": 5261,
+                "calls": 5225,
+                "gains": 134,
+                "losses": 104,
+                "focus": 1211,
+                "focus_gains": 34,
+                "focus_losses": 32,
+                "other_gains": 100,
+                "other_losses": 72,
+                "hit2_diff": 40,
+                "fixed_accept_diff": 165,
+                "fixed_first_diff": 30,
+                "fixed_later_diff": 135,
+                "kl_diff": -110.4900888536043,
+                "coverage_diff": 10,
+                "focus_coverage_diff": -2
+              },
+              "al_percent": [
+                0.6889952153110057,
+                -0.0775381704296993,
+                1.4158014282668363
+              ],
+              "first_pp": [
+                0.5499541704857929,
+                0.036442868315688416,
+                1.0823567285667999
+              ],
+              "focus_coverage_pp": [
+                -0.16515276630883566,
+                -1.254285818500146,
+                0.9547198428125024
+              ],
+              "focus_hit_pp": [
+                0.16515276630883566,
+                -1.1583097612509377,
+                1.556420233463035
+              ],
+              "kl_change": -0.020254828387461832,
+              "row_diff_sha256": "d06e513a5b5c1493b0fd022062dc77c02661c336d10f954c102e28fde5c6fbbc"
+            },
+            "ja_short": {
+              "counts": {
+                "rows": 10,
+                "anchors": 705,
+                "tokens": 1374,
+                "ref_calls": 688,
+                "calls": 681,
+                "gains": 17,
+                "losses": 7,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 17,
+                "other_losses": 7,
+                "hit2_diff": 4,
+                "fixed_accept_diff": 16,
+                "fixed_first_diff": 10,
+                "fixed_later_diff": 6,
+                "kl_diff": -8.705865987583365,
+                "coverage_diff": 0,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                1.027900146842886,
+                -1.1645609490000346,
+                4.280155642023353
+              ],
+              "first_pp": [
+                1.4184397163120568,
+                0.0,
+                3.042926774124906
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.012348746081678533,
+              "row_diff_sha256": "0037b246346ea5d55b8b432b64b546bccdaf98025d788d09100109bac7ce0b1e"
+            },
+            "ko_short": {
+              "counts": {
+                "rows": 10,
+                "anchors": 1068,
+                "tokens": 1914,
+                "ref_calls": 1014,
+                "calls": 1013,
+                "gains": 26,
+                "losses": 23,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 26,
+                "other_losses": 23,
+                "hit2_diff": -12,
+                "fixed_accept_diff": -1,
+                "fixed_first_diff": 3,
+                "fixed_later_diff": -4,
+                "kl_diff": -36.63507536879024,
+                "coverage_diff": 8,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                0.09871668311944859,
+                -1.3133516546433104,
+                1.603206412825653
+              ],
+              "first_pp": [
+                0.2808988764044944,
+                -0.8318122126257436,
+                1.54971629660188
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.034302505026957156,
+              "row_diff_sha256": "335514dd9071c37d4cdc1d0e5ed65ef9253100097949775e9e34301f0a2984fd"
+            },
+            "en_short": {
+              "counts": {
+                "rows": 10,
+                "anchors": 638,
+                "tokens": 1639,
+                "ref_calls": 634,
+                "calls": 633,
+                "gains": 12,
+                "losses": 10,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 12,
+                "other_losses": 10,
+                "hit2_diff": 10,
+                "fixed_accept_diff": 34,
+                "fixed_first_diff": 2,
+                "fixed_later_diff": 32,
+                "kl_diff": -23.97566247426539,
+                "coverage_diff": 2,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                0.15797788309637184,
+                -1.6760950190131956,
+                2.3852961589708737
+              ],
+              "first_pp": [
+                0.3134796238244514,
+                -0.8784837389064579,
+                1.7182264819587627
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.03757940826687366,
+              "row_diff_sha256": "cf0bf0e95537ba81577c403234155a8e0aca447fa7739ecd1843871e004aca04"
+            },
+            "code_short": {
+              "counts": {
+                "rows": 10,
+                "anchors": 330,
+                "tokens": 1918,
+                "ref_calls": 325,
+                "calls": 329,
+                "gains": 5,
+                "losses": 1,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 5,
+                "other_losses": 1,
+                "hit2_diff": 0,
+                "fixed_accept_diff": 27,
+                "fixed_first_diff": 4,
+                "fixed_later_diff": 23,
+                "kl_diff": -1.6705622697315565,
+                "coverage_diff": 0,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                -1.2158054711246202,
+                -3.7466683879995326,
+                1.700825381347067
+              ],
+              "first_pp": [
+                1.2121212121212122,
+                0.3048780487804878,
+                2.1875
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.005062309908277444,
+              "row_diff_sha256": "702fddd97ce37af1952055faea84d5376d02473dc39dd8c3c2293b223f660244"
+            },
+            "zh_medium": {
+              "counts": {
+                "rows": 6,
+                "anchors": 210,
+                "tokens": 1150,
+                "ref_calls": 186,
+                "calls": 186,
+                "gains": 1,
+                "losses": 3,
+                "focus": 1,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 1,
+                "other_losses": 3,
+                "hit2_diff": -2,
+                "fixed_accept_diff": 2,
+                "fixed_first_diff": -2,
+                "fixed_later_diff": 4,
+                "kl_diff": -0.705764433333897,
+                "coverage_diff": 0,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                0.0,
+                -2.9126213592232997,
+                3.5087719298245723
+              ],
+              "first_pp": [
+                -0.9523809523809524,
+                -2.12794402093526,
+                0.0
+              ],
+              "focus_coverage_pp": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "focus_hit_pp": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "kl_change": -0.0033607830158757,
+              "row_diff_sha256": "318e45e1b4c7f3027ad79c89a9fed21396e2aafd6a50db6253dfbe05391b1f9f"
+            },
+            "ja_medium": {
+              "counts": {
+                "rows": 1,
+                "anchors": 40,
+                "tokens": 191,
+                "ref_calls": 37,
+                "calls": 35,
+                "gains": 2,
+                "losses": 0,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 2,
+                "other_losses": 0,
+                "hit2_diff": 0,
+                "fixed_accept_diff": 1,
+                "fixed_first_diff": 2,
+                "fixed_later_diff": -1,
+                "kl_diff": -1.515723612588772,
+                "coverage_diff": 0,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                5.714285714285716,
+                5.714285714285716,
+                5.714285714285716
+              ],
+              "first_pp": [
+                5.0,
+                5.0,
+                5.0
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.037893090314719304,
+              "row_diff_sha256": "acf841f35b9909c92e8db60bf2dfb4c745d985cb7465e64de367fcda7580f643"
+            },
+            "ko_medium": {
+              "counts": {
+                "rows": 1,
+                "anchors": 37,
+                "tokens": 192,
+                "ref_calls": 36,
+                "calls": 37,
+                "gains": 0,
+                "losses": 2,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 0,
+                "other_losses": 2,
+                "hit2_diff": -2,
+                "fixed_accept_diff": 0,
+                "fixed_first_diff": -2,
+                "fixed_later_diff": 2,
+                "kl_diff": 0.13902769578703555,
+                "coverage_diff": -1,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                -2.7027027027026973,
+                -2.7027027027026973,
+                -2.7027027027026973
+              ],
+              "first_pp": [
+                -5.405405405405405,
+                -5.405405405405405,
+                -5.405405405405405
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": 0.0037575052915415014,
+              "row_diff_sha256": "b57a094e9a1a90d13bbcc55b2e3d5ca9508226c8c79d1b66582095c693bba402"
+            },
+            "en_medium": {
+              "counts": {
+                "rows": 1,
+                "anchors": 38,
+                "tokens": 192,
+                "ref_calls": 40,
+                "calls": 38,
+                "gains": 0,
+                "losses": 0,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 0,
+                "other_losses": 0,
+                "hit2_diff": 2,
+                "fixed_accept_diff": 7,
+                "fixed_first_diff": 0,
+                "fixed_later_diff": 7,
+                "kl_diff": 0.013591930993925416,
+                "coverage_diff": 0,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                5.263157894736836,
+                5.263157894736836,
+                5.263157894736836
+              ],
+              "first_pp": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": 0.00035768239457698465,
+              "row_diff_sha256": "2e22714a9ce98f485ac0a887c2b8efafe77376cb422c598de346dd656a79e493"
+            },
+            "code_medium": {
+              "counts": {
+                "rows": 1,
+                "anchors": 61,
+                "tokens": 191,
+                "ref_calls": 55,
+                "calls": 53,
+                "gains": 1,
+                "losses": 0,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 1,
+                "other_losses": 0,
+                "hit2_diff": 0,
+                "fixed_accept_diff": 0,
+                "fixed_first_diff": 1,
+                "fixed_later_diff": -1,
+                "kl_diff": -0.4027033016045607,
+                "coverage_diff": 0,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                3.7735849056603765,
+                3.7735849056603765,
+                3.7735849056603765
+              ],
+              "first_pp": [
+                1.639344262295082,
+                1.639344262295082,
+                1.639344262295082
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.006601693468927225,
+              "row_diff_sha256": "ad070ad1c016cddaa21b242aa8369801d2ddc7fa46fa0504fe36c4fdac067b60"
+            },
+            "zh_long": {
+              "counts": {
+                "rows": 6,
+                "anchors": 198,
+                "tokens": 1151,
+                "ref_calls": 182,
+                "calls": 174,
+                "gains": 2,
+                "losses": 1,
+                "focus": 1,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 2,
+                "other_losses": 1,
+                "hit2_diff": 4,
+                "fixed_accept_diff": 51,
+                "fixed_first_diff": 1,
+                "fixed_later_diff": 50,
+                "kl_diff": -11.127844075962756,
+                "coverage_diff": 1,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                4.597701149425282,
+                0.6024096385542244,
+                8.60331299040974
+              ],
+              "first_pp": [
+                0.5050505050505051,
+                0.0,
+                1.6216216216216217
+              ],
+              "focus_coverage_pp": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "focus_hit_pp": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "kl_change": -0.056201232706882605,
+              "row_diff_sha256": "1878862b377dabd575c0aadc55126330b61a0d2d4af571ddfc6084308a0962d9"
+            },
+            "ja_long": {
+              "counts": {
+                "rows": 1,
+                "anchors": 100,
+                "tokens": 192,
+                "ref_calls": 97,
+                "calls": 93,
+                "gains": 4,
+                "losses": 1,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 4,
+                "other_losses": 1,
+                "hit2_diff": 4,
+                "fixed_accept_diff": 7,
+                "fixed_first_diff": 3,
+                "fixed_later_diff": 4,
+                "kl_diff": -3.241195056125889,
+                "coverage_diff": 2,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                4.3010752688172005,
+                4.3010752688172005,
+                4.3010752688172005
+              ],
+              "first_pp": [
+                3.0,
+                3.0,
+                3.0
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.03241195056125889,
+              "row_diff_sha256": "0b6f21e72cbe5262400435933b8f778be3654c384b7f5b8d23996429639a63f1"
+            },
+            "ko_long": {
+              "counts": {
+                "rows": 1,
+                "anchors": 31,
+                "tokens": 192,
+                "ref_calls": 32,
+                "calls": 31,
+                "gains": 0,
+                "losses": 0,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 0,
+                "other_losses": 0,
+                "hit2_diff": 0,
+                "fixed_accept_diff": -1,
+                "fixed_first_diff": 0,
+                "fixed_later_diff": -1,
+                "kl_diff": 0.18085882626792227,
+                "coverage_diff": 0,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                3.2258064516129004,
+                3.2258064516129004,
+                3.2258064516129004
+              ],
+              "first_pp": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": 0.005834155686062009,
+              "row_diff_sha256": "f46dd9b9baf1e3deac14511c127813913a0650ef97d969bfb58fabdf6b9a0a94"
+            },
+            "en_long": {
+              "counts": {
+                "rows": 1,
+                "anchors": 39,
+                "tokens": 192,
+                "ref_calls": 35,
+                "calls": 38,
+                "gains": 0,
+                "losses": 0,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 0,
+                "other_losses": 0,
+                "hit2_diff": -1,
+                "fixed_accept_diff": -5,
+                "fixed_first_diff": 0,
+                "fixed_later_diff": -5,
+                "kl_diff": -1.0411584459557162,
+                "coverage_diff": 0,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                -7.8947368421052655,
+                -7.8947368421052655,
+                -7.8947368421052655
+              ],
+              "first_pp": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.02669637040912093,
+              "row_diff_sha256": "54129b3cbaf5141bfb3b1350ee15ccd11d8cfc2f6557e135879a246fcbf367e6"
+            },
+            "code_long": {
+              "counts": {
+                "rows": 1,
+                "anchors": 43,
+                "tokens": 192,
+                "ref_calls": 40,
+                "calls": 42,
+                "gains": 0,
+                "losses": 0,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 0,
+                "other_losses": 0,
+                "hit2_diff": -2,
+                "fixed_accept_diff": -3,
+                "fixed_first_diff": 0,
+                "fixed_later_diff": -3,
+                "kl_diff": 0.16142278905499552,
+                "coverage_diff": 0,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                -4.761904761904767,
+                -4.761904761904767,
+                -4.761904761904767
+              ],
+              "first_pp": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": 0.003754018350116175,
+              "row_diff_sha256": "0845eae5e3018c76655a523e2d3da6d91ec1d7e7713efb91fac0c804fcf20194"
+            }
+          },
+          "gpu_seconds": [
+            1349.612089126585,
+            1420.6836982498155
+          ],
+          "training": {
+            "all": {
+              "counts": {
+                "rows": 32,
+                "anchors": 3296,
+                "tokens": 7488,
+                "ref_calls": 2975,
+                "calls": 2949,
+                "gains": 105,
+                "losses": 90,
+                "focus": 505,
+                "focus_gains": 13,
+                "focus_losses": 13,
+                "other_gains": 92,
+                "other_losses": 77,
+                "hit2_diff": 10,
+                "fixed_accept_diff": 20,
+                "fixed_first_diff": 15,
+                "fixed_later_diff": 5,
+                "kl_diff": -58.73673180551208,
+                "coverage_diff": 3,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                0.8816547982366973,
+                -0.35143421958249876,
+                2.3546770146141935
+              ],
+              "first_pp": [
+                0.45509708737864074,
+                -0.20793126559484493,
+                1.2685844726231437
+              ],
+              "focus_coverage_pp": [
+                0.0,
+                -1.3351325940949255,
+                1.8073654133148889
+              ],
+              "focus_hit_pp": [
+                0.0,
+                -1.234622431618898,
+                1.3560732326469889
+              ],
+              "kl_change": -0.017820610377885945,
+              "row_diff_sha256": "d7699861f07571411ef4c77d1137d0dea6151c85f93c0dba3a5eb23c3b009610"
+            },
+            "actual_zh": {
+              "counts": {
+                "rows": 16,
+                "anchors": 2228,
+                "tokens": 4062,
+                "ref_calls": 2035,
+                "calls": 2028,
+                "gains": 72,
+                "losses": 66,
+                "focus": 505,
+                "focus_gains": 13,
+                "focus_losses": 13,
+                "other_gains": 59,
+                "other_losses": 53,
+                "hit2_diff": 11,
+                "fixed_accept_diff": 28,
+                "fixed_first_diff": 6,
+                "fixed_later_diff": 22,
+                "kl_diff": -61.26841445617151,
+                "coverage_diff": 4,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                0.34516765285996787,
+                -0.8834491274190106,
+                1.9903588240803003
+              ],
+              "first_pp": [
+                0.26929982046678635,
+                -0.5501202753565344,
+                1.3916262053104433
+              ],
+              "focus_coverage_pp": [
+                0.0,
+                -1.3158436660019075,
+                1.7814842707013954
+              ],
+              "focus_hit_pp": [
+                0.0,
+                -1.2362849779086893,
+                1.342326982752399
+              ],
+              "kl_change": -0.027499288355552744,
+              "row_diff_sha256": "dcf0401419d5f6c2a38c467c4186642f35d5068b28db102eefc5f01629bad0a9"
+            }
+          }
+        },
+        "9600": {
+          "dev": {
+            "all": {
+              "counts": {
+                "rows": 120,
+                "anchors": 8993,
+                "tokens": 21948,
+                "ref_calls": 8668,
+                "calls": 8608,
+                "gains": 180,
+                "losses": 141,
+                "focus": 1213,
+                "focus_gains": 31,
+                "focus_losses": 23,
+                "other_gains": 149,
+                "other_losses": 118,
+                "hit2_diff": 50,
+                "fixed_accept_diff": 286,
+                "fixed_first_diff": 39,
+                "fixed_later_diff": 247,
+                "kl_diff": -220.73851303309547,
+                "coverage_diff": 15,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                0.6970260223048363,
+                0.164910099925768,
+                1.2083831013915294
+              ],
+              "first_pp": [
+                0.4336706327143333,
+                0.022830803575730425,
+                0.8311170218655103
+              ],
+              "focus_coverage_pp": [
+                0.0,
+                -0.9064130733315025,
+                0.929061903446197
+              ],
+              "focus_hit_pp": [
+                0.6595218466611706,
+                -0.44846073813594867,
+                1.7937574876527713
+              ],
+              "kl_change": -0.024545592464482985,
+              "row_diff_sha256": "015ff0ad58206fbf2b98df8bc821c19a32d3d2fd65a2c1333e5d4c6a046ab961"
+            },
+            "actual_zh": {
+              "counts": {
+                "rows": 69,
+                "anchors": 5624,
+                "tokens": 12994,
+                "ref_calls": 5406,
+                "calls": 5346,
+                "gains": 120,
+                "losses": 95,
+                "focus": 1213,
+                "focus_gains": 31,
+                "focus_losses": 23,
+                "other_gains": 89,
+                "other_losses": 72,
+                "hit2_diff": 37,
+                "fixed_accept_diff": 236,
+                "fixed_first_diff": 25,
+                "fixed_later_diff": 211,
+                "kl_diff": -143.34186647922004,
+                "coverage_diff": 11,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                1.122334455667784,
+                0.4613802318000193,
+                1.7683529387386423
+              ],
+              "first_pp": [
+                0.44452347083926036,
+                -0.038243026488104785,
+                0.9229775705118187
+              ],
+              "focus_coverage_pp": [
+                0.0,
+                -0.9139676446846016,
+                0.8976660682226212
+              ],
+              "focus_hit_pp": [
+                0.6595218466611706,
+                -0.4584267724685182,
+                1.767957510697208
+              ],
+              "kl_change": -0.025487529601568287,
+              "row_diff_sha256": "07d31e15b01713c58778442c52dfee3adee297c7470abe3624a8ecf2910e3507"
+            },
+            "prompt_zh": {
+              "counts": {
+                "rows": 72,
+                "anchors": 5863,
+                "tokens": 13569,
+                "ref_calls": 5638,
+                "calls": 5582,
+                "gains": 124,
+                "losses": 97,
+                "focus": 1213,
+                "focus_gains": 31,
+                "focus_losses": 23,
+                "other_gains": 93,
+                "other_losses": 74,
+                "hit2_diff": 38,
+                "fixed_accept_diff": 232,
+                "fixed_first_diff": 27,
+                "fixed_later_diff": 205,
+                "kl_diff": -145.873919298964,
+                "coverage_diff": 9,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                1.0032246506628484,
+                0.3486622208913709,
+                1.6281287757695948
+              ],
+              "first_pp": [
+                0.46051509466143614,
+                -0.016329539128808104,
+                0.9312391969366627
+              ],
+              "focus_coverage_pp": [
+                0.0,
+                -0.9213252318842597,
+                0.9450697320564032
+              ],
+              "focus_hit_pp": [
+                0.6595218466611706,
+                -0.41671901172529313,
+                1.7891933318132283
+              ],
+              "kl_change": -0.024880422872073003,
+              "row_diff_sha256": "2f1d3602e76bebedf2bcf5a2126cd9a4b631eb0ed31a65e4e98064d645595cbc"
+            },
+            "prompt_ja": {
+              "counts": {
+                "rows": 12,
+                "anchors": 845,
+                "tokens": 1757,
+                "ref_calls": 817,
+                "calls": 806,
+                "gains": 19,
+                "losses": 10,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 19,
+                "other_losses": 10,
+                "hit2_diff": 6,
+                "fixed_accept_diff": 10,
+                "fixed_first_diff": 9,
+                "fixed_later_diff": 1,
+                "kl_diff": -17.690206681454242,
+                "coverage_diff": 2,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                1.3647642679900818,
+                -0.5235876784801871,
+                3.20105694375329
+              ],
+              "first_pp": [
+                1.0650887573964496,
+                -0.25543600748645284,
+                2.2850231190031685
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.020935155836040522,
+              "row_diff_sha256": "402d7da0d90f853bf19dae3ea2f1f3373ca267c6ccd928931d4f05edb42bde52"
+            },
+            "prompt_ko": {
+              "counts": {
+                "rows": 12,
+                "anchors": 1136,
+                "tokens": 2298,
+                "ref_calls": 1083,
+                "calls": 1079,
+                "gains": 21,
+                "losses": 21,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 21,
+                "other_losses": 21,
+                "hit2_diff": -5,
+                "fixed_accept_diff": 14,
+                "fixed_first_diff": 0,
+                "fixed_later_diff": 14,
+                "kl_diff": -32.88391602880728,
+                "coverage_diff": 4,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                0.3707136237256714,
+                -0.5464908789812195,
+                1.3170582847464762
+              ],
+              "first_pp": [
+                0.0,
+                -1.3001797385620915,
+                1.2733581694116118
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.028947109180288096,
+              "row_diff_sha256": "aa31fc62bd0abefcb685d9e393657ec8a97cb8fb5fe0a0ead95bbba127648986"
+            },
+            "prompt_en": {
+              "counts": {
+                "rows": 12,
+                "anchors": 715,
+                "tokens": 2023,
+                "ref_calls": 710,
+                "calls": 713,
+                "gains": 12,
+                "losses": 11,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 12,
+                "other_losses": 11,
+                "hit2_diff": 13,
+                "fixed_accept_diff": 20,
+                "fixed_first_diff": 1,
+                "fixed_later_diff": 19,
+                "kl_diff": -22.313313115987285,
+                "coverage_diff": 0,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                -0.42075736325385416,
+                -2.4447476441207123,
+                1.6200473572777143
+              ],
+              "first_pp": [
+                0.13986013986013987,
+                -0.8913386517050934,
+                1.5449601010714964
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.031207430931450748,
+              "row_diff_sha256": "ee1541e92f9a7f715d9fa671d258d7afb7fff9bb26e18110d44f12babd1def25"
+            },
+            "prompt_code": {
+              "counts": {
+                "rows": 12,
+                "anchors": 434,
+                "tokens": 2301,
+                "ref_calls": 420,
+                "calls": 428,
+                "gains": 4,
+                "losses": 2,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 4,
+                "other_losses": 2,
+                "hit2_diff": -2,
+                "fixed_accept_diff": 10,
+                "fixed_first_diff": 2,
+                "fixed_later_diff": 8,
+                "kl_diff": -1.9771579078826598,
+                "coverage_diff": 0,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                -1.869158878504673,
+                -4.0000000000000036,
+                0.0
+              ],
+              "first_pp": [
+                0.4608294930875576,
+                -0.6593769666456891,
+                1.8072970615493638
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.00455566338221811,
+              "row_diff_sha256": "b9487b048eafcee9c004557434aefcd817c50d0c43a70421f2f4abbdf001e390"
+            },
+            "short_zh": {
+              "counts": {
+                "rows": 57,
+                "anchors": 5216,
+                "tokens": 10693,
+                "ref_calls": 5038,
+                "calls": 4988,
+                "gains": 117,
+                "losses": 93,
+                "focus": 1211,
+                "focus_gains": 31,
+                "focus_losses": 23,
+                "other_gains": 86,
+                "other_losses": 70,
+                "hit2_diff": 34,
+                "fixed_accept_diff": 167,
+                "fixed_first_diff": 24,
+                "fixed_later_diff": 143,
+                "kl_diff": -132.35216720626136,
+                "coverage_diff": 10,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                1.0024057738572623,
+                0.3047653326269273,
+                1.6474006295679058
+              ],
+              "first_pp": [
+                0.4601226993865031,
+                -0.05611057686599945,
+                0.9933275623284492
+              ],
+              "focus_coverage_pp": [
+                0.0,
+                -0.8902739508266214,
+                0.9285384638930808
+              ],
+              "focus_hit_pp": [
+                0.6606110652353426,
+                -0.43367018234455046,
+                1.7857489732489726
+              ],
+              "kl_change": -0.025374265185249493,
+              "row_diff_sha256": "afdd4351ba58dc91d82c2902cd23b5ad080b65ca77ad79aa127f9df660bfe60d"
+            },
+            "long_zh": {
+              "counts": {
+                "rows": 12,
+                "anchors": 408,
+                "tokens": 2301,
+                "ref_calls": 368,
+                "calls": 358,
+                "gains": 3,
+                "losses": 2,
+                "focus": 2,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 3,
+                "other_losses": 2,
+                "hit2_diff": 3,
+                "fixed_accept_diff": 69,
+                "fixed_first_diff": 1,
+                "fixed_later_diff": 68,
+                "kl_diff": -10.98969927295872,
+                "coverage_diff": 1,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                2.7932960893854775,
+                0.8218616662923944,
+                5.220099667774085
+              ],
+              "first_pp": [
+                0.24509803921568626,
+                -0.5263157894736842,
+                1.015228426395939
+              ],
+              "focus_coverage_pp": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "focus_hit_pp": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "kl_change": -0.026935537433722356,
+              "row_diff_sha256": "9a1fb41b4f68f3f62814f6ca241887aa01806ac5cad50c5e74767eb541b2e6a9"
+            },
+            "zh_short": {
+              "counts": {
+                "rows": 60,
+                "anchors": 5455,
+                "tokens": 11268,
+                "ref_calls": 5270,
+                "calls": 5224,
+                "gains": 121,
+                "losses": 95,
+                "focus": 1211,
+                "focus_gains": 31,
+                "focus_losses": 23,
+                "other_gains": 90,
+                "other_losses": 72,
+                "hit2_diff": 35,
+                "fixed_accept_diff": 163,
+                "fixed_first_diff": 26,
+                "fixed_later_diff": 137,
+                "kl_diff": -134.88422002600532,
+                "coverage_diff": 8,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                0.8805513016845401,
+                0.19325784000517712,
+                1.5356479455519962
+              ],
+              "first_pp": [
+                0.47662694775435377,
+                -0.018607086781981638,
+                0.9868819813895044
+              ],
+              "focus_coverage_pp": [
+                0.0,
+                -0.8972343795183148,
+                0.9174695147655065
+              ],
+              "focus_hit_pp": [
+                0.6606110652353426,
+                -0.4382217045681689,
+                1.7913288027646304
+              ],
+              "kl_change": -0.02472671311200831,
+              "row_diff_sha256": "81e4c8f1525c60d0158ba90cccd06848242b9d4597f2f21bdc1e32febf642969"
+            },
+            "ja_short": {
+              "counts": {
+                "rows": 10,
+                "anchors": 705,
+                "tokens": 1374,
+                "ref_calls": 683,
+                "calls": 678,
+                "gains": 13,
+                "losses": 9,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 13,
+                "other_losses": 9,
+                "hit2_diff": 2,
+                "fixed_accept_diff": 2,
+                "fixed_first_diff": 4,
+                "fixed_later_diff": -2,
+                "kl_diff": -10.694341833029284,
+                "coverage_diff": -1,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                0.7374631268436627,
+                -1.28000568990043,
+                2.7536531321116287
+              ],
+              "first_pp": [
+                0.5673758865248227,
+                -0.8695967691045623,
+                1.7405350351821567
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.01516927919578622,
+              "row_diff_sha256": "9d9f5c161cbe5fd3a314fa1ca6e2b81eeb25fc95bf9f1ba433a6ae472b3e8bdd"
+            },
+            "ko_short": {
+              "counts": {
+                "rows": 10,
+                "anchors": 1068,
+                "tokens": 1914,
+                "ref_calls": 1015,
+                "calls": 1011,
+                "gains": 21,
+                "losses": 19,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 21,
+                "other_losses": 19,
+                "hit2_diff": -3,
+                "fixed_accept_diff": 15,
+                "fixed_first_diff": 2,
+                "fixed_later_diff": 13,
+                "kl_diff": -32.69810000234679,
+                "coverage_diff": 5,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                0.3956478733926794,
+                -0.5096969980652805,
+                1.3384962235262317
+              ],
+              "first_pp": [
+                0.18726591760299627,
+                -1.0811298663284223,
+                1.4766188535873541
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.03061619850407003,
+              "row_diff_sha256": "5220b22fcfb24c9a4ab28d992a5e0b1d98ac3fe7b0c0f5892c01bbd27d37b233"
+            },
+            "en_short": {
+              "counts": {
+                "rows": 10,
+                "anchors": 638,
+                "tokens": 1639,
+                "ref_calls": 638,
+                "calls": 636,
+                "gains": 12,
+                "losses": 10,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 12,
+                "other_losses": 10,
+                "hit2_diff": 14,
+                "fixed_accept_diff": 23,
+                "fixed_first_diff": 2,
+                "fixed_later_diff": 21,
+                "kl_diff": -21.52054313813983,
+                "coverage_diff": 0,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                0.3144654088050425,
+                -1.4728355678254816,
+                2.3067114350240576
+              ],
+              "first_pp": [
+                0.3134796238244514,
+                -0.7961783439490446,
+                1.9607843137254901
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.03373125883720976,
+              "row_diff_sha256": "dea5494229fbc544c6aa319fb2dc31c7f355eb63b236e5ba3c33d0752cf4867b"
+            },
+            "code_short": {
+              "counts": {
+                "rows": 10,
+                "anchors": 330,
+                "tokens": 1918,
+                "ref_calls": 325,
+                "calls": 331,
+                "gains": 4,
+                "losses": 0,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 4,
+                "other_losses": 0,
+                "hit2_diff": 2,
+                "fixed_accept_diff": 27,
+                "fixed_first_diff": 4,
+                "fixed_later_diff": 23,
+                "kl_diff": -1.9848835257400914,
+                "coverage_diff": 0,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                -1.8126888217522619,
+                -3.9877300613496924,
+                0.0
+              ],
+              "first_pp": [
+                1.2121212121212122,
+                0.0,
+                2.4865331491712657
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.0060147985628487615,
+              "row_diff_sha256": "45a565789928ba46e9b313886a50028fa3fe6a96db38b831d89e28162ff81636"
+            },
+            "zh_medium": {
+              "counts": {
+                "rows": 6,
+                "anchors": 210,
+                "tokens": 1150,
+                "ref_calls": 188,
+                "calls": 184,
+                "gains": 1,
+                "losses": 1,
+                "focus": 1,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 1,
+                "other_losses": 1,
+                "hit2_diff": -1,
+                "fixed_accept_diff": 21,
+                "fixed_first_diff": 0,
+                "fixed_later_diff": 21,
+                "kl_diff": -0.208562606403909,
+                "coverage_diff": 0,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                2.1739130434782705,
+                0.4716981132075526,
+                4.597701149425282
+              ],
+              "first_pp": [
+                0.0,
+                -1.5463917525773196,
+                1.2096774193548387
+              ],
+              "focus_coverage_pp": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "focus_hit_pp": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "kl_change": -0.000993155268590043,
+              "row_diff_sha256": "e10f1f407903beb62862efd8bcab2562ae560d6b33127d116dcbeca699fc7262"
+            },
+            "ja_medium": {
+              "counts": {
+                "rows": 1,
+                "anchors": 40,
+                "tokens": 191,
+                "ref_calls": 37,
+                "calls": 35,
+                "gains": 2,
+                "losses": 0,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 2,
+                "other_losses": 0,
+                "hit2_diff": 0,
+                "fixed_accept_diff": 1,
+                "fixed_first_diff": 2,
+                "fixed_later_diff": -1,
+                "kl_diff": -0.8826544746522131,
+                "coverage_diff": 0,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                5.714285714285716,
+                5.714285714285716,
+                5.714285714285716
+              ],
+              "first_pp": [
+                5.0,
+                5.0,
+                5.0
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.02206636186630533,
+              "row_diff_sha256": "acf841f35b9909c92e8db60bf2dfb4c745d985cb7465e64de367fcda7580f643"
+            },
+            "ko_medium": {
+              "counts": {
+                "rows": 1,
+                "anchors": 37,
+                "tokens": 192,
+                "ref_calls": 36,
+                "calls": 37,
+                "gains": 0,
+                "losses": 2,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 0,
+                "other_losses": 2,
+                "hit2_diff": -2,
+                "fixed_accept_diff": 0,
+                "fixed_first_diff": -2,
+                "fixed_later_diff": 2,
+                "kl_diff": -0.20866213073821882,
+                "coverage_diff": -1,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                -2.7027027027026973,
+                -2.7027027027026973,
+                -2.7027027027026973
+              ],
+              "first_pp": [
+                -5.405405405405405,
+                -5.405405405405405,
+                -5.405405405405405
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.005639517046978887,
+              "row_diff_sha256": "b57a094e9a1a90d13bbcc55b2e3d5ca9508226c8c79d1b66582095c693bba402"
+            },
+            "en_medium": {
+              "counts": {
+                "rows": 1,
+                "anchors": 38,
+                "tokens": 192,
+                "ref_calls": 37,
+                "calls": 38,
+                "gains": 0,
+                "losses": 0,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 0,
+                "other_losses": 0,
+                "hit2_diff": 1,
+                "fixed_accept_diff": 4,
+                "fixed_first_diff": 0,
+                "fixed_later_diff": 4,
+                "kl_diff": -0.11246516916025939,
+                "coverage_diff": 0,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                -2.631578947368418,
+                -2.631578947368418,
+                -2.631578947368418
+              ],
+              "first_pp": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.002959609714743668,
+              "row_diff_sha256": "04cdb70045d90de69f7865e8149936aa66f74ec3b4b3f8b86670ffbe6a1c1147"
+            },
+            "code_medium": {
+              "counts": {
+                "rows": 1,
+                "anchors": 61,
+                "tokens": 191,
+                "ref_calls": 56,
+                "calls": 55,
+                "gains": 0,
+                "losses": 1,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 0,
+                "other_losses": 1,
+                "hit2_diff": -1,
+                "fixed_accept_diff": -3,
+                "fixed_first_diff": -1,
+                "fixed_later_diff": -2,
+                "kl_diff": -0.12705049853593664,
+                "coverage_diff": 0,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                1.8181818181818077,
+                1.8181818181818077,
+                1.8181818181818077
+              ],
+              "first_pp": [
+                -1.639344262295082,
+                -1.639344262295082,
+                -1.639344262295082
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.0020827950579661745,
+              "row_diff_sha256": "0d26ac20c9a67b6fafeafd4499744d3e0c81caf298b0fcfbfa389fe51657bfaf"
+            },
+            "zh_long": {
+              "counts": {
+                "rows": 6,
+                "anchors": 198,
+                "tokens": 1151,
+                "ref_calls": 180,
+                "calls": 174,
+                "gains": 2,
+                "losses": 1,
+                "focus": 1,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 2,
+                "other_losses": 1,
+                "hit2_diff": 4,
+                "fixed_accept_diff": 48,
+                "fixed_first_diff": 1,
+                "fixed_later_diff": 47,
+                "kl_diff": -10.781136666554811,
+                "coverage_diff": 1,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                3.4482758620689724,
+                0.0,
+                7.777777777777772
+              ],
+              "first_pp": [
+                0.5050505050505051,
+                0.0,
+                1.6216216216216217
+              ],
+              "focus_coverage_pp": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "focus_hit_pp": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "kl_change": -0.05445018518462026,
+              "row_diff_sha256": "53fdb088f9916b9a7d3685ff4fed2c6c48d4c552bb86bafaa32dccbdcb3fa4b3"
+            },
+            "ja_long": {
+              "counts": {
+                "rows": 1,
+                "anchors": 100,
+                "tokens": 192,
+                "ref_calls": 97,
+                "calls": 93,
+                "gains": 4,
+                "losses": 1,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 4,
+                "other_losses": 1,
+                "hit2_diff": 4,
+                "fixed_accept_diff": 7,
+                "fixed_first_diff": 3,
+                "fixed_later_diff": 4,
+                "kl_diff": -6.113210373772745,
+                "coverage_diff": 3,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                4.3010752688172005,
+                4.3010752688172005,
+                4.3010752688172005
+              ],
+              "first_pp": [
+                3.0,
+                3.0,
+                3.0
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.06113210373772745,
+              "row_diff_sha256": "0b6f21e72cbe5262400435933b8f778be3654c384b7f5b8d23996429639a63f1"
+            },
+            "ko_long": {
+              "counts": {
+                "rows": 1,
+                "anchors": 31,
+                "tokens": 192,
+                "ref_calls": 32,
+                "calls": 31,
+                "gains": 0,
+                "losses": 0,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 0,
+                "other_losses": 0,
+                "hit2_diff": 0,
+                "fixed_accept_diff": -1,
+                "fixed_first_diff": 0,
+                "fixed_later_diff": -1,
+                "kl_diff": 0.022846104277732593,
+                "coverage_diff": 0,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                3.2258064516129004,
+                3.2258064516129004,
+                3.2258064516129004
+              ],
+              "first_pp": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": 0.0007369711057333095,
+              "row_diff_sha256": "f46dd9b9baf1e3deac14511c127813913a0650ef97d969bfb58fabdf6b9a0a94"
+            },
+            "en_long": {
+              "counts": {
+                "rows": 1,
+                "anchors": 39,
+                "tokens": 192,
+                "ref_calls": 35,
+                "calls": 39,
+                "gains": 0,
+                "losses": 1,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 0,
+                "other_losses": 1,
+                "hit2_diff": -2,
+                "fixed_accept_diff": -7,
+                "fixed_first_diff": -1,
+                "fixed_later_diff": -6,
+                "kl_diff": -0.6803048086871968,
+                "coverage_diff": 0,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                -10.256410256410254,
+                -10.256410256410254,
+                -10.256410256410254
+              ],
+              "first_pp": [
+                -2.564102564102564,
+                -2.564102564102564,
+                -2.564102564102564
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": -0.017443713043261456,
+              "row_diff_sha256": "136356bd59175afeabd369300bec53113265bb74cde31826b76f796c155c9dc5"
+            },
+            "code_long": {
+              "counts": {
+                "rows": 1,
+                "anchors": 43,
+                "tokens": 192,
+                "ref_calls": 39,
+                "calls": 42,
+                "gains": 0,
+                "losses": 1,
+                "focus": 0,
+                "focus_gains": 0,
+                "focus_losses": 0,
+                "other_gains": 0,
+                "other_losses": 1,
+                "hit2_diff": -3,
+                "fixed_accept_diff": -14,
+                "fixed_first_diff": -1,
+                "fixed_later_diff": -13,
+                "kl_diff": 0.13477611639336828,
+                "coverage_diff": 0,
+                "focus_coverage_diff": 0
+              },
+              "al_percent": [
+                -7.14285714285714,
+                -7.14285714285714,
+                -7.14285714285714
+              ],
+              "first_pp": [
+                -2.3255813953488373,
+                -2.3255813953488373,
+                -2.3255813953488373
+              ],
+              "focus_coverage_pp": null,
+              "focus_hit_pp": null,
+              "kl_change": 0.003134328288217867,
+              "row_diff_sha256": "0a43bd8b3d4f380ead0e397e2f74098e8a7a5b542ecd5a49c64c23485139891d"
+            }
+          },
+          "gpu_seconds": [
+            1814.5512266082787,
+            1888.4537915573121
+          ],
+          "training": {
+            "all": {
+              "counts": {
+                "rows": 32,
+                "anchors": 3296,
+                "tokens": 7488,
+                "ref_calls": 2940,
+                "calls": 2926,
+                "gains": 104,
+                "losses": 92,
+                "focus": 505,
+                "focus_gains": 16,
+                "focus_losses": 14,
+                "other_gains": 88,
+                "other_losses": 78,
+                "hit2_diff": -3,
+                "fixed_accept_diff": -31,
+                "fixed_first_diff": 12,
+                "fixed_later_diff": -43,
+                "kl_diff": -74.18320860874523,
+                "coverage_diff": 3,
+                "focus_coverage_diff": 2
+              },
+              "al_percent": [
+                0.4784688995215225,
+                -0.5828877747016822,
+                1.823593668407384
+              ],
+              "first_pp": [
+                0.3640776699029126,
+                -0.3960685204034422,
+                1.2250331501558995
+              ],
+              "focus_coverage_pp": [
+                0.39603960396039606,
+                -1.381692573402418,
+                2.610990413467908
+              ],
+              "focus_hit_pp": [
+                0.39603960396039606,
+                -1.2226063869680652,
+                2.2313506983954206
+              ],
+              "kl_change": -0.022507041446828045,
+              "row_diff_sha256": "5ef0c2f3a4fe31a58a8a17bc31f9c1851647a50e58f4b98d18d5f2ee2f053012"
+            },
+            "actual_zh": {
+              "counts": {
+                "rows": 16,
+                "anchors": 2228,
+                "tokens": 4062,
+                "ref_calls": 2021,
+                "calls": 2020,
+                "gains": 73,
+                "losses": 70,
+                "focus": 505,
+                "focus_gains": 16,
+                "focus_losses": 14,
+                "other_gains": 57,
+                "other_losses": 56,
+                "hit2_diff": 1,
+                "fixed_accept_diff": -18,
+                "fixed_first_diff": 3,
+                "fixed_later_diff": -21,
+                "kl_diff": -74.06084749580691,
+                "coverage_diff": 4,
+                "focus_coverage_diff": 2
+              },
+              "al_percent": [
+                0.04950495049504955,
+                -1.0370595720989415,
+                1.6698488449779274
+              ],
+              "first_pp": [
+                0.13464991023339318,
+                -0.7942851193354225,
+                1.3422916740127802
+              ],
+              "focus_coverage_pp": [
+                0.39603960396039606,
+                -1.323448002541448,
+                2.6004728132387704
+              ],
+              "focus_hit_pp": [
+                0.39603960396039606,
+                -1.1574857618740597,
+                2.2172949002217295
+              ],
+              "kl_change": -0.03324095489039808,
+              "row_diff_sha256": "f1504f93545f785b29547a29cbe0a0793e261125830c64f32b97c44d50037679"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "draws": 5000,
+  "pairing": "58e084f63256de1c7ef3c920ad32c9a558da83faf41252411a5b508988991eea",
+  "driver": "b87bc87718544c9243eaa93fae55050a4d6f9e6bcc6a8c17f646fdbdcfc8469b"
+}

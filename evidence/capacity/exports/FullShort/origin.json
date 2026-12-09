@@ -1,0 +1,12 @@
+{
+  "arm": "B",
+  "step": 4800,
+  "tag": "mixed1200-B",
+  "base": "c5a9152602aa9af9165e518f1df3aa09688217fe",
+  "target": "b5e5f103d0413640b83981af5b9cb932fd0e6d53",
+  "canonical": "591dd606bf7220299b76c4ae72747851f554ee100a77ddd043003252153a3f11",
+  "protocol": "00288e77f44f456ab7594b0a9d366fa6f5a8c08801b1e73104b025b7604cd72a",
+  "schedule": "4d731d174010f612adc3f67a085abbf4a6b06c5b261f0aa1bad1a0da6dee7cb0",
+  "validation": "b98ef9470e8265d49274635c3b9424b90356441cb4c1322b04ceac6b1fabc1f9",
+  "driver": "01bc770bc7b3ab54badfeda958f837c416c4c10d0ec396e883f91b2dbf8d02cd"
+}

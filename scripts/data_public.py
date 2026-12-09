@@ -178,10 +178,10 @@ def prohibited(text):
     return bool(EXCLUDE.search(t) or EXTRA.search(t) or MISSING_MEDIA.search(t))
 
 
-def select(files, tok):
+def select(files, tok, *, plans=None):
     dedup, groups = Dedup(), {}
     chosen = defaultdict(list)
-    for split, plan in PLAN.items():
+    for split, plan in (PLAN if plans is None else plans).items():
         for lang, benchmark, quota in plan:
 
             def rank(item):

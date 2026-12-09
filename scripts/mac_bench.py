@@ -255,12 +255,20 @@ def main():
         parser.error("the preregistered final protocol requires the linear kernel profile")
     if bool(args.tc) != bool(args.onpolicy) or (args.tc and args.final):
         parser.error("use --tc and --onpolicy together outside the five-mode primary test")
+    import freeze
+    independent = freeze.commitments("independent")["original"]["sha256"]
+    if args.final:
+        if not args.candidate:
+            parser.error("a sealed candidate is required")
+        seal = freeze.read_seal(args.candidate)
+        committed = seal["sources"]["original"]["sha256"]
+        quota = 10 if seal.get("panel") == "independent" else 12
     input_hash = sha(args.input)
-    if args.final != (input_hash == SEALED):
+    if args.final != (input_hash in {SEALED, independent}) or (args.final and input_hash != committed):
         parser.error("the sealed input requires --final and the preregistered file hash")
-    if args.final and (not args.candidate or args.audit or args.per_lang != 12 or args.tokens != 128
+    if args.final and (args.audit or args.per_lang != quota or args.tokens != 128
                        or args.repeats != 3 or args.context != 4096 or args.expert_memory != "6G"):
-        parser.error("the final run requires a candidate, 12 prompts per language, 128 tokens, 4096 context, 6G experts and three timed trials")
+        parser.error(f"the final run requires {quota} prompts per language, 128 tokens, 4096 context, 6G experts and three timed trials")
     prompts = sample(list(read_rows(args.input)), args.per_lang)
     modes = ["ar", "mtp", "original", "incoai"]
     paths = dict(original=args.original.resolve(), incoai=args.incoai.resolve())

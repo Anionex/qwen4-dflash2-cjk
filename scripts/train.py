@@ -55,6 +55,10 @@ def args_for(argv=None):
     p.add_argument("--warmup", type=float, default=0.05)
     p.add_argument("--clip", type=float, default=1.0)
     p.add_argument("--selector", type=float, default=1.0, help="Covered-candidate CE coefficient")
+    p.add_argument("--contiguous-anchors", action="store_true", default=argparse.SUPPRESS,
+                   help="Draw a contiguous window of eligible anchor positions per visited response")
+    p.add_argument("--verify-cost-weight", type=float, default=argparse.SUPPRESS,
+                   help="Add expected verification calls per token across a contiguous response window")
     p.add_argument("--prefix-objective", type=float, default=argparse.SUPPRESS, metavar="WEIGHT",
                    help="Add a differentiable selector prefix loss, T=0.5 with double credit on "
                         "the first two draft positions. Default 0 leaves the original recipe intact.")
@@ -71,6 +75,14 @@ def args_for(argv=None):
     p.add_argument("--backend", choices=("sdpa", "eager", "flex_attention"), default="sdpa")
     p.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
     a = p.parse_args(argv)
+    if hasattr(a, "verify_cost_weight"):
+        if (not math.isfinite(a.verify_cost_weight) or a.verify_cost_weight <= 0
+                or not hasattr(a, "contiguous_anchors") or a.selector <= 0
+                or hasattr(a, "prefix_objective") or a.chunk < a.batch * a.anchors):
+            p.error("verify cost requires a positive coefficient, contiguous anchors, an active "
+                    "selector and one loss chunk covering all windows; disable the prefix loss")
+    if hasattr(a, "contiguous_anchors") and (a.evaluate or hasattr(a, "anchor_prefix")):
+        p.error("contiguous anchors require training without --anchor-prefix")
     if hasattr(a, "prefix_objective"):
         if not math.isfinite(a.prefix_objective) or a.prefix_objective < 0:
             p.error("--prefix-objective needs a finite nonnegative weight")
@@ -232,6 +244,9 @@ def runtime_for(model, a):
     if hasattr(a, "prefix_objective"):
         from prefix_objective import PrefixObjective
         runtime.objective = PrefixObjective(runtime.objective, a.prefix_objective)
+    if hasattr(a, "verify_cost_weight"):
+        from verify_cost import VerificationObjective
+        runtime.objective = VerificationObjective(runtime.objective, a.verify_cost_weight)
     return runtime
 
 
@@ -346,6 +361,9 @@ def update_once(a, runtime, opt, step, update, records):
             for key in ("prefix_loss", "prefix_hit_1", "prefix_hit_2"):
                 pair = torch.stack(result.ratios[key]).detach()
                 prefix_metrics[key] = prefix_metrics.get(key, 0) + pair
+        if hasattr(a, "verify_cost_weight"):
+            pair = torch.stack(result.ratios["window_cost"]).detach()
+            prefix_metrics["window_cost"] = prefix_metrics.get("window_cost", 0) + pair
         del result, batch
         if gpu:
             end.record()
@@ -416,6 +434,9 @@ def run(a, *, schedule_fn=schedule):
              "init": a.init/"model.safetensors" if a.init else None}
     if hasattr(a, "prefix_objective"):
         files["prefix_objective"] = ROOT / "scripts/prefix_objective.py"
+    if hasattr(a, "contiguous_anchors"):
+        files["verify_cost"] = ROOT / "scripts/verify_cost.py"
+        files["schedule"] = ROOT / "scripts/train_schedule.py"
     identity = dict(options=options, sha256={"bindings": bindings_sha,
                     **{k: sha(v) for k,v in files.items() if v is not None}},
                     torch=str(torch.__version__), train_rows=len(train), val_rows=len(val),

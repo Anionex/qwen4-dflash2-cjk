@@ -1,0 +1,12 @@
+{
+  "arm": "B",
+  "step": 4800,
+  "tag": "window6400-01",
+  "base": "c5a9152602aa9af9165e518f1df3aa09688217fe",
+  "target": "b5e5f103d0413640b83981af5b9cb932fd0e6d53",
+  "canonical": "9bac1ccb773a730e796089741a859290b6317afcf0de834f258cd88b8f467876",
+  "protocol": "9750a3eb172e8abb08b40d2d648165efd5f3545c7ab348133cf93fe6dc394e2e",
+  "schedule": "822ca44f4c4c29f4f4e56a2060dfb79e3e3e10b1195a05322f70da7b7db254a6",
+  "validation": "9164f7abe3ad7e908e6f0257f3f39e0d9a5d66e3554335e92f4c2f82d361aabb",
+  "driver": "01bc770bc7b3ab54badfeda958f837c416c4c10d0ec396e883f91b2dbf8d02cd"
+}

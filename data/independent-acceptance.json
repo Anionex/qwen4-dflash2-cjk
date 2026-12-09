@@ -1,0 +1,125 @@
+{
+  "available_for_training": {
+    "languages": {
+      "code": 796,
+      "en": 132,
+      "ja": 699,
+      "ko": 802,
+      "zh": 1169
+    },
+    "rows": 3598,
+    "scenarios": {
+      "analysis": 244,
+      "coding": 796,
+      "dialogue": 387,
+      "explanation": 1580,
+      "planning": 296,
+      "reasoning": 29,
+      "retrieval": 5,
+      "structured": 10,
+      "writing": 251
+    },
+    "sha256": "c3485479c23cad71a6f04467e9cbc6e858f9892ba4a59bf51b2d515e2ee8c5da",
+    "sources": {
+      "aya": 983,
+      "kovast": 759,
+      "oasst": 54,
+      "open_code": 790,
+      "synthetic/train": 60,
+      "twllm": 952
+    }
+  },
+  "excluded_public_groups": 104,
+  "inputs": "0f6232b53f41996ea8b12bd9ec97483a38640e5c8eb4edc4f69b15bcc654dd93",
+  "inventory": "9956b1fd0edc0ecd0dd420b6a172cdc0415cdcf87ebd3790f830abe4fb15f24b",
+  "previous_public_manifest": "9d20420749185c66d13aadfddf51d74a05991431e95a0360b37c80542956a537",
+  "public_benchmarks": {
+    "code/HumanEval": 12,
+    "en/GSM8K": 12,
+    "ja/MGSM": 10,
+    "ja/MMMLU": 4,
+    "ko/KMMLU": 6,
+    "ko/MMMLU": 8,
+    "zh/MGSM": 18,
+    "zh/MMMLU": 10
+  },
+  "public_groups": 80,
+  "public_sources": "44c21bc4de492d65b8f7a840f056929f322a7f4f3ed5b7513ac1936aaa4ae348",
+  "revision": "b5e5f103d0413640b83981af5b9cb932fd0e6d53",
+  "schema": "cjk-independent-acceptance/v1",
+  "seed": "cjk-followup-20261209-v1",
+  "splits": {
+    "test": {
+      "languages": {
+        "code": 10,
+        "en": 10,
+        "ja": 10,
+        "ko": 10,
+        "zh": 60
+      },
+      "rows": 100,
+      "scenarios": {
+        "analysis": 5,
+        "coding": 10,
+        "dialogue": 30,
+        "explanation": 29,
+        "planning": 17,
+        "writing": 9
+      },
+      "sha256": "ed8967caa9cdc44828c951933137b03bb15115372d4e4f195d0bcd8c3943c174",
+      "sources": {
+        "aya": 22,
+        "kovast": 10,
+        "oasst": 3,
+        "open_code": 10,
+        "twllm": 55
+      }
+    },
+    "test_long": {
+      "languages": {
+        "code": 2,
+        "en": 2,
+        "ja": 2,
+        "ko": 2,
+        "zh": 12
+      },
+      "rows": 20,
+      "scenarios": {
+        "analysis": 2,
+        "coding": 2,
+        "planning": 5,
+        "reasoning": 3,
+        "retrieval": 4,
+        "structured": 1,
+        "writing": 3
+      },
+      "sha256": "66b2b673b61876bd091d6ef6d059f1bcced5e3e5d2e623b331a6cfbbe2958aa0",
+      "sources": {
+        "synthetic/train": 20
+      }
+    },
+    "test_public": {
+      "languages": {
+        "code": 12,
+        "en": 12,
+        "ja": 14,
+        "ko": 14,
+        "zh": 28
+      },
+      "rows": 80,
+      "scenarios": {
+        "coding": 12,
+        "multiple_choice": 28,
+        "reasoning": 40
+      },
+      "sha256": "3019559ff6fbe5dccf8c4bbd60ee50f91515c0f44c799703bde06a1af28e1332",
+      "sources": {
+        "gsm8k": 12,
+        "humaneval": 12,
+        "kmmlu": 6,
+        "mgsm": 28,
+        "mmmlu": 22
+      }
+    }
+  }
+}

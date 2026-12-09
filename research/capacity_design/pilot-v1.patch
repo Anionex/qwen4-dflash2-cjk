@@ -1,0 +1,22 @@
+--- a/factor_model.py
++++ b/factor_model.py
+@@ -64,7 +64,7 @@
+             t=m.lm_head(hidden).float()
+             assert torch.equal(t.argmax(-1),y[keep]),'teacher first logits/labels differ'
+             assert (t.softmax(-1).amax(-1)-conf[keep]).abs().max()<2.e-5
+-            assert math.isclose(float(r.denominator),len(idx),rel_tol=2e-6,abs_tol=1e-6) and int(r.ratios['accepted_draft_tokens'][1])==int(keep.sum())
++            assert float(r.denominator)==len(idx) and int(r.ratios['accepted_draft_tokens'][1])==int(keep.sum())
+             assert not (focus&~keep).any()
+     z=m.compute_logits(first[focus]) if focus.any() else None
+     if z is None:rank=first.sum().float()*0.
+--- a/factor_train.py
++++ b/factor_train.py
+@@ -53,7 +53,7 @@
+         base,penalty,den,(accepted,chains)=fm.loss(rt,batch,step-1,len(plan),audit=step==1)
+         value=(base+coef*penalty)/den
+         assert int(chains)==sum(len(x['indices']) for x in visits_plan)
+-        assert math.isclose(float(den),len(visits_plan),rel_tol=2e-6,abs_tol=1e-6)
++        assert int(den)==len(visits_plan)
+         assert torch.isfinite(value)
+         visits+=int(chains)
+         (base+coef*penalty).backward()

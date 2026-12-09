@@ -1,0 +1,918 @@
+{
+  "driver": "2be479c56e14e023e0b9c5f32e0926b6e3353646b1b1b3743c4e8f2ba34b6972",
+  "draws": 5000,
+  "pairing": "58e084f63256de1c7ef3c920ad32c9a558da83faf41252411a5b508988991eea",
+  "study": "repeat",
+  "results": {
+    "replay": {
+      "before": "bf611fb1aa720e1c3832ff3833414f68dca68d9374dc2ff606506f59ba307de7",
+      "after": "1cb21eee762e72da3ef8c0ac64834ba20483833e0ba20143f83e159ca3439268",
+      "groups": {
+        "actual_zh": {
+          "counts": {
+            "rows": 69,
+            "anchors": 5624,
+            "tokens": 12994,
+            "ref_calls": 5529,
+            "calls": 5532,
+            "gains": 14,
+            "losses": 22,
+            "focus": 1213,
+            "focus_gains": 2,
+            "focus_losses": 5,
+            "other_gains": 12,
+            "other_losses": 17,
+            "hit2_diff": -2,
+            "fixed_accept_diff": -1,
+            "fixed_first_diff": -8,
+            "fixed_later_diff": 7,
+            "kl_diff": -0.31422321038516543,
+            "coverage_diff": -2,
+            "focus_coverage_diff": 0
+          },
+          "al_percent": [
+            -0.05422993492407713,
+            -0.314477789332937,
+            0.20610181630514865
+          ],
+          "first_pp": [
+            -0.1422475106685633,
+            -0.3730742173785408,
+            0.08252596231866165
+          ],
+          "focus_coverage_pp": [
+            0.0,
+            -0.2435114388048994,
+            0.23437958121579353
+          ],
+          "focus_hit_pp": [
+            -0.24732069249793898,
+            -0.7953819686185608,
+            0.17273406016119713
+          ],
+          "kl_change": -5.5871836839467535e-05,
+          "row_diff_sha256": "d6bc1cd800689e0b006cc18134f19699e38af0ec873ff40d7ddb06d4efa2cb95"
+        },
+        "short_zh": {
+          "counts": {
+            "rows": 57,
+            "anchors": 5216,
+            "tokens": 10693,
+            "ref_calls": 5162,
+            "calls": 5164,
+            "gains": 13,
+            "losses": 22,
+            "focus": 1211,
+            "focus_gains": 2,
+            "focus_losses": 5,
+            "other_gains": 11,
+            "other_losses": 17,
+            "hit2_diff": -3,
+            "fixed_accept_diff": -6,
+            "fixed_first_diff": -9,
+            "fixed_later_diff": 3,
+            "kl_diff": 0.09466990573073986,
+            "coverage_diff": -2,
+            "focus_coverage_diff": 0
+          },
+          "al_percent": [
+            -0.03872966692486379,
+            -0.27343883540486,
+            0.20539446067215336
+          ],
+          "first_pp": [
+            -0.17254601226993865,
+            -0.4216425471499379,
+            0.07414720196281216
+          ],
+          "focus_coverage_pp": [
+            0.0,
+            -0.24712206179350282,
+            0.24195997126812033
+          ],
+          "focus_hit_pp": [
+            -0.2477291494632535,
+            -0.795773573390296,
+            0.17407199164126635
+          ],
+          "kl_change": 1.8149905239789082e-05,
+          "row_diff_sha256": "d0b2d1b26221e90a92cbbcfb74218b463709853bbba7db7b91b8ea7b61d9d951"
+        },
+        "long_zh": {
+          "counts": {
+            "rows": 12,
+            "anchors": 408,
+            "tokens": 2301,
+            "ref_calls": 367,
+            "calls": 368,
+            "gains": 1,
+            "losses": 0,
+            "focus": 2,
+            "focus_gains": 0,
+            "focus_losses": 0,
+            "other_gains": 1,
+            "other_losses": 0,
+            "hit2_diff": 1,
+            "fixed_accept_diff": 5,
+            "fixed_first_diff": 1,
+            "fixed_later_diff": 4,
+            "kl_diff": -0.4088931161159053,
+            "coverage_diff": 0,
+            "focus_coverage_diff": 0
+          },
+          "al_percent": [
+            -0.27173913043477826,
+            -2.2969619666048233,
+            1.1204481792717047
+          ],
+          "first_pp": [
+            0.24509803921568626,
+            0.0,
+            0.744463168030813
+          ],
+          "focus_coverage_pp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "focus_hit_pp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "kl_change": -0.0010021890100880033,
+          "row_diff_sha256": "284e6add39a07dbdac706aae2dd504e3c52d5e73b814ebd26dc7f7d0c682372b"
+        },
+        "all": {
+          "counts": {
+            "rows": 120,
+            "anchors": 8993,
+            "tokens": 21948,
+            "ref_calls": 8881,
+            "calls": 8885,
+            "gains": 20,
+            "losses": 31,
+            "focus": 1213,
+            "focus_gains": 2,
+            "focus_losses": 5,
+            "other_gains": 18,
+            "other_losses": 26,
+            "hit2_diff": 0,
+            "fixed_accept_diff": -17,
+            "fixed_first_diff": -11,
+            "fixed_later_diff": -6,
+            "kl_diff": 6.138108053399192,
+            "coverage_diff": 0,
+            "focus_coverage_diff": 0
+          },
+          "al_percent": [
+            -0.045019696117054586,
+            -0.23357481452103118,
+            0.14387584795952024
+          ],
+          "first_pp": [
+            -0.12231735794506837,
+            -0.2919045361150624,
+            0.044643729755389244
+          ],
+          "focus_coverage_pp": [
+            0.0,
+            -0.2479441464616058,
+            0.23904859032768438
+          ],
+          "focus_hit_pp": [
+            -0.24732069249793898,
+            -0.7812669689400521,
+            0.18904486738844004
+          ],
+          "kl_change": 0.0006825428726119416,
+          "row_diff_sha256": "5d0d7d032ca450e25e3fd789d5f4caaacc21316f36d7f4dbdbed188b7abb0d1a"
+        },
+        "prompt_zh": {
+          "counts": {
+            "rows": 72,
+            "anchors": 5863,
+            "tokens": 13569,
+            "ref_calls": 5771,
+            "calls": 5774,
+            "gains": 14,
+            "losses": 23,
+            "focus": 1213,
+            "focus_gains": 2,
+            "focus_losses": 5,
+            "other_gains": 12,
+            "other_losses": 18,
+            "hit2_diff": -1,
+            "fixed_accept_diff": 1,
+            "fixed_first_diff": -9,
+            "fixed_later_diff": 10,
+            "kl_diff": 0.13007691589760384,
+            "coverage_diff": -1,
+            "focus_coverage_diff": 0
+          },
+          "al_percent": [
+            -0.05195704883962371,
+            -0.29297979264583385,
+            0.19679385905404173
+          ],
+          "first_pp": [
+            -0.15350503155381204,
+            -0.37985325796315683,
+            0.07180906870447229
+          ],
+          "focus_coverage_pp": [
+            0.0,
+            -0.23754382988349734,
+            0.245303464823828
+          ],
+          "focus_hit_pp": [
+            -0.24732069249793898,
+            -0.7686067416222818,
+            0.20425907716959774
+          ],
+          "kl_change": 2.218606786587137e-05,
+          "row_diff_sha256": "d493922bfeded6931d738cb386196017c644274296a3829b27b1d3ff5fbbe697"
+        },
+        "prompt_ja": {
+          "counts": {
+            "rows": 12,
+            "anchors": 845,
+            "tokens": 1757,
+            "ref_calls": 845,
+            "calls": 845,
+            "gains": 1,
+            "losses": 3,
+            "focus": 0,
+            "focus_gains": 0,
+            "focus_losses": 0,
+            "other_gains": 1,
+            "other_losses": 3,
+            "hit2_diff": 1,
+            "fixed_accept_diff": -6,
+            "fixed_first_diff": -2,
+            "fixed_later_diff": -4,
+            "kl_diff": 3.3002339793711144,
+            "coverage_diff": 2,
+            "focus_coverage_diff": 0
+          },
+          "al_percent": [
+            0.0,
+            -0.3370976313392074,
+            0.3293265660265274
+          ],
+          "first_pp": [
+            -0.2366863905325444,
+            -0.5966587112171837,
+            0.0
+          ],
+          "focus_coverage_pp": null,
+          "focus_hit_pp": null,
+          "kl_change": 0.003905602342451023,
+          "row_diff_sha256": "20a0ef50026cb43f9b62e42b8548ba3d99fa8d65ae404713db44575ab86a2950"
+        },
+        "prompt_ko": {
+          "counts": {
+            "rows": 12,
+            "anchors": 1136,
+            "tokens": 2298,
+            "ref_calls": 1125,
+            "calls": 1127,
+            "gains": 2,
+            "losses": 3,
+            "focus": 0,
+            "focus_gains": 0,
+            "focus_losses": 0,
+            "other_gains": 2,
+            "other_losses": 3,
+            "hit2_diff": -1,
+            "fixed_accept_diff": -7,
+            "fixed_first_diff": -1,
+            "fixed_later_diff": -6,
+            "kl_diff": 3.075316285562508,
+            "coverage_diff": -1,
+            "focus_coverage_diff": 0
+          },
+          "al_percent": [
+            -0.17746228926353025,
+            -0.8122927122773038,
+            0.36834111435036876
+          ],
+          "first_pp": [
+            -0.08802816901408451,
+            -0.5309852089326446,
+            0.23448266674506693
+          ],
+          "focus_coverage_pp": null,
+          "focus_hit_pp": null,
+          "kl_change": 0.00270714461757263,
+          "row_diff_sha256": "56e2da37b997b55b1bfe6439c0435e5850c64598ae4e33df09a6d9b30fc41aa8"
+        },
+        "prompt_en": {
+          "counts": {
+            "rows": 12,
+            "anchors": 715,
+            "tokens": 2023,
+            "ref_calls": 714,
+            "calls": 713,
+            "gains": 3,
+            "losses": 2,
+            "focus": 0,
+            "focus_gains": 0,
+            "focus_losses": 0,
+            "other_gains": 3,
+            "other_losses": 2,
+            "hit2_diff": 2,
+            "fixed_accept_diff": -1,
+            "fixed_first_diff": 1,
+            "fixed_later_diff": -2,
+            "kl_diff": -0.6208928272506,
+            "coverage_diff": 0,
+            "focus_coverage_diff": 0
+          },
+          "al_percent": [
+            0.14025245441795509,
+            -0.5641748942172065,
+            0.9160305343511421
+          ],
+          "first_pp": [
+            0.13986013986013987,
+            -0.5277219129810423,
+            0.8708498789915173
+          ],
+          "focus_coverage_pp": null,
+          "focus_hit_pp": null,
+          "kl_change": -0.0008683815765742658,
+          "row_diff_sha256": "531713508388aebe7622ee36c1938a88ff838cdc640b9dee406b63cb632a8033"
+        },
+        "prompt_code": {
+          "counts": {
+            "rows": 12,
+            "anchors": 434,
+            "tokens": 2301,
+            "ref_calls": 426,
+            "calls": 426,
+            "gains": 0,
+            "losses": 0,
+            "focus": 0,
+            "focus_gains": 0,
+            "focus_losses": 0,
+            "other_gains": 0,
+            "other_losses": 0,
+            "hit2_diff": -1,
+            "fixed_accept_diff": -4,
+            "fixed_first_diff": 0,
+            "fixed_later_diff": -4,
+            "kl_diff": 0.2533736998185656,
+            "coverage_diff": 0,
+            "focus_coverage_diff": 0
+          },
+          "al_percent": [
+            0.0,
+            -0.6976744186046546,
+            0.6369426751592355
+          ],
+          "first_pp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "focus_coverage_pp": null,
+          "focus_hit_pp": null,
+          "kl_change": 0.0005838103682455429,
+          "row_diff_sha256": "0e7fa4596f8d9613af176371e94d7b2f43a523867a99c421f0c792849b573b3d"
+        }
+      }
+    },
+    "replicate": {
+      "writer": "f8e8f14c825a46ab2bc34a8262a094c5a7f489148ba43268d8c76ed373a37b4f",
+      "left": "mixed1200-C",
+      "right": "sparse1200-warm",
+      "training": [
+        "eab71e83776d9762ec3565a2f4916c95ca1b508e6ff0e9c8a03eb88e8ffbc239",
+        "e9b5449ff95eea8a3177179b5588713b0576a1e523dc1804b7788d83b7d95ee7"
+      ],
+      "controls": [
+        "seed",
+        "width",
+        "batch",
+        "steps",
+        "lr",
+        "terms",
+        "cal",
+        "bank_receipt",
+        "torch",
+        "gpu"
+      ],
+      "schedule": "70c17db7a76a2b11dc62f97150aabea914ff2aec47575c60fae83685c2205f57",
+      "step": 800,
+      "checkpoint": [
+        "1b630eb476af37a0c79a5459fcdb9d5f3998f86074eb99eeab25e68e50db2fdf",
+        "12467fcbd0f0a0481d86f0a364240acbe332ae0402b62d7e9cf4fba29557a851"
+      ],
+      "first_log_difference": {
+        "lr": null,
+        "anchors": null,
+        "tokens": null,
+        "loss": 4,
+        "norm": 2,
+        "accepted": 6,
+        "rate": 4
+      },
+      "totals": {
+        "tensors": 81,
+        "changed_tensors": 71,
+        "changed": 56297222,
+        "n": 395158784,
+        "relative_norm": 0.0012023619632402956
+      },
+      "per_tensor": {
+        "backbone.final_norm.weight": {
+          "n": 2048,
+          "changed": 0,
+          "left_norm2": 19035.437753260136,
+          "diff_norm2": 0.0
+        },
+        "backbone.layers.0.attention_conv.base_kernel": {
+          "n": 8192,
+          "changed": 860,
+          "left_norm2": 4877.4919548078915,
+          "diff_norm2": 0.00020235673898483242
+        },
+        "backbone.layers.0.attention_conv.kernel_projection.weight": {
+          "n": 1048576,
+          "changed": 387086,
+          "left_norm2": 7068.10519712031,
+          "diff_norm2": 0.017890279668697582
+        },
+        "backbone.layers.0.input_layernorm.weight": {
+          "n": 2048,
+          "changed": 209,
+          "left_norm2": 51.3723869894489,
+          "diff_norm2": 8.457647669501966e-05
+        },
+        "backbone.layers.0.mlp.down_proj.weight": {
+          "n": 12582912,
+          "changed": 2733377,
+          "left_norm2": 175413.17466363506,
+          "diff_norm2": 0.3643163369036429
+        },
+        "backbone.layers.0.mlp.gate_proj.weight": {
+          "n": 12582912,
+          "changed": 2812958,
+          "left_norm2": 173662.0452937178,
+          "diff_norm2": 0.37982495778237024
+        },
+        "backbone.layers.0.mlp.up_proj.weight": {
+          "n": 12582912,
+          "changed": 2751497,
+          "left_norm2": 180201.34481062542,
+          "diff_norm2": 0.38185466291035647
+        },
+        "backbone.layers.0.mlp_conv.base_kernel": {
+          "n": 8192,
+          "changed": 997,
+          "left_norm2": 4371.54372797029,
+          "diff_norm2": 0.0001096499146946428
+        },
+        "backbone.layers.0.mlp_conv.kernel_projection.weight": {
+          "n": 1048576,
+          "changed": 271385,
+          "left_norm2": 12284.978483051898,
+          "diff_norm2": 0.03000147431201089
+        },
+        "backbone.layers.0.post_attention_layernorm.weight": {
+          "n": 2048,
+          "changed": 3,
+          "left_norm2": 1506.1780529022217,
+          "diff_norm2": 3.147125244140625e-05
+        },
+        "backbone.layers.0.self_attn.k_norm.weight": {
+          "n": 128,
+          "changed": 0,
+          "left_norm2": 337.32366943359375,
+          "diff_norm2": 0.0
+        },
+        "backbone.layers.0.self_attn.k_proj.weight": {
+          "n": 524288,
+          "changed": 154662,
+          "left_norm2": 6928.146307818326,
+          "diff_norm2": 0.022226806420656203
+        },
+        "backbone.layers.0.self_attn.o_proj.weight": {
+          "n": 4194304,
+          "changed": 1039748,
+          "left_norm2": 47541.68665507069,
+          "diff_norm2": 0.11910536627725843
+        },
+        "backbone.layers.0.self_attn.q_norm.weight": {
+          "n": 128,
+          "changed": 0,
+          "left_norm2": 337.10032749176025,
+          "diff_norm2": 0.0
+        },
+        "backbone.layers.0.self_attn.q_proj.weight": {
+          "n": 4194304,
+          "changed": 1031042,
+          "left_norm2": 63911.71261402342,
+          "diff_norm2": 0.14830013265145048
+        },
+        "backbone.layers.0.self_attn.v_proj.weight": {
+          "n": 524288,
+          "changed": 139813,
+          "left_norm2": 5293.425114121355,
+          "diff_norm2": 0.015199462967313955
+        },
+        "backbone.layers.1.attention_conv.base_kernel": {
+          "n": 8192,
+          "changed": 851,
+          "left_norm2": 4364.0066287503505,
+          "diff_norm2": 8.654885295200643e-05
+        },
+        "backbone.layers.1.attention_conv.kernel_projection.weight": {
+          "n": 1048576,
+          "changed": 255677,
+          "left_norm2": 13197.653236335975,
+          "diff_norm2": 0.02922540768202253
+        },
+        "backbone.layers.1.input_layernorm.weight": {
+          "n": 2048,
+          "changed": 9,
+          "left_norm2": 2042.7582981586456,
+          "diff_norm2": 0.0001087188720703125
+        },
+        "backbone.layers.1.mlp.down_proj.weight": {
+          "n": 12582912,
+          "changed": 2384263,
+          "left_norm2": 179224.0543018287,
+          "diff_norm2": 0.3024105611824883
+        },
+        "backbone.layers.1.mlp.gate_proj.weight": {
+          "n": 12582912,
+          "changed": 2496819,
+          "left_norm2": 169102.93668566435,
+          "diff_norm2": 0.3038748405458641
+        },
+        "backbone.layers.1.mlp.up_proj.weight": {
+          "n": 12582912,
+          "changed": 2401932,
+          "left_norm2": 183001.0030970454,
+          "diff_norm2": 0.31184327510014853
+        },
+        "backbone.layers.1.mlp_conv.base_kernel": {
+          "n": 8192,
+          "changed": 924,
+          "left_norm2": 4417.193104644951,
+          "diff_norm2": 0.00010342876868207895
+        },
+        "backbone.layers.1.mlp_conv.kernel_projection.weight": {
+          "n": 1048576,
+          "changed": 223366,
+          "left_norm2": 13922.861253978579,
+          "diff_norm2": 0.025559350139887638
+        },
+        "backbone.layers.1.post_attention_layernorm.weight": {
+          "n": 2048,
+          "changed": 5,
+          "left_norm2": 1496.9147291183472,
+          "diff_norm2": 4.696846008300781e-05
+        },
+        "backbone.layers.1.self_attn.k_norm.weight": {
+          "n": 128,
+          "changed": 0,
+          "left_norm2": 317.29614639282227,
+          "diff_norm2": 0.0
+        },
+        "backbone.layers.1.self_attn.k_proj.weight": {
+          "n": 524288,
+          "changed": 110164,
+          "left_norm2": 7292.082071228156,
+          "diff_norm2": 0.013729509421355812
+        },
+        "backbone.layers.1.self_attn.o_proj.weight": {
+          "n": 4194304,
+          "changed": 745422,
+          "left_norm2": 57796.34672902903,
+          "diff_norm2": 0.08737739868426683
+        },
+        "backbone.layers.1.self_attn.q_norm.weight": {
+          "n": 128,
+          "changed": 0,
+          "left_norm2": 312.0269012451172,
+          "diff_norm2": 0.0
+        },
+        "backbone.layers.1.self_attn.q_proj.weight": {
+          "n": 4194304,
+          "changed": 890217,
+          "left_norm2": 64293.506170967565,
+          "diff_norm2": 0.1185356336618427
+        },
+        "backbone.layers.1.self_attn.v_proj.weight": {
+          "n": 524288,
+          "changed": 89584,
+          "left_norm2": 7088.123299655947,
+          "diff_norm2": 0.01019001462232291
+        },
+        "backbone.layers.2.attention_conv.base_kernel": {
+          "n": 8192,
+          "changed": 715,
+          "left_norm2": 4491.168471325504,
+          "diff_norm2": 0.00016560098544005086
+        },
+        "backbone.layers.2.attention_conv.kernel_projection.weight": {
+          "n": 1048576,
+          "changed": 226735,
+          "left_norm2": 13917.153725469476,
+          "diff_norm2": 0.025791186089268836
+        },
+        "backbone.layers.2.input_layernorm.weight": {
+          "n": 2048,
+          "changed": 5,
+          "left_norm2": 2187.9908266067505,
+          "diff_norm2": 6.198883056640625e-05
+        },
+        "backbone.layers.2.mlp.down_proj.weight": {
+          "n": 12582912,
+          "changed": 2313231,
+          "left_norm2": 181138.31020051942,
+          "diff_norm2": 0.28794644386838375
+        },
+        "backbone.layers.2.mlp.gate_proj.weight": {
+          "n": 12582912,
+          "changed": 2458221,
+          "left_norm2": 164687.03741364233,
+          "diff_norm2": 0.28619590814626283
+        },
+        "backbone.layers.2.mlp.up_proj.weight": {
+          "n": 12582912,
+          "changed": 2303389,
+          "left_norm2": 185288.18475585285,
+          "diff_norm2": 0.29259919355080016
+        },
+        "backbone.layers.2.mlp_conv.base_kernel": {
+          "n": 8192,
+          "changed": 739,
+          "left_norm2": 4592.389617803288,
+          "diff_norm2": 0.00015450539062222823
+        },
+        "backbone.layers.2.mlp_conv.kernel_projection.weight": {
+          "n": 1048576,
+          "changed": 204961,
+          "left_norm2": 15451.837392946924,
+          "diff_norm2": 0.02418380342316978
+        },
+        "backbone.layers.2.post_attention_layernorm.weight": {
+          "n": 2048,
+          "changed": 10,
+          "left_norm2": 1115.2363567352295,
+          "diff_norm2": 9.250640869140625e-05
+        },
+        "backbone.layers.2.self_attn.k_norm.weight": {
+          "n": 128,
+          "changed": 0,
+          "left_norm2": 462.19543838500977,
+          "diff_norm2": 0.0
+        },
+        "backbone.layers.2.self_attn.k_proj.weight": {
+          "n": 524288,
+          "changed": 114449,
+          "left_norm2": 7156.229476561225,
+          "diff_norm2": 0.013761550591971764
+        },
+        "backbone.layers.2.self_attn.o_proj.weight": {
+          "n": 4194304,
+          "changed": 745726,
+          "left_norm2": 60607.43527223122,
+          "diff_norm2": 0.08590512048465761
+        },
+        "backbone.layers.2.self_attn.q_norm.weight": {
+          "n": 128,
+          "changed": 0,
+          "left_norm2": 467.73865509033203,
+          "diff_norm2": 0.0
+        },
+        "backbone.layers.2.self_attn.q_proj.weight": {
+          "n": 4194304,
+          "changed": 844737,
+          "left_norm2": 69854.56391880396,
+          "diff_norm2": 0.10684859705420677
+        },
+        "backbone.layers.2.self_attn.v_proj.weight": {
+          "n": 524288,
+          "changed": 86670,
+          "left_norm2": 7729.867006104856,
+          "diff_norm2": 0.010524620465437968
+        },
+        "backbone.layers.3.attention_conv.base_kernel": {
+          "n": 8192,
+          "changed": 532,
+          "left_norm2": 4965.110167707797,
+          "diff_norm2": 0.0002738272279572129
+        },
+        "backbone.layers.3.attention_conv.kernel_projection.weight": {
+          "n": 1048576,
+          "changed": 210700,
+          "left_norm2": 17653.44575108088,
+          "diff_norm2": 0.02797618626439167
+        },
+        "backbone.layers.3.input_layernorm.weight": {
+          "n": 2048,
+          "changed": 1,
+          "left_norm2": 2771.220073699951,
+          "diff_norm2": 1.52587890625e-05
+        },
+        "backbone.layers.3.mlp.down_proj.weight": {
+          "n": 12582912,
+          "changed": 2335404,
+          "left_norm2": 179508.71486061928,
+          "diff_norm2": 0.28837859308643926
+        },
+        "backbone.layers.3.mlp.gate_proj.weight": {
+          "n": 12582912,
+          "changed": 2608446,
+          "left_norm2": 162539.84869408383,
+          "diff_norm2": 0.3084033490392842
+        },
+        "backbone.layers.3.mlp.up_proj.weight": {
+          "n": 12582912,
+          "changed": 2378438,
+          "left_norm2": 184131.35965929844,
+          "diff_norm2": 0.3062583327039107
+        },
+        "backbone.layers.3.mlp_conv.base_kernel": {
+          "n": 8192,
+          "changed": 679,
+          "left_norm2": 4680.1670094012115,
+          "diff_norm2": 0.00018294609856184252
+        },
+        "backbone.layers.3.mlp_conv.kernel_projection.weight": {
+          "n": 1048576,
+          "changed": 230151,
+          "left_norm2": 13986.605476794806,
+          "diff_norm2": 0.02528600677791061
+        },
+        "backbone.layers.3.post_attention_layernorm.weight": {
+          "n": 2048,
+          "changed": 12,
+          "left_norm2": 941.6494340896606,
+          "diff_norm2": 8.0108642578125e-05
+        },
+        "backbone.layers.3.self_attn.k_norm.weight": {
+          "n": 128,
+          "changed": 0,
+          "left_norm2": 466.07729452848434,
+          "diff_norm2": 0.0
+        },
+        "backbone.layers.3.self_attn.k_proj.weight": {
+          "n": 524288,
+          "changed": 106451,
+          "left_norm2": 6927.871998894852,
+          "diff_norm2": 0.011814100449575114
+        },
+        "backbone.layers.3.self_attn.o_proj.weight": {
+          "n": 4194304,
+          "changed": 800310,
+          "left_norm2": 61824.62897917365,
+          "diff_norm2": 0.09550308811585875
+        },
+        "backbone.layers.3.self_attn.q_norm.weight": {
+          "n": 128,
+          "changed": 1,
+          "left_norm2": 472.38007694482803,
+          "diff_norm2": 5.960464477539063e-08
+        },
+        "backbone.layers.3.self_attn.q_proj.weight": {
+          "n": 4194304,
+          "changed": 858823,
+          "left_norm2": 68638.6772499608,
+          "diff_norm2": 0.1087736192906002
+        },
+        "backbone.layers.3.self_attn.v_proj.weight": {
+          "n": 524288,
+          "changed": 88547,
+          "left_norm2": 8869.077232619351,
+          "diff_norm2": 0.01182604221661279
+        },
+        "backbone.layers.4.attention_conv.base_kernel": {
+          "n": 8192,
+          "changed": 468,
+          "left_norm2": 5749.420576360863,
+          "diff_norm2": 0.0002412394735529233
+        },
+        "backbone.layers.4.attention_conv.kernel_projection.weight": {
+          "n": 1048576,
+          "changed": 221830,
+          "left_norm2": 17552.55612945596,
+          "diff_norm2": 0.028540171559736517
+        },
+        "backbone.layers.4.input_layernorm.weight": {
+          "n": 2048,
+          "changed": 3,
+          "left_norm2": 2496.403537750244,
+          "diff_norm2": 4.57763671875e-05
+        },
+        "backbone.layers.4.mlp.down_proj.weight": {
+          "n": 12582912,
+          "changed": 2295361,
+          "left_norm2": 171941.41594979633,
+          "diff_norm2": 0.265820767045022
+        },
+        "backbone.layers.4.mlp.gate_proj.weight": {
+          "n": 12582912,
+          "changed": 2442707,
+          "left_norm2": 165654.5879806879,
+          "diff_norm2": 0.28395698435836925
+        },
+        "backbone.layers.4.mlp.up_proj.weight": {
+          "n": 12582912,
+          "changed": 2263656,
+          "left_norm2": 179486.80169039743,
+          "diff_norm2": 0.2752603598511717
+        },
+        "backbone.layers.4.mlp_conv.base_kernel": {
+          "n": 8192,
+          "changed": 610,
+          "left_norm2": 4572.672427349311,
+          "diff_norm2": 0.00015038831609004433
+        },
+        "backbone.layers.4.mlp_conv.kernel_projection.weight": {
+          "n": 1048576,
+          "changed": 243518,
+          "left_norm2": 8708.731271332274,
+          "diff_norm2": 0.017950946507174576
+        },
+        "backbone.layers.4.post_attention_layernorm.weight": {
+          "n": 2048,
+          "changed": 19,
+          "left_norm2": 522.0601844787598,
+          "diff_norm2": 6.961822509765625e-05
+        },
+        "backbone.layers.4.self_attn.k_norm.weight": {
+          "n": 128,
+          "changed": 0,
+          "left_norm2": 447.63966369628906,
+          "diff_norm2": 0.0
+        },
+        "backbone.layers.4.self_attn.k_proj.weight": {
+          "n": 524288,
+          "changed": 112972,
+          "left_norm2": 7358.5010187526095,
+          "diff_norm2": 0.013324080663036093
+        },
+        "backbone.layers.4.self_attn.o_proj.weight": {
+          "n": 4194304,
+          "changed": 804888,
+          "left_norm2": 60627.57752095359,
+          "diff_norm2": 0.09091660693482144
+        },
+        "backbone.layers.4.self_attn.q_norm.weight": {
+          "n": 128,
+          "changed": 0,
+          "left_norm2": 447.07751846313477,
+          "diff_norm2": 0.0
+        },
+        "backbone.layers.4.self_attn.q_proj.weight": {
+          "n": 4194304,
+          "changed": 932128,
+          "left_norm2": 64683.68247461374,
+          "diff_norm2": 0.11609559155598648
+        },
+        "backbone.layers.4.self_attn.v_proj.weight": {
+          "n": 524288,
+          "changed": 85202,
+          "left_norm2": 8555.28190694063,
+          "diff_norm2": 0.011279127847644645
+        },
+        "candidate_selector.hidden_projection.weight": {
+          "n": 524288,
+          "changed": 132055,
+          "left_norm2": 5494.4098396345125,
+          "diff_norm2": 0.010416059084072199
+        },
+        "candidate_selector.predecessor_codebook": {
+          "n": 63569920,
+          "changed": 182585,
+          "left_norm2": 477662.16926560673,
+          "diff_norm2": 0.03779477490375998
+        },
+        "candidate_selector.successor_codebook": {
+          "n": 63569920,
+          "changed": 1969240,
+          "left_norm2": 418315.0179921298,
+          "diff_norm2": 0.25849671677759556
+        },
+        "fusion.fc.weight": {
+          "n": 20971520,
+          "changed": 4769023,
+          "left_norm2": 284572.30307618924,
+          "diff_norm2": 0.4334872076653752
+        },
+        "fusion.hidden_norm.weight": {
+          "n": 2048,
+          "changed": 4,
+          "left_norm2": 1855.663776397705,
+          "diff_norm2": 6.103515625e-05
+        }
+      }
+    }
+  }
+}

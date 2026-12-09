@@ -1,0 +1,15 @@
+{
+  "scenes": "3fd525b62b9d30f592d1e2e3eac0f4f22064753d2996fe7551795fd51e4790d5",
+  "prompts": "5b9cfed2dc5a42a6434ca8b704a3e5e4fbe765ee6a18ca0fabca8318d59d7ca9",
+  "count": 768,
+  "max_fraction_shared_12grams": {
+    "train": 0.08148148148148149,
+    "train_medium": 0.05185185185185185,
+    "train_long": 0.05185185185185185,
+    "validation": 0.01834862385321101,
+    "validation_long": 0.0,
+    "validation_public": 0.0,
+    "prior": 0.06666666666666667,
+    "internal": 0.061855670103092786
+  }
+}

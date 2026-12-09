@@ -1,0 +1,1239 @@
+{
+  "driver": "db3edddf242e0dc4b81039f417c4d06242ffd130481ca4a72690cc36bf6deb00",
+  "inputs": {
+    "repeat": "a40881bc338c505d024bd7491d7960eb106d82bf0ef296b5beda25fec9d586e9",
+    "history-fit03": {
+      "fit": "a6dc907fdf49ae01283d5553754cb7f94da3eb1c2065b95212c4dfc97ba5eb50",
+      "discrete": "b41fbe7c767e2e58e6d47ff7c16d6ae27f93c96bcf908a9677931afd8ba0a2ff"
+    },
+    "history-layers01": {
+      "fit": "ae1ac4f271d5ed2d5c7a1ad4c532e4006fbc8be7c0739fcf7811b60b3e5b90df",
+      "discrete": "783186b1abee8b2ea418da5201e8ae33c59b063fc87f990e1797c33149c6b88f"
+    }
+  },
+  "receipt": "bd811b1c4801f0488cefd99cc3a97e6f5222475fa506caba954d1f8406d94b35",
+  "gpu_reference": "7e2d466b1376f1b7329b49f7a504caa0f31e7da71a9ccb6058751b9c76de48f6",
+  "draws": 5000,
+  "cluster": "whole answer",
+  "counts": [
+    58351,
+    6087,
+    5216
+  ],
+  "answers": 57,
+  "cpu_repeat_identical": true,
+  "cpu_vs_gpu": {
+    "selected": {
+      "before": 2589,
+      "after": 2587,
+      "gains": 0,
+      "losses": 2,
+      "pp": [
+        -0.03834355828220859,
+        -0.09674922600619196,
+        0.0
+      ],
+      "answers_up": 0,
+      "answers_down": 2
+    },
+    "unary": {
+      "before": 2494,
+      "after": 2495,
+      "gains": 9,
+      "losses": 8,
+      "pp": [
+        0.019171779141104295,
+        -0.13377160218963752,
+        0.17029489458610478
+      ],
+      "answers_up": 9,
+      "answers_down": 8
+    },
+    "covered": {
+      "before": 4162,
+      "after": 4160,
+      "gains": 2,
+      "losses": 4,
+      "pp": [
+        -0.03834355828220859,
+        -0.15094624636607193,
+        0.05818520371623055
+      ],
+      "answers_up": 2,
+      "answers_down": 3
+    }
+  },
+  "chosen_on_train": "draft_plus_layer_35",
+  "profiles": {
+    "draft": {
+      "alpha": 0.25,
+      "tuning_hits": 3289,
+      "lam": 0.01,
+      "dev_r2": 0.3591502188970753,
+      "vs_base": {
+        "selected": {
+          "before": 2587,
+          "after": 2609,
+          "gains": 136,
+          "losses": 114,
+          "pp": [
+            0.4217791411042945,
+            -0.1865080333394918,
+            1.0441252293647538
+          ],
+          "answers_up": 23,
+          "answers_down": 22
+        },
+        "unary": {
+          "before": 2495,
+          "after": 2506,
+          "gains": 127,
+          "losses": 116,
+          "pp": [
+            0.21088957055214724,
+            -0.4186737631363331,
+            0.8463948973664752
+          ],
+          "answers_up": 25,
+          "answers_down": 19
+        },
+        "covered": {
+          "before": 4160,
+          "after": 4221,
+          "gains": 89,
+          "losses": 28,
+          "pp": [
+            1.169478527607362,
+            0.713989390652121,
+            1.6579014544917825
+          ],
+          "answers_up": 34,
+          "answers_down": 8
+        }
+      },
+      "fixed_quarter": {
+        "selected": {
+          "before": 2587,
+          "after": 2609,
+          "gains": 136,
+          "losses": 114,
+          "pp": [
+            0.4217791411042945,
+            -0.1865080333394918,
+            1.0441252293647538
+          ],
+          "answers_up": 23,
+          "answers_down": 22
+        },
+        "unary": {
+          "before": 2495,
+          "after": 2506,
+          "gains": 127,
+          "losses": 116,
+          "pp": [
+            0.21088957055214724,
+            -0.4186737631363331,
+            0.8463948973664752
+          ],
+          "answers_up": 25,
+          "answers_down": 19
+        },
+        "covered": {
+          "before": 4160,
+          "after": 4221,
+          "gains": 89,
+          "losses": 28,
+          "pp": [
+            1.169478527607362,
+            0.713989390652121,
+            1.6579014544917825
+          ],
+          "answers_up": 34,
+          "answers_down": 8
+        }
+      }
+    },
+    "draft_fused": {
+      "alpha": 0.25,
+      "tuning_hits": 3308,
+      "lam": 0.01,
+      "dev_r2": 0.3787602138472783,
+      "vs_base": {
+        "selected": {
+          "before": 2587,
+          "after": 2623,
+          "gains": 155,
+          "losses": 119,
+          "pp": [
+            0.6901840490797546,
+            0.05983357082255297,
+            1.3266378888123842
+          ],
+          "answers_up": 28,
+          "answers_down": 15
+        },
+        "unary": {
+          "before": 2495,
+          "after": 2516,
+          "gains": 132,
+          "losses": 111,
+          "pp": [
+            0.4026073619631902,
+            -0.22092789716810604,
+            1.0150490086479353
+          ],
+          "answers_up": 28,
+          "answers_down": 17
+        },
+        "covered": {
+          "before": 4160,
+          "after": 4248,
+          "gains": 114,
+          "losses": 26,
+          "pp": [
+            1.687116564417178,
+            1.1542454885595874,
+            2.269290363176284
+          ],
+          "answers_up": 37,
+          "answers_down": 5
+        }
+      },
+      "fixed_quarter": {
+        "selected": {
+          "before": 2587,
+          "after": 2623,
+          "gains": 155,
+          "losses": 119,
+          "pp": [
+            0.6901840490797546,
+            0.05983357082255297,
+            1.3266378888123842
+          ],
+          "answers_up": 28,
+          "answers_down": 15
+        },
+        "unary": {
+          "before": 2495,
+          "after": 2516,
+          "gains": 132,
+          "losses": 111,
+          "pp": [
+            0.4026073619631902,
+            -0.22092789716810604,
+            1.0150490086479353
+          ],
+          "answers_up": 28,
+          "answers_down": 17
+        },
+        "covered": {
+          "before": 4160,
+          "after": 4248,
+          "gains": 114,
+          "losses": 26,
+          "pp": [
+            1.687116564417178,
+            1.1542454885595874,
+            2.269290363176284
+          ],
+          "answers_up": 37,
+          "answers_down": 5
+        }
+      }
+    },
+    "draft_history": {
+      "alpha": 0.25,
+      "tuning_hits": 3339,
+      "lam": 0.01,
+      "dev_r2": 0.43749753076834696,
+      "vs_base": {
+        "selected": {
+          "before": 2587,
+          "after": 2675,
+          "gains": 186,
+          "losses": 98,
+          "pp": [
+            1.687116564417178,
+            1.1156130047645771,
+            2.253859347600759
+          ],
+          "answers_up": 41,
+          "answers_down": 8
+        },
+        "unary": {
+          "before": 2495,
+          "after": 2549,
+          "gains": 149,
+          "losses": 95,
+          "pp": [
+            1.0352760736196318,
+            0.3340165136617959,
+            1.7381272542750295
+          ],
+          "answers_up": 28,
+          "answers_down": 12
+        },
+        "covered": {
+          "before": 4160,
+          "after": 4314,
+          "gains": 168,
+          "losses": 14,
+          "pp": [
+            2.9524539877300615,
+            2.3599229267716395,
+            3.609433055888815
+          ],
+          "answers_up": 48,
+          "answers_down": 2
+        }
+      },
+      "fixed_quarter": {
+        "selected": {
+          "before": 2587,
+          "after": 2675,
+          "gains": 186,
+          "losses": 98,
+          "pp": [
+            1.687116564417178,
+            1.1156130047645771,
+            2.253859347600759
+          ],
+          "answers_up": 41,
+          "answers_down": 8
+        },
+        "unary": {
+          "before": 2495,
+          "after": 2549,
+          "gains": 149,
+          "losses": 95,
+          "pp": [
+            1.0352760736196318,
+            0.3340165136617959,
+            1.7381272542750295
+          ],
+          "answers_up": 28,
+          "answers_down": 12
+        },
+        "covered": {
+          "before": 4160,
+          "after": 4314,
+          "gains": 168,
+          "losses": 14,
+          "pp": [
+            2.9524539877300615,
+            2.3599229267716395,
+            3.609433055888815
+          ],
+          "answers_up": 48,
+          "answers_down": 2
+        }
+      }
+    },
+    "draft_fused_history": {
+      "alpha": 0.25,
+      "tuning_hits": 3329,
+      "lam": 0.1,
+      "dev_r2": 0.43277560286301175,
+      "vs_base": {
+        "selected": {
+          "before": 2587,
+          "after": 2661,
+          "gains": 171,
+          "losses": 97,
+          "pp": [
+            1.4187116564417177,
+            0.8509423438458443,
+            1.9951093910036228
+          ],
+          "answers_up": 38,
+          "answers_down": 12
+        },
+        "unary": {
+          "before": 2495,
+          "after": 2555,
+          "gains": 142,
+          "losses": 82,
+          "pp": [
+            1.1503067484662577,
+            0.3859756054533138,
+            1.905334340295784
+          ],
+          "answers_up": 30,
+          "answers_down": 14
+        },
+        "covered": {
+          "before": 4160,
+          "after": 4308,
+          "gains": 164,
+          "losses": 16,
+          "pp": [
+            2.8374233128834354,
+            2.2758096441348243,
+            3.449041615841674
+          ],
+          "answers_up": 47,
+          "answers_down": 0
+        }
+      },
+      "fixed_quarter": {
+        "selected": {
+          "before": 2587,
+          "after": 2661,
+          "gains": 171,
+          "losses": 97,
+          "pp": [
+            1.4187116564417177,
+            0.8509423438458443,
+            1.9951093910036228
+          ],
+          "answers_up": 38,
+          "answers_down": 12
+        },
+        "unary": {
+          "before": 2495,
+          "after": 2555,
+          "gains": 142,
+          "losses": 82,
+          "pp": [
+            1.1503067484662577,
+            0.3859756054533138,
+            1.905334340295784
+          ],
+          "answers_up": 30,
+          "answers_down": 14
+        },
+        "covered": {
+          "before": 4160,
+          "after": 4308,
+          "gains": 164,
+          "losses": 16,
+          "pp": [
+            2.8374233128834354,
+            2.2758096441348243,
+            3.449041615841674
+          ],
+          "answers_up": 47,
+          "answers_down": 0
+        }
+      }
+    },
+    "draft_fused_permuted": {
+      "alpha": 0.125,
+      "tuning_hits": 3302,
+      "lam": 0.01,
+      "dev_r2": 0.35387657387905735,
+      "vs_base": {
+        "selected": {
+          "before": 2587,
+          "after": 2617,
+          "gains": 80,
+          "losses": 50,
+          "pp": [
+            0.5751533742331288,
+            0.18637988393306754,
+            1.0031964606594788
+          ],
+          "answers_up": 25,
+          "answers_down": 13
+        },
+        "unary": {
+          "before": 2495,
+          "after": 2521,
+          "gains": 75,
+          "losses": 49,
+          "pp": [
+            0.49846625766871167,
+            0.037991042645297964,
+            0.9562442930676422
+          ],
+          "answers_up": 25,
+          "answers_down": 15
+        },
+        "covered": {
+          "before": 4160,
+          "after": 4209,
+          "gains": 64,
+          "losses": 15,
+          "pp": [
+            0.9394171779141104,
+            0.6047131731035041,
+            1.2809771498616749
+          ],
+          "answers_up": 32,
+          "answers_down": 5
+        }
+      },
+      "fixed_quarter": {
+        "selected": {
+          "before": 2587,
+          "after": 2619,
+          "gains": 157,
+          "losses": 125,
+          "pp": [
+            0.6134969325153374,
+            -0.05797185513971553,
+            1.2798192868390972
+          ],
+          "answers_up": 28,
+          "answers_down": 15
+        },
+        "unary": {
+          "before": 2495,
+          "after": 2526,
+          "gains": 140,
+          "losses": 109,
+          "pp": [
+            0.5943251533742332,
+            -0.01981925332665127,
+            1.2156718408630411
+          ],
+          "answers_up": 32,
+          "answers_down": 18
+        },
+        "covered": {
+          "before": 4160,
+          "after": 4247,
+          "gains": 115,
+          "losses": 28,
+          "pp": [
+            1.6679447852760738,
+            1.1478853252976353,
+            2.2470406397469618
+          ],
+          "answers_up": 37,
+          "answers_down": 5
+        }
+      }
+    },
+    "draft_plus_layer_19": {
+      "alpha": 0.125,
+      "tuning_hits": 3294,
+      "lam": 0.1,
+      "dev_r2": 0.34894143035978653,
+      "vs_base": {
+        "selected": {
+          "before": 2587,
+          "after": 2601,
+          "gains": 66,
+          "losses": 52,
+          "pp": [
+            0.2684049079754601,
+            -0.11450600365059278,
+            0.6647789444698072
+          ],
+          "answers_up": 18,
+          "answers_down": 14
+        },
+        "unary": {
+          "before": 2495,
+          "after": 2514,
+          "gains": 66,
+          "losses": 47,
+          "pp": [
+            0.36426380368098155,
+            -0.05659362964021465,
+            0.7547394920780227
+          ],
+          "answers_up": 24,
+          "answers_down": 14
+        },
+        "covered": {
+          "before": 4160,
+          "after": 4187,
+          "gains": 43,
+          "losses": 16,
+          "pp": [
+            0.5176380368098159,
+            0.2321902903037645,
+            0.8263101490767799
+          ],
+          "answers_up": 26,
+          "answers_down": 9
+        }
+      },
+      "fixed_quarter": {
+        "selected": {
+          "before": 2587,
+          "after": 2602,
+          "gains": 125,
+          "losses": 110,
+          "pp": [
+            0.2875766871165644,
+            -0.3127046588565563,
+            0.8899899245264946
+          ],
+          "answers_up": 25,
+          "answers_down": 22
+        },
+        "unary": {
+          "before": 2495,
+          "after": 2509,
+          "gains": 118,
+          "losses": 104,
+          "pp": [
+            0.2684049079754601,
+            -0.3101790773145176,
+            0.8533737832374245
+          ],
+          "answers_up": 21,
+          "answers_down": 21
+        },
+        "covered": {
+          "before": 4160,
+          "after": 4219,
+          "gains": 87,
+          "losses": 28,
+          "pp": [
+            1.1311349693251533,
+            0.6745248212194642,
+            1.6307592266936572
+          ],
+          "answers_up": 34,
+          "answers_down": 8
+        }
+      }
+    },
+    "draft_plus_layer_23": {
+      "alpha": 0.25,
+      "tuning_hits": 3308,
+      "lam": 0.01,
+      "dev_r2": 0.3544741894158173,
+      "vs_base": {
+        "selected": {
+          "before": 2587,
+          "after": 2626,
+          "gains": 150,
+          "losses": 111,
+          "pp": [
+            0.7476993865030676,
+            0.1537234756668796,
+            1.3485664786292277
+          ],
+          "answers_up": 29,
+          "answers_down": 14
+        },
+        "unary": {
+          "before": 2495,
+          "after": 2516,
+          "gains": 133,
+          "losses": 112,
+          "pp": [
+            0.4026073619631902,
+            -0.2315323370193481,
+            1.038832218529888
+          ],
+          "answers_up": 24,
+          "answers_down": 19
+        },
+        "covered": {
+          "before": 4160,
+          "after": 4231,
+          "gains": 96,
+          "losses": 25,
+          "pp": [
+            1.3611963190184049,
+            0.8653841316160193,
+            1.8868703479314513
+          ],
+          "answers_up": 35,
+          "answers_down": 4
+        }
+      },
+      "fixed_quarter": {
+        "selected": {
+          "before": 2587,
+          "after": 2626,
+          "gains": 150,
+          "losses": 111,
+          "pp": [
+            0.7476993865030676,
+            0.1537234756668796,
+            1.3485664786292277
+          ],
+          "answers_up": 29,
+          "answers_down": 14
+        },
+        "unary": {
+          "before": 2495,
+          "after": 2516,
+          "gains": 133,
+          "losses": 112,
+          "pp": [
+            0.4026073619631902,
+            -0.2315323370193481,
+            1.038832218529888
+          ],
+          "answers_up": 24,
+          "answers_down": 19
+        },
+        "covered": {
+          "before": 4160,
+          "after": 4231,
+          "gains": 96,
+          "losses": 25,
+          "pp": [
+            1.3611963190184049,
+            0.8653841316160193,
+            1.8868703479314513
+          ],
+          "answers_up": 35,
+          "answers_down": 4
+        }
+      }
+    },
+    "draft_plus_layer_27": {
+      "alpha": 0.125,
+      "tuning_hits": 3296,
+      "lam": 0.1,
+      "dev_r2": 0.3689617031149537,
+      "vs_base": {
+        "selected": {
+          "before": 2587,
+          "after": 2599,
+          "gains": 66,
+          "losses": 54,
+          "pp": [
+            0.23006134969325154,
+            -0.1464914693390615,
+            0.6267473008746031
+          ],
+          "answers_up": 21,
+          "answers_down": 16
+        },
+        "unary": {
+          "before": 2495,
+          "after": 2532,
+          "gains": 79,
+          "losses": 42,
+          "pp": [
+            0.7093558282208589,
+            0.30709730914114386,
+            1.1128574119606598
+          ],
+          "answers_up": 30,
+          "answers_down": 12
+        },
+        "covered": {
+          "before": 4160,
+          "after": 4200,
+          "gains": 54,
+          "losses": 14,
+          "pp": [
+            0.7668711656441718,
+            0.4518731870157412,
+            1.0903004220560204
+          ],
+          "answers_up": 29,
+          "answers_down": 6
+        }
+      },
+      "fixed_quarter": {
+        "selected": {
+          "before": 2587,
+          "after": 2623,
+          "gains": 145,
+          "losses": 109,
+          "pp": [
+            0.6901840490797546,
+            0.055083141403163234,
+            1.3203277869028065
+          ],
+          "answers_up": 28,
+          "answers_down": 16
+        },
+        "unary": {
+          "before": 2495,
+          "after": 2525,
+          "gains": 131,
+          "losses": 101,
+          "pp": [
+            0.5751533742331288,
+            0.0,
+            1.163030812506281
+          ],
+          "answers_up": 30,
+          "answers_down": 16
+        },
+        "covered": {
+          "before": 4160,
+          "after": 4244,
+          "gains": 108,
+          "losses": 24,
+          "pp": [
+            1.6104294478527608,
+            1.0837609563128507,
+            2.173138914472639
+          ],
+          "answers_up": 36,
+          "answers_down": 6
+        }
+      }
+    },
+    "draft_plus_layer_31": {
+      "alpha": 0.25,
+      "tuning_hits": 3324,
+      "lam": 0.01,
+      "dev_r2": 0.3772721966589748,
+      "vs_base": {
+        "selected": {
+          "before": 2587,
+          "after": 2639,
+          "gains": 162,
+          "losses": 110,
+          "pp": [
+            0.9969325153374233,
+            0.364219485976662,
+            1.6207741324981273
+          ],
+          "answers_up": 32,
+          "answers_down": 12
+        },
+        "unary": {
+          "before": 2495,
+          "after": 2525,
+          "gains": 141,
+          "losses": 111,
+          "pp": [
+            0.5751533742331288,
+            -0.09253508853988018,
+            1.2516479127985347
+          ],
+          "answers_up": 29,
+          "answers_down": 15
+        },
+        "covered": {
+          "before": 4160,
+          "after": 4255,
+          "gains": 124,
+          "losses": 29,
+          "pp": [
+            1.821319018404908,
+            1.337601764360255,
+            2.347477893702941
+          ],
+          "answers_up": 40,
+          "answers_down": 3
+        }
+      },
+      "fixed_quarter": {
+        "selected": {
+          "before": 2587,
+          "after": 2639,
+          "gains": 162,
+          "losses": 110,
+          "pp": [
+            0.9969325153374233,
+            0.364219485976662,
+            1.6207741324981273
+          ],
+          "answers_up": 32,
+          "answers_down": 12
+        },
+        "unary": {
+          "before": 2495,
+          "after": 2525,
+          "gains": 141,
+          "losses": 111,
+          "pp": [
+            0.5751533742331288,
+            -0.09253508853988018,
+            1.2516479127985347
+          ],
+          "answers_up": 29,
+          "answers_down": 15
+        },
+        "covered": {
+          "before": 4160,
+          "after": 4255,
+          "gains": 124,
+          "losses": 29,
+          "pp": [
+            1.821319018404908,
+            1.337601764360255,
+            2.347477893702941
+          ],
+          "answers_up": 40,
+          "answers_down": 3
+        }
+      }
+    },
+    "draft_plus_layer_35": {
+      "alpha": 0.25,
+      "tuning_hits": 3336,
+      "lam": 0.01,
+      "dev_r2": 0.41961398110635695,
+      "vs_base": {
+        "selected": {
+          "before": 2587,
+          "after": 2667,
+          "gains": 184,
+          "losses": 104,
+          "pp": [
+            1.5337423312883436,
+            0.9676642362338215,
+            2.073955016041052
+          ],
+          "answers_up": 35,
+          "answers_down": 11
+        },
+        "unary": {
+          "before": 2495,
+          "after": 2568,
+          "gains": 165,
+          "losses": 92,
+          "pp": [
+            1.3995398773006136,
+            0.7034960782954741,
+            2.112015146340665
+          ],
+          "answers_up": 34,
+          "answers_down": 12
+        },
+        "covered": {
+          "before": 4160,
+          "after": 4297,
+          "gains": 156,
+          "losses": 19,
+          "pp": [
+            2.6265337423312882,
+            2.0449817828870867,
+            3.251796171031743
+          ],
+          "answers_up": 44,
+          "answers_down": 0
+        }
+      },
+      "fixed_quarter": {
+        "selected": {
+          "before": 2587,
+          "after": 2667,
+          "gains": 184,
+          "losses": 104,
+          "pp": [
+            1.5337423312883436,
+            0.9676642362338215,
+            2.073955016041052
+          ],
+          "answers_up": 35,
+          "answers_down": 11
+        },
+        "unary": {
+          "before": 2495,
+          "after": 2568,
+          "gains": 165,
+          "losses": 92,
+          "pp": [
+            1.3995398773006136,
+            0.7034960782954741,
+            2.112015146340665
+          ],
+          "answers_up": 34,
+          "answers_down": 12
+        },
+        "covered": {
+          "before": 4160,
+          "after": 4297,
+          "gains": 156,
+          "losses": 19,
+          "pp": [
+            2.6265337423312882,
+            2.0449817828870867,
+            3.251796171031743
+          ],
+          "answers_up": 44,
+          "answers_down": 0
+        }
+      }
+    }
+  },
+  "contrasts": {
+    "draft_history-vs-draft_plus_layer_35": {
+      "discrete": {
+        "selected": {
+          "before": 2667,
+          "after": 2675,
+          "gains": 72,
+          "losses": 64,
+          "pp": [
+            0.15337423312883436,
+            -0.22765016885329706,
+            0.543652712473542
+          ],
+          "answers_up": 18,
+          "answers_down": 16
+        },
+        "unary": {
+          "before": 2568,
+          "after": 2549,
+          "gains": 43,
+          "losses": 62,
+          "pp": [
+            -0.36426380368098155,
+            -0.6800143799505425,
+            -0.05542905167216738
+          ],
+          "answers_up": 13,
+          "answers_down": 30
+        },
+        "covered": {
+          "before": 4297,
+          "after": 4314,
+          "gains": 35,
+          "losses": 18,
+          "pp": [
+            0.325920245398773,
+            0.0193412399863536,
+            0.6160481151925364
+          ],
+          "answers_up": 19,
+          "answers_down": 7
+        }
+      },
+      "delta_r2": [
+        0.01788354966198986,
+        0.01577127563800356,
+        0.02018352769572911
+      ]
+    },
+    "draft_history-vs-draft_fused": {
+      "discrete": {
+        "selected": {
+          "before": 2623,
+          "after": 2675,
+          "gains": 122,
+          "losses": 70,
+          "pp": [
+            0.9969325153374233,
+            0.4807392576251679,
+            1.4984161431674945
+          ],
+          "answers_up": 30,
+          "answers_down": 10
+        },
+        "unary": {
+          "before": 2516,
+          "after": 2549,
+          "gains": 88,
+          "losses": 55,
+          "pp": [
+            0.6326687116564417,
+            0.1877855056850288,
+            1.0804735416678253
+          ],
+          "answers_up": 29,
+          "answers_down": 16
+        },
+        "covered": {
+          "before": 4248,
+          "after": 4314,
+          "gains": 78,
+          "losses": 12,
+          "pp": [
+            1.2653374233128833,
+            0.9523764180972332,
+            1.580151960499257
+          ],
+          "answers_up": 36,
+          "answers_down": 1
+        }
+      },
+      "delta_r2": [
+        0.0587373169210686,
+        0.054791317072068906,
+        0.06296365923481811
+      ]
+    },
+    "draft_plus_layer_35-vs-draft_fused": {
+      "discrete": {
+        "selected": {
+          "before": 2623,
+          "after": 2667,
+          "gains": 100,
+          "losses": 56,
+          "pp": [
+            0.843558282208589,
+            0.42320574162679425,
+            1.2627181377181362
+          ],
+          "answers_up": 30,
+          "answers_down": 12
+        },
+        "unary": {
+          "before": 2516,
+          "after": 2568,
+          "gains": 92,
+          "losses": 40,
+          "pp": [
+            0.9969325153374233,
+            0.5318939685621976,
+            1.4822403255794818
+          ],
+          "answers_up": 33,
+          "answers_down": 11
+        },
+        "covered": {
+          "before": 4248,
+          "after": 4297,
+          "gains": 65,
+          "losses": 16,
+          "pp": [
+            0.9394171779141104,
+            0.6630457490821415,
+            1.2286035973875316
+          ],
+          "answers_up": 32,
+          "answers_down": 3
+        }
+      },
+      "delta_r2": [
+        0.04085376725907874,
+        0.03769925958396273,
+        0.04396250024506021
+      ]
+    },
+    "draft_fused_history-vs-draft_fused_permuted": {
+      "discrete": {
+        "selected": {
+          "before": 2617,
+          "after": 2661,
+          "gains": 113,
+          "losses": 69,
+          "pp": [
+            0.843558282208589,
+            0.39620962267704896,
+            1.2775561190535105
+          ],
+          "answers_up": 33,
+          "answers_down": 10
+        },
+        "unary": {
+          "before": 2521,
+          "after": 2555,
+          "gains": 94,
+          "losses": 60,
+          "pp": [
+            0.651840490797546,
+            0.07759344011487246,
+            1.2421316504682942
+          ],
+          "answers_up": 28,
+          "answers_down": 15
+        },
+        "covered": {
+          "before": 4209,
+          "after": 4308,
+          "gains": 112,
+          "losses": 13,
+          "pp": [
+            1.8980061349693254,
+            1.4504580724315241,
+            2.366986440222169
+          ],
+          "answers_up": 39,
+          "answers_down": 0
+        }
+      },
+      "delta_r2": [
+        0.07889902898395439,
+        0.07468035608029723,
+        0.08327643695482896
+      ]
+    },
+    "draft_plus_layer_35-vs-draft": {
+      "discrete": {
+        "selected": {
+          "before": 2609,
+          "after": 2667,
+          "gains": 123,
+          "losses": 65,
+          "pp": [
+            1.111963190184049,
+            0.6285684359441739,
+            1.6243249255745134
+          ],
+          "answers_up": 32,
+          "answers_down": 11
+        },
+        "unary": {
+          "before": 2506,
+          "after": 2568,
+          "gains": 114,
+          "losses": 52,
+          "pp": [
+            1.1886503067484664,
+            0.7021547432067589,
+            1.7088113384123165
+          ],
+          "answers_up": 39,
+          "answers_down": 10
+        },
+        "covered": {
+          "before": 4221,
+          "after": 4297,
+          "gains": 94,
+          "losses": 18,
+          "pp": [
+            1.4570552147239262,
+            1.0379086232084005,
+            1.9384963575975862
+          ],
+          "answers_up": 36,
+          "answers_down": 2
+        }
+      },
+      "delta_r2": [
+        0.06046376220928178,
+        0.056701115524234014,
+        0.06430801925420582
+      ]
+    },
+    "draft_fused_history-vs-draft_history": {
+      "discrete": {
+        "selected": {
+          "before": 2675,
+          "after": 2661,
+          "gains": 24,
+          "losses": 38,
+          "pp": [
+            -0.2684049079754601,
+            -0.5245419365302301,
+            -0.0191379332410646
+          ],
+          "answers_up": 8,
+          "answers_down": 16
+        },
+        "unary": {
+          "before": 2549,
+          "after": 2555,
+          "gains": 36,
+          "losses": 30,
+          "pp": [
+            0.11503067484662577,
+            -0.16813184518049784,
+            0.41032464057142687
+          ],
+          "answers_up": 18,
+          "answers_down": 14
+        },
+        "covered": {
+          "before": 4314,
+          "after": 4308,
+          "gains": 10,
+          "losses": 16,
+          "pp": [
+            -0.11503067484662577,
+            -0.3115325500251309,
+            0.08047810214477617
+          ],
+          "answers_up": 7,
+          "answers_down": 12
+        }
+      },
+      "delta_r2": [
+        -0.0047219279053350785,
+        -0.005381488999020629,
+        -0.004077935771184982
+      ]
+    }
+  }
+}

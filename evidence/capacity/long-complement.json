@@ -1,0 +1,4994 @@
+{
+  "models": {
+    "Context1600": {
+      "tag": "mixed400-C",
+      "arm": "B",
+      "step": 1600,
+      "base": "c5a9152602aa9af9165e518f1df3aa09688217fe",
+      "target": "b5e5f103d0413640b83981af5b9cb932fd0e6d53",
+      "canonical": "730710c692fb97e4753f2748d3a8942b381d3e0c152fe62771a2d90f3f6a5b54",
+      "protocol": "c955dcc549553c5a5386339ef44c31710d40b40996080bf191a749d6c598f546",
+      "schedule": "b0203ffdcbc2b5efd9beaa4484c936b111bdc5557b08a86022f4f0b76839b8b6",
+      "validation": "694969521cc60b8f7f60bfa050633b88445b1aff948be2d94252557bf13b6c34",
+      "driver": "01bc770bc7b3ab54badfeda958f837c416c4c10d0ec396e883f91b2dbf8d02cd"
+    },
+    "FullContext": {
+      "tag": "mixed1200-C",
+      "arm": "B",
+      "step": 4800,
+      "base": "c5a9152602aa9af9165e518f1df3aa09688217fe",
+      "target": "b5e5f103d0413640b83981af5b9cb932fd0e6d53",
+      "canonical": "513199c5aae3a340e0d68597f60bb19b8e79bd64937cd76cefa33f0ed33c53a0",
+      "protocol": "eab71e83776d9762ec3565a2f4916c95ca1b508e6ff0e9c8a03eb88e8ffbc239",
+      "schedule": "0e49df023de2365c7aebedd3e39f18d6e24a19fbf4791efe4ab5db498333ae37",
+      "validation": "07b3097442a5a32342242ae2af14292745563a90a42579f3eee5092574793308",
+      "driver": "01bc770bc7b3ab54badfeda958f837c416c4c10d0ec396e883f91b2dbf8d02cd"
+    },
+    "FullShort": {
+      "tag": "mixed1200-B",
+      "arm": "B",
+      "step": 4800,
+      "base": "c5a9152602aa9af9165e518f1df3aa09688217fe",
+      "target": "b5e5f103d0413640b83981af5b9cb932fd0e6d53",
+      "canonical": "591dd606bf7220299b76c4ae72747851f554ee100a77ddd043003252153a3f11",
+      "protocol": "00288e77f44f456ab7594b0a9d366fa6f5a8c08801b1e73104b025b7604cd72a",
+      "schedule": "4d731d174010f612adc3f67a085abbf4a6b06c5b261f0aa1bad1a0da6dee7cb0",
+      "validation": "b98ef9470e8265d49274635c3b9424b90356441cb4c1322b04ceac6b1fabc1f9",
+      "driver": "01bc770bc7b3ab54badfeda958f837c416c4c10d0ec396e883f91b2dbf8d02cd"
+    },
+    "CycleContext": {
+      "tag": "cycle1200-C",
+      "arm": "B",
+      "step": 3200,
+      "base": "c5a9152602aa9af9165e518f1df3aa09688217fe",
+      "target": "b5e5f103d0413640b83981af5b9cb932fd0e6d53",
+      "canonical": "528a7a791c151f7872194cd636db84569bdf4cc0e9ff4d6ac2971dba6f4f7a0f",
+      "protocol": "87670956cfa4e63798610875ee52cb4191351154a0921439b428504b3be9b92b",
+      "schedule": "2b6fd9c2361d4917b03eba20bb5903107348a5440d8588cbdb8a440077473259",
+      "validation": "099b47a06d4eef9b8f34120fbbaf77f77134c7a529790884c1a6a3bc72736893",
+      "driver": "01bc770bc7b3ab54badfeda958f837c416c4c10d0ec396e883f91b2dbf8d02cd"
+    }
+  },
+  "recipe": "5683ab4a85f891bbc60ea5b30dac2b8cee353be8817ee1dd45202e72eb9306a2",
+  "ids": "03d3497662fdc62c60dd882b6f7ac7f82a1e3b0c1c2161800c512b5eafce6b8a",
+  "long_only": true,
+  "driver": "a9acdb5ce031753ede62e72b0746c538c3ec22faea58c51be0ed7b3a5de77c06",
+  "paired": [
+    {
+      "id": "1a340f37945933c0bfc5",
+      "lang": "zh",
+      "answer": "zh",
+      "bucket": "medium",
+      "tokens": 192,
+      "real": {
+        "incoai": {
+          "calls": 29,
+          "misses": [
+            0,
+            3,
+            0,
+            4,
+            1,
+            1,
+            1
+          ],
+          "missing": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            0,
+            3,
+            0,
+            4,
+            1,
+            1,
+            1
+          ]
+        },
+        "Context1600": {
+          "calls": 29,
+          "misses": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "missing": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2
+          ]
+        },
+        "FullContext": {
+          "calls": 29,
+          "misses": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "missing": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2
+          ]
+        },
+        "FullShort": {
+          "calls": 29,
+          "misses": [
+            0,
+            3,
+            0,
+            4,
+            1,
+            1,
+            1
+          ],
+          "missing": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            0,
+            3,
+            0,
+            4,
+            1,
+            1,
+            1
+          ]
+        },
+        "CycleContext": {
+          "calls": 29,
+          "misses": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "missing": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2
+          ]
+        }
+      },
+      "per_answer": 29,
+      "longest": 28,
+      "dynamic": 28,
+      "anchors": 29,
+      "different": 8,
+      "zero": 0,
+      "always_zero": 0,
+      "rescue_first": 0,
+      "one": 3,
+      "rescue_second": 1
+    },
+    {
+      "id": "26b43d9a0aa30502f1e2",
+      "lang": "en",
+      "answer": "unknown",
+      "bucket": "medium",
+      "tokens": 192,
+      "real": {
+        "incoai": {
+          "calls": 38,
+          "misses": [
+            1,
+            7,
+            5,
+            5,
+            2,
+            2,
+            4
+          ],
+          "missing": [
+            0,
+            1,
+            2,
+            1,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            1,
+            6,
+            3,
+            4,
+            2,
+            2,
+            4
+          ]
+        },
+        "Context1600": {
+          "calls": 38,
+          "misses": [
+            2,
+            8,
+            4,
+            2,
+            5,
+            3,
+            2
+          ],
+          "missing": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            2,
+            8,
+            3,
+            2,
+            5,
+            3,
+            2
+          ]
+        },
+        "FullContext": {
+          "calls": 38,
+          "misses": [
+            1,
+            9,
+            3,
+            2,
+            5,
+            3,
+            3
+          ],
+          "missing": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            1,
+            9,
+            3,
+            2,
+            5,
+            3,
+            3
+          ]
+        },
+        "FullShort": {
+          "calls": 38,
+          "misses": [
+            1,
+            7,
+            3,
+            4,
+            6,
+            4,
+            2
+          ],
+          "missing": [
+            0,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            1,
+            7,
+            2,
+            2,
+            6,
+            4,
+            2
+          ]
+        },
+        "CycleContext": {
+          "calls": 38,
+          "misses": [
+            2,
+            8,
+            4,
+            2,
+            5,
+            3,
+            2
+          ],
+          "missing": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "ranking": [
+            2,
+            8,
+            3,
+            2,
+            4,
+            3,
+            2
+          ]
+        }
+      },
+      "per_answer": 38,
+      "longest": 33,
+      "dynamic": 33,
+      "anchors": 38,
+      "different": 15,
+      "zero": 1,
+      "always_zero": 0,
+      "rescue_first": 1,
+      "one": 8,
+      "rescue_second": 4
+    },
+    {
+      "id": "2fda68496511762d0a95",
+      "lang": "code",
+      "answer": "code",
+      "bucket": "long",
+      "tokens": 192,
+      "real": {
+        "incoai": {
+          "calls": 43,
+          "misses": [
+            6,
+            5,
+            10,
+            4,
+            2,
+            1,
+            1
+          ],
+          "missing": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            5,
+            5,
+            9,
+            3,
+            2,
+            1,
+            1
+          ]
+        },
+        "Context1600": {
+          "calls": 41,
+          "misses": [
+            6,
+            7,
+            4,
+            4,
+            2,
+            1,
+            3
+          ],
+          "missing": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ranking": [
+            5,
+            7,
+            4,
+            4,
+            2,
+            1,
+            2
+          ]
+        },
+        "FullContext": {
+          "calls": 36,
+          "misses": [
+            5,
+            5,
+            3,
+            1,
+            3,
+            0,
+            2
+          ],
+          "missing": [
+            1,
+            0,
+            0,
+            0,
+            2,
+            0,
+            1
+          ],
+          "ranking": [
+            4,
+            5,
+            3,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        "FullShort": {
+          "calls": 42,
+          "misses": [
+            6,
+            4,
+            10,
+            4,
+            1,
+            1,
+            2
+          ],
+          "missing": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "ranking": [
+            5,
+            4,
+            9,
+            3,
+            1,
+            1,
+            1
+          ]
+        },
+        "CycleContext": {
+          "calls": 35,
+          "misses": [
+            4,
+            3,
+            4,
+            2,
+            3,
+            0,
+            0
+          ],
+          "missing": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "ranking": [
+            3,
+            3,
+            3,
+            2,
+            2,
+            0,
+            0
+          ]
+        }
+      },
+      "per_answer": 35,
+      "longest": 32,
+      "dynamic": 32,
+      "anchors": 43,
+      "different": 21,
+      "zero": 6,
+      "always_zero": 3,
+      "rescue_first": 3,
+      "one": 5,
+      "rescue_second": 3
+    },
+    {
+      "id": "394d4b06b2ac4f484734",
+      "lang": "zh",
+      "answer": "zh",
+      "bucket": "medium",
+      "tokens": 192,
+      "real": {
+        "incoai": {
+          "calls": 27,
+          "misses": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            2,
+            2
+          ],
+          "missing": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            2,
+            2
+          ]
+        },
+        "Context1600": {
+          "calls": 25,
+          "misses": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "missing": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        "FullContext": {
+          "calls": 25,
+          "misses": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "missing": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        "FullShort": {
+          "calls": 27,
+          "misses": [
+            0,
+            0,
+            0,
+            2,
+            1,
+            2,
+            3
+          ],
+          "missing": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            0,
+            0,
+            0,
+            2,
+            1,
+            2,
+            3
+          ]
+        },
+        "CycleContext": {
+          "calls": 25,
+          "misses": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "missing": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        }
+      },
+      "per_answer": 25,
+      "longest": 25,
+      "dynamic": 25,
+      "anchors": 27,
+      "different": 6,
+      "zero": 0,
+      "always_zero": 0,
+      "rescue_first": 0,
+      "one": 1,
+      "rescue_second": 0
+    },
+    {
+      "id": "421e11bfaa6a8db3319d",
+      "lang": "ko",
+      "answer": "ko",
+      "bucket": "long",
+      "tokens": 192,
+      "real": {
+        "incoai": {
+          "calls": 31,
+          "misses": [
+            1,
+            1,
+            2,
+            2,
+            3,
+            4,
+            2
+          ],
+          "missing": [
+            1,
+            0,
+            0,
+            2,
+            1,
+            0,
+            0
+          ],
+          "ranking": [
+            0,
+            1,
+            2,
+            0,
+            2,
+            4,
+            2
+          ]
+        },
+        "Context1600": {
+          "calls": 32,
+          "misses": [
+            2,
+            1,
+            2,
+            4,
+            2,
+            2,
+            2
+          ],
+          "missing": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            2,
+            1,
+            2,
+            3,
+            2,
+            2,
+            2
+          ]
+        },
+        "FullContext": {
+          "calls": 31,
+          "misses": [
+            1,
+            1,
+            2,
+            4,
+            2,
+            1,
+            3
+          ],
+          "missing": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            1,
+            1,
+            2,
+            4,
+            2,
+            1,
+            3
+          ]
+        },
+        "FullShort": {
+          "calls": 33,
+          "misses": [
+            1,
+            5,
+            3,
+            2,
+            1,
+            0,
+            3
+          ],
+          "missing": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            1,
+            5,
+            3,
+            0,
+            1,
+            0,
+            3
+          ]
+        },
+        "CycleContext": {
+          "calls": 31,
+          "misses": [
+            1,
+            1,
+            2,
+            4,
+            2,
+            1,
+            3
+          ],
+          "missing": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            1,
+            1,
+            2,
+            4,
+            2,
+            1,
+            3
+          ]
+        }
+      },
+      "per_answer": 31,
+      "longest": 29,
+      "dynamic": 29,
+      "anchors": 31,
+      "different": 9,
+      "zero": 1,
+      "always_zero": 1,
+      "rescue_first": 0,
+      "one": 2,
+      "rescue_second": 0
+    },
+    {
+      "id": "4233666dc5b053e5a977",
+      "lang": "ko",
+      "answer": "ko",
+      "bucket": "medium",
+      "tokens": 192,
+      "real": {
+        "incoai": {
+          "calls": 37,
+          "misses": [
+            2,
+            2,
+            9,
+            4,
+            2,
+            2,
+            1
+          ],
+          "missing": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            2,
+            1,
+            8,
+            3,
+            2,
+            2,
+            1
+          ]
+        },
+        "Context1600": {
+          "calls": 36,
+          "misses": [
+            4,
+            3,
+            4,
+            4,
+            0,
+            4,
+            0
+          ],
+          "missing": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            4,
+            2,
+            3,
+            3,
+            0,
+            4,
+            0
+          ]
+        },
+        "FullContext": {
+          "calls": 35,
+          "misses": [
+            1,
+            3,
+            6,
+            4,
+            0,
+            5,
+            1
+          ],
+          "missing": [
+            0,
+            1,
+            2,
+            2,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            1,
+            2,
+            4,
+            2,
+            0,
+            5,
+            1
+          ]
+        },
+        "FullShort": {
+          "calls": 40,
+          "misses": [
+            2,
+            3,
+            13,
+            3,
+            2,
+            3,
+            2
+          ],
+          "missing": [
+            0,
+            2,
+            2,
+            0,
+            1,
+            1,
+            0
+          ],
+          "ranking": [
+            2,
+            1,
+            11,
+            3,
+            1,
+            2,
+            2
+          ]
+        },
+        "CycleContext": {
+          "calls": 34,
+          "misses": [
+            1,
+            2,
+            5,
+            3,
+            2,
+            6,
+            0
+          ],
+          "missing": [
+            0,
+            1,
+            1,
+            1,
+            2,
+            0,
+            0
+          ],
+          "ranking": [
+            1,
+            1,
+            4,
+            2,
+            0,
+            6,
+            0
+          ]
+        }
+      },
+      "per_answer": 34,
+      "longest": 32,
+      "dynamic": 32,
+      "anchors": 37,
+      "different": 17,
+      "zero": 2,
+      "always_zero": 2,
+      "rescue_first": 0,
+      "one": 3,
+      "rescue_second": 2
+    },
+    {
+      "id": "65eabcf6d2475c63b3c3",
+      "lang": "ja",
+      "answer": "ja",
+      "bucket": "medium",
+      "tokens": 191,
+      "real": {
+        "incoai": {
+          "calls": 40,
+          "misses": [
+            8,
+            6,
+            2,
+            3,
+            3,
+            2,
+            3
+          ],
+          "missing": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "ranking": [
+            8,
+            5,
+            1,
+            2,
+            3,
+            1,
+            3
+          ]
+        },
+        "Context1600": {
+          "calls": 36,
+          "misses": [
+            6,
+            2,
+            4,
+            3,
+            2,
+            2,
+            2
+          ],
+          "missing": [
+            0,
+            1,
+            2,
+            1,
+            0,
+            1,
+            0
+          ],
+          "ranking": [
+            6,
+            1,
+            2,
+            2,
+            2,
+            1,
+            2
+          ]
+        },
+        "FullContext": {
+          "calls": 37,
+          "misses": [
+            5,
+            5,
+            3,
+            2,
+            3,
+            1,
+            1
+          ],
+          "missing": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "ranking": [
+            5,
+            5,
+            2,
+            1,
+            3,
+            0,
+            1
+          ]
+        },
+        "FullShort": {
+          "calls": 39,
+          "misses": [
+            6,
+            5,
+            3,
+            5,
+            2,
+            3,
+            3
+          ],
+          "missing": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "ranking": [
+            5,
+            4,
+            2,
+            4,
+            2,
+            2,
+            3
+          ]
+        },
+        "CycleContext": {
+          "calls": 36,
+          "misses": [
+            4,
+            5,
+            4,
+            2,
+            3,
+            1,
+            1
+          ],
+          "missing": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "ranking": [
+            4,
+            5,
+            3,
+            1,
+            3,
+            0,
+            1
+          ]
+        }
+      },
+      "per_answer": 36,
+      "longest": 35,
+      "dynamic": 34,
+      "anchors": 40,
+      "different": 14,
+      "zero": 8,
+      "always_zero": 3,
+      "rescue_first": 5,
+      "one": 6,
+      "rescue_second": 2
+    },
+    {
+      "id": "6f223d8e2aea52f315db",
+      "lang": "zh",
+      "answer": "zh",
+      "bucket": "long",
+      "tokens": 192,
+      "real": {
+        "incoai": {
+          "calls": 38,
+          "misses": [
+            0,
+            4,
+            6,
+            11,
+            1,
+            2,
+            2
+          ],
+          "missing": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "ranking": [
+            0,
+            4,
+            5,
+            10,
+            1,
+            1,
+            1
+          ]
+        },
+        "Context1600": {
+          "calls": 33,
+          "misses": [
+            1,
+            2,
+            1,
+            9,
+            1,
+            1,
+            2
+          ],
+          "missing": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            1,
+            2,
+            1,
+            9,
+            1,
+            1,
+            2
+          ]
+        },
+        "FullContext": {
+          "calls": 32,
+          "misses": [
+            0,
+            2,
+            4,
+            6,
+            0,
+            1,
+            1
+          ],
+          "missing": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            0,
+            1,
+            3,
+            6,
+            0,
+            1,
+            1
+          ]
+        },
+        "FullShort": {
+          "calls": 37,
+          "misses": [
+            0,
+            4,
+            6,
+            9,
+            1,
+            2,
+            2
+          ],
+          "missing": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "ranking": [
+            0,
+            4,
+            6,
+            9,
+            1,
+            1,
+            1
+          ]
+        },
+        "CycleContext": {
+          "calls": 31,
+          "misses": [
+            0,
+            1,
+            3,
+            6,
+            0,
+            2,
+            2
+          ],
+          "missing": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "ranking": [
+            0,
+            1,
+            3,
+            6,
+            0,
+            1,
+            2
+          ]
+        }
+      },
+      "per_answer": 31,
+      "longest": 29,
+      "dynamic": 29,
+      "anchors": 38,
+      "different": 17,
+      "zero": 0,
+      "always_zero": 0,
+      "rescue_first": 0,
+      "one": 4,
+      "rescue_second": 3
+    },
+    {
+      "id": "733e7b53b76c0d53527f",
+      "lang": "zh",
+      "answer": "zh",
+      "bucket": "medium",
+      "tokens": 191,
+      "real": {
+        "incoai": {
+          "calls": 35,
+          "misses": [
+            0,
+            7,
+            4,
+            4,
+            2,
+            2,
+            1
+          ],
+          "missing": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            0,
+            7,
+            3,
+            4,
+            2,
+            2,
+            1
+          ]
+        },
+        "Context1600": {
+          "calls": 30,
+          "misses": [
+            0,
+            0,
+            3,
+            6,
+            1,
+            2,
+            3
+          ],
+          "missing": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            0,
+            0,
+            3,
+            6,
+            1,
+            2,
+            3
+          ]
+        },
+        "FullContext": {
+          "calls": 30,
+          "misses": [
+            0,
+            1,
+            4,
+            2,
+            4,
+            1,
+            1
+          ],
+          "missing": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            0,
+            1,
+            4,
+            2,
+            4,
+            1,
+            1
+          ]
+        },
+        "FullShort": {
+          "calls": 35,
+          "misses": [
+            0,
+            5,
+            4,
+            7,
+            1,
+            3,
+            2
+          ],
+          "missing": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            0,
+            5,
+            3,
+            6,
+            1,
+            3,
+            2
+          ]
+        },
+        "CycleContext": {
+          "calls": 30,
+          "misses": [
+            0,
+            2,
+            0,
+            5,
+            2,
+            1,
+            3
+          ],
+          "missing": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            0,
+            2,
+            0,
+            5,
+            2,
+            1,
+            3
+          ]
+        }
+      },
+      "per_answer": 30,
+      "longest": 27,
+      "dynamic": 27,
+      "anchors": 35,
+      "different": 16,
+      "zero": 0,
+      "always_zero": 0,
+      "rescue_first": 0,
+      "one": 7,
+      "rescue_second": 6
+    },
+    {
+      "id": "7c7b76461d584750185d",
+      "lang": "zh",
+      "answer": "zh",
+      "bucket": "medium",
+      "tokens": 192,
+      "real": {
+        "incoai": {
+          "calls": 47,
+          "misses": [
+            6,
+            8,
+            8,
+            5,
+            8,
+            2,
+            2
+          ],
+          "missing": [
+            0,
+            3,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "ranking": [
+            6,
+            5,
+            8,
+            5,
+            7,
+            1,
+            2
+          ]
+        },
+        "Context1600": {
+          "calls": 43,
+          "misses": [
+            7,
+            7,
+            5,
+            1,
+            5,
+            6,
+            1
+          ],
+          "missing": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "ranking": [
+            6,
+            6,
+            5,
+            1,
+            4,
+            5,
+            1
+          ]
+        },
+        "FullContext": {
+          "calls": 44,
+          "misses": [
+            8,
+            6,
+            5,
+            4,
+            3,
+            6,
+            2
+          ],
+          "missing": [
+            2,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "ranking": [
+            6,
+            5,
+            5,
+            4,
+            2,
+            6,
+            2
+          ]
+        },
+        "FullShort": {
+          "calls": 45,
+          "misses": [
+            4,
+            9,
+            9,
+            4,
+            2,
+            6,
+            3
+          ],
+          "missing": [
+            0,
+            3,
+            0,
+            0,
+            1,
+            2,
+            0
+          ],
+          "ranking": [
+            4,
+            6,
+            9,
+            4,
+            1,
+            4,
+            3
+          ]
+        },
+        "CycleContext": {
+          "calls": 43,
+          "misses": [
+            8,
+            5,
+            4,
+            5,
+            6,
+            1,
+            1
+          ],
+          "missing": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "ranking": [
+            8,
+            4,
+            4,
+            5,
+            5,
+            1,
+            1
+          ]
+        }
+      },
+      "per_answer": 43,
+      "longest": 39,
+      "dynamic": 38,
+      "anchors": 47,
+      "different": 21,
+      "zero": 6,
+      "always_zero": 3,
+      "rescue_first": 3,
+      "one": 8,
+      "rescue_second": 2
+    },
+    {
+      "id": "852dcef8c5a753403265",
+      "lang": "zh",
+      "answer": "zh",
+      "bucket": "medium",
+      "tokens": 192,
+      "real": {
+        "incoai": {
+          "calls": 38,
+          "misses": [
+            3,
+            7,
+            5,
+            2,
+            2,
+            2,
+            3
+          ],
+          "missing": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            3,
+            7,
+            5,
+            2,
+            2,
+            2,
+            3
+          ]
+        },
+        "Context1600": {
+          "calls": 31,
+          "misses": [
+            1,
+            1,
+            2,
+            5,
+            2,
+            1,
+            3
+          ],
+          "missing": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            1,
+            1,
+            2,
+            5,
+            2,
+            1,
+            3
+          ]
+        },
+        "FullContext": {
+          "calls": 28,
+          "misses": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            3,
+            2
+          ],
+          "missing": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            3,
+            2
+          ]
+        },
+        "FullShort": {
+          "calls": 34,
+          "misses": [
+            3,
+            1,
+            3,
+            5,
+            2,
+            3,
+            3
+          ],
+          "missing": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            3,
+            1,
+            2,
+            4,
+            2,
+            3,
+            3
+          ]
+        },
+        "CycleContext": {
+          "calls": 29,
+          "misses": [
+            1,
+            1,
+            1,
+            2,
+            2,
+            1,
+            4
+          ],
+          "missing": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ranking": [
+            1,
+            1,
+            1,
+            2,
+            2,
+            1,
+            3
+          ]
+        }
+      },
+      "per_answer": 28,
+      "longest": 28,
+      "dynamic": 28,
+      "anchors": 38,
+      "different": 16,
+      "zero": 3,
+      "always_zero": 1,
+      "rescue_first": 2,
+      "one": 7,
+      "rescue_second": 7
+    },
+    {
+      "id": "90b23d7d6fa177acc029",
+      "lang": "zh",
+      "answer": "zh",
+      "bucket": "medium",
+      "tokens": 191,
+      "real": {
+        "incoai": {
+          "calls": 34,
+          "misses": [
+            1,
+            4,
+            2,
+            3,
+            5,
+            3,
+            3
+          ],
+          "missing": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "ranking": [
+            1,
+            4,
+            2,
+            3,
+            4,
+            2,
+            3
+          ]
+        },
+        "Context1600": {
+          "calls": 29,
+          "misses": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            5,
+            2
+          ],
+          "missing": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            5,
+            2
+          ]
+        },
+        "FullContext": {
+          "calls": 28,
+          "misses": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            3,
+            3
+          ],
+          "missing": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            3,
+            3
+          ]
+        },
+        "FullShort": {
+          "calls": 34,
+          "misses": [
+            2,
+            3,
+            2,
+            3,
+            3,
+            5,
+            4
+          ],
+          "missing": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            2,
+            3,
+            2,
+            2,
+            3,
+            5,
+            4
+          ]
+        },
+        "CycleContext": {
+          "calls": 28,
+          "misses": [
+            0,
+            1,
+            1,
+            2,
+            1,
+            3,
+            1
+          ],
+          "missing": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ranking": [
+            0,
+            1,
+            1,
+            2,
+            1,
+            3,
+            0
+          ]
+        }
+      },
+      "per_answer": 28,
+      "longest": 28,
+      "dynamic": 27,
+      "anchors": 34,
+      "different": 14,
+      "zero": 1,
+      "always_zero": 1,
+      "rescue_first": 0,
+      "one": 4,
+      "rescue_second": 3
+    },
+    {
+      "id": "96446494527d787646aa",
+      "lang": "zh",
+      "answer": "zh",
+      "bucket": "long",
+      "tokens": 191,
+      "real": {
+        "incoai": {
+          "calls": 28,
+          "misses": [
+            1,
+            2,
+            0,
+            0,
+            2,
+            3,
+            2
+          ],
+          "missing": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ranking": [
+            1,
+            2,
+            0,
+            0,
+            2,
+            3,
+            1
+          ]
+        },
+        "Context1600": {
+          "calls": 26,
+          "misses": [
+            0,
+            0,
+            1,
+            0,
+            2,
+            1,
+            0
+          ],
+          "missing": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "ranking": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        "FullContext": {
+          "calls": 26,
+          "misses": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            2,
+            1
+          ],
+          "missing": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "ranking": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        "FullShort": {
+          "calls": 28,
+          "misses": [
+            1,
+            2,
+            0,
+            0,
+            1,
+            5,
+            1
+          ],
+          "missing": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ranking": [
+            1,
+            2,
+            0,
+            0,
+            1,
+            5,
+            0
+          ]
+        },
+        "CycleContext": {
+          "calls": 26,
+          "misses": [
+            0,
+            0,
+            1,
+            0,
+            2,
+            0,
+            0
+          ],
+          "missing": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            0,
+            0,
+            1,
+            0,
+            2,
+            0,
+            0
+          ]
+        }
+      },
+      "per_answer": 26,
+      "longest": 26,
+      "dynamic": 26,
+      "anchors": 28,
+      "different": 8,
+      "zero": 1,
+      "always_zero": 0,
+      "rescue_first": 1,
+      "one": 2,
+      "rescue_second": 1
+    },
+    {
+      "id": "a2aac028bc2a7bed0754",
+      "lang": "zh",
+      "answer": "zh",
+      "bucket": "long",
+      "tokens": 192,
+      "real": {
+        "incoai": {
+          "calls": 40,
+          "misses": [
+            5,
+            2,
+            5,
+            6,
+            4,
+            7,
+            1
+          ],
+          "missing": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            4,
+            2,
+            4,
+            6,
+            4,
+            7,
+            1
+          ]
+        },
+        "Context1600": {
+          "calls": 35,
+          "misses": [
+            3,
+            0,
+            2,
+            6,
+            6,
+            4,
+            2
+          ],
+          "missing": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ranking": [
+            2,
+            0,
+            2,
+            6,
+            6,
+            4,
+            1
+          ]
+        },
+        "FullContext": {
+          "calls": 33,
+          "misses": [
+            3,
+            0,
+            0,
+            6,
+            4,
+            3,
+            4
+          ],
+          "missing": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            2,
+            0,
+            0,
+            6,
+            4,
+            3,
+            4
+          ]
+        },
+        "FullShort": {
+          "calls": 40,
+          "misses": [
+            4,
+            1,
+            6,
+            8,
+            4,
+            7,
+            1
+          ],
+          "missing": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ranking": [
+            3,
+            1,
+            5,
+            8,
+            4,
+            7,
+            0
+          ]
+        },
+        "CycleContext": {
+          "calls": 31,
+          "misses": [
+            2,
+            0,
+            1,
+            3,
+            4,
+            2,
+            4
+          ],
+          "missing": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            1,
+            0,
+            1,
+            3,
+            4,
+            2,
+            4
+          ]
+        }
+      },
+      "per_answer": 31,
+      "longest": 31,
+      "dynamic": 31,
+      "anchors": 40,
+      "different": 18,
+      "zero": 5,
+      "always_zero": 3,
+      "rescue_first": 2,
+      "one": 2,
+      "rescue_second": 2
+    },
+    {
+      "id": "a9611c75ea1452b42c3a",
+      "lang": "zh",
+      "answer": "zh",
+      "bucket": "long",
+      "tokens": 192,
+      "real": {
+        "incoai": {
+          "calls": 35,
+          "misses": [
+            1,
+            6,
+            2,
+            5,
+            3,
+            1,
+            4
+          ],
+          "missing": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "ranking": [
+            0,
+            6,
+            1,
+            5,
+            2,
+            1,
+            4
+          ]
+        },
+        "Context1600": {
+          "calls": 29,
+          "misses": [
+            1,
+            1,
+            1,
+            2,
+            0,
+            4,
+            5
+          ],
+          "missing": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "ranking": [
+            0,
+            1,
+            1,
+            2,
+            0,
+            3,
+            4
+          ]
+        },
+        "FullContext": {
+          "calls": 29,
+          "misses": [
+            1,
+            1,
+            1,
+            2,
+            0,
+            6,
+            3
+          ],
+          "missing": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            1,
+            1,
+            1,
+            2,
+            0,
+            6,
+            3
+          ]
+        },
+        "FullShort": {
+          "calls": 35,
+          "misses": [
+            2,
+            4,
+            2,
+            4,
+            4,
+            3,
+            5
+          ],
+          "missing": [
+            1,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0
+          ],
+          "ranking": [
+            1,
+            4,
+            2,
+            4,
+            1,
+            3,
+            5
+          ]
+        },
+        "CycleContext": {
+          "calls": 30,
+          "misses": [
+            2,
+            2,
+            1,
+            1,
+            1,
+            5,
+            1
+          ],
+          "missing": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            2,
+            2,
+            1,
+            1,
+            1,
+            5,
+            1
+          ]
+        }
+      },
+      "per_answer": 29,
+      "longest": 29,
+      "dynamic": 29,
+      "anchors": 35,
+      "different": 17,
+      "zero": 1,
+      "always_zero": 1,
+      "rescue_first": 0,
+      "one": 6,
+      "rescue_second": 3
+    },
+    {
+      "id": "dce38f278dc4d5feebdb",
+      "lang": "code",
+      "answer": "code",
+      "bucket": "medium",
+      "tokens": 191,
+      "real": {
+        "incoai": {
+          "calls": 60,
+          "misses": [
+            12,
+            18,
+            11,
+            5,
+            2,
+            3,
+            4
+          ],
+          "missing": [
+            1,
+            2,
+            3,
+            2,
+            1,
+            0,
+            2
+          ],
+          "ranking": [
+            11,
+            16,
+            8,
+            3,
+            1,
+            3,
+            2
+          ]
+        },
+        "Context1600": {
+          "calls": 55,
+          "misses": [
+            12,
+            13,
+            8,
+            5,
+            4,
+            2,
+            5
+          ],
+          "missing": [
+            1,
+            0,
+            2,
+            1,
+            2,
+            0,
+            1
+          ],
+          "ranking": [
+            11,
+            13,
+            6,
+            4,
+            2,
+            2,
+            4
+          ]
+        },
+        "FullContext": {
+          "calls": 56,
+          "misses": [
+            13,
+            17,
+            5,
+            4,
+            4,
+            1,
+            3
+          ],
+          "missing": [
+            2,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "ranking": [
+            11,
+            17,
+            5,
+            4,
+            2,
+            1,
+            3
+          ]
+        },
+        "FullShort": {
+          "calls": 60,
+          "misses": [
+            13,
+            17,
+            12,
+            4,
+            2,
+            3,
+            2
+          ],
+          "missing": [
+            1,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "ranking": [
+            12,
+            15,
+            10,
+            3,
+            1,
+            2,
+            1
+          ]
+        },
+        "CycleContext": {
+          "calls": 54,
+          "misses": [
+            14,
+            14,
+            3,
+            4,
+            5,
+            2,
+            3
+          ],
+          "missing": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "ranking": [
+            14,
+            14,
+            2,
+            4,
+            4,
+            2,
+            3
+          ]
+        }
+      },
+      "per_answer": 54,
+      "longest": 46,
+      "dynamic": 46,
+      "anchors": 61,
+      "different": 27,
+      "zero": 13,
+      "always_zero": 10,
+      "rescue_first": 3,
+      "one": 19,
+      "rescue_second": 7
+    },
+    {
+      "id": "df5c25f3bf002f2a4f4e",
+      "lang": "ja",
+      "answer": "ja",
+      "bucket": "long",
+      "tokens": 192,
+      "real": {
+        "incoai": {
+          "calls": 99,
+          "misses": [
+            55,
+            22,
+            11,
+            3,
+            4,
+            1,
+            0
+          ],
+          "missing": [
+            20,
+            7,
+            7,
+            1,
+            1,
+            1,
+            0
+          ],
+          "ranking": [
+            35,
+            15,
+            4,
+            2,
+            3,
+            0,
+            0
+          ]
+        },
+        "Context1600": {
+          "calls": 94,
+          "misses": [
+            50,
+            20,
+            14,
+            3,
+            1,
+            1,
+            1
+          ],
+          "missing": [
+            19,
+            7,
+            9,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ranking": [
+            31,
+            13,
+            5,
+            3,
+            1,
+            1,
+            0
+          ]
+        },
+        "FullContext": {
+          "calls": 92,
+          "misses": [
+            48,
+            21,
+            9,
+            6,
+            2,
+            2,
+            1
+          ],
+          "missing": [
+            17,
+            8,
+            4,
+            2,
+            1,
+            1,
+            1
+          ],
+          "ranking": [
+            31,
+            13,
+            5,
+            4,
+            1,
+            1,
+            0
+          ]
+        },
+        "FullShort": {
+          "calls": 99,
+          "misses": [
+            55,
+            18,
+            16,
+            5,
+            1,
+            1,
+            0
+          ],
+          "missing": [
+            20,
+            7,
+            7,
+            2,
+            0,
+            1,
+            0
+          ],
+          "ranking": [
+            35,
+            11,
+            9,
+            3,
+            1,
+            0,
+            0
+          ]
+        },
+        "CycleContext": {
+          "calls": 88,
+          "misses": [
+            47,
+            16,
+            10,
+            6,
+            3,
+            0,
+            2
+          ],
+          "missing": [
+            17,
+            6,
+            7,
+            0,
+            1,
+            0,
+            1
+          ],
+          "ranking": [
+            30,
+            10,
+            3,
+            6,
+            2,
+            0,
+            1
+          ]
+        }
+      },
+      "per_answer": 88,
+      "longest": 85,
+      "dynamic": 84,
+      "anchors": 100,
+      "different": 27,
+      "zero": 56,
+      "always_zero": 47,
+      "rescue_first": 9,
+      "one": 22,
+      "rescue_second": 6
+    },
+    {
+      "id": "e50ed544df9c3314e752",
+      "lang": "en",
+      "answer": "unknown",
+      "bucket": "long",
+      "tokens": 192,
+      "real": {
+        "incoai": {
+          "calls": 39,
+          "misses": [
+            4,
+            2,
+            5,
+            8,
+            4,
+            4,
+            3
+          ],
+          "missing": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            2,
+            0
+          ],
+          "ranking": [
+            4,
+            2,
+            4,
+            7,
+            4,
+            2,
+            3
+          ]
+        },
+        "Context1600": {
+          "calls": 34,
+          "misses": [
+            3,
+            1,
+            4,
+            2,
+            3,
+            5,
+            0
+          ],
+          "missing": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "ranking": [
+            2,
+            0,
+            3,
+            2,
+            2,
+            5,
+            0
+          ]
+        },
+        "FullContext": {
+          "calls": 32,
+          "misses": [
+            2,
+            0,
+            3,
+            3,
+            5,
+            0,
+            2
+          ],
+          "missing": [
+            0,
+            0,
+            1,
+            0,
+            2,
+            0,
+            0
+          ],
+          "ranking": [
+            2,
+            0,
+            2,
+            3,
+            3,
+            0,
+            2
+          ]
+        },
+        "FullShort": {
+          "calls": 42,
+          "misses": [
+            5,
+            3,
+            5,
+            9,
+            5,
+            6,
+            3
+          ],
+          "missing": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "ranking": [
+            5,
+            3,
+            5,
+            8,
+            5,
+            5,
+            3
+          ]
+        },
+        "CycleContext": {
+          "calls": 32,
+          "misses": [
+            2,
+            0,
+            3,
+            3,
+            4,
+            1,
+            3
+          ],
+          "missing": [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "ranking": [
+            2,
+            0,
+            3,
+            3,
+            2,
+            1,
+            3
+          ]
+        }
+      },
+      "per_answer": 32,
+      "longest": 30,
+      "dynamic": 30,
+      "anchors": 39,
+      "different": 20,
+      "zero": 4,
+      "always_zero": 2,
+      "rescue_first": 2,
+      "one": 2,
+      "rescue_second": 1
+    },
+    {
+      "id": "e7a1bd6b86e31d07c74a",
+      "lang": "zh",
+      "answer": "zh",
+      "bucket": "long",
+      "tokens": 192,
+      "real": {
+        "incoai": {
+          "calls": 28,
+          "misses": [
+            0,
+            1,
+            2,
+            2,
+            0,
+            1,
+            2
+          ],
+          "missing": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ranking": [
+            0,
+            1,
+            2,
+            2,
+            0,
+            1,
+            1
+          ]
+        },
+        "Context1600": {
+          "calls": 27,
+          "misses": [
+            0,
+            1,
+            2,
+            0,
+            0,
+            2,
+            0
+          ],
+          "missing": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            2,
+            0
+          ]
+        },
+        "FullContext": {
+          "calls": 27,
+          "misses": [
+            0,
+            0,
+            2,
+            2,
+            0,
+            1,
+            0
+          ],
+          "missing": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            0,
+            0,
+            1,
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "FullShort": {
+          "calls": 27,
+          "misses": [
+            0,
+            0,
+            1,
+            2,
+            1,
+            1,
+            2
+          ],
+          "missing": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            0,
+            0,
+            1,
+            2,
+            1,
+            1,
+            2
+          ]
+        },
+        "CycleContext": {
+          "calls": 27,
+          "misses": [
+            0,
+            0,
+            2,
+            2,
+            0,
+            1,
+            0
+          ],
+          "missing": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            0,
+            0,
+            1,
+            2,
+            0,
+            1,
+            0
+          ]
+        }
+      },
+      "per_answer": 27,
+      "longest": 26,
+      "dynamic": 26,
+      "anchors": 27,
+      "different": 5,
+      "zero": 0,
+      "always_zero": 0,
+      "rescue_first": 0,
+      "one": 1,
+      "rescue_second": 1
+    },
+    {
+      "id": "e7c7d4360bd10fbdcaca",
+      "lang": "zh",
+      "answer": "zh",
+      "bucket": "long",
+      "tokens": 192,
+      "real": {
+        "incoai": {
+          "calls": 30,
+          "misses": [
+            3,
+            0,
+            1,
+            3,
+            0,
+            2,
+            1
+          ],
+          "missing": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            3,
+            0,
+            1,
+            3,
+            0,
+            2,
+            1
+          ]
+        },
+        "Context1600": {
+          "calls": 26,
+          "misses": [
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "missing": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "FullContext": {
+          "calls": 27,
+          "misses": [
+            1,
+            1,
+            0,
+            2,
+            0,
+            1,
+            2
+          ],
+          "missing": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            1,
+            1,
+            0,
+            2,
+            0,
+            1,
+            2
+          ]
+        },
+        "FullShort": {
+          "calls": 30,
+          "misses": [
+            3,
+            0,
+            1,
+            3,
+            0,
+            2,
+            1
+          ],
+          "missing": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            3,
+            0,
+            1,
+            3,
+            0,
+            2,
+            1
+          ]
+        },
+        "CycleContext": {
+          "calls": 27,
+          "misses": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            2,
+            1
+          ],
+          "missing": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            2,
+            1
+          ]
+        }
+      },
+      "per_answer": 26,
+      "longest": 25,
+      "dynamic": 25,
+      "anchors": 30,
+      "different": 8,
+      "zero": 3,
+      "always_zero": 1,
+      "rescue_first": 2,
+      "one": 0,
+      "rescue_second": 0
+    }
+  ],
+  "groups": {
+    "actual_zh": {
+      "answers": 12,
+      "counts": {
+        "tokens": 2301,
+        "anchors": 408,
+        "different": 154,
+        "zero": 20,
+        "always_zero": 10,
+        "rescue_first": 10,
+        "one": 45,
+        "rescue_second": 29
+      },
+      "results": {
+        "incoai": {
+          "calls": 409,
+          "al": 5.625916870415648,
+          "pct": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "misses": [
+            20,
+            44,
+            36,
+            46,
+            29,
+            28,
+            24
+          ],
+          "missing": [
+            2,
+            3,
+            4,
+            1,
+            3,
+            3,
+            3
+          ],
+          "ranking": [
+            18,
+            41,
+            32,
+            45,
+            26,
+            25,
+            21
+          ]
+        },
+        "Context1600": {
+          "calls": 363,
+          "al": 6.338842975206612,
+          "pct": [
+            12.672176308539939,
+            9.065155807365443,
+            15.999999999999993
+          ],
+          "misses": [
+            17,
+            14,
+            19,
+            32,
+            21,
+            28,
+            22
+          ],
+          "missing": [
+            4,
+            1,
+            1,
+            0,
+            2,
+            2,
+            2
+          ],
+          "ranking": [
+            13,
+            13,
+            18,
+            32,
+            19,
+            26,
+            20
+          ]
+        },
+        "FullContext": {
+          "calls": 358,
+          "al": 6.427374301675978,
+          "pct": [
+            14.245810055865915,
+            9.169054441260748,
+            19.526627218934923
+          ],
+          "misses": [
+            17,
+            14,
+            19,
+            27,
+            15,
+            28,
+            22
+          ],
+          "missing": [
+            3,
+            2,
+            2,
+            0,
+            1,
+            1,
+            0
+          ],
+          "ranking": [
+            14,
+            12,
+            17,
+            27,
+            14,
+            27,
+            22
+          ]
+        },
+        "FullShort": {
+          "calls": 401,
+          "al": 5.738154613466334,
+          "pct": [
+            1.9950124688279391,
+            0.2652519893899141,
+            4.155124653739617
+          ],
+          "misses": [
+            19,
+            32,
+            34,
+            51,
+            21,
+            40,
+            28
+          ],
+          "missing": [
+            2,
+            3,
+            3,
+            3,
+            4,
+            3,
+            3
+          ],
+          "ranking": [
+            17,
+            29,
+            31,
+            48,
+            17,
+            37,
+            25
+          ]
+        },
+        "CycleContext": {
+          "calls": 356,
+          "al": 6.463483146067416,
+          "pct": [
+            14.8876404494382,
+            9.631459625533736,
+            20.221684459522557
+          ],
+          "misses": [
+            16,
+            14,
+            15,
+            28,
+            21,
+            19,
+            20
+          ],
+          "missing": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            2
+          ],
+          "ranking": [
+            15,
+            13,
+            14,
+            28,
+            20,
+            18,
+            18
+          ]
+        },
+        "per_answer": {
+          "calls": 353,
+          "al": 6.518413597733711,
+          "pct": [
+            15.86402266288951,
+            10.285580774365812,
+            21.55172413793103
+          ]
+        },
+        "longest": {
+          "calls": 341,
+          "al": 6.747800586510264,
+          "pct": [
+            19.94134897360704,
+            14.120952703848113,
+            25.294205182072826
+          ]
+        },
+        "dynamic": {
+          "calls": 339,
+          "al": 6.787610619469026,
+          "pct": [
+            20.64896755162242,
+            14.589665653495443,
+            25.97775911829736
+          ]
+        }
+      }
+    },
+    "all": {
+      "answers": 20,
+      "counts": {
+        "tokens": 3835,
+        "anchors": 797,
+        "different": 304,
+        "zero": 111,
+        "always_zero": 78,
+        "rescue_first": 33,
+        "one": 112,
+        "rescue_second": 54
+      },
+      "results": {
+        "incoai": {
+          "calls": 796,
+          "al": 4.817839195979899,
+          "pct": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "misses": [
+            109,
+            107,
+            91,
+            80,
+            51,
+            47,
+            42
+          ],
+          "missing": [
+            25,
+            15,
+            20,
+            11,
+            6,
+            7,
+            5
+          ],
+          "ranking": [
+            84,
+            92,
+            71,
+            69,
+            45,
+            40,
+            37
+          ]
+        },
+        "Context1600": {
+          "calls": 729,
+          "al": 5.260631001371742,
+          "pct": [
+            9.190672153635116,
+            6.47540259853643,
+            12.182116280873862
+          ],
+          "misses": [
+            102,
+            69,
+            63,
+            59,
+            40,
+            48,
+            37
+          ],
+          "missing": [
+            26,
+            11,
+            17,
+            4,
+            5,
+            3,
+            5
+          ],
+          "ranking": [
+            76,
+            58,
+            46,
+            55,
+            35,
+            45,
+            32
+          ]
+        },
+        "FullContext": {
+          "calls": 715,
+          "al": 5.363636363636363,
+          "pct": [
+            11.328671328671325,
+            7.967003657793126,
+            15.254362837413687
+          ],
+          "misses": [
+            93,
+            75,
+            53,
+            53,
+            39,
+            41,
+            38
+          ],
+          "missing": [
+            23,
+            11,
+            10,
+            5,
+            8,
+            3,
+            2
+          ],
+          "ranking": [
+            70,
+            64,
+            43,
+            48,
+            31,
+            38,
+            36
+          ]
+        },
+        "FullShort": {
+          "calls": 794,
+          "al": 4.829974811083123,
+          "pct": [
+            0.25188916876575096,
+            -1.4051934074804193,
+            1.946574848366915
+          ],
+          "misses": [
+            108,
+            94,
+            99,
+            87,
+            41,
+            61,
+            45
+          ],
+          "missing": [
+            25,
+            15,
+            17,
+            13,
+            6,
+            8,
+            5
+          ],
+          "ranking": [
+            83,
+            79,
+            82,
+            74,
+            35,
+            53,
+            40
+          ]
+        },
+        "CycleContext": {
+          "calls": 704,
+          "al": 5.447443181818182,
+          "pct": [
+            13.068181818181813,
+            9.631520618251205,
+            16.694667723310314
+          ],
+          "misses": [
+            91,
+            63,
+            50,
+            54,
+            48,
+            33,
+            34
+          ],
+          "missing": [
+            19,
+            8,
+            13,
+            2,
+            9,
+            2,
+            3
+          ],
+          "ranking": [
+            72,
+            55,
+            37,
+            52,
+            39,
+            31,
+            31
+          ]
+        },
+        "per_answer": {
+          "calls": 701,
+          "al": 5.470756062767475,
+          "pct": [
+            13.552068473609125,
+            9.983616456798924,
+            17.417440768918226
+          ]
+        },
+        "longest": {
+          "calls": 663,
+          "al": 5.784313725490196,
+          "pct": [
+            20.060331825037704,
+            16.211604095563146,
+            24.14940772084018
+          ]
+        },
+        "dynamic": {
+          "calls": 659,
+          "al": 5.819423368740516,
+          "pct": [
+            20.789074355083457,
+            16.874811746987948,
+            24.886911545542212
+          ]
+        }
+      }
+    },
+    "zh": {
+      "answers": 12,
+      "counts": {
+        "tokens": 2301,
+        "anchors": 408,
+        "different": 154,
+        "zero": 20,
+        "always_zero": 10,
+        "rescue_first": 10,
+        "one": 45,
+        "rescue_second": 29
+      },
+      "results": {
+        "incoai": {
+          "calls": 409,
+          "al": 5.625916870415648,
+          "pct": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "misses": [
+            20,
+            44,
+            36,
+            46,
+            29,
+            28,
+            24
+          ],
+          "missing": [
+            2,
+            3,
+            4,
+            1,
+            3,
+            3,
+            3
+          ],
+          "ranking": [
+            18,
+            41,
+            32,
+            45,
+            26,
+            25,
+            21
+          ]
+        },
+        "Context1600": {
+          "calls": 363,
+          "al": 6.338842975206612,
+          "pct": [
+            12.672176308539939,
+            9.065155807365443,
+            15.999999999999993
+          ],
+          "misses": [
+            17,
+            14,
+            19,
+            32,
+            21,
+            28,
+            22
+          ],
+          "missing": [
+            4,
+            1,
+            1,
+            0,
+            2,
+            2,
+            2
+          ],
+          "ranking": [
+            13,
+            13,
+            18,
+            32,
+            19,
+            26,
+            20
+          ]
+        },
+        "FullContext": {
+          "calls": 358,
+          "al": 6.427374301675978,
+          "pct": [
+            14.245810055865915,
+            9.169054441260748,
+            19.526627218934923
+          ],
+          "misses": [
+            17,
+            14,
+            19,
+            27,
+            15,
+            28,
+            22
+          ],
+          "missing": [
+            3,
+            2,
+            2,
+            0,
+            1,
+            1,
+            0
+          ],
+          "ranking": [
+            14,
+            12,
+            17,
+            27,
+            14,
+            27,
+            22
+          ]
+        },
+        "FullShort": {
+          "calls": 401,
+          "al": 5.738154613466334,
+          "pct": [
+            1.9950124688279391,
+            0.2652519893899141,
+            4.155124653739617
+          ],
+          "misses": [
+            19,
+            32,
+            34,
+            51,
+            21,
+            40,
+            28
+          ],
+          "missing": [
+            2,
+            3,
+            3,
+            3,
+            4,
+            3,
+            3
+          ],
+          "ranking": [
+            17,
+            29,
+            31,
+            48,
+            17,
+            37,
+            25
+          ]
+        },
+        "CycleContext": {
+          "calls": 356,
+          "al": 6.463483146067416,
+          "pct": [
+            14.8876404494382,
+            9.631459625533736,
+            20.221684459522557
+          ],
+          "misses": [
+            16,
+            14,
+            15,
+            28,
+            21,
+            19,
+            20
+          ],
+          "missing": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            2
+          ],
+          "ranking": [
+            15,
+            13,
+            14,
+            28,
+            20,
+            18,
+            18
+          ]
+        },
+        "per_answer": {
+          "calls": 353,
+          "al": 6.518413597733711,
+          "pct": [
+            15.86402266288951,
+            10.285580774365812,
+            21.55172413793103
+          ]
+        },
+        "longest": {
+          "calls": 341,
+          "al": 6.747800586510264,
+          "pct": [
+            19.94134897360704,
+            14.120952703848113,
+            25.294205182072826
+          ]
+        },
+        "dynamic": {
+          "calls": 339,
+          "al": 6.787610619469026,
+          "pct": [
+            20.64896755162242,
+            14.589665653495443,
+            25.97775911829736
+          ]
+        }
+      }
+    },
+    "ja": {
+      "answers": 2,
+      "counts": {
+        "tokens": 383,
+        "anchors": 140,
+        "different": 41,
+        "zero": 64,
+        "always_zero": 50,
+        "rescue_first": 14,
+        "one": 28,
+        "rescue_second": 8
+      },
+      "results": {
+        "incoai": {
+          "calls": 139,
+          "al": 2.7553956834532376,
+          "pct": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "misses": [
+            63,
+            28,
+            13,
+            6,
+            7,
+            3,
+            3
+          ],
+          "missing": [
+            20,
+            8,
+            8,
+            2,
+            1,
+            2,
+            0
+          ],
+          "ranking": [
+            43,
+            20,
+            5,
+            4,
+            6,
+            1,
+            3
+          ]
+        },
+        "Context1600": {
+          "calls": 130,
+          "al": 2.9461538461538463,
+          "pct": [
+            6.923076923076921,
+            5.319148936170204,
+            11.111111111111116
+          ],
+          "misses": [
+            56,
+            22,
+            18,
+            6,
+            3,
+            3,
+            3
+          ],
+          "missing": [
+            19,
+            8,
+            11,
+            1,
+            0,
+            1,
+            1
+          ],
+          "ranking": [
+            37,
+            14,
+            7,
+            5,
+            3,
+            2,
+            2
+          ]
+        },
+        "FullContext": {
+          "calls": 129,
+          "al": 2.9689922480620154,
+          "pct": [
+            7.751937984496116,
+            7.608695652173902,
+            8.108108108108114
+          ],
+          "misses": [
+            53,
+            26,
+            12,
+            8,
+            5,
+            3,
+            2
+          ],
+          "missing": [
+            17,
+            8,
+            5,
+            3,
+            1,
+            2,
+            1
+          ],
+          "ranking": [
+            36,
+            18,
+            7,
+            5,
+            4,
+            1,
+            1
+          ]
+        },
+        "FullShort": {
+          "calls": 138,
+          "al": 2.7753623188405796,
+          "pct": [
+            0.7246376811594235,
+            0.0,
+            2.564102564102555
+          ],
+          "misses": [
+            61,
+            23,
+            19,
+            10,
+            3,
+            4,
+            3
+          ],
+          "missing": [
+            21,
+            8,
+            8,
+            3,
+            0,
+            2,
+            0
+          ],
+          "ranking": [
+            40,
+            15,
+            11,
+            7,
+            3,
+            2,
+            3
+          ]
+        },
+        "CycleContext": {
+          "calls": 124,
+          "al": 3.088709677419355,
+          "pct": [
+            12.096774193548377,
+            11.111111111111116,
+            12.5
+          ],
+          "misses": [
+            51,
+            21,
+            14,
+            8,
+            6,
+            1,
+            3
+          ],
+          "missing": [
+            17,
+            6,
+            8,
+            1,
+            1,
+            1,
+            1
+          ],
+          "ranking": [
+            34,
+            15,
+            6,
+            7,
+            5,
+            0,
+            2
+          ]
+        },
+        "per_answer": {
+          "calls": 124,
+          "al": 3.088709677419355,
+          "pct": [
+            12.096774193548377,
+            11.111111111111116,
+            12.5
+          ]
+        },
+        "longest": {
+          "calls": 120,
+          "al": 3.191666666666667,
+          "pct": [
+            15.833333333333343,
+            14.28571428571428,
+            16.470588235294127
+          ]
+        },
+        "dynamic": {
+          "calls": 118,
+          "al": 3.2457627118644066,
+          "pct": [
+            17.796610169491522,
+            17.647058823529417,
+            17.85714285714286
+          ]
+        }
+      }
+    },
+    "ko": {
+      "answers": 2,
+      "counts": {
+        "tokens": 384,
+        "anchors": 68,
+        "different": 26,
+        "zero": 3,
+        "always_zero": 3,
+        "rescue_first": 0,
+        "one": 5,
+        "rescue_second": 2
+      },
+      "results": {
+        "incoai": {
+          "calls": 68,
+          "al": 5.647058823529412,
+          "pct": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "misses": [
+            3,
+            3,
+            11,
+            6,
+            5,
+            6,
+            3
+          ],
+          "missing": [
+            1,
+            1,
+            1,
+            3,
+            1,
+            0,
+            0
+          ],
+          "ranking": [
+            2,
+            2,
+            10,
+            3,
+            4,
+            6,
+            3
+          ]
+        },
+        "Context1600": {
+          "calls": 68,
+          "al": 5.647058823529412,
+          "pct": [
+            0.0,
+            -3.125,
+            2.777777777777768
+          ],
+          "misses": [
+            6,
+            4,
+            6,
+            8,
+            2,
+            6,
+            2
+          ],
+          "missing": [
+            0,
+            1,
+            1,
+            2,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            6,
+            3,
+            5,
+            6,
+            2,
+            6,
+            2
+          ]
+        },
+        "FullContext": {
+          "calls": 66,
+          "al": 5.818181818181818,
+          "pct": [
+            3.0303030303030276,
+            0.0,
+            5.714285714285716
+          ],
+          "misses": [
+            2,
+            4,
+            8,
+            8,
+            2,
+            6,
+            4
+          ],
+          "missing": [
+            0,
+            1,
+            2,
+            2,
+            0,
+            0,
+            0
+          ],
+          "ranking": [
+            2,
+            3,
+            6,
+            6,
+            2,
+            6,
+            4
+          ]
+        },
+        "FullShort": {
+          "calls": 73,
+          "al": 5.260273972602739,
+          "pct": [
+            -6.849315068493156,
+            -7.499999999999996,
+            -6.060606060606055
+          ],
+          "misses": [
+            3,
+            8,
+            16,
+            5,
+            3,
+            3,
+            5
+          ],
+          "missing": [
+            0,
+            2,
+            2,
+            2,
+            1,
+            1,
+            0
+          ],
+          "ranking": [
+            3,
+            6,
+            14,
+            3,
+            2,
+            2,
+            5
+          ]
+        },
+        "CycleContext": {
+          "calls": 65,
+          "al": 5.907692307692308,
+          "pct": [
+            4.615384615384621,
+            0.0,
+            8.823529411764696
+          ],
+          "misses": [
+            2,
+            3,
+            7,
+            7,
+            4,
+            7,
+            3
+          ],
+          "missing": [
+            0,
+            1,
+            1,
+            1,
+            2,
+            0,
+            0
+          ],
+          "ranking": [
+            2,
+            2,
+            6,
+            6,
+            2,
+            7,
+            3
+          ]
+        },
+        "per_answer": {
+          "calls": 65,
+          "al": 5.907692307692308,
+          "pct": [
+            4.615384615384621,
+            0.0,
+            8.823529411764696
+          ]
+        },
+        "longest": {
+          "calls": 61,
+          "al": 6.295081967213115,
+          "pct": [
+            11.475409836065564,
+            6.896551724137923,
+            15.625
+          ]
+        },
+        "dynamic": {
+          "calls": 61,
+          "al": 6.295081967213115,
+          "pct": [
+            11.475409836065564,
+            6.896551724137923,
+            15.625
+          ]
+        }
+      }
+    },
+    "en": {
+      "answers": 2,
+      "counts": {
+        "tokens": 384,
+        "anchors": 77,
+        "different": 35,
+        "zero": 5,
+        "always_zero": 2,
+        "rescue_first": 3,
+        "one": 10,
+        "rescue_second": 5
+      },
+      "results": {
+        "incoai": {
+          "calls": 77,
+          "al": 4.987012987012987,
+          "pct": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "misses": [
+            5,
+            9,
+            10,
+            13,
+            6,
+            6,
+            7
+          ],
+          "missing": [
+            0,
+            1,
+            3,
+            2,
+            0,
+            2,
+            0
+          ],
+          "ranking": [
+            5,
+            8,
+            7,
+            11,
+            6,
+            4,
+            7
+          ]
+        },
+        "Context1600": {
+          "calls": 72,
+          "al": 5.333333333333333,
+          "pct": [
+            6.944444444444442,
+            0.0,
+            14.705882352941169
+          ],
+          "misses": [
+            5,
+            9,
+            8,
+            4,
+            8,
+            8,
+            2
+          ],
+          "missing": [
+            1,
+            1,
+            2,
+            0,
+            1,
+            0,
+            0
+          ],
+          "ranking": [
+            4,
+            8,
+            6,
+            4,
+            7,
+            8,
+            2
+          ]
+        },
+        "FullContext": {
+          "calls": 70,
+          "al": 5.485714285714286,
+          "pct": [
+            10.000000000000009,
+            0.0,
+            21.875
+          ],
+          "misses": [
+            3,
+            9,
+            6,
+            5,
+            10,
+            3,
+            5
+          ],
+          "missing": [
+            0,
+            0,
+            1,
+            0,
+            2,
+            0,
+            0
+          ],
+          "ranking": [
+            3,
+            9,
+            5,
+            5,
+            8,
+            3,
+            5
+          ]
+        },
+        "FullShort": {
+          "calls": 80,
+          "al": 4.8,
+          "pct": [
+            -3.749999999999998,
+            -7.14285714285714,
+            0.0
+          ],
+          "misses": [
+            6,
+            10,
+            8,
+            13,
+            11,
+            10,
+            5
+          ],
+          "missing": [
+            0,
+            0,
+            1,
+            3,
+            0,
+            1,
+            0
+          ],
+          "ranking": [
+            6,
+            10,
+            7,
+            10,
+            11,
+            9,
+            5
+          ]
+        },
+        "CycleContext": {
+          "calls": 70,
+          "al": 5.485714285714286,
+          "pct": [
+            10.000000000000009,
+            0.0,
+            21.875
+          ],
+          "misses": [
+            4,
+            8,
+            7,
+            5,
+            9,
+            4,
+            5
+          ],
+          "missing": [
+            0,
+            0,
+            1,
+            0,
+            3,
+            0,
+            0
+          ],
+          "ranking": [
+            4,
+            8,
+            6,
+            5,
+            6,
+            4,
+            5
+          ]
+        },
+        "per_answer": {
+          "calls": 70,
+          "al": 5.485714285714286,
+          "pct": [
+            10.000000000000009,
+            0.0,
+            21.875
+          ]
+        },
+        "longest": {
+          "calls": 63,
+          "al": 6.095238095238095,
+          "pct": [
+            22.222222222222232,
+            15.15151515151516,
+            30.000000000000004
+          ]
+        },
+        "dynamic": {
+          "calls": 63,
+          "al": 6.095238095238095,
+          "pct": [
+            22.222222222222232,
+            15.15151515151516,
+            30.000000000000004
+          ]
+        }
+      }
+    },
+    "code": {
+      "answers": 2,
+      "counts": {
+        "tokens": 383,
+        "anchors": 104,
+        "different": 48,
+        "zero": 19,
+        "always_zero": 13,
+        "rescue_first": 6,
+        "one": 24,
+        "rescue_second": 10
+      },
+      "results": {
+        "incoai": {
+          "calls": 103,
+          "al": 3.7184466019417477,
+          "pct": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "misses": [
+            18,
+            23,
+            21,
+            9,
+            4,
+            4,
+            5
+          ],
+          "missing": [
+            2,
+            2,
+            4,
+            3,
+            1,
+            0,
+            2
+          ],
+          "ranking": [
+            16,
+            21,
+            17,
+            6,
+            3,
+            4,
+            3
+          ]
+        },
+        "Context1600": {
+          "calls": 96,
+          "al": 3.9895833333333335,
+          "pct": [
+            7.291666666666674,
+            4.878048780487809,
+            9.090909090909083
+          ],
+          "misses": [
+            18,
+            20,
+            12,
+            9,
+            6,
+            3,
+            8
+          ],
+          "missing": [
+            2,
+            0,
+            2,
+            1,
+            2,
+            0,
+            2
+          ],
+          "ranking": [
+            16,
+            20,
+            10,
+            8,
+            4,
+            3,
+            6
+          ]
+        },
+        "FullContext": {
+          "calls": 92,
+          "al": 4.163043478260869,
+          "pct": [
+            11.956521739130444,
+            7.14285714285714,
+            19.444444444444443
+          ],
+          "misses": [
+            18,
+            22,
+            8,
+            5,
+            7,
+            1,
+            5
+          ],
+          "missing": [
+            3,
+            0,
+            0,
+            0,
+            4,
+            0,
+            1
+          ],
+          "ranking": [
+            15,
+            22,
+            8,
+            5,
+            3,
+            1,
+            4
+          ]
+        },
+        "FullShort": {
+          "calls": 102,
+          "al": 3.7549019607843137,
+          "pct": [
+            0.9803921568627416,
+            0.0,
+            2.3809523809523725
+          ],
+          "misses": [
+            19,
+            21,
+            22,
+            8,
+            3,
+            4,
+            4
+          ],
+          "missing": [
+            2,
+            2,
+            3,
+            2,
+            1,
+            1,
+            2
+          ],
+          "ranking": [
+            17,
+            19,
+            19,
+            6,
+            2,
+            3,
+            2
+          ]
+        },
+        "CycleContext": {
+          "calls": 89,
+          "al": 4.303370786516854,
+          "pct": [
+            15.73033707865168,
+            11.111111111111116,
+            22.857142857142865
+          ],
+          "misses": [
+            18,
+            17,
+            7,
+            6,
+            8,
+            2,
+            3
+          ],
+          "missing": [
+            1,
+            0,
+            2,
+            0,
+            2,
+            0,
+            0
+          ],
+          "ranking": [
+            17,
+            17,
+            5,
+            6,
+            6,
+            2,
+            3
+          ]
+        },
+        "per_answer": {
+          "calls": 89,
+          "al": 4.303370786516854,
+          "pct": [
+            15.73033707865168,
+            11.111111111111116,
+            22.857142857142865
+          ]
+        },
+        "longest": {
+          "calls": 78,
+          "al": 4.910256410256411,
+          "pct": [
+            32.05128205128205,
+            30.434782608695656,
+            34.375
+          ]
+        },
+        "dynamic": {
+          "calls": 78,
+          "al": 4.910256410256411,
+          "pct": [
+            32.05128205128205,
+            30.434782608695656,
+            34.375
+          ]
+        }
+      }
+    }
+  }
+}

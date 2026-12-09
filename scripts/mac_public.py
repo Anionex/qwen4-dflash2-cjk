@@ -49,7 +49,7 @@ def choose(rows, per_lang):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--input", type=Path, required=True)
-    p.add_argument("--sha256", default=PUBLIC_SHA256, help="full digest preregistered by the dataset builder")
+    p.add_argument("--sha256", help="optional additional check against the sealed source digest")
     p.add_argument("--candidate", type=Path, required=True)
     p.add_argument("--tc", type=Path, help="pinned TC-v1 draft")
     p.add_argument("--onpolicy", type=Path, help="pinned OnPolicy Distill draft")
@@ -75,7 +75,14 @@ def main():
             if not path:
                 p.error(f"provide --{k} or --runner")
             runner.extend(["--" + k, path])
-    if a.sha256 != PUBLIC_SHA256 or sha(a.input) != PUBLIC_SHA256:
+    import freeze
+    seal = freeze.read_seal(a.candidate)
+    expected = seal["sources"]["public"]["sha256"]
+    if seal.get("panel") == "independent" and a.per_lang != 4:
+        p.error("the independent supplement uses four prompts per language")
+    if a.sha256 is None:
+        a.sha256 = expected
+    if a.sha256 != expected or sha(a.input) != expected:
         p.error("public input must match the preregistered digest")
     chosen = choose(list(read_rows(a.input)), a.per_lang)
     out = a.out.resolve()

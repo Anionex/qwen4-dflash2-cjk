@@ -16,6 +16,8 @@ from prompts_smoke import serialize
 VERSION = "qwen4-dflash2-cjk/v1"
 RANKING = "sha256-round-robin-v1"
 VERIFIED = ROOT/"data/verified.json"
+FOLLOWUP = ROOT/"data/independent-acceptance.json"
+FOLLOWUP_SHA = "94f8ee7436496d9e0d8ed8afba83585f9ac5ca872436d8582165943385d36e73"
 SOURCES = {"original": ("test", 100), "long": ("test_long", 20), "public": ("test_public", 80)}
 LANGS = ("zh", "ja", "ko", "en", "code")
 MODEL = "model.safetensors"
@@ -42,8 +44,14 @@ def require(condition, reason):
         raise ValueError(reason)
 
 
-def commitments():
-    verified = json.loads(VERIFIED.read_bytes())
+def commitments(panel="initial"):
+    require(panel in ("initial", "independent"), "unknown acceptance panel")
+    if panel == "independent":
+        require(sha(FOLLOWUP) == FOLLOWUP_SHA, "changed independent acceptance commitment")
+        verified = json.loads(FOLLOWUP.read_bytes())
+        require(verified["schema"] == "cjk-independent-acceptance/v1", "unknown commitment version")
+    else:
+        verified = json.loads(VERIFIED.read_bytes())
     require(verified["revision"] == LOCK["teacher"]["revision"], "different teacher revision")
     sources = {}
     for suite, (name, n) in SOURCES.items():
@@ -166,7 +174,8 @@ def seal(a):
     revision = a.revision or subprocess.check_output(
         ["git", "-C", str(ROOT), "rev-parse", "--verify", "HEAD"], text=True).strip()
     require(re.fullmatch("[0-9a-f]{40}", revision), "expected a full Git commit ID")
-    sources = commitments()
+    panel = getattr(a, "panel", "initial")
+    sources = commitments(panel)
     subsets = plans(a.subset, sources)
     if a.out.exists():
         raise FileExistsError(a.out)
@@ -192,6 +201,8 @@ def seal(a):
                     validation_selection=proof, teacher_revision=LOCK["teacher"]["revision"],
                     models_sha256=digest(canonical(LOCK)), sources=sources,
                     ranking=RANKING, quotas=subsets, freeze_script_sha256=sha(__file__))
+        if panel == "independent":
+            lock.update(panel=panel, panel_sha256=FOLLOWUP_SHA)
         lock["seal_sha256"] = digest(canonical(lock))
         (stage/SEAL).write_bytes(canonical(lock))
         (stage/SEAL).chmod(0o444)
@@ -204,7 +215,10 @@ def check_seal(lock):
     base = {k: v for k, v in lock.items() if k != "seal_sha256"}
     require(lock.get("format") == VERSION and lock.get("ranking") == RANKING
             and lock.get("seal_sha256") == digest(canonical(base)), "invalid candidate seal")
-    require(lock["sources"] == commitments() and lock["teacher_revision"] == LOCK["teacher"]["revision"]
+    panel = lock.get("panel", "initial")
+    require(lock.get("panel_sha256") == (FOLLOWUP_SHA if panel == "independent" else None),
+            "acceptance panel digest mismatch")
+    require(lock["sources"] == commitments(panel) and lock["teacher_revision"] == LOCK["teacher"]["revision"]
             and lock["models_sha256"] == digest(canonical(LOCK)), "source or model commitments changed")
     selection = lock.get("validation_selection", {})
     require(selection.get("split") == "validation" and selection.get("kind") in ("online", "offline", "selection")
@@ -377,6 +391,8 @@ def main(argv=None):
         if name != "verify":
             cmd.add_argument("--out", type=Path, required=True, help="New directory, never overwritten")
         if name == "seal":
+            cmd.add_argument("--panel", choices=("initial", "independent"), default="initial",
+                             help="Use independent for a new candidate after the earlier evaluation opened")
             cmd.add_argument("--init", required=True, help="Initial draft alias from models.lock.json")
             cmd.add_argument("--step", type=int, required=True)
             cmd.add_argument("--selection", type=Path, required=True)

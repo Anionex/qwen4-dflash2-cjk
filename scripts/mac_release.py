@@ -113,10 +113,12 @@ def prepare(src, dest, name):
 
 def check_plan(name, plan, shared, seal, selection):
     audit, public = name == "audit", name == "public"
+    independent = seal.get("panel") == "independent"
+    main_quota = 10 if independent else 12
     modes = PUBLIC if public else MAIN
     check(all(plan[k] == v for k, v in METHOD.items()) and all(plan[k] == shared[k] for k in SHARED)
           and plan["final"] == (name == "main") and plan["audit"] == audit and plan["modes"] == modes
-          and plan["repeats"] == (1 if audit else 3) and plan["per_lang"] == (12 if name == "main" else 0),
+          and plan["repeats"] == (1 if audit else 3) and plan["per_lang"] == (main_quota if name == "main" else 0),
           f"{name} plan or shared engine changed")
     kernel = plan["kernel"]
     check(kernel["profile"] == "linear" and kernel["stage_expert_tiles"] is True
@@ -133,13 +135,14 @@ def check_plan(name, plan, shared, seal, selection):
           and all(plan["draft_config_sha256"][m] == shared["draft_config_sha256"][m] for m in MAIN[2:]),
           "changed draft, config or candidate seal")
     if public:
-        check(selection["supplement"] is True and selection["source_sha256"] == PUBLIC_SHA256
+        check(selection["supplement"] is True and selection["source_sha256"] == seal["sources"]["public"]["sha256"]
+              and (not independent or selection["per_lang"] == 4)
               and selection["salt"] == SALT and selection["modes"] == modes and selection["per_lang"] in (3, 4)
               and selection["selected_sha256"] == plan["input_sha256"], "public selection changed")
         return selection["per_lang"]
-    check(plan["input_sha256"] == (sha(ROOT/"scripts/mac_pilot.jsonl") if audit else SEALED),
+    check(plan["input_sha256"] == (sha(ROOT/"scripts/mac_pilot.jsonl") if audit else seal["sources"]["original"]["sha256"]),
           "wrong audit or original source commitment")
-    return 1 if audit else 12
+    return 1 if audit else main_quota
 
 
 def check_rows(rows, plan, quota, selection=None):
@@ -262,6 +265,8 @@ def recompute(root, suites, draws):
                       "decode_only_al also excludes each first token. AR has no AL.",
                    timing="Cold request begin through end, including prefill. Excludes model startup, "
                           "warmup, tokenizer, external MTP reset and file I/O.")
+    if seal.get("panel") == "independent":
+        results.update(panel=seal["panel"], panel_sha256=seal["panel_sha256"])
     for name in suites:
         folder = root/name
         plan = load(folder/"plan.json")

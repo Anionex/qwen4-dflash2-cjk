@@ -89,6 +89,22 @@ class FreezeTest(unittest.TestCase):
     def verify(self, *extra):
         return self.cli("verify", "--candidate", self.frozen, "--test-dir", self.test, *extra)
 
+    def test_independent_panel_is_bound_through_assembly(self):
+        fixture = json.loads(self.manifest.read_bytes())
+        fixture["schema"] = "cjk-independent-acceptance/v1"
+        source = self.root/"new-panel.json"
+        write(source, fixture)
+        with patch.object(freeze, "FOLLOWUP", source), patch.object(freeze, "FOLLOWUP_SHA", freeze.sha(source)):
+            self.seal("--panel", "independent")
+            self.assemble()
+            self.verify()
+            lock = freeze.read_seal(self.frozen)
+            self.assertEqual(lock["panel"], "independent")
+            self.assertEqual(lock["panel_sha256"], freeze.sha(source))
+            source.write_bytes(source.read_bytes()+b" ")
+            with self.assertRaisesRegex(ValueError, "changed independent"):
+                self.verify()
+
     def bench_args(self, mode, *extra):
         return bench.args_for(["--split", "test", "--freeze", str(self.test/"freeze.json"),
                                "--prompts", str(self.test/"test.jsonl"), "--server", str(self.server),

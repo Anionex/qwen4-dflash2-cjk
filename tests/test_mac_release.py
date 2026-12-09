@@ -13,7 +13,7 @@ from common import ROOT, atomic_json, read_rows, token_hash
 from mac_report import report
 
 
-def seal(root):
+def seal(root, panel="initial"):
     candidate = root/"synthetic-model"
     candidate.mkdir()
     (candidate/freeze.MODEL).write_bytes(b"synthetic BF16 fixture")
@@ -21,7 +21,7 @@ def seal(root):
     selection = root/"selection.json"
     atomic_json(selection, dict(candidate_sha256=freeze.sha(candidate/freeze.MODEL),
                                 config_sha256=freeze.sha(candidate/freeze.CONFIG), split="validation"))
-    args = SimpleNamespace(step=5, revision="a"*40, subset=[], out=root/"frozen", init="incoai",
+    args = SimpleNamespace(step=5, revision="a"*40, subset=[], out=root/"frozen", init="incoai", panel=panel,
                            candidate=candidate, selection=selection)
     freeze.seal(args)
     return args.out
@@ -42,11 +42,11 @@ def fixture(root, name, frozen, quota):
              for lang in release.LANGS for i in range(quota)]
     hashes = {item["id"]: freeze.digest(item["id"].encode()) for item in items}
     plan.update(final=name == "main", audit=audit, modes=modes, repeats=1 if audit else 3,
-                per_lang=12 if name == "main" else 0, prompt_hashes=[plan["prompt_hashes"][0], *hashes.values()])
+                per_lang=quota if name == "main" else 0, prompt_hashes=[plan["prompt_hashes"][0], *hashes.values()])
     if not audit:
-        plan["input_sha256"] = "e"*64 if public else release.SEALED
+        plan["input_sha256"] = "e"*64 if public else locked["sources"]["original"]["sha256"]
     if public:
-        atomic_json(dest/"selection.json", dict(items=items, modes=modes, source_sha256=release.PUBLIC_SHA256,
+        atomic_json(dest/"selection.json", dict(items=items, modes=modes, source_sha256=locked["sources"]["public"]["sha256"],
                     salt=release.SALT, per_lang=quota, selected_sha256=plan["input_sha256"],
                     script_sha256="a"*64, supplement=True))
     atomic_json(dest/"plan.json", plan)
@@ -73,6 +73,19 @@ def fixture(root, name, frozen, quota):
 
 
 class MacReleaseTest(unittest.TestCase):
+    def test_independent_panel(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp)
+            frozen = seal(home, panel="independent")
+            for name, count in (("audit", 1), ("main", 10), ("public", 4)):
+                fixture(home, name, frozen, count)
+            report = release.package(home, home/"report", frozen, draws=0)
+            self.assertEqual([report[s]["calls"] for s in ("audit", "main", "public")], [25, 750, 420])
+            plan = release.load(home/"final/plan.json")
+            atomic_json(home/"final/plan.json", dict(plan, input_sha256=release.SEALED))
+            with self.assertRaisesRegex(ValueError, "source commitment"):
+                release.package(home, home/"bad", frozen, draws=0)
+
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
