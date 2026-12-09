@@ -1,0 +1,127 @@
+{
+  "min_span": 16,
+  "public_only": true,
+  "questions": 7,
+  "long_echo_questions": 0,
+  "total": {
+    "requests": 21,
+    "long_echo_requests": 0,
+    "input_length_sum": 1536,
+    "output_length_sum": 1734,
+    "covered_length_sum": 0,
+    "longest_match": 11,
+    "max_match_input_fraction": 0.18032786885245902,
+    "max_match_output_fraction": 0.22916666666666666,
+    "long_echo_request_fraction": 0.0,
+    "covered_output_fraction": 0.0
+  },
+  "by_source": {
+    "MGSM": {
+      "requests": 21,
+      "long_echo_requests": 0,
+      "input_length_sum": 1536,
+      "output_length_sum": 1734,
+      "covered_length_sum": 0,
+      "longest_match": 11,
+      "max_match_input_fraction": 0.18032786885245902,
+      "max_match_output_fraction": 0.22916666666666666,
+      "long_echo_request_fraction": 0.0,
+      "covered_output_fraction": 0.0,
+      "questions": 7,
+      "long_echo_questions": 0
+    }
+  },
+  "by_id": {
+    "15173dc29e9d14c11ea2": {
+      "source": "MGSM",
+      "requests": 3,
+      "long_echo_requests": 0,
+      "input_length_sum": 183,
+      "output_length_sum": 148,
+      "covered_length_sum": 0,
+      "longest_match": 11,
+      "max_match_input_fraction": 0.18032786885245902,
+      "max_match_output_fraction": 0.22916666666666666,
+      "long_echo_request_fraction": 0.0,
+      "covered_output_fraction": 0.0
+    },
+    "31e682efd1cc82b8be25": {
+      "source": "MGSM",
+      "requests": 3,
+      "long_echo_requests": 0,
+      "input_length_sum": 207,
+      "output_length_sum": 355,
+      "covered_length_sum": 0,
+      "longest_match": 6,
+      "max_match_input_fraction": 0.08695652173913043,
+      "max_match_output_fraction": 0.05309734513274336,
+      "long_echo_request_fraction": 0.0,
+      "covered_output_fraction": 0.0
+    },
+    "42c87e6e122f4166275c": {
+      "source": "MGSM",
+      "requests": 3,
+      "long_echo_requests": 0,
+      "input_length_sum": 219,
+      "output_length_sum": 272,
+      "covered_length_sum": 0,
+      "longest_match": 6,
+      "max_match_input_fraction": 0.0821917808219178,
+      "max_match_output_fraction": 0.07407407407407407,
+      "long_echo_request_fraction": 0.0,
+      "covered_output_fraction": 0.0
+    },
+    "82e4cea22832ffb96d64": {
+      "source": "MGSM",
+      "requests": 3,
+      "long_echo_requests": 0,
+      "input_length_sum": 201,
+      "output_length_sum": 250,
+      "covered_length_sum": 0,
+      "longest_match": 5,
+      "max_match_input_fraction": 0.07462686567164178,
+      "max_match_output_fraction": 0.07042253521126761,
+      "long_echo_request_fraction": 0.0,
+      "covered_output_fraction": 0.0
+    },
+    "9b0dab2a95b1c49bda40": {
+      "source": "MGSM",
+      "requests": 3,
+      "long_echo_requests": 0,
+      "input_length_sum": 228,
+      "output_length_sum": 209,
+      "covered_length_sum": 0,
+      "longest_match": 5,
+      "max_match_input_fraction": 0.06578947368421052,
+      "max_match_output_fraction": 0.06756756756756757,
+      "long_echo_request_fraction": 0.0,
+      "covered_output_fraction": 0.0
+    },
+    "9ef3cee06ad015c8dbf4": {
+      "source": "MGSM",
+      "requests": 3,
+      "long_echo_requests": 0,
+      "input_length_sum": 249,
+      "output_length_sum": 220,
+      "covered_length_sum": 0,
+      "longest_match": 8,
+      "max_match_input_fraction": 0.0963855421686747,
+      "max_match_output_fraction": 0.11594202898550725,
+      "long_echo_request_fraction": 0.0,
+      "covered_output_fraction": 0.0
+    },
+    "b9cad74ced5ef8398316": {
+      "source": "MGSM",
+      "requests": 3,
+      "long_echo_requests": 0,
+      "input_length_sum": 249,
+      "output_length_sum": 280,
+      "covered_length_sum": 0,
+      "longest_match": 8,
+      "max_match_input_fraction": 0.0963855421686747,
+      "max_match_output_fraction": 0.0963855421686747,
+      "long_echo_request_fraction": 0.0,
+      "covered_output_fraction": 0.0
+    }
+  }
+}

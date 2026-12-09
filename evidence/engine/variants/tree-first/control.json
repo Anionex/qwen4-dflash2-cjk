@@ -1,0 +1,2628 @@
+{
+  "schema": "qwen4-tree-control/v1",
+  "raw_sha256": "67801cf7fe753736310c27dd1251c500c032f9915a2a6f5f2717e8fcc080ec37",
+  "server_sha256": "20ea833edbb086db5837215f3cc301caa0643eb80885abb07ea973a730ba9e92",
+  "teacher_forced": true,
+  "timed": false,
+  "cases": [
+    "native",
+    "chain",
+    "repeat",
+    "clone",
+    "move"
+  ],
+  "split": "validation",
+  "hardware": {
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "gpu_uuid_hash": "8d2a75f14dfeddc24d08547e8488f1558590f62ca8aa54dd0bb9c2610282f227",
+    "memory_bytes": 101975851008,
+    "compute": [
+      12,
+      0
+    ],
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "engine_source": {
+      "arg_groups/speculative_hook.py": "58ca93b4e87d12c485a91ccb4636019fb19fd0b446630f8b408adeda877580c9",
+      "layers/attention/qsa/graph_metadata.py": "34c663ca1534dcc2fae53ec23c338623107fd84b1b7fa0e493d630fae185cbb9",
+      "layers/attention/qsa/metadata.py": "f85056c2f1bdf758450dc1f94bf9f2b9020384f62edbad31b77c8f3cc82af84d",
+      "layers/attention/qsa/qsa_indexer.py": "774acd898f42dd9d8a92199594e8c81ff729ed044d2a3d5eb4e1da13fd832314",
+      "layers/attention/qwen_sparse_attn_backend.py": "e4867a3c5b9068c7a35d2de7961aeec2f377caeff4d729f9e083095e7c1a7395",
+      "mem_cache/kv_cache_configurator.py": "9381f0e81f97daeb5ab51d6cdbe45d0a7a694c80f6cb24e85929b00620c2ea99",
+      "mem_cache/qsa_kv_pool.py": "c67311a984433baa7047f680343cc03cfbd544e4e5324bee41dbdd38f43b0f8f",
+      "model_executor/pool_configurator.py": "789e8443195155baa511de02f33a9d6bfeec1309c6e023d708f3e3d62c26ab5b",
+      "models/dflash.py": "a374b90799e710bf62f7cb4b19c5ef49445f715dd33cad98c55d69a382517b62",
+      "models/qwen4_exp.py": "50da4a045651a34699dfc99f83b6804b18ff2e727704ddb8a11bd6a616f684e3",
+      "models/qwen4_exp_mtp.py": "ce27a3106f08a09807c559c837593115e75a3921d0afa506584e27d826753f73",
+      "speculative/dflash_draft_l2_prefetch.py": "ab03896233a60680c8e402a773715b4904bca74302ae14f69a7b3653081854f5",
+      "speculative/dflash_utils.py": "9a6a7046f1e4a7b3b674fde0287e9d9bdf2fd1626d49b5513cd221a1c9c0dd19",
+      "speculative/dflash_worker_v2.py": "e9c9f2d6cfd24b0f6b515206c359de3c2fde0a8866e655de892fc12d664fd4f3",
+      "speculative/dmtp_worker.py": "16ed12f61310cfea63c94585445f8d1e5af0f82f58e457a9435338bf1f3e1bba",
+      "speculative/eagle_worker_v2.py": "47efa1b1189ea6edda18e5796521dd3b87e88de9dfa2c9d6c9d5e82c12128c1b",
+      "speculative/spec_decoding_metrics.py": "693489e43f995486ca92b00426bdfcb10753b95f0a296ca0dd5e2ac578073fab",
+      "speculative/spec_info.py": "5a2f755174c22324d085f493983690fcb8f567a2ee6623ae08a98f45ad6a5544"
+    }
+  },
+  "resolved": {
+    "context_length": 32768,
+    "max_running_requests": 1,
+    "disable_radix_cache": true,
+    "random_seed": 42,
+    "tp_size": 1,
+    "version": "0.0.0.dev0",
+    "dtype": "bfloat16",
+    "quantization": null,
+    "kv_cache_dtype": "bf16",
+    "attention_backend": "triton",
+    "max_total_tokens": 65536,
+    "chunked_prefill_size": -1,
+    "max_prefill_tokens": 32768,
+    "json_model_override_args": "{}",
+    "qsa_indexer_dtype": "bfloat16",
+    "disable_prefill_cuda_graph": true,
+    "moe_runner_backend": "auto",
+    "linear_attn_prefill_backend": null,
+    "linear_attn_decode_backend": null,
+    "mamba_ssm_dtype": null,
+    "prefill_attention_backend": null,
+    "decode_attention_backend": null,
+    "sampling_backend": "flashinfer",
+    "enable_deterministic_inference": false,
+    "skip_tokenizer_init": false,
+    "enable_metrics": false,
+    "disable_cuda_graph": false,
+    "disable_overlap_schedule": false,
+    "speculative_algorithm": "DFLASH",
+    "speculative_num_steps": 1,
+    "speculative_eagle_topk": 1,
+    "speculative_num_draft_tokens": 8,
+    "speculative_dflash_block_size": 8,
+    "speculative_draft_kv_cache_dtype": "bf16",
+    "speculative_draft_attention_backend": "flashinfer",
+    "speculative_draft_window_size": null,
+    "speculative_dflash_draft_kv_ring": false,
+    "speculative_use_block_verification": true,
+    "speculative_use_rejection_sampling": false,
+    "speculative_accept_threshold_single": 1.0,
+    "speculative_accept_threshold_acc": 1.0
+  },
+  "draft_sha256": "10e4fecdb3b8355d669fb64d0191fdde8ea1404f5ece6c6aae30ce24ba010c44",
+  "scripts": {
+    "tree_control.py": "3bff511bf078fb266a534722439dafd43a20033386458ec70167aa7a6832b1e0",
+    "branch_dual.py": "a0a865b0e57dbb961e43f3929513a8920e145ca281d93cb34f133b2b09675311",
+    "branch_engine.py": "a2d73073b125c5de61f22cd040bf549c08769cfdbf89e75567610df38c9838d1",
+    "branch_replay.py": "e4f204414b2922a4fa6afce8ff80944e7feaa5e9a9ca4149cd4d00039546b85f",
+    "branch_fast.py": "acd89599e639845e7e8f44e56e855fc4c93091780155a31bb6d831d1e70b0597",
+    "branch_tree.py": "52e7486e7024095b88231c9c74c7e2545aeba517d1216b1cd27a7cd1c0e9dab7",
+    "branch_kernels.py": "28323b1e94b4cfdd331ac795f153bbe82533bd5b67ea4d843bd515c439df0061"
+  },
+  "summary": {
+    "requests": 15,
+    "positions": 1724,
+    "cases": {
+      "native": {
+        "recorded_different": 132,
+        "max_recorded_gap": 6.1875,
+        "moves": 0,
+        "twins": 0,
+        "twin_argmax_different": 0,
+        "twin_logit_pairs": 0,
+        "twin_logits_different": 0
+      },
+      "chain": {
+        "recorded_different": 135,
+        "max_recorded_gap": 7.125,
+        "moves": 0,
+        "twins": 0,
+        "twin_argmax_different": 0,
+        "twin_logit_pairs": 0,
+        "twin_logits_different": 0
+      },
+      "repeat": {
+        "recorded_different": 140,
+        "max_recorded_gap": 6.0625,
+        "moves": 0,
+        "twins": 0,
+        "twin_argmax_different": 0,
+        "twin_logit_pairs": 0,
+        "twin_logits_different": 0
+      },
+      "clone": {
+        "recorded_different": 131,
+        "max_recorded_gap": 5.625,
+        "moves": 0,
+        "twins": 587,
+        "twin_argmax_different": 13,
+        "twin_logit_pairs": 587,
+        "twin_logits_different": 191,
+        "max_twin_logit_delta": 5.0625
+      },
+      "move": {
+        "recorded_different": 129,
+        "max_recorded_gap": 10.3125,
+        "moves": 283,
+        "twins": 587,
+        "twin_argmax_different": 12,
+        "twin_logit_pairs": 587,
+        "twin_logits_different": 188,
+        "max_twin_logit_delta": 5.0390625
+      }
+    },
+    "pairs": {
+      "native/chain": {
+        "prefill": 15,
+        "prefill_different": 0,
+        "all": 1724,
+        "all_different": 123,
+        "first_anchor": 15,
+        "first_anchor_different": 0,
+        "anchor": 579,
+        "anchor_different": 58,
+        "within": 1115,
+        "within_different": 65
+      },
+      "native/repeat": {
+        "prefill": 15,
+        "prefill_different": 0,
+        "all": 1724,
+        "all_different": 130,
+        "first_anchor": 15,
+        "first_anchor_different": 0,
+        "anchor": 579,
+        "anchor_different": 57,
+        "within": 1115,
+        "within_different": 73
+      },
+      "chain/clone": {
+        "prefill": 15,
+        "prefill_different": 0,
+        "all": 1724,
+        "all_different": 132,
+        "first_anchor": 15,
+        "first_anchor_different": 0,
+        "anchor": 579,
+        "anchor_different": 55,
+        "within": 1115,
+        "within_different": 77
+      },
+      "clone/move": {
+        "prefill": 15,
+        "prefill_different": 0,
+        "all": 1724,
+        "all_different": 136,
+        "first_anchor": 15,
+        "first_anchor_different": 0,
+        "anchor": 306,
+        "anchor_different": 32,
+        "within": 1115,
+        "within_different": 75,
+        "after_move": 273,
+        "after_move_different": 29
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "107921bdcdaa7facd10a",
+      "trial": 0,
+      "lang": "zh",
+      "positions": 65,
+      "verifies": 42,
+      "cases": {
+        "native": {
+          "recorded_different": 11,
+          "max_recorded_gap": 4.625,
+          "moves": 0,
+          "twins": 0,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 0,
+          "twin_logits_different": 0,
+          "max_twin_logit_delta": null
+        },
+        "chain": {
+          "recorded_different": 13,
+          "max_recorded_gap": 3.625,
+          "moves": 0,
+          "twins": 0,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 0,
+          "twin_logits_different": 0,
+          "max_twin_logit_delta": null
+        },
+        "repeat": {
+          "recorded_different": 13,
+          "max_recorded_gap": 4.875,
+          "moves": 0,
+          "twins": 0,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 0,
+          "twin_logits_different": 0,
+          "max_twin_logit_delta": null
+        },
+        "clone": {
+          "recorded_different": 14,
+          "max_recorded_gap": 2.875,
+          "moves": 0,
+          "twins": 22,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 22,
+          "twin_logits_different": 2,
+          "max_twin_logit_delta": 2.78125
+        },
+        "move": {
+          "recorded_different": 16,
+          "max_recorded_gap": 10.3125,
+          "moves": 20,
+          "twins": 22,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 22,
+          "twin_logits_different": 5,
+          "max_twin_logit_delta": 3.03125
+        }
+      },
+      "pairs": {
+        "native/chain": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 65,
+            "all_different": 13,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "anchor": 41,
+            "anchor_different": 8,
+            "within": 22,
+            "within_different": 5
+          },
+          "offsets": [
+            7,
+            12,
+            19,
+            20,
+            22,
+            26,
+            27,
+            39,
+            42,
+            48,
+            52,
+            53,
+            54
+          ]
+        },
+        "native/repeat": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 65,
+            "all_different": 11,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "anchor": 41,
+            "anchor_different": 6,
+            "within": 22,
+            "within_different": 5
+          },
+          "offsets": [
+            12,
+            20,
+            22,
+            27,
+            28,
+            35,
+            39,
+            40,
+            42,
+            48,
+            52
+          ]
+        },
+        "chain/clone": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 65,
+            "all_different": 14,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "anchor": 41,
+            "anchor_different": 9,
+            "within": 22,
+            "within_different": 5
+          },
+          "offsets": [
+            12,
+            13,
+            19,
+            20,
+            22,
+            26,
+            27,
+            28,
+            33,
+            40,
+            41,
+            42,
+            52,
+            54
+          ]
+        },
+        "clone/move": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 65,
+            "all_different": 13,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "anchor": 22,
+            "anchor_different": 5,
+            "within": 22,
+            "within_different": 6,
+            "after_move": 19,
+            "after_move_different": 2
+          },
+          "offsets": [
+            6,
+            12,
+            20,
+            22,
+            37,
+            39,
+            41,
+            42,
+            43,
+            44,
+            45,
+            52,
+            53
+          ]
+        }
+      }
+    },
+    {
+      "id": "9ffeec97365566e59074",
+      "trial": 0,
+      "lang": "zh",
+      "positions": 128,
+      "verifies": 29,
+      "cases": {
+        "native": {
+          "recorded_different": 6,
+          "max_recorded_gap": 0.875,
+          "moves": 0,
+          "twins": 0,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 0,
+          "twin_logits_different": 0,
+          "max_twin_logit_delta": null
+        },
+        "chain": {
+          "recorded_different": 5,
+          "max_recorded_gap": 0.625,
+          "moves": 0,
+          "twins": 0,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 0,
+          "twin_logits_different": 0,
+          "max_twin_logit_delta": null
+        },
+        "repeat": {
+          "recorded_different": 3,
+          "max_recorded_gap": 0.375,
+          "moves": 0,
+          "twins": 0,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 0,
+          "twin_logits_different": 0,
+          "max_twin_logit_delta": null
+        },
+        "clone": {
+          "recorded_different": 4,
+          "max_recorded_gap": 0.625,
+          "moves": 0,
+          "twins": 37,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 37,
+          "twin_logits_different": 13,
+          "max_twin_logit_delta": 2.078125
+        },
+        "move": {
+          "recorded_different": 3,
+          "max_recorded_gap": 0.25,
+          "moves": 10,
+          "twins": 37,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 37,
+          "twin_logits_different": 6,
+          "max_twin_logit_delta": 1.59375
+        }
+      },
+      "pairs": {
+        "native/chain": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 128,
+            "all_different": 3,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 98,
+            "within_different": 2,
+            "anchor": 28,
+            "anchor_different": 1
+          },
+          "offsets": [
+            81,
+            82,
+            108
+          ]
+        },
+        "native/repeat": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 128,
+            "all_different": 5,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 98,
+            "within_different": 5,
+            "anchor": 28,
+            "anchor_different": 0
+          },
+          "offsets": [
+            14,
+            81,
+            104,
+            108,
+            111
+          ]
+        },
+        "chain/clone": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 128,
+            "all_different": 3,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 98,
+            "within_different": 3,
+            "anchor": 28,
+            "anchor_different": 0
+          },
+          "offsets": [
+            14,
+            81,
+            104
+          ]
+        },
+        "clone/move": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 128,
+            "all_different": 3,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 98,
+            "within_different": 1,
+            "after_move": 9,
+            "after_move_different": 2,
+            "anchor": 19,
+            "anchor_different": 0
+          },
+          "offsets": [
+            5,
+            81,
+            82
+          ]
+        }
+      }
+    },
+    {
+      "id": "1e5db05858934bf01512",
+      "trial": 0,
+      "lang": "zh",
+      "positions": 128,
+      "verifies": 54,
+      "cases": {
+        "native": {
+          "recorded_different": 25,
+          "max_recorded_gap": 5.375,
+          "moves": 0,
+          "twins": 0,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 0,
+          "twin_logits_different": 0,
+          "max_twin_logit_delta": null
+        },
+        "chain": {
+          "recorded_different": 21,
+          "max_recorded_gap": 7.125,
+          "moves": 0,
+          "twins": 0,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 0,
+          "twin_logits_different": 0,
+          "max_twin_logit_delta": null
+        },
+        "repeat": {
+          "recorded_different": 21,
+          "max_recorded_gap": 4.875,
+          "moves": 0,
+          "twins": 0,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 0,
+          "twin_logits_different": 0,
+          "max_twin_logit_delta": null
+        },
+        "clone": {
+          "recorded_different": 18,
+          "max_recorded_gap": 5.25,
+          "moves": 0,
+          "twins": 56,
+          "twin_argmax_different": 3,
+          "twin_logit_pairs": 56,
+          "twin_logits_different": 15,
+          "max_twin_logit_delta": 5.0625
+        },
+        "move": {
+          "recorded_different": 20,
+          "max_recorded_gap": 6.875,
+          "moves": 34,
+          "twins": 56,
+          "twin_argmax_different": 3,
+          "twin_logit_pairs": 56,
+          "twin_logits_different": 20,
+          "max_twin_logit_delta": 4.359375
+        }
+      },
+      "pairs": {
+        "native/chain": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 128,
+            "all_different": 16,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 73,
+            "within_different": 10,
+            "anchor": 53,
+            "anchor_different": 6
+          },
+          "offsets": [
+            14,
+            15,
+            26,
+            28,
+            32,
+            37,
+            40,
+            57,
+            67,
+            73,
+            95,
+            96,
+            101,
+            106,
+            109,
+            117
+          ]
+        },
+        "native/repeat": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 128,
+            "all_different": 16,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 73,
+            "within_different": 11,
+            "anchor": 53,
+            "anchor_different": 5
+          },
+          "offsets": [
+            14,
+            15,
+            32,
+            37,
+            38,
+            40,
+            45,
+            57,
+            59,
+            64,
+            70,
+            73,
+            93,
+            96,
+            99,
+            117
+          ]
+        },
+        "chain/clone": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 128,
+            "all_different": 21,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 73,
+            "within_different": 17,
+            "anchor": 53,
+            "anchor_different": 4
+          },
+          "offsets": [
+            2,
+            4,
+            26,
+            32,
+            37,
+            38,
+            40,
+            45,
+            47,
+            52,
+            57,
+            59,
+            67,
+            73,
+            87,
+            93,
+            95,
+            97,
+            99,
+            106,
+            117
+          ]
+        },
+        "clone/move": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 128,
+            "all_different": 24,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 73,
+            "within_different": 15,
+            "after_move": 33,
+            "after_move_different": 3,
+            "anchor": 20,
+            "anchor_different": 6
+          },
+          "offsets": [
+            2,
+            4,
+            14,
+            26,
+            30,
+            38,
+            40,
+            47,
+            52,
+            58,
+            60,
+            73,
+            74,
+            87,
+            88,
+            89,
+            94,
+            95,
+            97,
+            99,
+            101,
+            106,
+            110,
+            117
+          ]
+        }
+      }
+    },
+    {
+      "id": "e11638ac3adabf5bbff5",
+      "trial": 0,
+      "lang": "zh",
+      "positions": 115,
+      "verifies": 47,
+      "cases": {
+        "native": {
+          "recorded_different": 6,
+          "max_recorded_gap": 1.0,
+          "moves": 0,
+          "twins": 0,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 0,
+          "twin_logits_different": 0,
+          "max_twin_logit_delta": null
+        },
+        "chain": {
+          "recorded_different": 12,
+          "max_recorded_gap": 2.125,
+          "moves": 0,
+          "twins": 0,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 0,
+          "twin_logits_different": 0,
+          "max_twin_logit_delta": null
+        },
+        "repeat": {
+          "recorded_different": 12,
+          "max_recorded_gap": 1.75,
+          "moves": 0,
+          "twins": 0,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 0,
+          "twin_logits_different": 0,
+          "max_twin_logit_delta": null
+        },
+        "clone": {
+          "recorded_different": 11,
+          "max_recorded_gap": 1.25,
+          "moves": 0,
+          "twins": 54,
+          "twin_argmax_different": 1,
+          "twin_logit_pairs": 54,
+          "twin_logits_different": 21,
+          "max_twin_logit_delta": 3.29150390625
+        },
+        "move": {
+          "recorded_different": 8,
+          "max_recorded_gap": 1.0625,
+          "moves": 30,
+          "twins": 54,
+          "twin_argmax_different": 1,
+          "twin_logit_pairs": 54,
+          "twin_logits_different": 15,
+          "max_twin_logit_delta": 2.9375
+        }
+      },
+      "pairs": {
+        "native/chain": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 115,
+            "all_different": 13,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 67,
+            "within_different": 7,
+            "anchor": 46,
+            "anchor_different": 6
+          },
+          "offsets": [
+            10,
+            15,
+            18,
+            33,
+            34,
+            36,
+            45,
+            65,
+            66,
+            69,
+            83,
+            96,
+            106
+          ]
+        },
+        "native/repeat": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 115,
+            "all_different": 11,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 67,
+            "within_different": 6,
+            "anchor": 46,
+            "anchor_different": 5
+          },
+          "offsets": [
+            18,
+            33,
+            34,
+            45,
+            48,
+            54,
+            63,
+            65,
+            81,
+            83,
+            106
+          ]
+        },
+        "chain/clone": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 115,
+            "all_different": 13,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 67,
+            "within_different": 6,
+            "anchor": 46,
+            "anchor_different": 7
+          },
+          "offsets": [
+            10,
+            15,
+            33,
+            34,
+            36,
+            54,
+            66,
+            67,
+            69,
+            83,
+            96,
+            97,
+            106
+          ]
+        },
+        "clone/move": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 115,
+            "all_different": 8,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 67,
+            "within_different": 4,
+            "after_move": 29,
+            "after_move_different": 2,
+            "anchor": 17,
+            "anchor_different": 2
+          },
+          "offsets": [
+            10,
+            15,
+            33,
+            63,
+            65,
+            67,
+            97,
+            106
+          ]
+        }
+      }
+    },
+    {
+      "id": "b793a262c7f1d1c4a49e",
+      "trial": 0,
+      "lang": "zh",
+      "positions": 128,
+      "verifies": 67,
+      "cases": {
+        "native": {
+          "recorded_different": 25,
+          "max_recorded_gap": 4.375,
+          "moves": 0,
+          "twins": 0,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 0,
+          "twin_logits_different": 0,
+          "max_twin_logit_delta": null
+        },
+        "chain": {
+          "recorded_different": 19,
+          "max_recorded_gap": 4.25,
+          "moves": 0,
+          "twins": 0,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 0,
+          "twin_logits_different": 0,
+          "max_twin_logit_delta": null
+        },
+        "repeat": {
+          "recorded_different": 24,
+          "max_recorded_gap": 6.0625,
+          "moves": 0,
+          "twins": 0,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 0,
+          "twin_logits_different": 0,
+          "max_twin_logit_delta": null
+        },
+        "clone": {
+          "recorded_different": 23,
+          "max_recorded_gap": 5.625,
+          "moves": 0,
+          "twins": 55,
+          "twin_argmax_different": 1,
+          "twin_logit_pairs": 55,
+          "twin_logits_different": 26,
+          "max_twin_logit_delta": 4.5
+        },
+        "move": {
+          "recorded_different": 19,
+          "max_recorded_gap": 3.375,
+          "moves": 33,
+          "twins": 55,
+          "twin_argmax_different": 2,
+          "twin_logit_pairs": 55,
+          "twin_logits_different": 17,
+          "max_twin_logit_delta": 3.703125
+        }
+      },
+      "pairs": {
+        "native/chain": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 128,
+            "all_different": 21,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 60,
+            "within_different": 12,
+            "anchor": 66,
+            "anchor_different": 9
+          },
+          "offsets": [
+            12,
+            15,
+            21,
+            22,
+            30,
+            41,
+            42,
+            45,
+            53,
+            67,
+            68,
+            71,
+            72,
+            73,
+            83,
+            102,
+            107,
+            111,
+            112,
+            116,
+            122
+          ]
+        },
+        "native/repeat": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 128,
+            "all_different": 19,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 60,
+            "within_different": 8,
+            "anchor": 66,
+            "anchor_different": 11
+          },
+          "offsets": [
+            8,
+            13,
+            22,
+            23,
+            30,
+            42,
+            43,
+            48,
+            53,
+            54,
+            59,
+            67,
+            71,
+            72,
+            73,
+            84,
+            116,
+            121,
+            122
+          ]
+        },
+        "chain/clone": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 128,
+            "all_different": 20,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 60,
+            "within_different": 9,
+            "anchor": 66,
+            "anchor_different": 11
+          },
+          "offsets": [
+            15,
+            21,
+            30,
+            41,
+            42,
+            43,
+            45,
+            54,
+            68,
+            71,
+            73,
+            83,
+            85,
+            102,
+            107,
+            111,
+            112,
+            121,
+            122,
+            126
+          ]
+        },
+        "clone/move": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 128,
+            "all_different": 22,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 60,
+            "within_different": 11,
+            "after_move": 33,
+            "after_move_different": 5,
+            "anchor": 33,
+            "anchor_different": 6
+          },
+          "offsets": [
+            8,
+            15,
+            21,
+            22,
+            23,
+            41,
+            42,
+            43,
+            53,
+            54,
+            59,
+            68,
+            71,
+            73,
+            83,
+            84,
+            85,
+            101,
+            107,
+            111,
+            112,
+            126
+          ]
+        }
+      }
+    },
+    {
+      "id": "82e4cea22832ffb96d64",
+      "trial": 0,
+      "lang": "zh",
+      "positions": 86,
+      "verifies": 20,
+      "cases": {
+        "native": {
+          "recorded_different": 2,
+          "max_recorded_gap": 0.75,
+          "moves": 0,
+          "twins": 0,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 0,
+          "twin_logits_different": 0,
+          "max_twin_logit_delta": null
+        },
+        "chain": {
+          "recorded_different": 2,
+          "max_recorded_gap": 0.25,
+          "moves": 0,
+          "twins": 0,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 0,
+          "twin_logits_different": 0,
+          "max_twin_logit_delta": null
+        },
+        "repeat": {
+          "recorded_different": 0,
+          "max_recorded_gap": 0.0,
+          "moves": 0,
+          "twins": 0,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 0,
+          "twin_logits_different": 0,
+          "max_twin_logit_delta": null
+        },
+        "clone": {
+          "recorded_different": 3,
+          "max_recorded_gap": 0.875,
+          "moves": 0,
+          "twins": 30,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 30,
+          "twin_logits_different": 4,
+          "max_twin_logit_delta": 2.17578125
+        },
+        "move": {
+          "recorded_different": 1,
+          "max_recorded_gap": 0.0,
+          "moves": 6,
+          "twins": 30,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 30,
+          "twin_logits_different": 11,
+          "max_twin_logit_delta": 2.00390625
+        }
+      },
+      "pairs": {
+        "native/chain": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 86,
+            "all_different": 2,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 65,
+            "within_different": 2,
+            "anchor": 19,
+            "anchor_different": 0
+          },
+          "offsets": [
+            5,
+            49
+          ]
+        },
+        "native/repeat": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 86,
+            "all_different": 2,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 65,
+            "within_different": 1,
+            "anchor": 19,
+            "anchor_different": 1
+          },
+          "offsets": [
+            5,
+            36
+          ]
+        },
+        "chain/clone": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 86,
+            "all_different": 1,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 65,
+            "within_different": 1,
+            "anchor": 19,
+            "anchor_different": 0
+          },
+          "offsets": [
+            5
+          ]
+        },
+        "clone/move": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 86,
+            "all_different": 2,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 65,
+            "within_different": 1,
+            "anchor": 13,
+            "anchor_different": 1,
+            "after_move": 6,
+            "after_move_different": 0
+          },
+          "offsets": [
+            36,
+            49
+          ]
+        }
+      }
+    },
+    {
+      "id": "31e682efd1cc82b8be25",
+      "trial": 0,
+      "lang": "zh",
+      "positions": 128,
+      "verifies": 33,
+      "cases": {
+        "native": {
+          "recorded_different": 6,
+          "max_recorded_gap": 1.375,
+          "moves": 0,
+          "twins": 0,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 0,
+          "twin_logits_different": 0,
+          "max_twin_logit_delta": null
+        },
+        "chain": {
+          "recorded_different": 6,
+          "max_recorded_gap": 1.75,
+          "moves": 0,
+          "twins": 0,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 0,
+          "twin_logits_different": 0,
+          "max_twin_logit_delta": null
+        },
+        "repeat": {
+          "recorded_different": 5,
+          "max_recorded_gap": 1.375,
+          "moves": 0,
+          "twins": 0,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 0,
+          "twin_logits_different": 0,
+          "max_twin_logit_delta": null
+        },
+        "clone": {
+          "recorded_different": 3,
+          "max_recorded_gap": 1.375,
+          "moves": 0,
+          "twins": 36,
+          "twin_argmax_different": 1,
+          "twin_logit_pairs": 36,
+          "twin_logits_different": 9,
+          "max_twin_logit_delta": 2.3125
+        },
+        "move": {
+          "recorded_different": 3,
+          "max_recorded_gap": 1.625,
+          "moves": 17,
+          "twins": 36,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 36,
+          "twin_logits_different": 9,
+          "max_twin_logit_delta": 2.421875
+        }
+      },
+      "pairs": {
+        "native/chain": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 128,
+            "all_different": 6,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 94,
+            "within_different": 4,
+            "anchor": 32,
+            "anchor_different": 2
+          },
+          "offsets": [
+            6,
+            17,
+            33,
+            53,
+            79,
+            124
+          ]
+        },
+        "native/repeat": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 128,
+            "all_different": 7,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 94,
+            "within_different": 6,
+            "anchor": 32,
+            "anchor_different": 1
+          },
+          "offsets": [
+            13,
+            17,
+            33,
+            39,
+            49,
+            51,
+            79
+          ]
+        },
+        "chain/clone": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 128,
+            "all_different": 5,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 94,
+            "within_different": 4,
+            "anchor": 32,
+            "anchor_different": 1
+          },
+          "offsets": [
+            6,
+            17,
+            49,
+            53,
+            124
+          ]
+        },
+        "clone/move": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 128,
+            "all_different": 2,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 94,
+            "within_different": 2,
+            "after_move": 16,
+            "after_move_different": 0,
+            "anchor": 16,
+            "anchor_different": 0
+          },
+          "offsets": [
+            17,
+            39
+          ]
+        }
+      }
+    },
+    {
+      "id": "b957b7829c9a97a6ae84",
+      "trial": 0,
+      "lang": "zh",
+      "positions": 128,
+      "verifies": 28,
+      "cases": {
+        "native": {
+          "recorded_different": 0,
+          "max_recorded_gap": 0.0,
+          "moves": 0,
+          "twins": 0,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 0,
+          "twin_logits_different": 0,
+          "max_twin_logit_delta": null
+        },
+        "chain": {
+          "recorded_different": 0,
+          "max_recorded_gap": 0.0,
+          "moves": 0,
+          "twins": 0,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 0,
+          "twin_logits_different": 0,
+          "max_twin_logit_delta": null
+        },
+        "repeat": {
+          "recorded_different": 0,
+          "max_recorded_gap": 0.0,
+          "moves": 0,
+          "twins": 0,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 0,
+          "twin_logits_different": 0,
+          "max_twin_logit_delta": null
+        },
+        "clone": {
+          "recorded_different": 0,
+          "max_recorded_gap": 0.0,
+          "moves": 0,
+          "twins": 28,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 28,
+          "twin_logits_different": 6,
+          "max_twin_logit_delta": 2.125
+        },
+        "move": {
+          "recorded_different": 1,
+          "max_recorded_gap": 0.0,
+          "moves": 11,
+          "twins": 28,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 28,
+          "twin_logits_different": 15,
+          "max_twin_logit_delta": 2.828125
+        }
+      },
+      "pairs": {
+        "native/chain": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 128,
+            "all_different": 0,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 99,
+            "within_different": 0,
+            "anchor": 27,
+            "anchor_different": 0
+          },
+          "offsets": []
+        },
+        "native/repeat": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 128,
+            "all_different": 0,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 99,
+            "within_different": 0,
+            "anchor": 27,
+            "anchor_different": 0
+          },
+          "offsets": []
+        },
+        "chain/clone": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 128,
+            "all_different": 0,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 99,
+            "within_different": 0,
+            "anchor": 27,
+            "anchor_different": 0
+          },
+          "offsets": []
+        },
+        "clone/move": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 128,
+            "all_different": 1,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 99,
+            "within_different": 0,
+            "after_move": 10,
+            "after_move_different": 0,
+            "anchor": 17,
+            "anchor_different": 1
+          },
+          "offsets": [
+            116
+          ]
+        }
+      }
+    },
+    {
+      "id": "720e9f0666fdff835944",
+      "trial": 0,
+      "lang": "zh",
+      "positions": 128,
+      "verifies": 77,
+      "cases": {
+        "native": {
+          "recorded_different": 18,
+          "max_recorded_gap": 6.1875,
+          "moves": 0,
+          "twins": 0,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 0,
+          "twin_logits_different": 0,
+          "max_twin_logit_delta": null
+        },
+        "chain": {
+          "recorded_different": 23,
+          "max_recorded_gap": 4.25,
+          "moves": 0,
+          "twins": 0,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 0,
+          "twin_logits_different": 0,
+          "max_twin_logit_delta": null
+        },
+        "repeat": {
+          "recorded_different": 28,
+          "max_recorded_gap": 6.0625,
+          "moves": 0,
+          "twins": 0,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 0,
+          "twin_logits_different": 0,
+          "max_twin_logit_delta": null
+        },
+        "clone": {
+          "recorded_different": 17,
+          "max_recorded_gap": 2.875,
+          "moves": 0,
+          "twins": 45,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 45,
+          "twin_logits_different": 16,
+          "max_twin_logit_delta": 4.84375
+        },
+        "move": {
+          "recorded_different": 22,
+          "max_recorded_gap": 3.4375,
+          "moves": 25,
+          "twins": 45,
+          "twin_argmax_different": 2,
+          "twin_logit_pairs": 45,
+          "twin_logits_different": 16,
+          "max_twin_logit_delta": 5.0390625
+        }
+      },
+      "pairs": {
+        "native/chain": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 128,
+            "all_different": 21,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "anchor": 76,
+            "anchor_different": 14,
+            "within": 50,
+            "within_different": 7
+          },
+          "offsets": [
+            7,
+            11,
+            13,
+            15,
+            16,
+            26,
+            30,
+            39,
+            41,
+            49,
+            58,
+            65,
+            71,
+            75,
+            76,
+            87,
+            89,
+            91,
+            93,
+            106,
+            110
+          ]
+        },
+        "native/repeat": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 128,
+            "all_different": 23,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "anchor": 76,
+            "anchor_different": 13,
+            "within": 50,
+            "within_different": 10
+          },
+          "offsets": [
+            11,
+            15,
+            26,
+            38,
+            49,
+            50,
+            51,
+            56,
+            58,
+            68,
+            71,
+            73,
+            75,
+            80,
+            87,
+            89,
+            93,
+            101,
+            110,
+            114,
+            116,
+            126,
+            127
+          ]
+        },
+        "chain/clone": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 128,
+            "all_different": 18,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "anchor": 76,
+            "anchor_different": 13,
+            "within": 50,
+            "within_different": 5
+          },
+          "offsets": [
+            11,
+            16,
+            21,
+            30,
+            39,
+            49,
+            65,
+            68,
+            71,
+            75,
+            76,
+            89,
+            91,
+            106,
+            108,
+            110,
+            114,
+            116
+          ]
+        },
+        "clone/move": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 128,
+            "all_different": 17,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "anchor": 51,
+            "anchor_different": 7,
+            "within": 50,
+            "within_different": 8,
+            "after_move": 25,
+            "after_move_different": 2
+          },
+          "offsets": [
+            11,
+            13,
+            21,
+            30,
+            38,
+            41,
+            48,
+            49,
+            50,
+            56,
+            58,
+            68,
+            73,
+            75,
+            76,
+            85,
+            89
+          ]
+        }
+      }
+    },
+    {
+      "id": "61c91677099b3fe6137e",
+      "trial": 0,
+      "lang": "zh",
+      "positions": 128,
+      "verifies": 27,
+      "cases": {
+        "native": {
+          "recorded_different": 2,
+          "max_recorded_gap": 1.75,
+          "moves": 0,
+          "twins": 0,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 0,
+          "twin_logits_different": 0,
+          "max_twin_logit_delta": null
+        },
+        "chain": {
+          "recorded_different": 3,
+          "max_recorded_gap": 0.5,
+          "moves": 0,
+          "twins": 0,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 0,
+          "twin_logits_different": 0,
+          "max_twin_logit_delta": null
+        },
+        "repeat": {
+          "recorded_different": 5,
+          "max_recorded_gap": 0.625,
+          "moves": 0,
+          "twins": 0,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 0,
+          "twin_logits_different": 0,
+          "max_twin_logit_delta": null
+        },
+        "clone": {
+          "recorded_different": 4,
+          "max_recorded_gap": 1.5,
+          "moves": 0,
+          "twins": 41,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 41,
+          "twin_logits_different": 9,
+          "max_twin_logit_delta": 2.640625
+        },
+        "move": {
+          "recorded_different": 2,
+          "max_recorded_gap": 0.75,
+          "moves": 16,
+          "twins": 41,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 41,
+          "twin_logits_different": 9,
+          "max_twin_logit_delta": 3.40625
+        }
+      },
+      "pairs": {
+        "native/chain": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 128,
+            "all_different": 3,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 100,
+            "within_different": 2,
+            "anchor": 26,
+            "anchor_different": 1
+          },
+          "offsets": [
+            30,
+            63,
+            119
+          ]
+        },
+        "native/repeat": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 128,
+            "all_different": 3,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 100,
+            "within_different": 2,
+            "anchor": 26,
+            "anchor_different": 1
+          },
+          "offsets": [
+            29,
+            30,
+            63
+          ]
+        },
+        "chain/clone": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 128,
+            "all_different": 4,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 100,
+            "within_different": 4,
+            "anchor": 26,
+            "anchor_different": 0
+          },
+          "offsets": [
+            8,
+            30,
+            46,
+            63
+          ]
+        },
+        "clone/move": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 128,
+            "all_different": 3,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 100,
+            "within_different": 3,
+            "after_move": 15,
+            "after_move_different": 0,
+            "anchor": 11,
+            "anchor_different": 0
+          },
+          "offsets": [
+            8,
+            46,
+            63
+          ]
+        }
+      }
+    },
+    {
+      "id": "02050d62faba743860a8",
+      "trial": 0,
+      "lang": "zh",
+      "positions": 128,
+      "verifies": 39,
+      "cases": {
+        "native": {
+          "recorded_different": 2,
+          "max_recorded_gap": 1.125,
+          "moves": 0,
+          "twins": 0,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 0,
+          "twin_logits_different": 0,
+          "max_twin_logit_delta": null
+        },
+        "chain": {
+          "recorded_different": 1,
+          "max_recorded_gap": 0.0,
+          "moves": 0,
+          "twins": 0,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 0,
+          "twin_logits_different": 0,
+          "max_twin_logit_delta": null
+        },
+        "repeat": {
+          "recorded_different": 4,
+          "max_recorded_gap": 0.625,
+          "moves": 0,
+          "twins": 0,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 0,
+          "twin_logits_different": 0,
+          "max_twin_logit_delta": null
+        },
+        "clone": {
+          "recorded_different": 6,
+          "max_recorded_gap": 0.75,
+          "moves": 0,
+          "twins": 51,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 51,
+          "twin_logits_different": 12,
+          "max_twin_logit_delta": 3.28125
+        },
+        "move": {
+          "recorded_different": 7,
+          "max_recorded_gap": 0.5,
+          "moves": 17,
+          "twins": 51,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 51,
+          "twin_logits_different": 18,
+          "max_twin_logit_delta": 3.4921875
+        }
+      },
+      "pairs": {
+        "native/chain": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 128,
+            "all_different": 1,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 88,
+            "within_different": 0,
+            "anchor": 38,
+            "anchor_different": 1
+          },
+          "offsets": [
+            86
+          ]
+        },
+        "native/repeat": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 128,
+            "all_different": 4,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 88,
+            "within_different": 2,
+            "anchor": 38,
+            "anchor_different": 2
+          },
+          "offsets": [
+            52,
+            86,
+            96,
+            103
+          ]
+        },
+        "chain/clone": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 128,
+            "all_different": 5,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 88,
+            "within_different": 3,
+            "anchor": 38,
+            "anchor_different": 2
+          },
+          "offsets": [
+            52,
+            60,
+            77,
+            86,
+            103
+          ]
+        },
+        "clone/move": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 128,
+            "all_different": 8,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 88,
+            "within_different": 4,
+            "after_move": 16,
+            "after_move_different": 3,
+            "anchor": 22,
+            "anchor_different": 1
+          },
+          "offsets": [
+            15,
+            29,
+            52,
+            60,
+            75,
+            77,
+            96,
+            103
+          ]
+        }
+      }
+    },
+    {
+      "id": "01e7033a8e197d20ffb2",
+      "trial": 0,
+      "lang": "zh",
+      "positions": 99,
+      "verifies": 19,
+      "cases": {
+        "native": {
+          "recorded_different": 1,
+          "max_recorded_gap": 0.375,
+          "moves": 0,
+          "twins": 0,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 0,
+          "twin_logits_different": 0,
+          "max_twin_logit_delta": null
+        },
+        "chain": {
+          "recorded_different": 2,
+          "max_recorded_gap": 0.5,
+          "moves": 0,
+          "twins": 0,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 0,
+          "twin_logits_different": 0,
+          "max_twin_logit_delta": null
+        },
+        "repeat": {
+          "recorded_different": 0,
+          "max_recorded_gap": 0.0,
+          "moves": 0,
+          "twins": 0,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 0,
+          "twin_logits_different": 0,
+          "max_twin_logit_delta": null
+        },
+        "clone": {
+          "recorded_different": 0,
+          "max_recorded_gap": 0.0,
+          "moves": 0,
+          "twins": 16,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 16,
+          "twin_logits_different": 8,
+          "max_twin_logit_delta": 2.5
+        },
+        "move": {
+          "recorded_different": 0,
+          "max_recorded_gap": 0.0,
+          "moves": 2,
+          "twins": 16,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 16,
+          "twin_logits_different": 4,
+          "max_twin_logit_delta": 2.4375
+        }
+      },
+      "pairs": {
+        "native/chain": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 99,
+            "all_different": 1,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 79,
+            "within_different": 1,
+            "anchor": 18,
+            "anchor_different": 0
+          },
+          "offsets": [
+            40
+          ]
+        },
+        "native/repeat": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 99,
+            "all_different": 1,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 79,
+            "within_different": 0,
+            "anchor": 18,
+            "anchor_different": 1
+          },
+          "offsets": [
+            41
+          ]
+        },
+        "chain/clone": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 99,
+            "all_different": 2,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 79,
+            "within_different": 1,
+            "anchor": 18,
+            "anchor_different": 1
+          },
+          "offsets": [
+            40,
+            41
+          ]
+        },
+        "clone/move": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 99,
+            "all_different": 0,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 79,
+            "within_different": 0,
+            "after_move": 2,
+            "after_move_different": 0,
+            "anchor": 16,
+            "anchor_different": 0
+          },
+          "offsets": []
+        }
+      }
+    },
+    {
+      "id": "439dc7d8587dfe58b50c",
+      "trial": 0,
+      "lang": "zh",
+      "positions": 128,
+      "verifies": 33,
+      "cases": {
+        "native": {
+          "recorded_different": 9,
+          "max_recorded_gap": 1.625,
+          "moves": 0,
+          "twins": 0,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 0,
+          "twin_logits_different": 0,
+          "max_twin_logit_delta": null
+        },
+        "chain": {
+          "recorded_different": 11,
+          "max_recorded_gap": 1.25,
+          "moves": 0,
+          "twins": 0,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 0,
+          "twin_logits_different": 0,
+          "max_twin_logit_delta": null
+        },
+        "repeat": {
+          "recorded_different": 7,
+          "max_recorded_gap": 2.125,
+          "moves": 0,
+          "twins": 0,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 0,
+          "twin_logits_different": 0,
+          "max_twin_logit_delta": null
+        },
+        "clone": {
+          "recorded_different": 8,
+          "max_recorded_gap": 1.625,
+          "moves": 0,
+          "twins": 36,
+          "twin_argmax_different": 1,
+          "twin_logit_pairs": 36,
+          "twin_logits_different": 18,
+          "max_twin_logit_delta": 2.71533203125
+        },
+        "move": {
+          "recorded_different": 10,
+          "max_recorded_gap": 1.125,
+          "moves": 15,
+          "twins": 36,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 36,
+          "twin_logits_different": 12,
+          "max_twin_logit_delta": 3.4765625
+        }
+      },
+      "pairs": {
+        "native/chain": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 128,
+            "all_different": 8,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 94,
+            "within_different": 3,
+            "anchor": 32,
+            "anchor_different": 5
+          },
+          "offsets": [
+            9,
+            13,
+            81,
+            85,
+            86,
+            95,
+            98,
+            119
+          ]
+        },
+        "native/repeat": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 128,
+            "all_different": 5,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 94,
+            "within_different": 3,
+            "anchor": 32,
+            "anchor_different": 2
+          },
+          "offsets": [
+            9,
+            13,
+            19,
+            107,
+            119
+          ]
+        },
+        "chain/clone": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 128,
+            "all_different": 8,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 94,
+            "within_different": 5,
+            "anchor": 32,
+            "anchor_different": 3
+          },
+          "offsets": [
+            13,
+            19,
+            81,
+            83,
+            85,
+            86,
+            95,
+            114
+          ]
+        },
+        "clone/move": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 128,
+            "all_different": 11,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 94,
+            "within_different": 8,
+            "after_move": 14,
+            "after_move_different": 3,
+            "anchor": 18,
+            "anchor_different": 0
+          },
+          "offsets": [
+            9,
+            13,
+            14,
+            19,
+            83,
+            85,
+            86,
+            98,
+            107,
+            108,
+            114
+          ]
+        }
+      }
+    },
+    {
+      "id": "942e35db5b3f5d9b4646",
+      "trial": 0,
+      "lang": "zh",
+      "positions": 128,
+      "verifies": 65,
+      "cases": {
+        "native": {
+          "recorded_different": 16,
+          "max_recorded_gap": 3.75,
+          "moves": 0,
+          "twins": 0,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 0,
+          "twin_logits_different": 0,
+          "max_twin_logit_delta": null
+        },
+        "chain": {
+          "recorded_different": 14,
+          "max_recorded_gap": 5.125,
+          "moves": 0,
+          "twins": 0,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 0,
+          "twin_logits_different": 0,
+          "max_twin_logit_delta": null
+        },
+        "repeat": {
+          "recorded_different": 14,
+          "max_recorded_gap": 2.625,
+          "moves": 0,
+          "twins": 0,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 0,
+          "twin_logits_different": 0,
+          "max_twin_logit_delta": null
+        },
+        "clone": {
+          "recorded_different": 16,
+          "max_recorded_gap": 3.375,
+          "moves": 0,
+          "twins": 61,
+          "twin_argmax_different": 5,
+          "twin_logit_pairs": 61,
+          "twin_logits_different": 26,
+          "max_twin_logit_delta": 3.712890625
+        },
+        "move": {
+          "recorded_different": 15,
+          "max_recorded_gap": 3.25,
+          "moves": 42,
+          "twins": 61,
+          "twin_argmax_different": 3,
+          "twin_logit_pairs": 61,
+          "twin_logits_different": 24,
+          "max_twin_logit_delta": 3.921875
+        }
+      },
+      "pairs": {
+        "native/chain": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 128,
+            "all_different": 13,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 62,
+            "within_different": 8,
+            "anchor": 64,
+            "anchor_different": 5
+          },
+          "offsets": [
+            3,
+            8,
+            20,
+            29,
+            34,
+            39,
+            47,
+            54,
+            73,
+            82,
+            97,
+            109,
+            114
+          ]
+        },
+        "native/repeat": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 128,
+            "all_different": 22,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 62,
+            "within_different": 13,
+            "anchor": 64,
+            "anchor_different": 9
+          },
+          "offsets": [
+            6,
+            8,
+            12,
+            20,
+            24,
+            29,
+            30,
+            33,
+            34,
+            39,
+            47,
+            54,
+            61,
+            71,
+            75,
+            81,
+            82,
+            85,
+            87,
+            108,
+            116,
+            126
+          ]
+        },
+        "chain/clone": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 128,
+            "all_different": 15,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 62,
+            "within_different": 11,
+            "anchor": 64,
+            "anchor_different": 4
+          },
+          "offsets": [
+            10,
+            14,
+            20,
+            24,
+            29,
+            39,
+            47,
+            82,
+            85,
+            92,
+            97,
+            108,
+            114,
+            125,
+            126
+          ]
+        },
+        "clone/move": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 128,
+            "all_different": 20,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 62,
+            "within_different": 10,
+            "after_move": 42,
+            "after_move_different": 7,
+            "anchor": 22,
+            "anchor_different": 3
+          },
+          "offsets": [
+            6,
+            10,
+            14,
+            24,
+            28,
+            29,
+            33,
+            34,
+            39,
+            47,
+            61,
+            65,
+            73,
+            75,
+            82,
+            85,
+            108,
+            109,
+            114,
+            125
+          ]
+        }
+      }
+    },
+    {
+      "id": "9b0dab2a95b1c49bda40",
+      "trial": 0,
+      "lang": "zh",
+      "positions": 79,
+      "verifies": 14,
+      "cases": {
+        "native": {
+          "recorded_different": 3,
+          "max_recorded_gap": 1.25,
+          "moves": 0,
+          "twins": 0,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 0,
+          "twin_logits_different": 0,
+          "max_twin_logit_delta": null
+        },
+        "chain": {
+          "recorded_different": 3,
+          "max_recorded_gap": 1.75,
+          "moves": 0,
+          "twins": 0,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 0,
+          "twin_logits_different": 0,
+          "max_twin_logit_delta": null
+        },
+        "repeat": {
+          "recorded_different": 4,
+          "max_recorded_gap": 0.625,
+          "moves": 0,
+          "twins": 0,
+          "twin_argmax_different": 0,
+          "twin_logit_pairs": 0,
+          "twin_logits_different": 0,
+          "max_twin_logit_delta": null
+        },
+        "clone": {
+          "recorded_different": 4,
+          "max_recorded_gap": 1.5,
+          "moves": 0,
+          "twins": 19,
+          "twin_argmax_different": 1,
+          "twin_logit_pairs": 19,
+          "twin_logits_different": 6,
+          "max_twin_logit_delta": 2.4140625
+        },
+        "move": {
+          "recorded_different": 2,
+          "max_recorded_gap": 0.625,
+          "moves": 5,
+          "twins": 19,
+          "twin_argmax_different": 1,
+          "twin_logit_pairs": 19,
+          "twin_logits_different": 7,
+          "max_twin_logit_delta": 2.27734375
+        }
+      },
+      "pairs": {
+        "native/chain": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 79,
+            "all_different": 2,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 64,
+            "within_different": 2,
+            "anchor": 13,
+            "anchor_different": 0
+          },
+          "offsets": [
+            2,
+            40
+          ]
+        },
+        "native/repeat": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 79,
+            "all_different": 1,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 64,
+            "within_different": 1,
+            "anchor": 13,
+            "anchor_different": 0
+          },
+          "offsets": [
+            40
+          ]
+        },
+        "chain/clone": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 79,
+            "all_different": 3,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 64,
+            "within_different": 3,
+            "anchor": 13,
+            "anchor_different": 0
+          },
+          "offsets": [
+            2,
+            30,
+            40
+          ]
+        },
+        "clone/move": {
+          "counts": {
+            "prefill": 1,
+            "prefill_different": 0,
+            "all": 79,
+            "all_different": 2,
+            "first_anchor": 1,
+            "first_anchor_different": 0,
+            "within": 64,
+            "within_different": 2,
+            "after_move": 4,
+            "after_move_different": 0,
+            "anchor": 9,
+            "anchor_different": 0
+          },
+          "offsets": [
+            2,
+            41
+          ]
+        }
+      }
+    }
+  ]
+}

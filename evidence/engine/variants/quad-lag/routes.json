@@ -1,0 +1,35 @@
+{
+  "routes": {
+    "covered": {
+      "requests": 75,
+      "outputs": 8261,
+      "seconds": 38.319967706,
+      "tokens_s": 215.57951362016735,
+      "input_tokens": 7131,
+      "stopped_eos": 30,
+      "stopped_length": 45,
+      "mean_e2e_ms": 510.9329027466667,
+      "prefill_only_requests": 0,
+      "verified_requests": 75,
+      "verified_outputs": 8261,
+      "verifies": 3043,
+      "al": 2.714755175813342
+    },
+    "general": {
+      "requests": 12,
+      "outputs": 1524,
+      "seconds": 9.672626794,
+      "tokens_s": 157.5580276647651,
+      "input_tokens": 167847,
+      "stopped_eos": 1,
+      "stopped_length": 11,
+      "mean_e2e_ms": 806.0522328333333,
+      "prefill_only_requests": 0,
+      "verified_requests": 12,
+      "verified_outputs": 1524,
+      "verifies": 339,
+      "al": 4.495575221238938
+    }
+  },
+  "auxiliary": 11
+}
