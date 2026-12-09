@@ -323,6 +323,10 @@ Full, observed & 816 & 32,492 & 123,846 \\
 
 In each pair, the observed arm could draw only from actual Inco AI block starts. The matched arm drew the same number of eligible positions from each visit, uniformly across the answer. About 37\% of its draws landed on observed starts. Both arms visited 1,005 examples counting repetitions. Restricting anchors nearly halved the number of distinct starts on the small pool. On the full pool it instead reached more distinct target positions with fewer distinct anchors (Table~\ref{tab:paths}). A block start selected by the initial draft need not be visited by an updated draft.
 
+We compared these arms directly during live validation. On the small pool, observed starts improved language-weighted throughput over matched uniform sampling by 0.97\% at step 100 and 1.26\% at step 200. On the full pool the improvement at step 200 was 1.71\%. The respective paired 95\% intervals were $[-0.21,2.12]$, $[-0.04,2.70]$ and $[-0.01,3.50]$ percent. The direction held across all three comparisons, but each interval included zero. The two small-pool checkpoints also share a training trajectory.
+
+Greater coverage alone did not yield higher throughput. With ordinary sampling, the full pool covered three times as many distinct target positions as the small pool. At step 200 its speed fell 0.27\% below the unmodified draft, while the small pool improved speed by 1.61\%. Changes in answer mix and reuse accompany this change in coverage.
+
 \section{Limitations}
 
 The constructed long documents measure specific retrieval and transformation workloads. A public benchmark prompt used for timing says little about the correctness of the answer. Script detection can miss mixed-language artifacts even when it identifies the dominant language correctly. Finally, the server and Apple Silicon deployments use different target quantization and runtime implementations. Every comparison is local to its deployment.

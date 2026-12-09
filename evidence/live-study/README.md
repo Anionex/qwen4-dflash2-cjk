@@ -24,3 +24,9 @@ The [small index](Stream/indices/summary.json) balances available examples befor
 The live training scripts match commit `6e04e3d63e632abbed84d895848aca78f5bb3b7c`. The full index uses the additional selection option from `1f28a7856505c9bbf46a15ff7e3f6510cc9b21ad`. The paired design records individual code hashes. Each export includes the result of reloading 81 tensors and comparing its configuration with the upstream one. All ten exports were independently hashed on the training host, the validation host and the local archive.
 
 [Reproduction commands](../../docs/reproduction.md#training-on-states-captured-during-generation) cover selection, training and validation. Both hosts used the identical 98-row validation ledger. No validation tensors were loaded on the second training host. Training and evaluation on separate hosts do not produce cross-device timing comparisons.
+
+## Direct validation contrasts
+
+[Paired comparisons](contrasts.json) use the same prompts, trials and language weights as [stage seven](../online/selection-7.json). Each ratio compares an observed-start model with its matched uniform arm. The unmodified draft is used for auditing stage seven and cancels from the point estimate. The bootstrap resamples the two arms together. The two small-pool checkpoints share an optimization history. All intervals are exploratory.
+
+Run `python3 scripts/anchor_contrasts.py --out work/recheck/contrasts.json` from the repository root with the release validation ledgers. The [two final exports](complete/) also include separate fixed-continuation replays on [recomputed](complete/replayed/report-96-128-192.json) and [captured](complete/live/report-96-128.json) states.
