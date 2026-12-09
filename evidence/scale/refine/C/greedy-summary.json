@@ -1,0 +1,545 @@
+{
+  "step": 400,
+  "schedule_horizon": 500,
+  "schedule_sha256": "df7f2dc9fdfdb5c6c5868cac0a341cfea16b64258e13d6408bfac00e7c9d7c64",
+  "run_sha256": "b7f54b4eb0143f73c3ae0747d5b61450a52da5516a9e47722780b8fe995d0741",
+  "projection": "BF16 frozen LM head on H[label_position-1], argmax, lowest ID wins ties",
+  "fields": [
+    "eligible",
+    "sample_differs",
+    "retained",
+    "corrected",
+    "tied_max",
+    "corrected_tie"
+  ],
+  "slot_order": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "scope": "Sampled prefixes. Counts precede the selector top-k mask and D-PACE credit. Projected rows include padding. Eligible counts exclude anchors and padding.",
+  "greedy_sha256": "9a004a06a1e9eb1850c4a390a6e2cbb0dd9881634d0bea9475e190ff9d385fbb",
+  "projected_rows": 540659,
+  "groups": {
+    "zh": {
+      "by_proposal": {
+        "eligible": [
+          43159,
+          43037,
+          42911,
+          42770,
+          42642,
+          42507,
+          42370
+        ],
+        "sample_differs": [
+          5827,
+          5935,
+          5884,
+          5796,
+          5829,
+          5782,
+          5833
+        ],
+        "retained": [
+          43159,
+          37233,
+          32656,
+          29061,
+          26249,
+          23922,
+          21959
+        ],
+        "corrected": [
+          5827,
+          4481,
+          3501,
+          2746,
+          2248,
+          1898,
+          1567
+        ],
+        "tied_max": [
+          441,
+          430,
+          433,
+          461,
+          449,
+          427,
+          426
+        ],
+        "corrected_tie": [
+          298,
+          212,
+          163,
+          149,
+          115,
+          84,
+          62
+        ],
+        "censored": [
+          0,
+          5804,
+          10255,
+          13709,
+          16393,
+          18585,
+          20411
+        ],
+        "retained_unchanged": [
+          37332,
+          32752,
+          29155,
+          26315,
+          24001,
+          22024,
+          20392
+        ]
+      },
+      "totals": {
+        "eligible": 299396,
+        "sample_differs": 40886,
+        "retained": 214239,
+        "corrected": 22268,
+        "tied_max": 3067,
+        "corrected_tie": 1083,
+        "censored": 85157,
+        "retained_unchanged": 191971
+      }
+    },
+    "all": {
+      "by_proposal": {
+        "eligible": [
+          76800,
+          76538,
+          76273,
+          75970,
+          75701,
+          75414,
+          75137
+        ],
+        "sample_differs": [
+          10351,
+          10374,
+          10389,
+          10180,
+          10310,
+          10239,
+          10226
+        ],
+        "retained": [
+          76800,
+          66235,
+          58182,
+          51728,
+          46652,
+          42443,
+          38890
+        ],
+        "corrected": [
+          10351,
+          7842,
+          6243,
+          4924,
+          4057,
+          3425,
+          2800
+        ],
+        "tied_max": [
+          736,
+          720,
+          713,
+          749,
+          736,
+          720,
+          743
+        ],
+        "corrected_tie": [
+          478,
+          362,
+          280,
+          237,
+          194,
+          139,
+          121
+        ],
+        "censored": [
+          0,
+          10303,
+          18091,
+          24242,
+          29049,
+          32971,
+          36247
+        ],
+        "retained_unchanged": [
+          66449,
+          58393,
+          51939,
+          46804,
+          42595,
+          39018,
+          36090
+        ]
+      },
+      "totals": {
+        "eligible": 531833,
+        "sample_differs": 72069,
+        "retained": 380930,
+        "corrected": 39642,
+        "tied_max": 5117,
+        "corrected_tie": 1811,
+        "censored": 150903,
+        "retained_unchanged": 341288
+      }
+    },
+    "ja": {
+      "by_proposal": {
+        "eligible": [
+          11391,
+          11319,
+          11255,
+          11180,
+          11111,
+          11024,
+          10955
+        ],
+        "sample_differs": [
+          2088,
+          2047,
+          2036,
+          2019,
+          2028,
+          2023,
+          2015
+        ],
+        "retained": [
+          11391,
+          9243,
+          7723,
+          6561,
+          5645,
+          4919,
+          4340
+        ],
+        "corrected": [
+          2088,
+          1463,
+          1107,
+          875,
+          690,
+          558,
+          436
+        ],
+        "tied_max": [
+          131,
+          132,
+          135,
+          134,
+          126,
+          122,
+          122
+        ],
+        "corrected_tie": [
+          90,
+          63,
+          51,
+          39,
+          31,
+          18,
+          27
+        ],
+        "censored": [
+          0,
+          2076,
+          3532,
+          4619,
+          5466,
+          6105,
+          6615
+        ],
+        "retained_unchanged": [
+          9303,
+          7780,
+          6616,
+          5686,
+          4955,
+          4361,
+          3904
+        ]
+      },
+      "totals": {
+        "eligible": 78235,
+        "sample_differs": 14256,
+        "retained": 49822,
+        "corrected": 7217,
+        "tied_max": 902,
+        "corrected_tie": 319,
+        "censored": 28413,
+        "retained_unchanged": 42605
+      }
+    },
+    "ko": {
+      "by_proposal": {
+        "eligible": [
+          7067,
+          7055,
+          7033,
+          7011,
+          6997,
+          6981,
+          6965
+        ],
+        "sample_differs": [
+          1029,
+          1005,
+          1076,
+          969,
+          1026,
+          1031,
+          1029
+        ],
+        "retained": [
+          7067,
+          6028,
+          5239,
+          4538,
+          4051,
+          3641,
+          3272
+        ],
+        "corrected": [
+          1029,
+          770,
+          684,
+          477,
+          400,
+          359,
+          259
+        ],
+        "tied_max": [
+          57,
+          57,
+          52,
+          56,
+          58,
+          60,
+          76
+        ],
+        "corrected_tie": [
+          36,
+          31,
+          24,
+          14,
+          11,
+          7,
+          11
+        ],
+        "censored": [
+          0,
+          1027,
+          1794,
+          2473,
+          2946,
+          3340,
+          3693
+        ],
+        "retained_unchanged": [
+          6038,
+          5258,
+          4555,
+          4061,
+          3651,
+          3282,
+          3013
+        ]
+      },
+      "totals": {
+        "eligible": 49109,
+        "sample_differs": 7165,
+        "retained": 33836,
+        "corrected": 3978,
+        "tied_max": 416,
+        "corrected_tie": 134,
+        "censored": 15273,
+        "retained_unchanged": 29858
+      }
+    },
+    "en": {
+      "by_proposal": {
+        "eligible": [
+          7905,
+          7865,
+          7831,
+          7793,
+          7760,
+          7736,
+          7707
+        ],
+        "sample_differs": [
+          1043,
+          1025,
+          1050,
+          1046,
+          1074,
+          1035,
+          996
+        ],
+        "retained": [
+          7905,
+          6831,
+          6009,
+          5303,
+          4723,
+          4237,
+          3864
+        ],
+        "corrected": [
+          1043,
+          801,
+          683,
+          565,
+          477,
+          364,
+          316
+        ],
+        "tied_max": [
+          79,
+          71,
+          73,
+          75,
+          78,
+          81,
+          99
+        ],
+        "corrected_tie": [
+          43,
+          38,
+          32,
+          28,
+          27,
+          16,
+          15
+        ],
+        "censored": [
+          0,
+          1034,
+          1822,
+          2490,
+          3037,
+          3499,
+          3843
+        ],
+        "retained_unchanged": [
+          6862,
+          6030,
+          5326,
+          4738,
+          4246,
+          3873,
+          3548
+        ]
+      },
+      "totals": {
+        "eligible": 54597,
+        "sample_differs": 7269,
+        "retained": 38872,
+        "corrected": 4249,
+        "tied_max": 556,
+        "corrected_tie": 199,
+        "censored": 15725,
+        "retained_unchanged": 34623
+      }
+    },
+    "code": {
+      "by_proposal": {
+        "eligible": [
+          7278,
+          7262,
+          7243,
+          7216,
+          7191,
+          7166,
+          7140
+        ],
+        "sample_differs": [
+          364,
+          362,
+          343,
+          350,
+          353,
+          368,
+          353
+        ],
+        "retained": [
+          7278,
+          6900,
+          6555,
+          6265,
+          5984,
+          5724,
+          5455
+        ],
+        "corrected": [
+          364,
+          327,
+          268,
+          261,
+          242,
+          246,
+          222
+        ],
+        "tied_max": [
+          28,
+          30,
+          20,
+          23,
+          25,
+          30,
+          20
+        ],
+        "corrected_tie": [
+          11,
+          18,
+          10,
+          7,
+          10,
+          14,
+          6
+        ],
+        "censored": [
+          0,
+          362,
+          688,
+          951,
+          1207,
+          1442,
+          1685
+        ],
+        "retained_unchanged": [
+          6914,
+          6573,
+          6287,
+          6004,
+          5742,
+          5478,
+          5233
+        ]
+      },
+      "totals": {
+        "eligible": 50496,
+        "sample_differs": 2493,
+        "retained": 44161,
+        "corrected": 1930,
+        "tied_max": 176,
+        "corrected_tie": 76,
+        "censored": 6335,
+        "retained_unchanged": 42231
+      }
+    }
+  }
+}

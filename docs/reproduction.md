@@ -215,9 +215,16 @@ python scripts/measure.py work/pilot/prefix-1/measure/C.json python scripts/trai
   --out work/pilot/prefix-1/C --chunk 32 --lr 1e-5 --seed 42 --anchors 48 --batch 4 --checkpoint-loss \
   --train work/pilot/indices/C.jsonl --arm C --anchor-budget 38400 --save-every 100 --init models/incoai --prefix-objective 1.0
 cmp work/pilot/{longer-1e-5,prefix-1}/C/schedule.json
+mkdir -p work/scale/refine/measure
+sha256sum scripts/{train,train_data,train_schedule,refine_greedy,validation}.py |tee work/scale/refine/code.sha256
+python scripts/measure.py work/scale/refine/measure/C.json python scripts/refine_greedy.py
+python scripts/refine_greedy.py --audit-only
+cmp work/scale/{runs,refine}/C/schedule.json
 ```
 
-The study added candidates in ten stages. With all exports available, the following Bash commands evaluate the same cases in one pass. Repeated runs can produce different tokens and timings. Select the winner of the new run using its own ledgers.
+Greedy400 uses the original 500-update CE400 schedule, stopping at update 400. It reads the frozen target's full vocabulary head and corrects the label at each block's first disagreement. The later positions in that block no longer share its prefix and are masked out. See [training counts](../evidence/scale/refine/C/greedy-summary.json).
+
+The study added candidates in eleven stages. With all exports available, the following Bash commands evaluate the same cases in one pass. Repeated runs can produce different tokens and timings. Select the winner of the new run using its own ledgers.
 
 ```bash
 set -euo pipefail
@@ -228,7 +235,7 @@ for row in json.load(open("configs/finalists.json")):
     print(row["alias"] + "=work/" + row["checkpoint"] + "/serving")
 PY
 )
-test "${#drafts[@]}" = 27
+test "${#drafts[@]}" = 28
 labels=("${drafts[@]%%=*}")
 refs=(ar mtp original incoai tc onpolicy be dmtp heretic dmtpft)
 out=work/finalists

@@ -1,0 +1,13 @@
+{
+  "command": [
+    "python",
+    "scripts/refine_greedy.py"
+  ],
+  "wall_seconds": 418.486898586154,
+  "exit_code": 0,
+  "sampled_peak_gpu_bytes": 16172646400,
+  "sample_interval_seconds": 0.2,
+  "samples": 2090,
+  "initial_gpu_bytes": 666107904,
+  "scope": "NVML whole physical GPU"
+}

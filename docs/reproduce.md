@@ -136,7 +136,8 @@ python scripts/supervision.py --run work/pilot/runs/C --step 50 \
 
 ## 7. 线上对照和验收
 
-- 服务端按[引擎准备与对照命令](reproduction.md#serving-comparisons)、[可比草稿范围](comparison.md)和[线上验证选型](experiment.md#线上验证选型)执行。在线验证读取 `work/pilot/prompts/validation.jsonl`，这是合并后的 98 题。[完整选型复现](reproduction.md#repeating-online-selection)按清单列出 27 份候选及 10 份固定对照。正式八位置对照与预检的四位置路径分开。
+- 服务端按[引擎准备与对照命令](reproduction.md#serving-comparisons)、[可比草稿范围](comparison.md)和[线上验证选型](experiment.md#线上验证选型)执行。在线验证读取 `work/pilot/prompts/validation.jsonl`，这是合并后的 98 题。[完整选型复现](reproduction.md#repeating-online-selection)按清单列出 28 份候选及 10 份固定对照。正式八位置对照与预检的四位置路径分开。
+- 速度优化另见[引擎实验](engine-study.md)。独立的[权重与引擎四组对照](engine-factorial.md)保留同一调度与硬件，复算需要 NumPy。
 - 候选锁定和验收按[冻结协议](freeze.md)进行。私有完整计时记录可用 [echo_audit.py](../scripts/echo_audit.py) 检查回答中的题面回显，再按服务端协议导出公开记录。
 - Apple Silicon 单独使用 [Mac Hybrid Q4 协议](../scripts/mac_protocol.md)、[公开基准补充协议](../scripts/mac_public_protocol.md)和[复测与证据核验](../scripts/mac_release.md)。Mac 模型、运行时和构建环境需另行准备。
 

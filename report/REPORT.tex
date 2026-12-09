@@ -354,7 +354,7 @@ The prefix term increased training time from 150 to 171 seconds for 38,400 ancho
 
 \subsection{Changing the label at the first error}
 
-The sampled continuation and the target's greedy answer can disagree at any token. We kept CE400's batches, anchor locations and learning-rate schedule. At each eligible offset we projected the saved target readout for the preceding position through the frozen output head and took the argmax. We included the first mismatch as a corrected training label. We then masked every later offset in that block because the saved target states already included the sampled token. This intervention varies both the labels and the number of supervised positions. A new anchor receives its own complete observed history.
+The sampled continuation and the target's greedy answer can disagree at any token. We kept CE400's batches, anchor locations and learning-rate schedule. At each eligible offset we projected the saved target readout for the preceding position through the frozen output head and took the argmax. We included the first mismatch as a corrected training label. We then masked every later offset in that block because the saved target states already included the sampled token. This intervention varies both the labels and the number of supervised positions. A new anchor receives its own complete observed history. Across 76,800 anchors we retained 380,930 of 531,833 eligible offsets. We corrected 39,642 labels, including 1,811 at tied maxima. The run took 418 seconds.
 
 \subsection{Verification width and branching}
 
