@@ -1,0 +1,139 @@
+{
+  "supplement": true,
+  "source_sha256": "3019559ff6fbe5dccf8c4bbd60ee50f91515c0f44c799703bde06a1af28e1332",
+  "per_lang": 4,
+  "salt": "q4-mac-public-v1/",
+  "modes": [
+    "ar",
+    "mtp",
+    "original",
+    "incoai",
+    "tc",
+    "onpolicy",
+    "cjk"
+  ],
+  "selected_sha256": "3fa525596a5a4e09a115a597a9c85823fe66d289f603026aa4ff31453e8021bf",
+  "items": [
+    {
+      "id": "40d52d652de877e77aa6",
+      "lang": "zh",
+      "benchmark": "MGSM",
+      "scenario": "reasoning"
+    },
+    {
+      "id": "126683b80f6195d75557",
+      "lang": "ja",
+      "benchmark": "MMMLU",
+      "scenario": "multiple_choice"
+    },
+    {
+      "id": "9b8d83ea10f66c5d3766",
+      "lang": "ja",
+      "benchmark": "MGSM",
+      "scenario": "reasoning"
+    },
+    {
+      "id": "452cf71e10884207698a",
+      "lang": "zh",
+      "benchmark": "MGSM",
+      "scenario": "reasoning"
+    },
+    {
+      "id": "8edf8729eadb8815f3f5",
+      "lang": "ja",
+      "benchmark": "MGSM",
+      "scenario": "reasoning"
+    },
+    {
+      "id": "a5d1deb7f2f5bb22aee6",
+      "lang": "ko",
+      "benchmark": "MMMLU",
+      "scenario": "multiple_choice"
+    },
+    {
+      "id": "f280b43eba33e0bd39c1",
+      "lang": "en",
+      "benchmark": "GSM8K",
+      "scenario": "reasoning"
+    },
+    {
+      "id": "5e519122ed2f0586bab0",
+      "lang": "en",
+      "benchmark": "GSM8K",
+      "scenario": "reasoning"
+    },
+    {
+      "id": "ba954445ce965e5e4f02",
+      "lang": "ko",
+      "benchmark": "KMMLU",
+      "scenario": "multiple_choice"
+    },
+    {
+      "id": "72be728dd9126c039b4e",
+      "lang": "en",
+      "benchmark": "GSM8K",
+      "scenario": "reasoning"
+    },
+    {
+      "id": "9f66509b092ee2ec1ea3",
+      "lang": "ja",
+      "benchmark": "MMMLU",
+      "scenario": "multiple_choice"
+    },
+    {
+      "id": "be760d004b251c1e4b00",
+      "lang": "en",
+      "benchmark": "GSM8K",
+      "scenario": "reasoning"
+    },
+    {
+      "id": "f975995beb9a26d53f67",
+      "lang": "code",
+      "benchmark": "HumanEval",
+      "scenario": "coding"
+    },
+    {
+      "id": "c0d2d675cfad91d3496f",
+      "lang": "code",
+      "benchmark": "HumanEval",
+      "scenario": "coding"
+    },
+    {
+      "id": "1dc99aa5348de93b3af8",
+      "lang": "zh",
+      "benchmark": "MMMLU",
+      "scenario": "multiple_choice"
+    },
+    {
+      "id": "d5159fcaed88ec8bf64d",
+      "lang": "zh",
+      "benchmark": "MMMLU",
+      "scenario": "multiple_choice"
+    },
+    {
+      "id": "7abad152568841764950",
+      "lang": "code",
+      "benchmark": "HumanEval",
+      "scenario": "coding"
+    },
+    {
+      "id": "a09db5c73e08ce6681ed",
+      "lang": "code",
+      "benchmark": "HumanEval",
+      "scenario": "coding"
+    },
+    {
+      "id": "00f4165768f391b0b1f7",
+      "lang": "ko",
+      "benchmark": "MMMLU",
+      "scenario": "multiple_choice"
+    },
+    {
+      "id": "fb34bfeaa8a74ae30399",
+      "lang": "ko",
+      "benchmark": "KMMLU",
+      "scenario": "multiple_choice"
+    }
+  ],
+  "script_sha256": "bcd3a868adf31cdf0dfc81ea0e95c6e8153a51dbd25331e9ede30ebebe8e656c"
+}

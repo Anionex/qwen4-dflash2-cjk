@@ -1,0 +1,29 @@
+{
+  "audit": {
+    "bitwise_equal": true,
+    "config_differences": {},
+    "elements": 395158784,
+    "export_sha256": "0cce53cb7f633002eee65e2b2c382606040ce8eb29442c84b335adb34281bf9f",
+    "initial_tensor_sha256": "1a7be8faabd7999f650f9ba28d6c0ba2485c639a1a921991add70349144dbd69",
+    "tensors": 81,
+    "trained_tensor_sha256": "6bab59a2405a8bb3d8ea057a206b80c9b3a26e055d3bc448a9ad43457594ff0c"
+  },
+  "checkpoint": "877a81e06e032edc8cbbe516b1f1aa1f71408950b2bb55c3fbec6090b44426ae",
+  "note": "Independent CPU re-export from the transferred training checkpoint. The schedule and capture metadata were rechecked without repeating GPU training.",
+  "original": "0cce53cb7f633002eee65e2b2c382606040ce8eb29442c84b335adb34281bf9f",
+  "reconstructed": "0cce53cb7f633002eee65e2b2c382606040ce8eb29442c84b335adb34281bf9f",
+  "training": {
+    "captures": {
+      "fresh01": "572102a8ea85591f8716d02eea9d083e5947eaeb5cfdcfecb69d154638b10db8",
+      "more01": "414073ac1b3c00e034c8da45bcb6476f7686aca1d9060741a66102df56713f37"
+    },
+    "changed": {},
+    "driver": "520c9824a1945491635aaed64501a959ac9f991cac42228cd557d9a9bbe7dee6",
+    "recaptured": false,
+    "records": 3545,
+    "replaced_visits": 0,
+    "schedule": "d8972f304137d3856835f7ef36f85ba43b808a39dd94df9b00c9b2d44f21584c",
+    "unique_anchors": 847916,
+    "valid_slots": 6372734
+  }
+}

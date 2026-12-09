@@ -1,0 +1,12 @@
+{
+  "audit/plan.json": "baf127ca92f845226cc547b9e2677cd4bdccb64cc963c9b8b1df8d6032b47bb7",
+  "audit/raw.jsonl": "bd7fffdc4af2025c4c1fbbfe644abae75c87f7cb6dc545f60f2ec45f3e4fed2d",
+  "candidate.lock.json": "7c4e13eccd67658ca8d11841eed2214761e479278891a0ee48e57ba6ad8259d3",
+  "comparisons.json": "73c412c8c5b8cd5883e3dc28cebe1469a42251c44e9499df2eab334ddeb5bfa2",
+  "main/plan.json": "95d962590ae39a69233ce5ebf04b8d2b474888705639d7e3844b0e63162abecf",
+  "main/raw.jsonl": "b6cbd293f46e90a437a04c58747b8345427edcf1fe639483d527ec33ae20a629",
+  "public/plan.json": "e34df3c4eb977fdc9a2e9555d375ee84dcc0d447a26efe3c0a8afe61a3d0a59f",
+  "public/raw.jsonl": "9d4a721858e9f9082bc5dcf04eb6355c181d99f045d0a6b5e2b167bfbc9b790a",
+  "public/selection.json": "cbf0b3ed3a00750d06dff483d484e05814b884ee8a9c6d39c7a00865ac0b0e95",
+  "results.md": "b53f79fdb5e01453c4fe7ba753c0dd8d615f72b1c7c93b8b004c573b85ca7e26"
+}

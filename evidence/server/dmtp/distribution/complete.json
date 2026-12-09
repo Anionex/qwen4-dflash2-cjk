@@ -1,0 +1,22 @@
+{
+  "records": 260,
+  "measured": 256,
+  "raw_sha256": "21a02a9715c33c72b4ae397f6b9a9d69f86b6f536346abdca3cddcb9e48ebdab",
+  "manifest_sha256": "3160f301a32538feb28c77358ae2538e79015eaa9368999edcb1cd585f0a96bc",
+  "dmtp_worker": {
+    "worker": "DMTPWorkerV2",
+    "mtp": "Qwen4ExpForCausalLMMTP",
+    "block_size": 8,
+    "aux_width": 10240,
+    "hc_width": 8192,
+    "selector_top_k": 16,
+    "native_prefill_and_verify": true
+  },
+  "redaction": {
+    "omitted_fields": [
+      "input_ids"
+    ],
+    "source_raw_sha256": "2511cf71a6e8cde85adfb987b1d7e36a9309b73b307c6dfd56ed2d3b41424f8e",
+    "source_complete_sha256": "fe3b7fa49fc0a5289f10c083c275e5623a96a60c5422eb6e9ba7303adcb47939"
+  }
+}

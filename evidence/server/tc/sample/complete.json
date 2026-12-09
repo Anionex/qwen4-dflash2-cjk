@@ -1,0 +1,15 @@
+{
+  "records": 45,
+  "measured": 40,
+  "raw_sha256": "a54ccd7f43bf90123cafa146135026f623b6ed9910a2bd47a8aa93f62a694bd0",
+  "manifest_sha256": "cfa10b3fcaaeedb45fe56397e978751c42b71c34c32ff48331842f8187f8cb06",
+  "redaction": {
+    "omitted_fields": [
+      "input_ids"
+    ],
+    "source_raw_sha256": "a99601e0f3292d72572729aaf3310b933d2903e2f2a7a37709d1caa744c79f2e",
+    "source_complete_sha256": "67ea1938686ba1aa41f00ce3063bd7c3f0a5c655f440abd76fda19f036076ad9",
+    "public_outputs": "qwen4-comparison-symbols/v1",
+    "encoded_requests": 30
+  }
+}

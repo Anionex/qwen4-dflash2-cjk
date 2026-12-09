@@ -1,0 +1,113 @@
+{
+  "metric": "Pooled Chinese end-to-end output tokens per second, greedy server test.",
+  "method": "Paired prompt bootstrap within suite. Maximum absolute centered log ratio.",
+  "seed": 20261209,
+  "draws": 20000,
+  "prompts": {
+    "long": 12,
+    "original": 60,
+    "public": 28
+  },
+  "log_radius": 0.038371984881360996,
+  "candidate_tokens_s": 187.73641741603194,
+  "candidate_vs": {
+    "ar": {
+      "tokens_s": 129.33028599707146,
+      "ratio": 1.4516044402800055,
+      "simultaneous_95": [
+        1.396958635557883,
+        1.5083878630372791
+      ]
+    },
+    "mtp": {
+      "tokens_s": 179.7334274422192,
+      "ratio": 1.0445269980531893,
+      "simultaneous_95": [
+        1.0052056672699978,
+        1.0853864887422637
+      ]
+    },
+    "original": {
+      "tokens_s": 179.57309859986134,
+      "ratio": 1.0454595865406362,
+      "simultaneous_95": [
+        1.0061031483638898,
+        1.0863555579436517
+      ]
+    },
+    "incoai": {
+      "tokens_s": 179.46230492862142,
+      "ratio": 1.046105016263451,
+      "simultaneous_95": [
+        1.006724280815619,
+        1.0870262353908422
+      ]
+    },
+    "tc": {
+      "tokens_s": 180.10927403839776,
+      "ratio": 1.04234731064436,
+      "simultaneous_95": [
+        1.00310803442727,
+        1.0831215369816731
+      ]
+    },
+    "onpolicy": {
+      "tokens_s": 177.4574646465052,
+      "ratio": 1.0579234736053644,
+      "simultaneous_95": [
+        1.0180978310643172,
+        1.0993070035668664
+      ]
+    },
+    "be": {
+      "tokens_s": 177.9192600114566,
+      "ratio": 1.0551775979955358,
+      "simultaneous_95": [
+        1.0154553242360949,
+        1.0964537156267462
+      ]
+    },
+    "dmtp": {
+      "tokens_s": 171.6947038362347,
+      "ratio": 1.093431615660656,
+      "simultaneous_95": [
+        1.0522692653065462,
+        1.1362041423665203
+      ]
+    },
+    "heretic": {
+      "tokens_s": 179.49496319237952,
+      "ratio": 1.0459146823792453,
+      "simultaneous_95": [
+        1.006541112070882,
+        1.0868284560834125
+      ]
+    },
+    "dmtpft": {
+      "tokens_s": 174.96927871245023,
+      "ratio": 1.0729678878345472,
+      "simultaneous_95": [
+        1.0325758967075394,
+        1.1149399206344301
+      ]
+    }
+  },
+  "fastest_control": "tc",
+  "strictly_fastest": true,
+  "all_lower_bounds_above_one": true,
+  "candidate_sha256": "0cce53cb7f633002eee65e2b2c382606040ce8eb29442c84b335adb34281bf9f",
+  "freeze_file_sha256": "173be678cdf6e77aaed636ed775cb5b7894f471ba93481371d3b6e6ec4c51933",
+  "ledgers": {
+    "candidate": "2381b6a4aef457e2b5c1b9956a9626d7f6b8bd8b85d4bf7f554d7e22519871f2",
+    "ar": "344c7a78d48f4256aaed1ca0079ed44c165a140c1af4625a4d37fffe6c162c63",
+    "mtp": "75a729b0441ba46c9e91bccde4b5cc08bf2ef294bea9f96c5296b83d50aef936",
+    "original": "50911d869b0919015a05128fe33b58150802a86e41b76d91aef71300ed3b25c1",
+    "incoai": "2ef3ef839b4f63f34aa93864dc4c3df9c3f7741d135d6c65631ab07bcbbd5b40",
+    "tc": "798fbdafcc57969614eced249e5bc5b6859e18ad37da14f4d35084fa9fa3f5c1",
+    "onpolicy": "7a9b705e23348c67bad33731d5c341d2ad19b64bc209a740e83e44609080a027",
+    "be": "3c6c7c90410b094f682c419158bc2ae6a4eaa69b4fc976b280736717f0af20e3",
+    "dmtp": "93be830bdc78e2eab76a09f4d727632f6ac7a1189bfa29e5f1533bfad6bdecf4",
+    "heretic": "fce543495b3502c96056e1924ee4f275769838d5414e0f79b023a68775808588",
+    "dmtpft": "d59d3f7490ef628ac08b187d6138b79ee029bd52e13316bef3eb2449b4e7bba1"
+  }
+}

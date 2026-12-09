@@ -7,9 +7,25 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research/flores200"))
 import greedy_drift
 import survival
+import first_verify_audit
 
 
 class FloresDecompositionTests(unittest.TestCase):
+    def test_first_check_retains_bare_disagreement_and_changed_prefill(self):
+        rows = [dict(id=f"{lang}-{i}", lang=lang, mode=mode, trial=t, scored=[0, 1],
+                     bare=[0, 1], historical=[0, 1], bare_hit=1, scored_hit=1, logprob=-.01,
+                     nonmax=[], margin=1.0, deficit=0.0)
+                for lang in ("zh-Hans", "en") for i in range(100)
+                for mode, t in first_verify_audit.SLOTS]
+        rows[0]["bare"] = [2, 1]
+        rows[12]["bare"] = [0, 3]
+        report = first_verify_audit.summarize(rows)["zh-Hans"]
+        self.assertEqual(report["groups"]["common_prefill"]["prompts"], 99)
+        self.assertEqual(report["groups"]["same_untraced_second"]["prompts"], 98)
+        self.assertEqual(report["disagreement"]["bare"]["ar_vs_ar"], dict(different=2, pairs=297))
+        with self.assertRaises(AssertionError):
+            first_verify_audit.summarize(rows[:-1])
+
     def test_equal_prefixes_and_pair_multiplicities(self):
         seq = [(1, 2), (1,), (1, 2), (3, 2), (3, 2), (3, 2)]
         self.assertEqual(greedy_drift.partition(s[:1] for s in seq), "AAABBB")

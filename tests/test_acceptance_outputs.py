@@ -3,7 +3,8 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from acceptance_outputs import observe
+from acceptance_outputs import observe, replay
+from common import token_hash
 
 
 class Decoder:
@@ -37,6 +38,22 @@ class AcceptanceOutputsTests(unittest.TestCase):
         base = dict(lang='zh', suite='original', elapsed_ns=1, output_ids=[1], params={}, prompt_sha256='a')
         with self.assertRaises(ValueError):
             observe({'original': {('1', 0): base}, 'candidate': {('1', 0): dict(base, prompt_sha256='b')}}, Decoder())
+
+    def test_public_labels_bind_original_digest_and_timing(self):
+        row = dict(lang='zh', suite='public', elapsed_ns=99, output_ids=[1], prompt_sha256='same', params={})
+        runs = {'original': {('a', 0): row}}
+        labels = []
+        observed = observe(runs, Decoder(), labels)
+        row.update(output_ids=[77], output_sha256=token_hash([1]), output_encoding='comparison')
+        with self.assertRaisesRegex(ValueError, 'encoded'):
+            observe(runs, Decoder())
+        self.assertEqual(observed, replay(runs, observed[0], labels))
+        row['elapsed_ns'] += 1
+        with self.assertRaises(AssertionError):
+            replay(runs, observed[0], labels)
+        row.update(elapsed_ns=99, output_sha256=token_hash([77]))
+        with self.assertRaises(AssertionError):
+            replay(runs, observed[0], labels)
 
 
 if __name__ == '__main__':
