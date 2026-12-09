@@ -173,5 +173,19 @@
     "step": 1200,
     "checkpoint": "blends/Deep1000-Stream200",
     "evidence": "blends/Deep1000-Stream200"
+  },
+  {
+    "alias": "Joint100",
+    "stage": 10,
+    "step": 100,
+    "checkpoint": "pilot/prefix-1/C/step-000100",
+    "evidence": "pilot/prefix-1/C/step-000100"
+  },
+  {
+    "alias": "Joint200",
+    "stage": 10,
+    "step": 200,
+    "checkpoint": "pilot/prefix-1/C/step-000200",
+    "evidence": "pilot/prefix-1/C/step-000200"
   }
 ]

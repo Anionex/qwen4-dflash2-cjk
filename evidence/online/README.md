@@ -15,6 +15,7 @@ The [checkpoint index](../../configs/finalists.json) maps each alias to a traini
 | 7 | FullMatched200, FullObserved200 | Does sampling actual verification starts help on the full eligible pool? |
 | 8 | MixC200, SharpEarly, SharpC200 | How sensitive is the first equal-weight result to replacing either component? |
 | 9 | LiveC200, LiveDeep | Can parameters learned on committed target states complement training on full replays? |
+| 10 | Joint100, Joint200 | Does adding a differentiable prefix term help the earliest proposals? |
 
 Use `python scripts/check_selection.py --stage 5` to recompute the first ten candidates from the release ledgers. Omit `--stage` to check the full decision against the frozen release. The checker verifies the export hashes, the two source hashes of each average and the validation decision. It reads the published records on CPU. A new GPU run can generate different continuations even with the same decoding parameters.
 
