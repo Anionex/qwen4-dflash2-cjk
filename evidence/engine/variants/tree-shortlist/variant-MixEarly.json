@@ -1,0 +1,13 @@
+{
+  "mode": "MixEarly",
+  "strategy": "tree-dual-head",
+  "policy": "mass7",
+  "split": "validation",
+  "prompts": 29,
+  "repeats": 3,
+  "prompts_sha256": "bc9277f5945ee2db560b45d1e95da5a1d02c3839f3461cb7ad2c5d7e3bebee50",
+  "flags": {
+    "SGLANG_OPT_DFLASH_AUX_GRAPH": "0",
+    "SGLANG_OPT_DFLASH_COMMIT_METADATA": "0"
+  }
+}

@@ -1,0 +1,277 @@
+{
+  "scope": "runtime",
+  "split": "validation",
+  "lang": "zh",
+  "prompts": 29,
+  "repeats": 3,
+  "cap": 128,
+  "schedule_sha256": "dd991c57e2a81ae084a7abd5e0919e7396b403e441479a161e570cd8359db14b",
+  "changed": {},
+  "hardware": {
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "gpu_uuid_hash": "8d2a75f14dfeddc24d08547e8488f1558590f62ca8aa54dd0bb9c2610282f227",
+    "memory_bytes": 101975851008,
+    "compute": [
+      12,
+      0
+    ],
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0"
+  },
+  "candidate": {
+    "mode": "MixEarly",
+    "manifest_sha256": "fe14660dd55adf6372ffc9f189969cbd6ee7745027c113aa49696e8c81d7d37f",
+    "raw_sha256": "6fe375782634834255840f9938a2cc7b54ae9e11040a8c1e62eb4414077b5827",
+    "weights": "10e4fecdb3b8355d669fb64d0191fdde8ea1404f5ece6c6aae30ce24ba010c44",
+    "complete_sha256": "50186095ea486382534fc10da025104a162ffc68b1324764522b4f9bff67c90a"
+  },
+  "reference": {
+    "mode": "MixEarly",
+    "manifest_sha256": "7e4a2f27ce1c7ec0242e02e358fd6b344295b08d5a7ced766ac5136f2bb5c36c",
+    "raw_sha256": "0bad431cd34b4324723bebc092d784a6c71449d957383ceb498b747ddccd49c9",
+    "weights": "10e4fecdb3b8355d669fb64d0191fdde8ea1404f5ece6c6aae30ce24ba010c44",
+    "complete_sha256": "5c212355eb963d4cda24373d10dc75f77c3cb804f964aca2364a0bc426a2a343"
+  },
+  "candidate_stats": {
+    "outputs": 9858,
+    "seconds": 50.410813203,
+    "tokens_s": 195.55328259242089,
+    "input_tokens": 174978,
+    "stopped_eos": 32,
+    "stopped_length": 55,
+    "mean_e2e_ms": 579.4346345172413,
+    "prefill_only_requests": 0,
+    "verified_requests": 87,
+    "verified_outputs": 9858,
+    "verifies": 3099,
+    "al": 3.181026137463698,
+    "accepted": 6835,
+    "proposed": 21693,
+    "acceptance_rate": 0.3150785967823722,
+    "zero_accepted": false,
+    "truncated_tail": 163,
+    "decode_only_tokens_per_verify": 3.1529525653436594,
+    "requests": 87,
+    "prompts": 29,
+    "trials": [
+      {
+        "outputs": 3277,
+        "seconds": 16.907647764,
+        "tokens_s": 193.81761707725153,
+        "input_tokens": 58326,
+        "stopped_eos": 10,
+        "stopped_length": 19,
+        "mean_e2e_ms": 583.0223366896552,
+        "prefill_only_requests": 0,
+        "verified_requests": 29,
+        "verified_outputs": 3277,
+        "verifies": 1028,
+        "al": 3.187743190661479,
+        "e2e_ms_per_verify": 16.447128175097276
+      },
+      {
+        "outputs": 3269,
+        "seconds": 16.48950295,
+        "tokens_s": 198.24733407140087,
+        "input_tokens": 58326,
+        "stopped_eos": 11,
+        "stopped_length": 18,
+        "mean_e2e_ms": 568.6035499999999,
+        "prefill_only_requests": 0,
+        "verified_requests": 29,
+        "verified_outputs": 3269,
+        "verifies": 1007,
+        "al": 3.246276067527309,
+        "e2e_ms_per_verify": 16.37487879841112
+      },
+      {
+        "outputs": 3312,
+        "seconds": 17.013662489,
+        "tokens_s": 194.6670801857823,
+        "input_tokens": 58326,
+        "stopped_eos": 11,
+        "stopped_length": 18,
+        "mean_e2e_ms": 586.6780168620691,
+        "prefill_only_requests": 0,
+        "verified_requests": 29,
+        "verified_outputs": 3312,
+        "verifies": 1064,
+        "al": 3.112781954887218,
+        "e2e_ms_per_verify": 15.990284294172934
+      }
+    ],
+    "repeated_tokens_s": {
+      "mean": 195.5773437781449,
+      "min": 193.81761707725153,
+      "max": 198.24733407140087,
+      "sd": 2.350964274026621
+    },
+    "repeated_al": {
+      "mean": 3.1822670710253353,
+      "min": 3.112781954887218,
+      "max": 3.246276067527309,
+      "sd": 0.06691532292452403
+    },
+    "prompts_with_output_changes": 29,
+    "mean_engine_ttft_ms": null,
+    "e2e_ms_per_verify": 16.266800000968054,
+    "repeated_e2e_ms_per_verify": {
+      "mean": 16.27076375589378,
+      "min": 15.990284294172934,
+      "max": 16.447128175097276,
+      "sd": 0.24557389813108182
+    },
+    "accepted_histogram": [
+      904,
+      693,
+      478,
+      264,
+      191,
+      135,
+      83,
+      351
+    ],
+    "zero_fraction": 0.29170700225879315,
+    "one_fraction": 0.22362052274927396,
+    "zero_or_one_fraction": 0.5153275250080671
+  },
+  "reference_stats": {
+    "outputs": 9868,
+    "seconds": 53.038711697,
+    "tokens_s": 186.05278454676642,
+    "input_tokens": 174978,
+    "stopped_eos": 29,
+    "stopped_length": 58,
+    "mean_e2e_ms": 609.6403643333333,
+    "prefill_only_requests": 0,
+    "verified_requests": 87,
+    "verified_outputs": 9868,
+    "verifies": 3310,
+    "al": 2.9812688821752267,
+    "accepted": 6620,
+    "proposed": 23170,
+    "acceptance_rate": 0.2857142857142857,
+    "zero_accepted": false,
+    "truncated_tail": 149,
+    "decode_only_tokens_per_verify": 2.9549848942598187,
+    "requests": 87,
+    "prompts": 29,
+    "trials": [
+      {
+        "outputs": 3309,
+        "seconds": 18.045995524,
+        "tokens_s": 183.36478004769788,
+        "input_tokens": 58326,
+        "stopped_eos": 9,
+        "stopped_length": 20,
+        "mean_e2e_ms": 622.2757077241379,
+        "prefill_only_requests": 0,
+        "verified_requests": 29,
+        "verified_outputs": 3309,
+        "verifies": 1124,
+        "al": 2.943950177935943,
+        "e2e_ms_per_verify": 16.055156160142346
+      },
+      {
+        "outputs": 3285,
+        "seconds": 17.572021834,
+        "tokens_s": 186.94490770799482,
+        "input_tokens": 58326,
+        "stopped_eos": 10,
+        "stopped_length": 19,
+        "mean_e2e_ms": 605.9317873793103,
+        "prefill_only_requests": 0,
+        "verified_requests": 29,
+        "verified_outputs": 3285,
+        "verifies": 1094,
+        "al": 3.002742230347349,
+        "e2e_ms_per_verify": 16.06217717915905
+      },
+      {
+        "outputs": 3274,
+        "seconds": 17.420694339,
+        "tokens_s": 187.93739998470906,
+        "input_tokens": 58326,
+        "stopped_eos": 10,
+        "stopped_length": 19,
+        "mean_e2e_ms": 600.7135978965517,
+        "prefill_only_requests": 0,
+        "verified_requests": 29,
+        "verified_outputs": 3274,
+        "verifies": 1092,
+        "al": 2.998168498168498,
+        "e2e_ms_per_verify": 15.953016793956046
+      }
+    ],
+    "repeated_tokens_s": {
+      "mean": 186.08236258013392,
+      "min": 183.36478004769788,
+      "max": 187.93739998470906,
+      "sd": 2.4052445499960013
+    },
+    "repeated_al": {
+      "mean": 2.981620302150597,
+      "min": 2.943950177935943,
+      "max": 3.002742230347349,
+      "sd": 0.032703340047639654
+    },
+    "prompts_with_output_changes": 29,
+    "mean_engine_ttft_ms": null,
+    "e2e_ms_per_verify": 16.023779968882174,
+    "repeated_e2e_ms_per_verify": {
+      "mean": 16.023450044419146,
+      "min": 15.953016793956046,
+      "max": 16.06217717915905,
+      "sd": 0.061097919400800685
+    },
+    "accepted_histogram": [
+      1211,
+      771,
+      334,
+      240,
+      172,
+      108,
+      85,
+      389
+    ],
+    "zero_fraction": 0.3658610271903323,
+    "one_fraction": 0.23293051359516617,
+    "zero_or_one_fraction": 0.5987915407854985
+  },
+  "paired": {
+    "speedup": 1.0510634552919922,
+    "speed_delta_pct": 5.106345529199219,
+    "latency_speedup": 1.0521296588376323,
+    "latency_delta_pct": -4.954680100475817,
+    "paired_repeat_speedup": {
+      "mean": 1.0510907952497672,
+      "min": 1.0358080946188508,
+      "max": 1.0604585944703038,
+      "sd": 0.01334733418149504
+    },
+    "paired_repeat_latency_speedup": {
+      "mean": 1.0523000603011083,
+      "min": 1.023923823001847,
+      "max": 1.0673273879305545,
+      "sd": 0.02458886748428629
+    },
+    "faster_prompts": 17,
+    "prompts": 29,
+    "higher_throughput_prompts": 19,
+    "al_delta_pct": 6.700410569566673,
+    "speedup_ci95": [
+      1.020703841346337,
+      1.0797835239917162
+    ],
+    "latency_speedup_ci95": [
+      1.0225114869112886,
+      1.0814121887232235
+    ],
+    "al_ratio_ci95": [
+      1.0305756481135768,
+      1.1001700188066563
+    ]
+  },
+  "draws": 2000,
+  "caveat": "Prompt bootstrap, no adjustment for search or run order. Proposal counts are nominal for dynamic runs. Use the physical trace for the actual target width."
+}
