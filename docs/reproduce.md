@@ -7,9 +7,10 @@
 在单卡 Linux Blackwell 环境上，先按第二节准备 CUDA、Python 和 uv。下列安装模式只拉取主模型，跳过两个训练起点。模型仓只需草稿、配置和冻结收据。初次使用前，请审阅锁定的主模型分词代码和引擎补丁。
 
 ```bash
-bash scripts/setup.sh --inference
+env -u SGLANG_SRC bash scripts/setup.sh --inference
 HF_HUB_OFFLINE=0 env/train/bin/hf download Anionex/Qwen4-35B-A3B-DFlash2-CJK \
-  model.safetensors config.json candidate.lock.json --local-dir models/cjk
+  model.safetensors config.json candidate.lock.json --revision d4ce890a05d102b848d33585e4a2747510a419b1 --local-dir models/cjk
+cmp evidence/release/candidate.lock.json models/cjk/candidate.lock.json
 bash scripts/infer.sh '请用两句话解释为什么海边每天会有涨潮和退潮。'
 ```
 

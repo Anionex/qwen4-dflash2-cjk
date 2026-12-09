@@ -20,7 +20,8 @@
 ```bash
 env -u SGLANG_SRC bash scripts/setup.sh --inference
 HF_HUB_OFFLINE=0 env/train/bin/hf download Anionex/Qwen4-35B-A3B-DFlash2-CJK \
-  model.safetensors config.json candidate.lock.json --local-dir models/cjk
+  model.safetensors config.json candidate.lock.json --revision d4ce890a05d102b848d33585e4a2747510a419b1 --local-dir models/cjk
+cmp evidence/release/candidate.lock.json models/cjk/candidate.lock.json
 bash scripts/infer.sh '请用两句话解释海边为什么会涨潮和退潮。'
 ```
 
