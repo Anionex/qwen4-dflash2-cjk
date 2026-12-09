@@ -2,7 +2,8 @@
 set -eo pipefail
 d=work/capacity-v1
 src=$d/formal
-cd /root/autodl-tmp/cjk
+cd "${CJK_ROOT:-$PWD}"
+test -f scripts/env.sh
 while [[ ! -f $d/logs/independent01.exit ]]; do sleep 20; done
 test "$(cat $d/logs/independent01.exit)" = 0
 test "$(cat $d/logs/crossbaseline01.exit)" = 0

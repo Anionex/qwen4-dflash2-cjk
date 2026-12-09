@@ -1,0 +1,4840 @@
+{
+  "plan": {
+    "modes": [
+      "ar",
+      "Tiled9600"
+    ],
+    "split": "flores200_diagnostic",
+    "counts": {
+      "Tiled9600": {
+        "token_mismatch_rows": 600,
+        "length_only_rows": 0,
+        "eligible_prompts": 200
+      }
+    },
+    "repeat_stability": {
+      "ar": {
+        "prompts": 200,
+        "varying_prompts": 200
+      },
+      "Tiled9600": {
+        "prompts": 200,
+        "varying_prompts": 200
+      }
+    },
+    "complete_sha256": {
+      "ar": "9fa7d8588c1dfa9095ad1fd21dd04dc39f602628821c4b78d6c9fd0a9f4fc3a1",
+      "Tiled9600": "b01efeeee976d50e180be0391ea8cfabf9a8226e25f9b915ccf629a62e08e436"
+    },
+    "cases": [
+      {
+        "peer": "Tiled9600",
+        "id": "flores200-0001-eng_Latn",
+        "trial": 0,
+        "position": 13,
+        "pair": [
+          59105,
+          30034
+        ],
+        "prefix_tokens": 69,
+        "prefix_sha256": "0145d2b28688f2091d25776f7df79cbade811431973e42a8b5c30706878bce14"
+      },
+      {
+        "peer": "Tiled9600",
+        "id": "flores200-0001-zho_Hans",
+        "trial": 0,
+        "position": 23,
+        "pair": [
+          109780,
+          271
+        ],
+        "prefix_tokens": 80,
+        "prefix_sha256": "142a37dc4162531de002c577ac31a7513bd6127037c1c9d26efbae71bdbbf491"
+      },
+      {
+        "peer": "Tiled9600",
+        "id": "flores200-0002-eng_Latn",
+        "trial": 0,
+        "position": 3,
+        "pair": [
+          513,
+          998
+        ],
+        "prefix_tokens": 81,
+        "prefix_sha256": "6182b60875d251c604b238963d3cf7cad112c0693dbf6cbd5ddbd2b6f8229d00"
+      },
+      {
+        "peer": "Tiled9600",
+        "id": "flores200-0002-zho_Hans",
+        "trial": 0,
+        "position": 47,
+        "pair": [
+          97563,
+          97428
+        ],
+        "prefix_tokens": 125,
+        "prefix_sha256": "98e73c1e272a80533efb8a9854f7460a7756081006ea7cc84d7c006ad177b9c8"
+      },
+      {
+        "peer": "Tiled9600",
+        "id": "flores200-0003-eng_Latn",
+        "trial": 0,
+        "position": 16,
+        "pair": [
+          506,
+          279
+        ],
+        "prefix_tokens": 82,
+        "prefix_sha256": "e2448f1a39707e32aaf95963831af9fe02ac786828d1af7868a5b8644612e624"
+      },
+      {
+        "peer": "Tiled9600",
+        "id": "flores200-0003-zho_Hans",
+        "trial": 0,
+        "position": 3,
+        "pair": [
+          130024,
+          142432
+        ],
+        "prefix_tokens": 66,
+        "prefix_sha256": "a069f578057e92f5279aec89e666b7ee5ce56e5f557ed7bee54fa92e4b3cfa69"
+      },
+      {
+        "peer": "Tiled9600",
+        "id": "flores200-0004-eng_Latn",
+        "trial": 0,
+        "position": 2,
+        "pair": [
+          4054,
+          25773
+        ],
+        "prefix_tokens": 99,
+        "prefix_sha256": "8e0755155faa721b0d40e837877a327bc966daa4a1efd2c3f2325f2a3e51ccc0"
+      },
+      {
+        "peer": "Tiled9600",
+        "id": "flores200-0004-zho_Hans",
+        "trial": 0,
+        "position": 3,
+        "pair": [
+          108763,
+          137001
+        ],
+        "prefix_tokens": 93,
+        "prefix_sha256": "66ddc6a9baf4c5ec44efffa5600c8c3d684c2143814ce48498458764c7df0d49"
+      },
+      {
+        "peer": "Tiled9600",
+        "id": "flores200-0005-eng_Latn",
+        "trial": 0,
+        "position": 19,
+        "pair": [
+          22730,
+          8858
+        ],
+        "prefix_tokens": 90,
+        "prefix_sha256": "eff0546f5a9a35dfaacf0ec221a047504b28a74390b431d93b99aa81783cfbee"
+      },
+      {
+        "peer": "Tiled9600",
+        "id": "flores200-0005-zho_Hans",
+        "trial": 0,
+        "position": 4,
+        "pair": [
+          103894,
+          96123
+        ],
+        "prefix_tokens": 78,
+        "prefix_sha256": "dc5205b3828af1d80fa837e78c4d645423f893ae6c2526f538896427c31233a0"
+      },
+      {
+        "peer": "Tiled9600",
+        "id": "flores200-0006-eng_Latn",
+        "trial": 0,
+        "position": 13,
+        "pair": [
+          5817,
+          509
+        ],
+        "prefix_tokens": 76,
+        "prefix_sha256": "64112854d9c5737c9965d078691efcb9e4a526be6af66e8e834e896d6490d98a"
+      },
+      {
+        "peer": "Tiled9600",
+        "id": "flores200-0006-zho_Hans",
+        "trial": 0,
+        "position": 5,
+        "pair": [
+          97999,
+          101672
+        ],
+        "prefix_tokens": 76,
+        "prefix_sha256": "a6e60c798ffa1d84b721e115a89644129b32f9502cb62c30244a25d740f063cd"
+      },
+      {
+        "peer": "Tiled9600",
+        "id": "flores200-0007-eng_Latn",
+        "trial": 0,
+        "position": 10,
+        "pair": [
+          321,
+          780
+        ],
+        "prefix_tokens": 54,
+        "prefix_sha256": "f260d49b064aa7486a0f2753f462340bf4173c0cbed15498b92590507bbfd5fd"
+      },
+      {
+        "peer": "Tiled9600",
+        "id": "flores200-0007-zho_Hans",
+        "trial": 0,
+        "position": 17,
+        "pair": [
+          110048,
+          112990
+        ],
+        "prefix_tokens": 63,
+        "prefix_sha256": "777772014ef06de53cd5c70c6ec48b0f8413c345413388e88d5f09b9f890edcb"
+      },
+      {
+        "peer": "Tiled9600",
+        "id": "flores200-0008-eng_Latn",
+        "trial": 0,
+        "position": 10,
+        "pair": [
+          6414,
+          7737
+        ],
+        "prefix_tokens": 72,
+        "prefix_sha256": "528019a765ae9eb52035282a636377158febff2a41949bb341d70f1b20856dd1"
+      },
+      {
+        "peer": "Tiled9600",
+        "id": "flores200-0008-zho_Hans",
+        "trial": 0,
+        "position": 1,
+        "pair": [
+          103902,
+          104980
+        ],
+        "prefix_tokens": 72,
+        "prefix_sha256": "5e2163d3e117f59cc3c6260e90050d9fb153de50fade6802821b549ba18e3651"
+      },
+      {
+        "peer": "Tiled9600",
+        "id": "flores200-0009-eng_Latn",
+        "trial": 0,
+        "position": 21,
+        "pair": [
+          557,
+          22819
+        ],
+        "prefix_tokens": 74,
+        "prefix_sha256": "6bc6ed5a1e137fa4d02693c841b4fd903148caff68be0bf4200b90551c050059"
+      },
+      {
+        "peer": "Tiled9600",
+        "id": "flores200-0009-zho_Hans",
+        "trial": 0,
+        "position": 21,
+        "pair": [
+          142574,
+          108553
+        ],
+        "prefix_tokens": 76,
+        "prefix_sha256": "dbacb2417ba47c90ceb1a5df239850e842eaf555aafeb3b8926d28101bb07a92"
+      },
+      {
+        "peer": "Tiled9600",
+        "id": "flores200-0010-eng_Latn",
+        "trial": 0,
+        "position": 21,
+        "pair": [
+          279,
+          2107
+        ],
+        "prefix_tokens": 70,
+        "prefix_sha256": "cfbaa4fc691fc7788320807466083ee32fbcfcec5dbce163957aaba0bad4bc8c"
+      },
+      {
+        "peer": "Tiled9600",
+        "id": "flores200-0010-zho_Hans",
+        "trial": 0,
+        "position": 7,
+        "pair": [
+          109564,
+          95889
+        ],
+        "prefix_tokens": 63,
+        "prefix_sha256": "683f268f240b78704be48d88baf58c346829847b9933258df7d73da8190545e3"
+      },
+      {
+        "peer": "Tiled9600",
+        "id": "flores200-0011-eng_Latn",
+        "trial": 0,
+        "position": 1,
+        "pair": [
+          12558,
+          35916
+        ],
+        "prefix_tokens": 62,
+        "prefix_sha256": "80bc41bab158b7eff520582dd79f0641b5ad6dcc1cda4f984e26b05f0692b0c5"
+      },
+      {
+        "peer": "Tiled9600",
+        "id": "flores200-0011-zho_Hans",
+        "trial": 0,
+        "position": 4,
+        "pair": [
+          310,
+          2272
+        ],
+        "prefix_tokens": 66,
+        "prefix_sha256": "e2de2402aaff758038d7bf12b9a072fe0da4494bc98995371708544e807c394a"
+      },
+      {
+        "peer": "Tiled9600",
+        "id": "flores200-0012-eng_Latn",
+        "trial": 0,
+        "position": 9,
+        "pair": [
+          78795,
+          47978
+        ],
+        "prefix_tokens": 72,
+        "prefix_sha256": "59b073f1442f63754f4f41db6739ddbfd39e7f3e2eb26ab4cd3e6d99ef70d310"
+      },
+      {
+        "peer": "Tiled9600",
+        "id": "flores200-0012-zho_Hans",
+        "trial": 0,
+        "position": 47,
+        "pair": [
+          101673,
+          96128
+        ],
+        "prefix_tokens": 118,
+        "prefix_sha256": "1629d5c35e6c64fde913651177de0308aa447718dbc998885813962016d08f01"
+      },
+      {
+        "peer": "Tiled9600",
+        "id": "flores200-0013-eng_Latn",
+        "trial": 0,
+        "position": 11,
+        "pair": [
+          21322,
+          5129
+        ],
+        "prefix_tokens": 75,
+        "prefix_sha256": "af3b1f63b2b86239e3dba47cfdf23e9b4c96704230dec53f82d1cdff76815d60"
+      },
+      {
+        "peer": "Tiled9600",
+        "id": "flores200-0013-zho_Hans",
+        "trial": 0,
+        "position": 44,
+        "pair": [
+          100586,
+          110521
+        ],
+        "prefix_tokens": 107,
+        "prefix_sha256": "6579c525b51d063b19962b8f2cbabf1387994eb768050f9e6709b003cc6d2061"
+      },
+      {
+        "peer": "Tiled9600",
+        "id": "flores200-0014-eng_Latn",
+        "trial": 0,
+        "position": 11,
+        "pair": [
+          660,
+          279
+        ],
+        "prefix_tokens": 77,
+        "prefix_sha256": "ffce82fe88598735d2aaac1ecfd217b3d55a73ca7d03920cc4f0a966f8b42ed1"
+      },
+      {
+        "peer": "Tiled9600",
+        "id": "flores200-0014-zho_Hans",
+        "trial": 0,
+        "position": 14,
+        "pair": [
+          3709,
+          1710
+        ],
+        "prefix_tokens": 74,
+        "prefix_sha256": "441374976a5fd244c115c25b310fea25a1d61fce2510b8295c7a0e826599440b"
+      },
+      {
+        "peer": "Tiled9600",
+        "id": "flores200-0015-eng_Latn",
+        "trial": 0,
+        "position": 5,
+        "pair": [
+          14406,
+          51690
+        ],
+        "prefix_tokens": 80,
+        "prefix_sha256": "7189fb9a4e0d1954ca8d47781179a6adaff0f13af582a2a46251d456859259f2"
+      },
+      {
+        "peer": "Tiled9600",
+        "id": "flores200-0015-zho_Hans",
+        "trial": 0,
+        "position": 37,
+        "pair": [
+          117519,
+          99453
+        ],
+        "prefix_tokens": 105,
+        "prefix_sha256": "0e6fe577e04fc039bbafea131c6fd4550a9ebd378983acde7340a66d4670e156"
+      },
+      {
+        "peer": "Tiled9600",
+        "id": "flores200-0016-eng_Latn",
+        "trial": 0,
+        "position": 12,
+        "pair": [
+          28539,
+          11
+        ],
+        "prefix_tokens": 92,
+        "prefix_sha256": "496e0c3a7a7bb6e3359383bbadcd42a57b585a2d585a8713f8ef486f66bd0c8c"
+      },
+      {
+        "peer": "Tiled9600",
+        "id": "flores200-0016-zho_Hans",
+        "trial": 0,
+        "position": 4,
+        "pair": [
+          100601,
+          95954
+        ],
+        "prefix_tokens": 86,
+        "prefix_sha256": "a4aaad6d528df9095093e47df31268c22d5af8a10c69cd699e88e39d4fe9078b"
+      }
+    ]
+  },
+  "repeats": 2,
+  "findings": [
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0001-eng_Latn",
+      "trial": 0,
+      "position": 13,
+      "pair": [
+        59105,
+        30034
+      ],
+      "prefix_tokens": 69,
+      "prefix_sha256": "0145d2b28688f2091d25776f7df79cbade811431973e42a8b5c30706878bce14",
+      "outcome": "divergence_not_reproduced",
+      "sides": {
+        "ar": {
+          "control_reproduced": false,
+          "traced_reproduced": 0,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 30034,
+            "logprob": -0.21904906630516052,
+            "top2": [
+              {
+                "id": 30034,
+                "logprob": -0.21904906630516052
+              },
+              {
+                "id": 93699,
+                "logprob": -2.2190489768981934
+              }
+            ],
+            "top2_gap": 1.9999999105930328,
+            "pair_logprobs": [
+              -4.344048976898193,
+              -0.21904906630516052
+            ],
+            "baseline_minus_peer": -4.124999910593033,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 30034,
+              "logprob": -0.4800565242767334,
+              "top2": [
+                {
+                  "id": 30034,
+                  "logprob": -0.4800565242767334
+                },
+                {
+                  "id": 93699,
+                  "logprob": -1.3550565242767334
+                }
+              ],
+              "top2_gap": 0.875,
+              "pair_logprobs": [
+                -2.3550565242767334,
+                -0.4800565242767334
+              ],
+              "baseline_minus_peer": -1.875,
+              "deficit": 0.0
+            }
+          ]
+        },
+        "Tiled9600": {
+          "control_reproduced": false,
+          "traced_reproduced": 1,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 30034,
+            "logprob": -0.21904906630516052,
+            "top2": [
+              {
+                "id": 30034,
+                "logprob": -0.21904906630516052
+              },
+              {
+                "id": 93699,
+                "logprob": -2.2190489768981934
+              }
+            ],
+            "top2_gap": 1.9999999105930328,
+            "pair_logprobs": [
+              -4.344048976898193,
+              -0.21904906630516052
+            ],
+            "baseline_minus_peer": -4.124999910593033,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 93699,
+              "logprob": -1.068758487701416,
+              "top2": [
+                {
+                  "id": 93699,
+                  "logprob": -1.068758487701416
+                },
+                {
+                  "id": 30034,
+                  "logprob": -1.193758487701416
+                }
+              ],
+              "top2_gap": 0.125,
+              "pair_logprobs": [
+                -1.318758487701416,
+                -1.193758487701416
+              ],
+              "baseline_minus_peer": -0.125,
+              "deficit": 0.0
+            },
+            {
+              "emitted": 30034,
+              "logprob": -0.6610254049301147,
+              "top2": [
+                {
+                  "id": 30034,
+                  "logprob": -0.6610254049301147
+                },
+                {
+                  "id": 93699,
+                  "logprob": -1.1610254049301147
+                }
+              ],
+              "top2_gap": 0.5,
+              "pair_logprobs": [
+                -2.5360255241394043,
+                -0.6610254049301147
+              ],
+              "baseline_minus_peer": -1.8750001192092896,
+              "deficit": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0001-zho_Hans",
+      "trial": 0,
+      "position": 23,
+      "pair": [
+        109780,
+        271
+      ],
+      "prefix_tokens": 80,
+      "prefix_sha256": "142a37dc4162531de002c577ac31a7513bd6127037c1c9d26efbae71bdbbf491",
+      "outcome": "divergence_not_reproduced",
+      "sides": {
+        "ar": {
+          "control_reproduced": true,
+          "traced_reproduced": 0,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 109780,
+            "logprob": -1.121885061264038,
+            "top2": [
+              {
+                "id": 109780,
+                "logprob": -1.121885061264038
+              },
+              {
+                "id": 271,
+                "logprob": -2.621885061264038
+              }
+            ],
+            "top2_gap": 1.5,
+            "pair_logprobs": [
+              -1.121885061264038,
+              -2.621885061264038
+            ],
+            "baseline_minus_peer": 1.5,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 271,
+              "logprob": -1.5340136289596558,
+              "top2": [
+                {
+                  "id": 271,
+                  "logprob": -1.5340136289596558
+                },
+                {
+                  "id": 109780,
+                  "logprob": -1.9715136289596558
+                }
+              ],
+              "top2_gap": 0.4375,
+              "pair_logprobs": [
+                -1.9715136289596558,
+                -1.5340136289596558
+              ],
+              "baseline_minus_peer": -0.4375,
+              "deficit": 0.0
+            },
+            {
+              "emitted": 271,
+              "logprob": -1.484693169593811,
+              "top2": [
+                {
+                  "id": 271,
+                  "logprob": -1.484693169593811
+                },
+                {
+                  "id": 109780,
+                  "logprob": -1.609693169593811
+                }
+              ],
+              "top2_gap": 0.125,
+              "pair_logprobs": [
+                -1.609693169593811,
+                -1.484693169593811
+              ],
+              "baseline_minus_peer": -0.125,
+              "deficit": 0.0
+            }
+          ]
+        },
+        "Tiled9600": {
+          "control_reproduced": false,
+          "traced_reproduced": 0,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 109780,
+            "logprob": -1.121885061264038,
+            "top2": [
+              {
+                "id": 109780,
+                "logprob": -1.121885061264038
+              },
+              {
+                "id": 271,
+                "logprob": -2.621885061264038
+              }
+            ],
+            "top2_gap": 1.5,
+            "pair_logprobs": [
+              -1.121885061264038,
+              -2.621885061264038
+            ],
+            "baseline_minus_peer": 1.5,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 109780,
+              "logprob": -0.9691005945205688,
+              "top2": [
+                {
+                  "id": 109780,
+                  "logprob": -0.9691005945205688
+                },
+                {
+                  "id": 271,
+                  "logprob": -1.7191005945205688
+                }
+              ],
+              "top2_gap": 0.75,
+              "pair_logprobs": [
+                -0.9691005945205688,
+                -1.7191005945205688
+              ],
+              "baseline_minus_peer": 0.75,
+              "deficit": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0002-eng_Latn",
+      "trial": 0,
+      "position": 3,
+      "pair": [
+        513,
+        998
+      ],
+      "prefix_tokens": 81,
+      "prefix_sha256": "6182b60875d251c604b238963d3cf7cad112c0693dbf6cbd5ddbd2b6f8229d00",
+      "outcome": "target_order_reversed",
+      "sides": {
+        "ar": {
+          "control_reproduced": true,
+          "traced_reproduced": 2,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 998,
+            "logprob": -0.6446477174758911,
+            "top2": [
+              {
+                "id": 998,
+                "logprob": -0.6446477174758911
+              },
+              {
+                "id": 513,
+                "logprob": -0.7696477174758911
+              }
+            ],
+            "top2_gap": 0.125,
+            "pair_logprobs": [
+              -0.7696477174758911,
+              -0.6446477174758911
+            ],
+            "baseline_minus_peer": -0.125,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 513,
+              "logprob": -0.3553754389286041,
+              "top2": [
+                {
+                  "id": 513,
+                  "logprob": -0.3553754389286041
+                },
+                {
+                  "id": 998,
+                  "logprob": -1.6053754091262817
+                }
+              ],
+              "top2_gap": 1.2499999701976776,
+              "pair_logprobs": [
+                -0.3553754389286041,
+                -1.6053754091262817
+              ],
+              "baseline_minus_peer": 1.2499999701976776,
+              "deficit": 0.0
+            },
+            {
+              "emitted": 513,
+              "logprob": -0.5683308243751526,
+              "top2": [
+                {
+                  "id": 513,
+                  "logprob": -0.5683308243751526
+                },
+                {
+                  "id": 998,
+                  "logprob": -1.0683307647705078
+                }
+              ],
+              "top2_gap": 0.4999999403953552,
+              "pair_logprobs": [
+                -0.5683308243751526,
+                -1.0683307647705078
+              ],
+              "baseline_minus_peer": 0.4999999403953552,
+              "deficit": 0.0
+            }
+          ]
+        },
+        "Tiled9600": {
+          "control_reproduced": true,
+          "traced_reproduced": 2,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 998,
+            "logprob": -0.6446477174758911,
+            "top2": [
+              {
+                "id": 998,
+                "logprob": -0.6446477174758911
+              },
+              {
+                "id": 513,
+                "logprob": -0.7696477174758911
+              }
+            ],
+            "top2_gap": 0.125,
+            "pair_logprobs": [
+              -0.7696477174758911,
+              -0.6446477174758911
+            ],
+            "baseline_minus_peer": -0.125,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 998,
+              "logprob": -0.47697317600250244,
+              "top2": [
+                {
+                  "id": 998,
+                  "logprob": -0.47697317600250244
+                },
+                {
+                  "id": 513,
+                  "logprob": -1.3519731760025024
+                }
+              ],
+              "top2_gap": 0.875,
+              "pair_logprobs": [
+                -1.3519731760025024,
+                -0.47697317600250244
+              ],
+              "baseline_minus_peer": -0.875,
+              "deficit": 0.0
+            },
+            {
+              "emitted": 998,
+              "logprob": -0.6778546571731567,
+              "top2": [
+                {
+                  "id": 998,
+                  "logprob": -0.6778546571731567
+                },
+                {
+                  "id": 513,
+                  "logprob": -1.0528546571731567
+                }
+              ],
+              "top2_gap": 0.375,
+              "pair_logprobs": [
+                -1.0528546571731567,
+                -0.6778546571731567
+              ],
+              "baseline_minus_peer": -0.375,
+              "deficit": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0002-zho_Hans",
+      "trial": 0,
+      "position": 47,
+      "pair": [
+        97563,
+        97428
+      ],
+      "prefix_tokens": 125,
+      "prefix_sha256": "98e73c1e272a80533efb8a9854f7460a7756081006ea7cc84d7c006ad177b9c8",
+      "outcome": "prefix_changed",
+      "sides": {
+        "ar": {
+          "control_reproduced": false,
+          "traced_reproduced": 1,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 97563,
+            "logprob": -0.5319662094116211,
+            "top2": [
+              {
+                "id": 97563,
+                "logprob": -0.5319662094116211
+              },
+              {
+                "id": 97428,
+                "logprob": -1.156966209411621
+              }
+            ],
+            "top2_gap": 0.625,
+            "pair_logprobs": [
+              -0.5319662094116211,
+              -1.156966209411621
+            ],
+            "baseline_minus_peer": 0.625,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 97563,
+              "logprob": -0.8495547771453857,
+              "top2": [
+                {
+                  "id": 97563,
+                  "logprob": -0.8495547771453857
+                },
+                {
+                  "id": 97428,
+                  "logprob": -1.0995547771453857
+                }
+              ],
+              "top2_gap": 0.25,
+              "pair_logprobs": [
+                -0.8495547771453857,
+                -1.0995547771453857
+              ],
+              "baseline_minus_peer": 0.25,
+              "deficit": 0.0
+            }
+          ]
+        },
+        "Tiled9600": {
+          "control_reproduced": false,
+          "traced_reproduced": 0,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 97563,
+            "logprob": -0.5319662094116211,
+            "top2": [
+              {
+                "id": 97563,
+                "logprob": -0.5319662094116211
+              },
+              {
+                "id": 97428,
+                "logprob": -1.156966209411621
+              }
+            ],
+            "top2_gap": 0.625,
+            "pair_logprobs": [
+              -0.5319662094116211,
+              -1.156966209411621
+            ],
+            "baseline_minus_peer": 0.625,
+            "deficit": 0.0
+          },
+          "aligned_scores": []
+        }
+      }
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0003-eng_Latn",
+      "trial": 0,
+      "position": 16,
+      "pair": [
+        506,
+        279
+      ],
+      "prefix_tokens": 82,
+      "prefix_sha256": "e2448f1a39707e32aaf95963831af9fe02ac786828d1af7868a5b8644612e624",
+      "outcome": "divergence_not_reproduced",
+      "sides": {
+        "ar": {
+          "control_reproduced": true,
+          "traced_reproduced": 1,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 506,
+            "logprob": -1.1589994430541992,
+            "top2": [
+              {
+                "id": 506,
+                "logprob": -1.1589994430541992
+              },
+              {
+                "id": 567,
+                "logprob": -1.5339994430541992
+              }
+            ],
+            "top2_gap": 0.375,
+            "pair_logprobs": [
+              -1.1589994430541992,
+              -1.9089994430541992
+            ],
+            "baseline_minus_peer": 0.75,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 279,
+              "logprob": -1.397466778755188,
+              "top2": [
+                {
+                  "id": 279,
+                  "logprob": -1.397466778755188
+                },
+                {
+                  "id": 506,
+                  "logprob": -1.522466778755188
+                }
+              ],
+              "top2_gap": 0.125,
+              "pair_logprobs": [
+                -1.522466778755188,
+                -1.397466778755188
+              ],
+              "baseline_minus_peer": -0.125,
+              "deficit": 0.0
+            },
+            {
+              "emitted": 506,
+              "logprob": -1.5904937982559204,
+              "top2": [
+                {
+                  "id": 567,
+                  "logprob": -1.5904937982559204
+                },
+                {
+                  "id": 506,
+                  "logprob": -1.5904937982559204
+                }
+              ],
+              "top2_gap": 0.0,
+              "pair_logprobs": [
+                -1.5904937982559204,
+                -1.8404937982559204
+              ],
+              "baseline_minus_peer": 0.25,
+              "deficit": 0.0
+            }
+          ]
+        },
+        "Tiled9600": {
+          "control_reproduced": false,
+          "traced_reproduced": 0,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 506,
+            "logprob": -1.1589994430541992,
+            "top2": [
+              {
+                "id": 506,
+                "logprob": -1.1589994430541992
+              },
+              {
+                "id": 567,
+                "logprob": -1.5339994430541992
+              }
+            ],
+            "top2_gap": 0.375,
+            "pair_logprobs": [
+              -1.1589994430541992,
+              -1.9089994430541992
+            ],
+            "baseline_minus_peer": 0.75,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 506,
+              "logprob": -1.000098705291748,
+              "top2": [
+                {
+                  "id": 506,
+                  "logprob": -1.000098705291748
+                },
+                {
+                  "id": 567,
+                  "logprob": -1.125098705291748
+                }
+              ],
+              "top2_gap": 0.125,
+              "pair_logprobs": [
+                -1.000098705291748,
+                -2.625098705291748
+              ],
+              "baseline_minus_peer": 1.625,
+              "deficit": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0003-zho_Hans",
+      "trial": 0,
+      "position": 3,
+      "pair": [
+        130024,
+        142432
+      ],
+      "prefix_tokens": 66,
+      "prefix_sha256": "a069f578057e92f5279aec89e666b7ee5ce56e5f557ed7bee54fa92e4b3cfa69",
+      "outcome": "tie_within_tolerance",
+      "sides": {
+        "ar": {
+          "control_reproduced": true,
+          "traced_reproduced": 2,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 142432,
+            "logprob": -0.43597179651260376,
+            "top2": [
+              {
+                "id": 142432,
+                "logprob": -0.43597179651260376
+              },
+              {
+                "id": 98688,
+                "logprob": -1.685971736907959
+              }
+            ],
+            "top2_gap": 1.2499999403953552,
+            "pair_logprobs": [
+              -3.435971736907959,
+              -0.43597179651260376
+            ],
+            "baseline_minus_peer": -2.9999999403953552,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 130024,
+              "logprob": -0.9406751394271851,
+              "top2": [
+                {
+                  "id": 142432,
+                  "logprob": -0.9406751394271851
+                },
+                {
+                  "id": 130024,
+                  "logprob": -0.9406751394271851
+                }
+              ],
+              "top2_gap": 0.0,
+              "pair_logprobs": [
+                -0.9406751394271851,
+                -0.9406751394271851
+              ],
+              "baseline_minus_peer": 0.0,
+              "deficit": 0.0
+            },
+            {
+              "emitted": 130024,
+              "logprob": -0.9406751394271851,
+              "top2": [
+                {
+                  "id": 142432,
+                  "logprob": -0.9406751394271851
+                },
+                {
+                  "id": 130024,
+                  "logprob": -0.9406751394271851
+                }
+              ],
+              "top2_gap": 0.0,
+              "pair_logprobs": [
+                -0.9406751394271851,
+                -0.9406751394271851
+              ],
+              "baseline_minus_peer": 0.0,
+              "deficit": 0.0
+            }
+          ]
+        },
+        "Tiled9600": {
+          "control_reproduced": false,
+          "traced_reproduced": 1,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 142432,
+            "logprob": -0.43597179651260376,
+            "top2": [
+              {
+                "id": 142432,
+                "logprob": -0.43597179651260376
+              },
+              {
+                "id": 98688,
+                "logprob": -1.685971736907959
+              }
+            ],
+            "top2_gap": 1.2499999403953552,
+            "pair_logprobs": [
+              -3.435971736907959,
+              -0.43597179651260376
+            ],
+            "baseline_minus_peer": -2.9999999403953552,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 98647,
+              "logprob": -1.1059472560882568,
+              "top2": [
+                {
+                  "id": 130024,
+                  "logprob": -1.1059472560882568
+                },
+                {
+                  "id": 98647,
+                  "logprob": -1.1059472560882568
+                }
+              ],
+              "top2_gap": 0.0,
+              "pair_logprobs": [
+                -1.1059472560882568,
+                -1.7309472560882568
+              ],
+              "baseline_minus_peer": 0.625,
+              "deficit": 0.0
+            },
+            {
+              "emitted": 142432,
+              "logprob": -0.40804171562194824,
+              "top2": [
+                {
+                  "id": 142432,
+                  "logprob": -0.40804171562194824
+                },
+                {
+                  "id": 98647,
+                  "logprob": -1.9080417156219482
+                }
+              ],
+              "top2_gap": 1.5,
+              "pair_logprobs": [
+                -2.0330417156219482,
+                -0.40804171562194824
+              ],
+              "baseline_minus_peer": -1.625,
+              "deficit": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0004-eng_Latn",
+      "trial": 0,
+      "position": 2,
+      "pair": [
+        4054,
+        25773
+      ],
+      "prefix_tokens": 99,
+      "prefix_sha256": "8e0755155faa721b0d40e837877a327bc966daa4a1efd2c3f2325f2a3e51ccc0",
+      "outcome": "divergence_not_reproduced",
+      "sides": {
+        "ar": {
+          "control_reproduced": true,
+          "traced_reproduced": 1,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 8318,
+            "logprob": -1.9051812887191772,
+            "top2": [
+              {
+                "id": 8318,
+                "logprob": -1.9051812887191772
+              },
+              {
+                "id": 25773,
+                "logprob": -2.030181407928467
+              }
+            ],
+            "top2_gap": 0.12500011920928955,
+            "pair_logprobs": [
+              -3.217681407928467,
+              -2.030181407928467
+            ],
+            "baseline_minus_peer": -1.1875,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 4054,
+              "logprob": -1.7315748929977417,
+              "top2": [
+                {
+                  "id": 4054,
+                  "logprob": -1.7315748929977417
+                },
+                {
+                  "id": 25773,
+                  "logprob": -2.4815750122070312
+                }
+              ],
+              "top2_gap": 0.7500001192092896,
+              "pair_logprobs": [
+                -1.7315748929977417,
+                -2.4815750122070312
+              ],
+              "baseline_minus_peer": 0.7500001192092896,
+              "deficit": 0.0
+            },
+            {
+              "emitted": 25773,
+              "logprob": -1.4108465909957886,
+              "top2": [
+                {
+                  "id": 25773,
+                  "logprob": -1.4108465909957886
+                },
+                {
+                  "id": 13942,
+                  "logprob": -2.035846710205078
+                }
+              ],
+              "top2_gap": 0.6250001192092896,
+              "pair_logprobs": [
+                -3.348346710205078,
+                -1.4108465909957886
+              ],
+              "baseline_minus_peer": -1.9375001192092896,
+              "deficit": 0.0
+            }
+          ]
+        },
+        "Tiled9600": {
+          "control_reproduced": false,
+          "traced_reproduced": 0,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 8318,
+            "logprob": -1.9051812887191772,
+            "top2": [
+              {
+                "id": 8318,
+                "logprob": -1.9051812887191772
+              },
+              {
+                "id": 25773,
+                "logprob": -2.030181407928467
+              }
+            ],
+            "top2_gap": 0.12500011920928955,
+            "pair_logprobs": [
+              -3.217681407928467,
+              -2.030181407928467
+            ],
+            "baseline_minus_peer": -1.1875,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 8318,
+              "logprob": -2.538717746734619,
+              "top2": [
+                {
+                  "id": 8318,
+                  "logprob": -2.538717746734619
+                },
+                {
+                  "id": 13942,
+                  "logprob": -2.663717746734619
+                }
+              ],
+              "top2_gap": 0.125,
+              "pair_logprobs": [
+                -2.726217746734619,
+                -2.726217746734619
+              ],
+              "baseline_minus_peer": 0.0,
+              "deficit": 0.0
+            },
+            {
+              "emitted": 13942,
+              "logprob": -1.9160913228988647,
+              "top2": [
+                {
+                  "id": 13942,
+                  "logprob": -1.9160913228988647
+                },
+                {
+                  "id": 25773,
+                  "logprob": -2.2910914421081543
+                }
+              ],
+              "top2_gap": 0.37500011920928955,
+              "pair_logprobs": [
+                -3.4785914421081543,
+                -2.2910914421081543
+              ],
+              "baseline_minus_peer": -1.1875,
+              "deficit": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0004-zho_Hans",
+      "trial": 0,
+      "position": 3,
+      "pair": [
+        108763,
+        137001
+      ],
+      "prefix_tokens": 93,
+      "prefix_sha256": "66ddc6a9baf4c5ec44efffa5600c8c3d684c2143814ce48498458764c7df0d49",
+      "outcome": "target_order_reversed",
+      "sides": {
+        "ar": {
+          "control_reproduced": true,
+          "traced_reproduced": 2,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 108763,
+            "logprob": -0.37650513648986816,
+            "top2": [
+              {
+                "id": 108763,
+                "logprob": -0.37650513648986816
+              },
+              {
+                "id": 137001,
+                "logprob": -1.3765051364898682
+              }
+            ],
+            "top2_gap": 1.0,
+            "pair_logprobs": [
+              -0.37650513648986816,
+              -1.3765051364898682
+            ],
+            "baseline_minus_peer": 1.0,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 108763,
+              "logprob": -0.7276827692985535,
+              "top2": [
+                {
+                  "id": 137001,
+                  "logprob": -0.7276827692985535
+                },
+                {
+                  "id": 108763,
+                  "logprob": -0.7276827692985535
+                }
+              ],
+              "top2_gap": 0.0,
+              "pair_logprobs": [
+                -0.7276827692985535,
+                -0.7276827692985535
+              ],
+              "baseline_minus_peer": 0.0,
+              "deficit": 0.0
+            },
+            {
+              "emitted": 108763,
+              "logprob": -0.6667953133583069,
+              "top2": [
+                {
+                  "id": 108763,
+                  "logprob": -0.6667953133583069
+                },
+                {
+                  "id": 137001,
+                  "logprob": -0.7917953133583069
+                }
+              ],
+              "top2_gap": 0.125,
+              "pair_logprobs": [
+                -0.6667953133583069,
+                -0.7917953133583069
+              ],
+              "baseline_minus_peer": 0.125,
+              "deficit": 0.0
+            }
+          ]
+        },
+        "Tiled9600": {
+          "control_reproduced": false,
+          "traced_reproduced": 1,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 108763,
+            "logprob": -0.37650513648986816,
+            "top2": [
+              {
+                "id": 108763,
+                "logprob": -0.37650513648986816
+              },
+              {
+                "id": 137001,
+                "logprob": -1.3765051364898682
+              }
+            ],
+            "top2_gap": 1.0,
+            "pair_logprobs": [
+              -0.37650513648986816,
+              -1.3765051364898682
+            ],
+            "baseline_minus_peer": 1.0,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 137001,
+              "logprob": -0.6901774406433105,
+              "top2": [
+                {
+                  "id": 137001,
+                  "logprob": -0.6901774406433105
+                },
+                {
+                  "id": 108763,
+                  "logprob": -0.9401774406433105
+                }
+              ],
+              "top2_gap": 0.25,
+              "pair_logprobs": [
+                -0.9401774406433105,
+                -0.6901774406433105
+              ],
+              "baseline_minus_peer": -0.25,
+              "deficit": 0.0
+            },
+            {
+              "emitted": 108763,
+              "logprob": -0.6884877681732178,
+              "top2": [
+                {
+                  "id": 108763,
+                  "logprob": -0.6884877681732178
+                },
+                {
+                  "id": 137001,
+                  "logprob": -0.8134877681732178
+                }
+              ],
+              "top2_gap": 0.125,
+              "pair_logprobs": [
+                -0.6884877681732178,
+                -0.8134877681732178
+              ],
+              "baseline_minus_peer": 0.125,
+              "deficit": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0005-eng_Latn",
+      "trial": 0,
+      "position": 19,
+      "pair": [
+        22730,
+        8858
+      ],
+      "prefix_tokens": 90,
+      "prefix_sha256": "eff0546f5a9a35dfaacf0ec221a047504b28a74390b431d93b99aa81783cfbee",
+      "outcome": "target_order_reversed",
+      "sides": {
+        "ar": {
+          "control_reproduced": true,
+          "traced_reproduced": 2,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 8858,
+            "logprob": -0.4288522005081177,
+            "top2": [
+              {
+                "id": 8858,
+                "logprob": -0.4288522005081177
+              },
+              {
+                "id": 22730,
+                "logprob": -1.0538522005081177
+              }
+            ],
+            "top2_gap": 0.625,
+            "pair_logprobs": [
+              -1.0538522005081177,
+              -0.4288522005081177
+            ],
+            "baseline_minus_peer": -0.625,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 22730,
+              "logprob": -0.6329150199890137,
+              "top2": [
+                {
+                  "id": 22730,
+                  "logprob": -0.6329150199890137
+                },
+                {
+                  "id": 8858,
+                  "logprob": -0.7579150199890137
+                }
+              ],
+              "top2_gap": 0.125,
+              "pair_logprobs": [
+                -0.6329150199890137,
+                -0.7579150199890137
+              ],
+              "baseline_minus_peer": 0.125,
+              "deficit": 0.0
+            },
+            {
+              "emitted": 22730,
+              "logprob": -0.5763719081878662,
+              "top2": [
+                {
+                  "id": 22730,
+                  "logprob": -0.5763719081878662
+                },
+                {
+                  "id": 8858,
+                  "logprob": -0.8263719081878662
+                }
+              ],
+              "top2_gap": 0.25,
+              "pair_logprobs": [
+                -0.5763719081878662,
+                -0.8263719081878662
+              ],
+              "baseline_minus_peer": 0.25,
+              "deficit": 0.0
+            }
+          ]
+        },
+        "Tiled9600": {
+          "control_reproduced": false,
+          "traced_reproduced": 1,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 8858,
+            "logprob": -0.4288522005081177,
+            "top2": [
+              {
+                "id": 8858,
+                "logprob": -0.4288522005081177
+              },
+              {
+                "id": 22730,
+                "logprob": -1.0538522005081177
+              }
+            ],
+            "top2_gap": 0.625,
+            "pair_logprobs": [
+              -1.0538522005081177,
+              -0.4288522005081177
+            ],
+            "baseline_minus_peer": -0.625,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 8858,
+              "logprob": -0.28146448731422424,
+              "top2": [
+                {
+                  "id": 8858,
+                  "logprob": -0.28146448731422424
+                },
+                {
+                  "id": 22730,
+                  "logprob": -1.4064644575119019
+                }
+              ],
+              "top2_gap": 1.1249999701976776,
+              "pair_logprobs": [
+                -1.4064644575119019,
+                -0.28146448731422424
+              ],
+              "baseline_minus_peer": -1.1249999701976776,
+              "deficit": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0005-zho_Hans",
+      "trial": 0,
+      "position": 4,
+      "pair": [
+        103894,
+        96123
+      ],
+      "prefix_tokens": 78,
+      "prefix_sha256": "dc5205b3828af1d80fa837e78c4d645423f893ae6c2526f538896427c31233a0",
+      "outcome": "divergence_not_reproduced",
+      "sides": {
+        "ar": {
+          "control_reproduced": true,
+          "traced_reproduced": 2,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 103894,
+            "logprob": -1.1667187213897705,
+            "top2": [
+              {
+                "id": 104258,
+                "logprob": -1.1667187213897705
+              },
+              {
+                "id": 103894,
+                "logprob": -1.1667187213897705
+              }
+            ],
+            "top2_gap": 0.0,
+            "pair_logprobs": [
+              -1.1667187213897705,
+              -1.7917187213897705
+            ],
+            "baseline_minus_peer": 0.625,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 103894,
+              "logprob": -1.0711947679519653,
+              "top2": [
+                {
+                  "id": 104258,
+                  "logprob": -1.0711947679519653
+                },
+                {
+                  "id": 103894,
+                  "logprob": -1.0711947679519653
+                }
+              ],
+              "top2_gap": 0.0,
+              "pair_logprobs": [
+                -1.0711947679519653,
+                -1.5711947679519653
+              ],
+              "baseline_minus_peer": 0.5,
+              "deficit": 0.0
+            },
+            {
+              "emitted": 103894,
+              "logprob": -0.6820133328437805,
+              "top2": [
+                {
+                  "id": 103894,
+                  "logprob": -0.6820133328437805
+                },
+                {
+                  "id": 104258,
+                  "logprob": -1.4320132732391357
+                }
+              ],
+              "top2_gap": 0.7499999403953552,
+              "pair_logprobs": [
+                -0.6820133328437805,
+                -1.6820132732391357
+              ],
+              "baseline_minus_peer": 0.9999999403953552,
+              "deficit": 0.0
+            }
+          ]
+        },
+        "Tiled9600": {
+          "control_reproduced": false,
+          "traced_reproduced": 0,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 103894,
+            "logprob": -1.1667187213897705,
+            "top2": [
+              {
+                "id": 104258,
+                "logprob": -1.1667187213897705
+              },
+              {
+                "id": 103894,
+                "logprob": -1.1667187213897705
+              }
+            ],
+            "top2_gap": 0.0,
+            "pair_logprobs": [
+              -1.1667187213897705,
+              -1.7917187213897705
+            ],
+            "baseline_minus_peer": 0.625,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 103894,
+              "logprob": -0.6378547549247742,
+              "top2": [
+                {
+                  "id": 103894,
+                  "logprob": -0.6378547549247742
+                },
+                {
+                  "id": 96123,
+                  "logprob": -1.512854814529419
+                }
+              ],
+              "top2_gap": 0.8750000596046448,
+              "pair_logprobs": [
+                -0.6378547549247742,
+                -1.512854814529419
+              ],
+              "baseline_minus_peer": 0.8750000596046448,
+              "deficit": 0.0
+            },
+            {
+              "emitted": 103894,
+              "logprob": -0.6378547549247742,
+              "top2": [
+                {
+                  "id": 103894,
+                  "logprob": -0.6378547549247742
+                },
+                {
+                  "id": 96123,
+                  "logprob": -1.512854814529419
+                }
+              ],
+              "top2_gap": 0.8750000596046448,
+              "pair_logprobs": [
+                -0.6378547549247742,
+                -1.512854814529419
+              ],
+              "baseline_minus_peer": 0.8750000596046448,
+              "deficit": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0006-eng_Latn",
+      "trial": 0,
+      "position": 13,
+      "pair": [
+        5817,
+        509
+      ],
+      "prefix_tokens": 76,
+      "prefix_sha256": "64112854d9c5737c9965d078691efcb9e4a526be6af66e8e834e896d6490d98a",
+      "outcome": "divergence_not_reproduced",
+      "sides": {
+        "ar": {
+          "control_reproduced": false,
+          "traced_reproduced": 0,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 9403,
+            "logprob": -1.0161919593811035,
+            "top2": [
+              {
+                "id": 9403,
+                "logprob": -1.0161919593811035
+              },
+              {
+                "id": 5817,
+                "logprob": -1.3911919593811035
+              }
+            ],
+            "top2_gap": 0.375,
+            "pair_logprobs": [
+              -1.3911919593811035,
+              -1.5161919593811035
+            ],
+            "baseline_minus_peer": 0.125,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 509,
+              "logprob": -0.13852179050445557,
+              "top2": [
+                {
+                  "id": 509,
+                  "logprob": -0.13852179050445557
+                },
+                {
+                  "id": 5817,
+                  "logprob": -2.513521671295166
+                }
+              ],
+              "top2_gap": 2.3749998807907104,
+              "pair_logprobs": [
+                -2.513521671295166,
+                -0.13852179050445557
+              ],
+              "baseline_minus_peer": -2.3749998807907104,
+              "deficit": 0.0
+            }
+          ]
+        },
+        "Tiled9600": {
+          "control_reproduced": false,
+          "traced_reproduced": 2,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 9403,
+            "logprob": -1.0161919593811035,
+            "top2": [
+              {
+                "id": 9403,
+                "logprob": -1.0161919593811035
+              },
+              {
+                "id": 5817,
+                "logprob": -1.3911919593811035
+              }
+            ],
+            "top2_gap": 0.375,
+            "pair_logprobs": [
+              -1.3911919593811035,
+              -1.5161919593811035
+            ],
+            "baseline_minus_peer": 0.125,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 509,
+              "logprob": -0.13299107551574707,
+              "top2": [
+                {
+                  "id": 509,
+                  "logprob": -0.13299107551574707
+                },
+                {
+                  "id": 5817,
+                  "logprob": -2.257991075515747
+                }
+              ],
+              "top2_gap": 2.125,
+              "pair_logprobs": [
+                -2.257991075515747,
+                -0.13299107551574707
+              ],
+              "baseline_minus_peer": -2.125,
+              "deficit": 0.0
+            },
+            {
+              "emitted": 509,
+              "logprob": -0.036426592618227005,
+              "top2": [
+                {
+                  "id": 509,
+                  "logprob": -0.036426592618227005
+                },
+                {
+                  "id": 5817,
+                  "logprob": -4.036426544189453
+                }
+              ],
+              "top2_gap": 3.999999951571226,
+              "pair_logprobs": [
+                -4.036426544189453,
+                -0.036426592618227005
+              ],
+              "baseline_minus_peer": -3.999999951571226,
+              "deficit": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0006-zho_Hans",
+      "trial": 0,
+      "position": 5,
+      "pair": [
+        97999,
+        101672
+      ],
+      "prefix_tokens": 76,
+      "prefix_sha256": "a6e60c798ffa1d84b721e115a89644129b32f9502cb62c30244a25d740f063cd",
+      "outcome": "divergence_not_reproduced",
+      "sides": {
+        "ar": {
+          "control_reproduced": false,
+          "traced_reproduced": 0,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 101672,
+            "logprob": -0.5468988418579102,
+            "top2": [
+              {
+                "id": 101672,
+                "logprob": -0.5468988418579102
+              },
+              {
+                "id": 98409,
+                "logprob": -2.73439884185791
+              }
+            ],
+            "top2_gap": 2.1875,
+            "pair_logprobs": [
+              -8.60939884185791,
+              -0.5468988418579102
+            ],
+            "baseline_minus_peer": -8.0625,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 101672,
+              "logprob": -1.4286978244781494,
+              "top2": [
+                {
+                  "id": 101672,
+                  "logprob": -1.4286978244781494
+                },
+                {
+                  "id": 98624,
+                  "logprob": -1.7411978244781494
+                }
+              ],
+              "top2_gap": 0.3125,
+              "pair_logprobs": [
+                -2.7411978244781494,
+                -1.4286978244781494
+              ],
+              "baseline_minus_peer": -1.3125,
+              "deficit": 0.0
+            },
+            {
+              "emitted": 101672,
+              "logprob": -1.5327179431915283,
+              "top2": [
+                {
+                  "id": 101672,
+                  "logprob": -1.5327179431915283
+                },
+                {
+                  "id": 98624,
+                  "logprob": -1.7202179431915283
+                }
+              ],
+              "top2_gap": 0.1875,
+              "pair_logprobs": [
+                -3.5952179431915283,
+                -1.5327179431915283
+              ],
+              "baseline_minus_peer": -2.0625,
+              "deficit": 0.0
+            }
+          ]
+        },
+        "Tiled9600": {
+          "control_reproduced": true,
+          "traced_reproduced": 2,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 101672,
+            "logprob": -0.5468988418579102,
+            "top2": [
+              {
+                "id": 101672,
+                "logprob": -0.5468988418579102
+              },
+              {
+                "id": 98409,
+                "logprob": -2.73439884185791
+              }
+            ],
+            "top2_gap": 2.1875,
+            "pair_logprobs": [
+              -8.60939884185791,
+              -0.5468988418579102
+            ],
+            "baseline_minus_peer": -8.0625,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 101672,
+              "logprob": -0.936863362789154,
+              "top2": [
+                {
+                  "id": 101672,
+                  "logprob": -0.936863362789154
+                },
+                {
+                  "id": 98624,
+                  "logprob": -1.7493634223937988
+                }
+              ],
+              "top2_gap": 0.8125000596046448,
+              "pair_logprobs": [
+                -3.624363422393799,
+                -0.936863362789154
+              ],
+              "baseline_minus_peer": -2.6875000596046448,
+              "deficit": 0.0
+            },
+            {
+              "emitted": 101672,
+              "logprob": -1.065688967704773,
+              "top2": [
+                {
+                  "id": 101672,
+                  "logprob": -1.065688967704773
+                },
+                {
+                  "id": 98624,
+                  "logprob": -1.815688967704773
+                }
+              ],
+              "top2_gap": 0.75,
+              "pair_logprobs": [
+                -3.6281890869140625,
+                -1.065688967704773
+              ],
+              "baseline_minus_peer": -2.5625001192092896,
+              "deficit": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0007-eng_Latn",
+      "trial": 0,
+      "position": 10,
+      "pair": [
+        321,
+        780
+      ],
+      "prefix_tokens": 54,
+      "prefix_sha256": "f260d49b064aa7486a0f2753f462340bf4173c0cbed15498b92590507bbfd5fd",
+      "outcome": "divergence_not_reproduced",
+      "sides": {
+        "ar": {
+          "control_reproduced": false,
+          "traced_reproduced": 0,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 780,
+            "logprob": -1.3508607149124146,
+            "top2": [
+              {
+                "id": 780,
+                "logprob": -1.3508607149124146
+              },
+              {
+                "id": 21575,
+                "logprob": -1.4758607149124146
+              }
+            ],
+            "top2_gap": 0.125,
+            "pair_logprobs": [
+              -2.225860595703125,
+              -1.3508607149124146
+            ],
+            "baseline_minus_peer": -0.8749998807907104,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 21575,
+              "logprob": -1.0212796926498413,
+              "top2": [
+                {
+                  "id": 21575,
+                  "logprob": -1.0212796926498413
+                },
+                {
+                  "id": 780,
+                  "logprob": -1.3962796926498413
+                }
+              ],
+              "top2_gap": 0.375,
+              "pair_logprobs": [
+                -2.521279811859131,
+                -1.3962796926498413
+              ],
+              "baseline_minus_peer": -1.1250001192092896,
+              "deficit": 0.0
+            }
+          ]
+        },
+        "Tiled9600": {
+          "control_reproduced": false,
+          "traced_reproduced": 2,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 780,
+            "logprob": -1.3508607149124146,
+            "top2": [
+              {
+                "id": 780,
+                "logprob": -1.3508607149124146
+              },
+              {
+                "id": 21575,
+                "logprob": -1.4758607149124146
+              }
+            ],
+            "top2_gap": 0.125,
+            "pair_logprobs": [
+              -2.225860595703125,
+              -1.3508607149124146
+            ],
+            "baseline_minus_peer": -0.8749998807907104,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 780,
+              "logprob": -1.5630074739456177,
+              "top2": [
+                {
+                  "id": 21575,
+                  "logprob": -1.5630074739456177
+                },
+                {
+                  "id": 780,
+                  "logprob": -1.5630074739456177
+                }
+              ],
+              "top2_gap": 0.0,
+              "pair_logprobs": [
+                -1.6880074739456177,
+                -1.5630074739456177
+              ],
+              "baseline_minus_peer": -0.125,
+              "deficit": 0.0
+            },
+            {
+              "emitted": 780,
+              "logprob": -1.4217350482940674,
+              "top2": [
+                {
+                  "id": 21575,
+                  "logprob": -1.4217350482940674
+                },
+                {
+                  "id": 780,
+                  "logprob": -1.4217350482940674
+                }
+              ],
+              "top2_gap": 0.0,
+              "pair_logprobs": [
+                -1.6717350482940674,
+                -1.4217350482940674
+              ],
+              "baseline_minus_peer": -0.25,
+              "deficit": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0007-zho_Hans",
+      "trial": 0,
+      "position": 17,
+      "pair": [
+        110048,
+        112990
+      ],
+      "prefix_tokens": 63,
+      "prefix_sha256": "777772014ef06de53cd5c70c6ec48b0f8413c345413388e88d5f09b9f890edcb",
+      "outcome": "divergence_not_reproduced",
+      "sides": {
+        "ar": {
+          "control_reproduced": false,
+          "traced_reproduced": 0,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 112990,
+            "logprob": -0.5809162259101868,
+            "top2": [
+              {
+                "id": 112990,
+                "logprob": -0.5809162259101868
+              },
+              {
+                "id": 110048,
+                "logprob": -1.330916166305542
+              }
+            ],
+            "top2_gap": 0.7499999403953552,
+            "pair_logprobs": [
+              -1.330916166305542,
+              -0.5809162259101868
+            ],
+            "baseline_minus_peer": -0.7499999403953552,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 112990,
+              "logprob": -0.5079786777496338,
+              "top2": [
+                {
+                  "id": 112990,
+                  "logprob": -0.5079786777496338
+                },
+                {
+                  "id": 110048,
+                  "logprob": -1.1329786777496338
+                }
+              ],
+              "top2_gap": 0.625,
+              "pair_logprobs": [
+                -1.1329786777496338,
+                -0.5079786777496338
+              ],
+              "baseline_minus_peer": -0.625,
+              "deficit": 0.0
+            }
+          ]
+        },
+        "Tiled9600": {
+          "control_reproduced": true,
+          "traced_reproduced": 1,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 112990,
+            "logprob": -0.5809162259101868,
+            "top2": [
+              {
+                "id": 112990,
+                "logprob": -0.5809162259101868
+              },
+              {
+                "id": 110048,
+                "logprob": -1.330916166305542
+              }
+            ],
+            "top2_gap": 0.7499999403953552,
+            "pair_logprobs": [
+              -1.330916166305542,
+              -0.5809162259101868
+            ],
+            "baseline_minus_peer": -0.7499999403953552,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 112990,
+              "logprob": -0.5013527274131775,
+              "top2": [
+                {
+                  "id": 112990,
+                  "logprob": -0.5013527274131775
+                },
+                {
+                  "id": 110048,
+                  "logprob": -1.1263527870178223
+                }
+              ],
+              "top2_gap": 0.6250000596046448,
+              "pair_logprobs": [
+                -1.1263527870178223,
+                -0.5013527274131775
+              ],
+              "baseline_minus_peer": -0.6250000596046448,
+              "deficit": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0008-eng_Latn",
+      "trial": 0,
+      "position": 10,
+      "pair": [
+        6414,
+        7737
+      ],
+      "prefix_tokens": 72,
+      "prefix_sha256": "528019a765ae9eb52035282a636377158febff2a41949bb341d70f1b20856dd1",
+      "outcome": "divergence_not_reproduced",
+      "sides": {
+        "ar": {
+          "control_reproduced": false,
+          "traced_reproduced": 0,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 6414,
+            "logprob": -0.9072545170783997,
+            "top2": [
+              {
+                "id": 6414,
+                "logprob": -0.9072545170783997
+              },
+              {
+                "id": 7737,
+                "logprob": -1.4072544574737549
+              }
+            ],
+            "top2_gap": 0.4999999403953552,
+            "pair_logprobs": [
+              -0.9072545170783997,
+              -1.4072544574737549
+            ],
+            "baseline_minus_peer": 0.4999999403953552,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 7737,
+              "logprob": -0.926001787185669,
+              "top2": [
+                {
+                  "id": 7737,
+                  "logprob": -0.926001787185669
+                },
+                {
+                  "id": 6414,
+                  "logprob": -1.676001787185669
+                }
+              ],
+              "top2_gap": 0.75,
+              "pair_logprobs": [
+                -1.676001787185669,
+                -0.926001787185669
+              ],
+              "baseline_minus_peer": -0.75,
+              "deficit": 0.0
+            },
+            {
+              "emitted": 7110,
+              "logprob": -0.7491146922111511,
+              "top2": [
+                {
+                  "id": 7110,
+                  "logprob": -0.7491146922111511
+                },
+                {
+                  "id": 6414,
+                  "logprob": -1.749114751815796
+                }
+              ],
+              "top2_gap": 1.0000000596046448,
+              "pair_logprobs": [
+                -1.749114751815796,
+                -2.124114751815796
+              ],
+              "baseline_minus_peer": 0.375,
+              "deficit": 0.0
+            }
+          ]
+        },
+        "Tiled9600": {
+          "control_reproduced": false,
+          "traced_reproduced": 0,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 6414,
+            "logprob": -0.9072545170783997,
+            "top2": [
+              {
+                "id": 6414,
+                "logprob": -0.9072545170783997
+              },
+              {
+                "id": 7737,
+                "logprob": -1.4072544574737549
+              }
+            ],
+            "top2_gap": 0.4999999403953552,
+            "pair_logprobs": [
+              -0.9072545170783997,
+              -1.4072544574737549
+            ],
+            "baseline_minus_peer": 0.4999999403953552,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 7110,
+              "logprob": -1.1433665752410889,
+              "top2": [
+                {
+                  "id": 7737,
+                  "logprob": -1.1433665752410889
+                },
+                {
+                  "id": 7110,
+                  "logprob": -1.1433665752410889
+                }
+              ],
+              "top2_gap": 0.0,
+              "pair_logprobs": [
+                -1.7683665752410889,
+                -1.1433665752410889
+              ],
+              "baseline_minus_peer": -0.625,
+              "deficit": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0008-zho_Hans",
+      "trial": 0,
+      "position": 1,
+      "pair": [
+        103902,
+        104980
+      ],
+      "prefix_tokens": 72,
+      "prefix_sha256": "5e2163d3e117f59cc3c6260e90050d9fb153de50fade6802821b549ba18e3651",
+      "outcome": "target_order_reversed",
+      "sides": {
+        "ar": {
+          "control_reproduced": true,
+          "traced_reproduced": 2,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 103902,
+            "logprob": -0.9342818856239319,
+            "top2": [
+              {
+                "id": 103902,
+                "logprob": -0.9342818856239319
+              },
+              {
+                "id": 121572,
+                "logprob": -1.559281826019287
+              }
+            ],
+            "top2_gap": 0.6249999403953552,
+            "pair_logprobs": [
+              -0.9342818856239319,
+              -1.809281826019287
+            ],
+            "baseline_minus_peer": 0.8749999403953552,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 103902,
+              "logprob": -1.3086791038513184,
+              "top2": [
+                {
+                  "id": 103902,
+                  "logprob": -1.3086791038513184
+                },
+                {
+                  "id": 104980,
+                  "logprob": -1.6836791038513184
+                }
+              ],
+              "top2_gap": 0.375,
+              "pair_logprobs": [
+                -1.3086791038513184,
+                -1.6836791038513184
+              ],
+              "baseline_minus_peer": 0.375,
+              "deficit": 0.0
+            },
+            {
+              "emitted": 103902,
+              "logprob": -1.3086791038513184,
+              "top2": [
+                {
+                  "id": 103902,
+                  "logprob": -1.3086791038513184
+                },
+                {
+                  "id": 104980,
+                  "logprob": -1.6836791038513184
+                }
+              ],
+              "top2_gap": 0.375,
+              "pair_logprobs": [
+                -1.3086791038513184,
+                -1.6836791038513184
+              ],
+              "baseline_minus_peer": 0.375,
+              "deficit": 0.0
+            }
+          ]
+        },
+        "Tiled9600": {
+          "control_reproduced": false,
+          "traced_reproduced": 1,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 103902,
+            "logprob": -0.9342818856239319,
+            "top2": [
+              {
+                "id": 103902,
+                "logprob": -0.9342818856239319
+              },
+              {
+                "id": 121572,
+                "logprob": -1.559281826019287
+              }
+            ],
+            "top2_gap": 0.6249999403953552,
+            "pair_logprobs": [
+              -0.9342818856239319,
+              -1.809281826019287
+            ],
+            "baseline_minus_peer": 0.8749999403953552,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 124599,
+              "logprob": -1.1904574632644653,
+              "top2": [
+                {
+                  "id": 124599,
+                  "logprob": -1.1904574632644653
+                },
+                {
+                  "id": 121572,
+                  "logprob": -1.3154574632644653
+                }
+              ],
+              "top2_gap": 0.125,
+              "pair_logprobs": [
+                -3.315457344055176,
+                -1.6904574632644653
+              ],
+              "baseline_minus_peer": -1.6249998807907104,
+              "deficit": 0.0
+            },
+            {
+              "emitted": 104980,
+              "logprob": -1.02570641040802,
+              "top2": [
+                {
+                  "id": 104980,
+                  "logprob": -1.02570641040802
+                },
+                {
+                  "id": 121572,
+                  "logprob": -1.52570641040802
+                }
+              ],
+              "top2_gap": 0.5,
+              "pair_logprobs": [
+                -3.4007062911987305,
+                -1.02570641040802
+              ],
+              "baseline_minus_peer": -2.3749998807907104,
+              "deficit": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0009-eng_Latn",
+      "trial": 0,
+      "position": 21,
+      "pair": [
+        557,
+        22819
+      ],
+      "prefix_tokens": 74,
+      "prefix_sha256": "6bc6ed5a1e137fa4d02693c841b4fd903148caff68be0bf4200b90551c050059",
+      "outcome": "divergence_not_reproduced",
+      "sides": {
+        "ar": {
+          "control_reproduced": true,
+          "traced_reproduced": 1,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 557,
+            "logprob": -0.5510382652282715,
+            "top2": [
+              {
+                "id": 557,
+                "logprob": -0.5510382652282715
+              },
+              {
+                "id": 22819,
+                "logprob": -2.0510382652282715
+              }
+            ],
+            "top2_gap": 1.5,
+            "pair_logprobs": [
+              -0.5510382652282715,
+              -2.0510382652282715
+            ],
+            "baseline_minus_peer": 1.5,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 557,
+              "logprob": -0.6908113956451416,
+              "top2": [
+                {
+                  "id": 557,
+                  "logprob": -0.6908113956451416
+                },
+                {
+                  "id": 22819,
+                  "logprob": -1.3158113956451416
+                }
+              ],
+              "top2_gap": 0.625,
+              "pair_logprobs": [
+                -0.6908113956451416,
+                -1.3158113956451416
+              ],
+              "baseline_minus_peer": 0.625,
+              "deficit": 0.0
+            }
+          ]
+        },
+        "Tiled9600": {
+          "control_reproduced": false,
+          "traced_reproduced": 0,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 557,
+            "logprob": -0.5510382652282715,
+            "top2": [
+              {
+                "id": 557,
+                "logprob": -0.5510382652282715
+              },
+              {
+                "id": 22819,
+                "logprob": -2.0510382652282715
+              }
+            ],
+            "top2_gap": 1.5,
+            "pair_logprobs": [
+              -0.5510382652282715,
+              -2.0510382652282715
+            ],
+            "baseline_minus_peer": 1.5,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 557,
+              "logprob": -0.7065412998199463,
+              "top2": [
+                {
+                  "id": 557,
+                  "logprob": -0.7065412998199463
+                },
+                {
+                  "id": 22819,
+                  "logprob": -1.4565412998199463
+                }
+              ],
+              "top2_gap": 0.75,
+              "pair_logprobs": [
+                -0.7065412998199463,
+                -1.4565412998199463
+              ],
+              "baseline_minus_peer": 0.75,
+              "deficit": 0.0
+            },
+            {
+              "emitted": 557,
+              "logprob": -0.6457110047340393,
+              "top2": [
+                {
+                  "id": 557,
+                  "logprob": -0.6457110047340393
+                },
+                {
+                  "id": 22819,
+                  "logprob": -1.7707109451293945
+                }
+              ],
+              "top2_gap": 1.1249999403953552,
+              "pair_logprobs": [
+                -0.6457110047340393,
+                -1.7707109451293945
+              ],
+              "baseline_minus_peer": 1.1249999403953552,
+              "deficit": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0009-zho_Hans",
+      "trial": 0,
+      "position": 21,
+      "pair": [
+        142574,
+        108553
+      ],
+      "prefix_tokens": 76,
+      "prefix_sha256": "dbacb2417ba47c90ceb1a5df239850e842eaf555aafeb3b8926d28101bb07a92",
+      "outcome": "divergence_not_reproduced",
+      "sides": {
+        "ar": {
+          "control_reproduced": false,
+          "traced_reproduced": 0,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 108604,
+            "logprob": -0.7208617329597473,
+            "top2": [
+              {
+                "id": 108604,
+                "logprob": -0.7208617329597473
+              },
+              {
+                "id": 97204,
+                "logprob": -1.0958616733551025
+              }
+            ],
+            "top2_gap": 0.3749999403953552,
+            "pair_logprobs": [
+              -2.8458616733551025,
+              -4.095861911773682
+            ],
+            "baseline_minus_peer": 1.250000238418579,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 97204,
+              "logprob": -1.399052381515503,
+              "top2": [
+                {
+                  "id": 97204,
+                  "logprob": -1.399052381515503
+                },
+                {
+                  "id": 108604,
+                  "logprob": -1.774052381515503
+                }
+              ],
+              "top2_gap": 0.375,
+              "pair_logprobs": [
+                -2.274052381515503,
+                -2.024052381515503
+              ],
+              "baseline_minus_peer": -0.25,
+              "deficit": 0.0
+            },
+            {
+              "emitted": 108553,
+              "logprob": -1.4648287296295166,
+              "top2": [
+                {
+                  "id": 108553,
+                  "logprob": -1.4648287296295166
+                },
+                {
+                  "id": 108604,
+                  "logprob": -1.7148287296295166
+                }
+              ],
+              "top2_gap": 0.25,
+              "pair_logprobs": [
+                -2.3398287296295166,
+                -1.4648287296295166
+              ],
+              "baseline_minus_peer": -0.875,
+              "deficit": 0.0
+            }
+          ]
+        },
+        "Tiled9600": {
+          "control_reproduced": false,
+          "traced_reproduced": 1,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 108604,
+            "logprob": -0.7208617329597473,
+            "top2": [
+              {
+                "id": 108604,
+                "logprob": -0.7208617329597473
+              },
+              {
+                "id": 97204,
+                "logprob": -1.0958616733551025
+              }
+            ],
+            "top2_gap": 0.3749999403953552,
+            "pair_logprobs": [
+              -2.8458616733551025,
+              -4.095861911773682
+            ],
+            "baseline_minus_peer": 1.250000238418579,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 108604,
+              "logprob": -0.9256725907325745,
+              "top2": [
+                {
+                  "id": 108604,
+                  "logprob": -0.9256725907325745
+                },
+                {
+                  "id": 108553,
+                  "logprob": -1.5506725311279297
+                }
+              ],
+              "top2_gap": 0.6249999403953552,
+              "pair_logprobs": [
+                -2.8006725311279297,
+                -1.5506725311279297
+              ],
+              "baseline_minus_peer": -1.25,
+              "deficit": 0.0
+            },
+            {
+              "emitted": 108553,
+              "logprob": -1.5707786083221436,
+              "top2": [
+                {
+                  "id": 108553,
+                  "logprob": -1.5707786083221436
+                },
+                {
+                  "id": 96293,
+                  "logprob": -1.6957786083221436
+                }
+              ],
+              "top2_gap": 0.125,
+              "pair_logprobs": [
+                -1.8207786083221436,
+                -1.5707786083221436
+              ],
+              "baseline_minus_peer": -0.25,
+              "deficit": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0010-eng_Latn",
+      "trial": 0,
+      "position": 21,
+      "pair": [
+        279,
+        2107
+      ],
+      "prefix_tokens": 70,
+      "prefix_sha256": "cfbaa4fc691fc7788320807466083ee32fbcfcec5dbce163957aaba0bad4bc8c",
+      "outcome": "prefix_changed",
+      "sides": {
+        "ar": {
+          "control_reproduced": false,
+          "traced_reproduced": 1,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 279,
+            "logprob": -0.43092456459999084,
+            "top2": [
+              {
+                "id": 279,
+                "logprob": -0.43092456459999084
+              },
+              {
+                "id": 2107,
+                "logprob": -1.8059245347976685
+              }
+            ],
+            "top2_gap": 1.3749999701976776,
+            "pair_logprobs": [
+              -0.43092456459999084,
+              -1.8059245347976685
+            ],
+            "baseline_minus_peer": 1.3749999701976776,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 279,
+              "logprob": -0.7651287317276001,
+              "top2": [
+                {
+                  "id": 279,
+                  "logprob": -0.7651287317276001
+                },
+                {
+                  "id": 2107,
+                  "logprob": -0.8901287317276001
+                }
+              ],
+              "top2_gap": 0.125,
+              "pair_logprobs": [
+                -0.7651287317276001,
+                -0.8901287317276001
+              ],
+              "baseline_minus_peer": 0.125,
+              "deficit": 0.0
+            },
+            {
+              "emitted": 2107,
+              "logprob": -0.8410985469818115,
+              "top2": [
+                {
+                  "id": 2107,
+                  "logprob": -0.8410985469818115
+                },
+                {
+                  "id": 279,
+                  "logprob": -1.0910985469818115
+                }
+              ],
+              "top2_gap": 0.25,
+              "pair_logprobs": [
+                -1.0910985469818115,
+                -0.8410985469818115
+              ],
+              "baseline_minus_peer": -0.25,
+              "deficit": 0.0
+            }
+          ]
+        },
+        "Tiled9600": {
+          "control_reproduced": false,
+          "traced_reproduced": 0,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 279,
+            "logprob": -0.43092456459999084,
+            "top2": [
+              {
+                "id": 279,
+                "logprob": -0.43092456459999084
+              },
+              {
+                "id": 2107,
+                "logprob": -1.8059245347976685
+              }
+            ],
+            "top2_gap": 1.3749999701976776,
+            "pair_logprobs": [
+              -0.43092456459999084,
+              -1.8059245347976685
+            ],
+            "baseline_minus_peer": 1.3749999701976776,
+            "deficit": 0.0
+          },
+          "aligned_scores": []
+        }
+      }
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0010-zho_Hans",
+      "trial": 0,
+      "position": 7,
+      "pair": [
+        109564,
+        95889
+      ],
+      "prefix_tokens": 63,
+      "prefix_sha256": "683f268f240b78704be48d88baf58c346829847b9933258df7d73da8190545e3",
+      "outcome": "divergence_not_reproduced",
+      "sides": {
+        "ar": {
+          "control_reproduced": false,
+          "traced_reproduced": 0,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 109564,
+            "logprob": -0.8885242342948914,
+            "top2": [
+              {
+                "id": 109564,
+                "logprob": -0.8885242342948914
+              },
+              {
+                "id": 133561,
+                "logprob": -1.7635242938995361
+              }
+            ],
+            "top2_gap": 0.8750000596046448,
+            "pair_logprobs": [
+              -0.8885242342948914,
+              -4.638524055480957
+            ],
+            "baseline_minus_peer": 3.7499998211860657,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 96123,
+              "logprob": -1.3483946323394775,
+              "top2": [
+                {
+                  "id": 96123,
+                  "logprob": -1.3483946323394775
+                },
+                {
+                  "id": 95889,
+                  "logprob": -1.4733946323394775
+                }
+              ],
+              "top2_gap": 0.125,
+              "pair_logprobs": [
+                -2.7233946323394775,
+                -1.4733946323394775
+              ],
+              "baseline_minus_peer": -1.25,
+              "deficit": 0.0
+            },
+            {
+              "emitted": 96123,
+              "logprob": -1.2094414234161377,
+              "top2": [
+                {
+                  "id": 96123,
+                  "logprob": -1.2094414234161377
+                },
+                {
+                  "id": 95889,
+                  "logprob": -1.8344414234161377
+                }
+              ],
+              "top2_gap": 0.625,
+              "pair_logprobs": [
+                -3.2094414234161377,
+                -1.8344414234161377
+              ],
+              "baseline_minus_peer": -1.375,
+              "deficit": 0.0
+            }
+          ]
+        },
+        "Tiled9600": {
+          "control_reproduced": true,
+          "traced_reproduced": 0,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 109564,
+            "logprob": -0.8885242342948914,
+            "top2": [
+              {
+                "id": 109564,
+                "logprob": -0.8885242342948914
+              },
+              {
+                "id": 133561,
+                "logprob": -1.7635242938995361
+              }
+            ],
+            "top2_gap": 0.8750000596046448,
+            "pair_logprobs": [
+              -0.8885242342948914,
+              -4.638524055480957
+            ],
+            "baseline_minus_peer": 3.7499998211860657,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 109564,
+              "logprob": -0.4275673031806946,
+              "top2": [
+                {
+                  "id": 109564,
+                  "logprob": -0.4275673031806946
+                },
+                {
+                  "id": 133561,
+                  "logprob": -2.17756724357605
+                }
+              ],
+              "top2_gap": 1.7499999403953552,
+              "pair_logprobs": [
+                -0.4275673031806946,
+                -7.677567481994629
+              ],
+              "baseline_minus_peer": 7.250000178813934,
+              "deficit": 0.0
+            },
+            {
+              "emitted": 109564,
+              "logprob": -0.5701771974563599,
+              "top2": [
+                {
+                  "id": 109564,
+                  "logprob": -0.5701771974563599
+                },
+                {
+                  "id": 133561,
+                  "logprob": -1.9451771974563599
+                }
+              ],
+              "top2_gap": 1.375,
+              "pair_logprobs": [
+                -0.5701771974563599,
+                -8.25767707824707
+              ],
+              "baseline_minus_peer": 7.6874998807907104,
+              "deficit": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0011-eng_Latn",
+      "trial": 0,
+      "position": 1,
+      "pair": [
+        12558,
+        35916
+      ],
+      "prefix_tokens": 62,
+      "prefix_sha256": "80bc41bab158b7eff520582dd79f0641b5ad6dcc1cda4f984e26b05f0692b0c5",
+      "outcome": "target_order_reversed",
+      "sides": {
+        "ar": {
+          "control_reproduced": true,
+          "traced_reproduced": 2,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 35916,
+            "logprob": -0.8908215761184692,
+            "top2": [
+              {
+                "id": 35916,
+                "logprob": -0.8908215761184692
+              },
+              {
+                "id": 12558,
+                "logprob": -1.1408215761184692
+              }
+            ],
+            "top2_gap": 0.25,
+            "pair_logprobs": [
+              -1.1408215761184692,
+              -0.8908215761184692
+            ],
+            "baseline_minus_peer": -0.25,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 12558,
+              "logprob": -0.6849730610847473,
+              "top2": [
+                {
+                  "id": 12558,
+                  "logprob": -0.6849730610847473
+                },
+                {
+                  "id": 35916,
+                  "logprob": -1.3099730014801025
+                }
+              ],
+              "top2_gap": 0.6249999403953552,
+              "pair_logprobs": [
+                -0.6849730610847473,
+                -1.3099730014801025
+              ],
+              "baseline_minus_peer": 0.6249999403953552,
+              "deficit": 0.0
+            },
+            {
+              "emitted": 12558,
+              "logprob": -0.6061877608299255,
+              "top2": [
+                {
+                  "id": 12558,
+                  "logprob": -0.6061877608299255
+                },
+                {
+                  "id": 35916,
+                  "logprob": -1.3561878204345703
+                }
+              ],
+              "top2_gap": 0.7500000596046448,
+              "pair_logprobs": [
+                -0.6061877608299255,
+                -1.3561878204345703
+              ],
+              "baseline_minus_peer": 0.7500000596046448,
+              "deficit": 0.0
+            }
+          ]
+        },
+        "Tiled9600": {
+          "control_reproduced": false,
+          "traced_reproduced": 1,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 35916,
+            "logprob": -0.8908215761184692,
+            "top2": [
+              {
+                "id": 35916,
+                "logprob": -0.8908215761184692
+              },
+              {
+                "id": 12558,
+                "logprob": -1.1408215761184692
+              }
+            ],
+            "top2_gap": 0.25,
+            "pair_logprobs": [
+              -1.1408215761184692,
+              -0.8908215761184692
+            ],
+            "baseline_minus_peer": -0.25,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 12558,
+              "logprob": -0.6493027806282043,
+              "top2": [
+                {
+                  "id": 12558,
+                  "logprob": -0.6493027806282043
+                },
+                {
+                  "id": 35916,
+                  "logprob": -1.1493027210235596
+                }
+              ],
+              "top2_gap": 0.4999999403953552,
+              "pair_logprobs": [
+                -0.6493027806282043,
+                -1.1493027210235596
+              ],
+              "baseline_minus_peer": 0.4999999403953552,
+              "deficit": 0.0
+            },
+            {
+              "emitted": 35916,
+              "logprob": -0.973747730255127,
+              "top2": [
+                {
+                  "id": 35916,
+                  "logprob": -0.973747730255127
+                },
+                {
+                  "id": 12558,
+                  "logprob": -1.348747730255127
+                }
+              ],
+              "top2_gap": 0.375,
+              "pair_logprobs": [
+                -1.348747730255127,
+                -0.973747730255127
+              ],
+              "baseline_minus_peer": -0.375,
+              "deficit": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0011-zho_Hans",
+      "trial": 0,
+      "position": 4,
+      "pair": [
+        310,
+        2272
+      ],
+      "prefix_tokens": 66,
+      "prefix_sha256": "e2de2402aaff758038d7bf12b9a072fe0da4494bc98995371708544e807c394a",
+      "outcome": "target_order_reversed",
+      "sides": {
+        "ar": {
+          "control_reproduced": false,
+          "traced_reproduced": 1,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 310,
+            "logprob": -0.4744572639465332,
+            "top2": [
+              {
+                "id": 310,
+                "logprob": -0.4744572639465332
+              },
+              {
+                "id": 2272,
+                "logprob": -0.9744572639465332
+              }
+            ],
+            "top2_gap": 0.5,
+            "pair_logprobs": [
+              -0.4744572639465332,
+              -0.9744572639465332
+            ],
+            "baseline_minus_peer": 0.5,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 310,
+              "logprob": -0.6331639289855957,
+              "top2": [
+                {
+                  "id": 310,
+                  "logprob": -0.6331639289855957
+                },
+                {
+                  "id": 2272,
+                  "logprob": -0.7581639289855957
+                }
+              ],
+              "top2_gap": 0.125,
+              "pair_logprobs": [
+                -0.6331639289855957,
+                -0.7581639289855957
+              ],
+              "baseline_minus_peer": 0.125,
+              "deficit": 0.0
+            },
+            {
+              "emitted": 2272,
+              "logprob": -0.4293172061443329,
+              "top2": [
+                {
+                  "id": 2272,
+                  "logprob": -0.4293172061443329
+                },
+                {
+                  "id": 310,
+                  "logprob": -1.0543172359466553
+                }
+              ],
+              "top2_gap": 0.6250000298023224,
+              "pair_logprobs": [
+                -1.0543172359466553,
+                -0.4293172061443329
+              ],
+              "baseline_minus_peer": -0.6250000298023224,
+              "deficit": 0.0
+            }
+          ]
+        },
+        "Tiled9600": {
+          "control_reproduced": true,
+          "traced_reproduced": 2,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 310,
+            "logprob": -0.4744572639465332,
+            "top2": [
+              {
+                "id": 310,
+                "logprob": -0.4744572639465332
+              },
+              {
+                "id": 2272,
+                "logprob": -0.9744572639465332
+              }
+            ],
+            "top2_gap": 0.5,
+            "pair_logprobs": [
+              -0.4744572639465332,
+              -0.9744572639465332
+            ],
+            "baseline_minus_peer": 0.5,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 2272,
+              "logprob": -0.2817530632019043,
+              "top2": [
+                {
+                  "id": 2272,
+                  "logprob": -0.2817530632019043
+                },
+                {
+                  "id": 310,
+                  "logprob": -1.4067530632019043
+                }
+              ],
+              "top2_gap": 1.125,
+              "pair_logprobs": [
+                -1.4067530632019043,
+                -0.2817530632019043
+              ],
+              "baseline_minus_peer": -1.125,
+              "deficit": 0.0
+            },
+            {
+              "emitted": 2272,
+              "logprob": -0.14307934045791626,
+              "top2": [
+                {
+                  "id": 2272,
+                  "logprob": -0.14307934045791626
+                },
+                {
+                  "id": 310,
+                  "logprob": -2.0180792808532715
+                }
+              ],
+              "top2_gap": 1.8749999403953552,
+              "pair_logprobs": [
+                -2.0180792808532715,
+                -0.14307934045791626
+              ],
+              "baseline_minus_peer": -1.8749999403953552,
+              "deficit": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0012-eng_Latn",
+      "trial": 0,
+      "position": 9,
+      "pair": [
+        78795,
+        47978
+      ],
+      "prefix_tokens": 72,
+      "prefix_sha256": "59b073f1442f63754f4f41db6739ddbfd39e7f3e2eb26ab4cd3e6d99ef70d310",
+      "outcome": "divergence_not_reproduced",
+      "sides": {
+        "ar": {
+          "control_reproduced": true,
+          "traced_reproduced": 1,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 78795,
+            "logprob": -0.2931830883026123,
+            "top2": [
+              {
+                "id": 78795,
+                "logprob": -0.2931830883026123
+              },
+              {
+                "id": 47978,
+                "logprob": -2.5431830883026123
+              }
+            ],
+            "top2_gap": 2.25,
+            "pair_logprobs": [
+              -0.2931830883026123,
+              -2.5431830883026123
+            ],
+            "baseline_minus_peer": 2.25,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 48470,
+              "logprob": -1.4205182790756226,
+              "top2": [
+                {
+                  "id": 78795,
+                  "logprob": -1.4205182790756226
+                },
+                {
+                  "id": 48470,
+                  "logprob": -1.4205182790756226
+                }
+              ],
+              "top2_gap": 0.0,
+              "pair_logprobs": [
+                -1.4205182790756226,
+                -2.670518398284912
+              ],
+              "baseline_minus_peer": 1.2500001192092896,
+              "deficit": 0.0
+            },
+            {
+              "emitted": 78795,
+              "logprob": -1.3033493757247925,
+              "top2": [
+                {
+                  "id": 78795,
+                  "logprob": -1.3033493757247925
+                },
+                {
+                  "id": 2002,
+                  "logprob": -1.9283493757247925
+                }
+              ],
+              "top2_gap": 0.625,
+              "pair_logprobs": [
+                -1.3033493757247925,
+                -2.678349494934082
+              ],
+              "baseline_minus_peer": 1.3750001192092896,
+              "deficit": 0.0
+            }
+          ]
+        },
+        "Tiled9600": {
+          "control_reproduced": false,
+          "traced_reproduced": 0,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 78795,
+            "logprob": -0.2931830883026123,
+            "top2": [
+              {
+                "id": 78795,
+                "logprob": -0.2931830883026123
+              },
+              {
+                "id": 47978,
+                "logprob": -2.5431830883026123
+              }
+            ],
+            "top2_gap": 2.25,
+            "pair_logprobs": [
+              -0.2931830883026123,
+              -2.5431830883026123
+            ],
+            "baseline_minus_peer": 2.25,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 78795,
+              "logprob": -0.8276814222335815,
+              "top2": [
+                {
+                  "id": 78795,
+                  "logprob": -0.8276814222335815
+                },
+                {
+                  "id": 48470,
+                  "logprob": -1.4526814222335815
+                }
+              ],
+              "top2_gap": 0.625,
+              "pair_logprobs": [
+                -0.8276814222335815,
+                -3.202681541442871
+              ],
+              "baseline_minus_peer": 2.3750001192092896,
+              "deficit": 0.0
+            },
+            {
+              "emitted": 78795,
+              "logprob": -1.0260179042816162,
+              "top2": [
+                {
+                  "id": 78795,
+                  "logprob": -1.0260179042816162
+                },
+                {
+                  "id": 33968,
+                  "logprob": -2.026017904281616
+                }
+              ],
+              "top2_gap": 1.0,
+              "pair_logprobs": [
+                -1.0260179042816162,
+                -3.651017904281616
+              ],
+              "baseline_minus_peer": 2.625,
+              "deficit": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0012-zho_Hans",
+      "trial": 0,
+      "position": 47,
+      "pair": [
+        101673,
+        96128
+      ],
+      "prefix_tokens": 118,
+      "prefix_sha256": "1629d5c35e6c64fde913651177de0308aa447718dbc998885813962016d08f01",
+      "outcome": "divergence_not_reproduced",
+      "sides": {
+        "ar": {
+          "control_reproduced": true,
+          "traced_reproduced": 1,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 101673,
+            "logprob": -0.6611524820327759,
+            "top2": [
+              {
+                "id": 101673,
+                "logprob": -0.6611524820327759
+              },
+              {
+                "id": 96128,
+                "logprob": -1.7861524820327759
+              }
+            ],
+            "top2_gap": 1.125,
+            "pair_logprobs": [
+              -0.6611524820327759,
+              -1.7861524820327759
+            ],
+            "baseline_minus_peer": 1.125,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 96128,
+              "logprob": -0.817022979259491,
+              "top2": [
+                {
+                  "id": 96128,
+                  "logprob": -0.817022979259491
+                },
+                {
+                  "id": 110521,
+                  "logprob": -1.5670230388641357
+                }
+              ],
+              "top2_gap": 0.7500000596046448,
+              "pair_logprobs": [
+                -1.9420230388641357,
+                -0.817022979259491
+              ],
+              "baseline_minus_peer": -1.1250000596046448,
+              "deficit": 0.0
+            },
+            {
+              "emitted": 101673,
+              "logprob": -1.171352744102478,
+              "top2": [
+                {
+                  "id": 101673,
+                  "logprob": -1.171352744102478
+                },
+                {
+                  "id": 96128,
+                  "logprob": -1.296352744102478
+                }
+              ],
+              "top2_gap": 0.125,
+              "pair_logprobs": [
+                -1.171352744102478,
+                -1.296352744102478
+              ],
+              "baseline_minus_peer": 0.125,
+              "deficit": 0.0
+            }
+          ]
+        },
+        "Tiled9600": {
+          "control_reproduced": false,
+          "traced_reproduced": 0,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 101673,
+            "logprob": -0.6611524820327759,
+            "top2": [
+              {
+                "id": 101673,
+                "logprob": -0.6611524820327759
+              },
+              {
+                "id": 96128,
+                "logprob": -1.7861524820327759
+              }
+            ],
+            "top2_gap": 1.125,
+            "pair_logprobs": [
+              -0.6611524820327759,
+              -1.7861524820327759
+            ],
+            "baseline_minus_peer": 1.125,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 101673,
+              "logprob": -0.7551059722900391,
+              "top2": [
+                {
+                  "id": 101673,
+                  "logprob": -0.7551059722900391
+                },
+                {
+                  "id": 124768,
+                  "logprob": -1.755105972290039
+                }
+              ],
+              "top2_gap": 1.0,
+              "pair_logprobs": [
+                -0.7551059722900391,
+                -2.130105972290039
+              ],
+              "baseline_minus_peer": 1.375,
+              "deficit": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0013-eng_Latn",
+      "trial": 0,
+      "position": 11,
+      "pair": [
+        21322,
+        5129
+      ],
+      "prefix_tokens": 75,
+      "prefix_sha256": "af3b1f63b2b86239e3dba47cfdf23e9b4c96704230dec53f82d1cdff76815d60",
+      "outcome": "divergence_not_reproduced",
+      "sides": {
+        "ar": {
+          "control_reproduced": false,
+          "traced_reproduced": 0,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 5129,
+            "logprob": -0.7141836881637573,
+            "top2": [
+              {
+                "id": 5129,
+                "logprob": -0.7141836881637573
+              },
+              {
+                "id": 91775,
+                "logprob": -1.9641836881637573
+              }
+            ],
+            "top2_gap": 1.25,
+            "pair_logprobs": [
+              -2.839183807373047,
+              -0.7141836881637573
+            ],
+            "baseline_minus_peer": -2.1250001192092896,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 1786,
+              "logprob": -1.1667470932006836,
+              "top2": [
+                {
+                  "id": 21322,
+                  "logprob": -1.1667470932006836
+                },
+                {
+                  "id": 1786,
+                  "logprob": -1.1667470932006836
+                }
+              ],
+              "top2_gap": 0.0,
+              "pair_logprobs": [
+                -1.1667470932006836,
+                -3.1667470932006836
+              ],
+              "baseline_minus_peer": 2.0,
+              "deficit": 0.0
+            },
+            {
+              "emitted": 1786,
+              "logprob": -1.0432078838348389,
+              "top2": [
+                {
+                  "id": 1786,
+                  "logprob": -1.0432078838348389
+                },
+                {
+                  "id": 5129,
+                  "logprob": -1.2932078838348389
+                }
+              ],
+              "top2_gap": 0.25,
+              "pair_logprobs": [
+                -2.293207883834839,
+                -1.2932078838348389
+              ],
+              "baseline_minus_peer": -1.0,
+              "deficit": 0.0
+            }
+          ]
+        },
+        "Tiled9600": {
+          "control_reproduced": false,
+          "traced_reproduced": 0,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 5129,
+            "logprob": -0.7141836881637573,
+            "top2": [
+              {
+                "id": 5129,
+                "logprob": -0.7141836881637573
+              },
+              {
+                "id": 91775,
+                "logprob": -1.9641836881637573
+              }
+            ],
+            "top2_gap": 1.25,
+            "pair_logprobs": [
+              -2.839183807373047,
+              -0.7141836881637573
+            ],
+            "baseline_minus_peer": -2.1250001192092896,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 1786,
+              "logprob": -1.3564671277999878,
+              "top2": [
+                {
+                  "id": 1788,
+                  "logprob": -1.3564671277999878
+                },
+                {
+                  "id": 1786,
+                  "logprob": -1.3564671277999878
+                }
+              ],
+              "top2_gap": 0.0,
+              "pair_logprobs": [
+                -1.4814671277999878,
+                -1.8564671277999878
+              ],
+              "baseline_minus_peer": 0.375,
+              "deficit": 0.0
+            },
+            {
+              "emitted": 21322,
+              "logprob": -0.8300043940544128,
+              "top2": [
+                {
+                  "id": 21322,
+                  "logprob": -0.8300043940544128
+                },
+                {
+                  "id": 1788,
+                  "logprob": -1.5800044536590576
+                }
+              ],
+              "top2_gap": 0.7500000596046448,
+              "pair_logprobs": [
+                -0.8300043940544128,
+                -1.5800044536590576
+              ],
+              "baseline_minus_peer": 0.7500000596046448,
+              "deficit": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0013-zho_Hans",
+      "trial": 0,
+      "position": 44,
+      "pair": [
+        100586,
+        110521
+      ],
+      "prefix_tokens": 107,
+      "prefix_sha256": "6579c525b51d063b19962b8f2cbabf1387994eb768050f9e6709b003cc6d2061",
+      "outcome": "prefix_changed",
+      "sides": {
+        "ar": {
+          "control_reproduced": false,
+          "traced_reproduced": 1,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 100586,
+            "logprob": -0.5794962644577026,
+            "top2": [
+              {
+                "id": 100586,
+                "logprob": -0.5794962644577026
+              },
+              {
+                "id": 110521,
+                "logprob": -1.0794962644577026
+              }
+            ],
+            "top2_gap": 0.5,
+            "pair_logprobs": [
+              -0.5794962644577026,
+              -1.0794962644577026
+            ],
+            "baseline_minus_peer": 0.5,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 100586,
+              "logprob": -0.5137447118759155,
+              "top2": [
+                {
+                  "id": 100586,
+                  "logprob": -0.5137447118759155
+                },
+                {
+                  "id": 110521,
+                  "logprob": -1.2637447118759155
+                }
+              ],
+              "top2_gap": 0.75,
+              "pair_logprobs": [
+                -0.5137447118759155,
+                -1.2637447118759155
+              ],
+              "baseline_minus_peer": 0.75,
+              "deficit": 0.0
+            }
+          ]
+        },
+        "Tiled9600": {
+          "control_reproduced": false,
+          "traced_reproduced": 0,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 100586,
+            "logprob": -0.5794962644577026,
+            "top2": [
+              {
+                "id": 100586,
+                "logprob": -0.5794962644577026
+              },
+              {
+                "id": 110521,
+                "logprob": -1.0794962644577026
+              }
+            ],
+            "top2_gap": 0.5,
+            "pair_logprobs": [
+              -0.5794962644577026,
+              -1.0794962644577026
+            ],
+            "baseline_minus_peer": 0.5,
+            "deficit": 0.0
+          },
+          "aligned_scores": []
+        }
+      }
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0014-eng_Latn",
+      "trial": 0,
+      "position": 11,
+      "pair": [
+        660,
+        279
+      ],
+      "prefix_tokens": 77,
+      "prefix_sha256": "ffce82fe88598735d2aaac1ecfd217b3d55a73ca7d03920cc4f0a966f8b42ed1",
+      "outcome": "target_order_reversed",
+      "sides": {
+        "ar": {
+          "control_reproduced": false,
+          "traced_reproduced": 2,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 660,
+            "logprob": -0.7495629787445068,
+            "top2": [
+              {
+                "id": 660,
+                "logprob": -0.7495629787445068
+              },
+              {
+                "id": 279,
+                "logprob": -0.8745629787445068
+              }
+            ],
+            "top2_gap": 0.125,
+            "pair_logprobs": [
+              -0.7495629787445068,
+              -0.8745629787445068
+            ],
+            "baseline_minus_peer": 0.125,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 660,
+              "logprob": -0.7063733339309692,
+              "top2": [
+                {
+                  "id": 660,
+                  "logprob": -0.7063733339309692
+                },
+                {
+                  "id": 279,
+                  "logprob": -1.0813733339309692
+                }
+              ],
+              "top2_gap": 0.375,
+              "pair_logprobs": [
+                -0.7063733339309692,
+                -1.0813733339309692
+              ],
+              "baseline_minus_peer": 0.375,
+              "deficit": 0.0
+            },
+            {
+              "emitted": 660,
+              "logprob": -0.4693848490715027,
+              "top2": [
+                {
+                  "id": 660,
+                  "logprob": -0.4693848490715027
+                },
+                {
+                  "id": 279,
+                  "logprob": -1.2193849086761475
+                }
+              ],
+              "top2_gap": 0.7500000596046448,
+              "pair_logprobs": [
+                -0.4693848490715027,
+                -1.2193849086761475
+              ],
+              "baseline_minus_peer": 0.7500000596046448,
+              "deficit": 0.0
+            }
+          ]
+        },
+        "Tiled9600": {
+          "control_reproduced": true,
+          "traced_reproduced": 2,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 660,
+            "logprob": -0.7495629787445068,
+            "top2": [
+              {
+                "id": 660,
+                "logprob": -0.7495629787445068
+              },
+              {
+                "id": 279,
+                "logprob": -0.8745629787445068
+              }
+            ],
+            "top2_gap": 0.125,
+            "pair_logprobs": [
+              -0.7495629787445068,
+              -0.8745629787445068
+            ],
+            "baseline_minus_peer": 0.125,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 279,
+              "logprob": -0.4763510823249817,
+              "top2": [
+                {
+                  "id": 279,
+                  "logprob": -0.4763510823249817
+                },
+                {
+                  "id": 660,
+                  "logprob": -1.351351022720337
+                }
+              ],
+              "top2_gap": 0.8749999403953552,
+              "pair_logprobs": [
+                -1.351351022720337,
+                -0.4763510823249817
+              ],
+              "baseline_minus_peer": -0.8749999403953552,
+              "deficit": 0.0
+            },
+            {
+              "emitted": 279,
+              "logprob": -0.4435397982597351,
+              "top2": [
+                {
+                  "id": 279,
+                  "logprob": -0.4435397982597351
+                },
+                {
+                  "id": 660,
+                  "logprob": -1.5685398578643799
+                }
+              ],
+              "top2_gap": 1.1250000596046448,
+              "pair_logprobs": [
+                -1.5685398578643799,
+                -0.4435397982597351
+              ],
+              "baseline_minus_peer": -1.1250000596046448,
+              "deficit": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0014-zho_Hans",
+      "trial": 0,
+      "position": 14,
+      "pair": [
+        3709,
+        1710
+      ],
+      "prefix_tokens": 74,
+      "prefix_sha256": "441374976a5fd244c115c25b310fea25a1d61fce2510b8295c7a0e826599440b",
+      "outcome": "divergence_not_reproduced",
+      "sides": {
+        "ar": {
+          "control_reproduced": false,
+          "traced_reproduced": 0,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 1710,
+            "logprob": -0.6634254455566406,
+            "top2": [
+              {
+                "id": 1710,
+                "logprob": -0.6634254455566406
+              },
+              {
+                "id": 3709,
+                "logprob": -0.7884254455566406
+              }
+            ],
+            "top2_gap": 0.125,
+            "pair_logprobs": [
+              -0.7884254455566406,
+              -0.6634254455566406
+            ],
+            "baseline_minus_peer": -0.125,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 1710,
+              "logprob": -0.3361259400844574,
+              "top2": [
+                {
+                  "id": 1710,
+                  "logprob": -0.3361259400844574
+                },
+                {
+                  "id": 3709,
+                  "logprob": -1.3361259698867798
+                }
+              ],
+              "top2_gap": 1.0000000298023224,
+              "pair_logprobs": [
+                -1.3361259698867798,
+                -0.3361259400844574
+              ],
+              "baseline_minus_peer": -1.0000000298023224,
+              "deficit": 0.0
+            }
+          ]
+        },
+        "Tiled9600": {
+          "control_reproduced": false,
+          "traced_reproduced": 1,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 1710,
+            "logprob": -0.6634254455566406,
+            "top2": [
+              {
+                "id": 1710,
+                "logprob": -0.6634254455566406
+              },
+              {
+                "id": 3709,
+                "logprob": -0.7884254455566406
+              }
+            ],
+            "top2_gap": 0.125,
+            "pair_logprobs": [
+              -0.7884254455566406,
+              -0.6634254455566406
+            ],
+            "baseline_minus_peer": -0.125,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 1710,
+              "logprob": -0.13586406409740448,
+              "top2": [
+                {
+                  "id": 1710,
+                  "logprob": -0.13586406409740448
+                },
+                {
+                  "id": 3709,
+                  "logprob": -2.135864019393921
+                }
+              ],
+              "top2_gap": 1.9999999552965164,
+              "pair_logprobs": [
+                -2.135864019393921,
+                -0.13586406409740448
+              ],
+              "baseline_minus_peer": -1.9999999552965164,
+              "deficit": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0015-eng_Latn",
+      "trial": 0,
+      "position": 5,
+      "pair": [
+        14406,
+        51690
+      ],
+      "prefix_tokens": 80,
+      "prefix_sha256": "7189fb9a4e0d1954ca8d47781179a6adaff0f13af582a2a46251d456859259f2",
+      "outcome": "divergence_not_reproduced",
+      "sides": {
+        "ar": {
+          "control_reproduced": true,
+          "traced_reproduced": 0,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 14406,
+            "logprob": -0.5959532856941223,
+            "top2": [
+              {
+                "id": 14406,
+                "logprob": -0.5959532856941223
+              },
+              {
+                "id": 51690,
+                "logprob": -1.4709532260894775
+              }
+            ],
+            "top2_gap": 0.8749999403953552,
+            "pair_logprobs": [
+              -0.5959532856941223,
+              -1.4709532260894775
+            ],
+            "baseline_minus_peer": 0.8749999403953552,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 51690,
+              "logprob": -0.7619200348854065,
+              "top2": [
+                {
+                  "id": 51690,
+                  "logprob": -0.7619200348854065
+                },
+                {
+                  "id": 14406,
+                  "logprob": -1.2619199752807617
+                }
+              ],
+              "top2_gap": 0.4999999403953552,
+              "pair_logprobs": [
+                -1.2619199752807617,
+                -0.7619200348854065
+              ],
+              "baseline_minus_peer": -0.4999999403953552,
+              "deficit": 0.0
+            }
+          ]
+        },
+        "Tiled9600": {
+          "control_reproduced": false,
+          "traced_reproduced": 1,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 14406,
+            "logprob": -0.5959532856941223,
+            "top2": [
+              {
+                "id": 14406,
+                "logprob": -0.5959532856941223
+              },
+              {
+                "id": 51690,
+                "logprob": -1.4709532260894775
+              }
+            ],
+            "top2_gap": 0.8749999403953552,
+            "pair_logprobs": [
+              -0.5959532856941223,
+              -1.4709532260894775
+            ],
+            "baseline_minus_peer": 0.8749999403953552,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 14406,
+              "logprob": -0.9112771153450012,
+              "top2": [
+                {
+                  "id": 14406,
+                  "logprob": -0.9112771153450012
+                },
+                {
+                  "id": 51690,
+                  "logprob": -1.2862770557403564
+                }
+              ],
+              "top2_gap": 0.3749999403953552,
+              "pair_logprobs": [
+                -0.9112771153450012,
+                -1.2862770557403564
+              ],
+              "baseline_minus_peer": 0.3749999403953552,
+              "deficit": 0.0
+            },
+            {
+              "emitted": 51690,
+              "logprob": -1.0340975522994995,
+              "top2": [
+                {
+                  "id": 51690,
+                  "logprob": -1.0340975522994995
+                },
+                {
+                  "id": 14406,
+                  "logprob": -1.1590975522994995
+                }
+              ],
+              "top2_gap": 0.125,
+              "pair_logprobs": [
+                -1.1590975522994995,
+                -1.0340975522994995
+              ],
+              "baseline_minus_peer": -0.125,
+              "deficit": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0015-zho_Hans",
+      "trial": 0,
+      "position": 37,
+      "pair": [
+        117519,
+        99453
+      ],
+      "prefix_tokens": 105,
+      "prefix_sha256": "0e6fe577e04fc039bbafea131c6fd4550a9ebd378983acde7340a66d4670e156",
+      "outcome": "prefix_changed",
+      "sides": {
+        "ar": {
+          "control_reproduced": true,
+          "traced_reproduced": 0,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 97153,
+            "logprob": -1.1119983196258545,
+            "top2": [
+              {
+                "id": 99453,
+                "logprob": -1.1119983196258545
+              },
+              {
+                "id": 97153,
+                "logprob": -1.1119983196258545
+              }
+            ],
+            "top2_gap": 0.0,
+            "pair_logprobs": [
+              -1.9869983196258545,
+              -1.1119983196258545
+            ],
+            "baseline_minus_peer": -0.875,
+            "deficit": 0.0
+          },
+          "aligned_scores": []
+        },
+        "Tiled9600": {
+          "control_reproduced": false,
+          "traced_reproduced": 0,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 97153,
+            "logprob": -1.1119983196258545,
+            "top2": [
+              {
+                "id": 99453,
+                "logprob": -1.1119983196258545
+              },
+              {
+                "id": 97153,
+                "logprob": -1.1119983196258545
+              }
+            ],
+            "top2_gap": 0.0,
+            "pair_logprobs": [
+              -1.9869983196258545,
+              -1.1119983196258545
+            ],
+            "baseline_minus_peer": -0.875,
+            "deficit": 0.0
+          },
+          "aligned_scores": []
+        }
+      }
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0016-eng_Latn",
+      "trial": 0,
+      "position": 12,
+      "pair": [
+        28539,
+        11
+      ],
+      "prefix_tokens": 92,
+      "prefix_sha256": "496e0c3a7a7bb6e3359383bbadcd42a57b585a2d585a8713f8ef486f66bd0c8c",
+      "outcome": "prefix_changed",
+      "sides": {
+        "ar": {
+          "control_reproduced": false,
+          "traced_reproduced": 0,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 26946,
+            "logprob": -0.7224367260932922,
+            "top2": [
+              {
+                "id": 26946,
+                "logprob": -0.7224367260932922
+              },
+              {
+                "id": 11,
+                "logprob": -1.2224366664886475
+              }
+            ],
+            "top2_gap": 0.4999999403953552,
+            "pair_logprobs": [
+              -1.8474366664886475,
+              -1.2224366664886475
+            ],
+            "baseline_minus_peer": -0.625,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 26946,
+              "logprob": -0.5952880382537842,
+              "top2": [
+                {
+                  "id": 26946,
+                  "logprob": -0.5952880382537842
+                },
+                {
+                  "id": 11,
+                  "logprob": -1.4702880382537842
+                }
+              ],
+              "top2_gap": 0.875,
+              "pair_logprobs": [
+                -1.5952880382537842,
+                -1.4702880382537842
+              ],
+              "baseline_minus_peer": -0.125,
+              "deficit": 0.0
+            }
+          ]
+        },
+        "Tiled9600": {
+          "control_reproduced": false,
+          "traced_reproduced": 0,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 26946,
+            "logprob": -0.7224367260932922,
+            "top2": [
+              {
+                "id": 26946,
+                "logprob": -0.7224367260932922
+              },
+              {
+                "id": 11,
+                "logprob": -1.2224366664886475
+              }
+            ],
+            "top2_gap": 0.4999999403953552,
+            "pair_logprobs": [
+              -1.8474366664886475,
+              -1.2224366664886475
+            ],
+            "baseline_minus_peer": -0.625,
+            "deficit": 0.0
+          },
+          "aligned_scores": []
+        }
+      }
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0016-zho_Hans",
+      "trial": 0,
+      "position": 4,
+      "pair": [
+        100601,
+        95954
+      ],
+      "prefix_tokens": 86,
+      "prefix_sha256": "a4aaad6d528df9095093e47df31268c22d5af8a10c69cd699e88e39d4fe9078b",
+      "outcome": "divergence_not_reproduced",
+      "sides": {
+        "ar": {
+          "control_reproduced": true,
+          "traced_reproduced": 1,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 95954,
+            "logprob": -0.8882575035095215,
+            "top2": [
+              {
+                "id": 95954,
+                "logprob": -0.8882575035095215
+              },
+              {
+                "id": 100601,
+                "logprob": -2.0132575035095215
+              }
+            ],
+            "top2_gap": 1.125,
+            "pair_logprobs": [
+              -2.0132575035095215,
+              -0.8882575035095215
+            ],
+            "baseline_minus_peer": -1.125,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 95954,
+              "logprob": -1.2857794761657715,
+              "top2": [
+                {
+                  "id": 95954,
+                  "logprob": -1.2857794761657715
+                },
+                {
+                  "id": 100601,
+                  "logprob": -2.0357794761657715
+                }
+              ],
+              "top2_gap": 0.75,
+              "pair_logprobs": [
+                -2.0357794761657715,
+                -1.2857794761657715
+              ],
+              "baseline_minus_peer": -0.75,
+              "deficit": 0.0
+            },
+            {
+              "emitted": 100601,
+              "logprob": -1.1437900066375732,
+              "top2": [
+                {
+                  "id": 100601,
+                  "logprob": -1.1437900066375732
+                },
+                {
+                  "id": 95954,
+                  "logprob": -1.3937900066375732
+                }
+              ],
+              "top2_gap": 0.25,
+              "pair_logprobs": [
+                -1.1437900066375732,
+                -1.3937900066375732
+              ],
+              "baseline_minus_peer": 0.25,
+              "deficit": 0.0
+            }
+          ]
+        },
+        "Tiled9600": {
+          "control_reproduced": false,
+          "traced_reproduced": 0,
+          "distinct_traced_outputs": 2,
+          "own_nonmax": 0,
+          "prefix_prefill": {
+            "emitted": 95954,
+            "logprob": -0.8882575035095215,
+            "top2": [
+              {
+                "id": 95954,
+                "logprob": -0.8882575035095215
+              },
+              {
+                "id": 100601,
+                "logprob": -2.0132575035095215
+              }
+            ],
+            "top2_gap": 1.125,
+            "pair_logprobs": [
+              -2.0132575035095215,
+              -0.8882575035095215
+            ],
+            "baseline_minus_peer": -1.125,
+            "deficit": 0.0
+          },
+          "aligned_scores": [
+            {
+              "emitted": 100601,
+              "logprob": -1.3250932693481445,
+              "top2": [
+                {
+                  "id": 100601,
+                  "logprob": -1.3250932693481445
+                },
+                {
+                  "id": 95954,
+                  "logprob": -2.3250932693481445
+                }
+              ],
+              "top2_gap": 1.0,
+              "pair_logprobs": [
+                -1.3250932693481445,
+                -2.3250932693481445
+              ],
+              "baseline_minus_peer": 1.0,
+              "deficit": 0.0
+            },
+            {
+              "emitted": 100601,
+              "logprob": -1.6271398067474365,
+              "top2": [
+                {
+                  "id": 100601,
+                  "logprob": -1.6271398067474365
+                },
+                {
+                  "id": 95954,
+                  "logprob": -2.3771398067474365
+                }
+              ],
+              "top2_gap": 0.75,
+              "pair_logprobs": [
+                -1.6271398067474365,
+                -2.3771398067474365
+              ],
+              "baseline_minus_peer": 0.75,
+              "deficit": 0.0
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "own_nonmax": 0,
+  "outcomes": {
+    "divergence_not_reproduced": 19,
+    "target_order_reversed": 7,
+    "prefix_changed": 5,
+    "tie_within_tolerance": 1
+  },
+  "logprob_tolerance": 1e-05,
+  "same_hardware_and_source": {
+    "ar": true,
+    "Tiled9600": true
+  }
+}

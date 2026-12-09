@@ -1,0 +1,414 @@
+{
+  "modes": [
+    "ar",
+    "Tiled9600"
+  ],
+  "split": "flores200_diagnostic",
+  "counts": {
+    "Tiled9600": {
+      "token_mismatch_rows": 600,
+      "length_only_rows": 0,
+      "eligible_prompts": 200
+    }
+  },
+  "repeat_stability": {
+    "ar": {
+      "prompts": 200,
+      "varying_prompts": 200
+    },
+    "Tiled9600": {
+      "prompts": 200,
+      "varying_prompts": 200
+    }
+  },
+  "complete_sha256": {
+    "ar": "9fa7d8588c1dfa9095ad1fd21dd04dc39f602628821c4b78d6c9fd0a9f4fc3a1",
+    "Tiled9600": "b01efeeee976d50e180be0391ea8cfabf9a8226e25f9b915ccf629a62e08e436"
+  },
+  "cases": [
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0001-eng_Latn",
+      "trial": 0,
+      "position": 13,
+      "pair": [
+        59105,
+        30034
+      ],
+      "prefix_tokens": 69,
+      "prefix_sha256": "0145d2b28688f2091d25776f7df79cbade811431973e42a8b5c30706878bce14"
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0001-zho_Hans",
+      "trial": 0,
+      "position": 23,
+      "pair": [
+        109780,
+        271
+      ],
+      "prefix_tokens": 80,
+      "prefix_sha256": "142a37dc4162531de002c577ac31a7513bd6127037c1c9d26efbae71bdbbf491"
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0002-eng_Latn",
+      "trial": 0,
+      "position": 3,
+      "pair": [
+        513,
+        998
+      ],
+      "prefix_tokens": 81,
+      "prefix_sha256": "6182b60875d251c604b238963d3cf7cad112c0693dbf6cbd5ddbd2b6f8229d00"
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0002-zho_Hans",
+      "trial": 0,
+      "position": 47,
+      "pair": [
+        97563,
+        97428
+      ],
+      "prefix_tokens": 125,
+      "prefix_sha256": "98e73c1e272a80533efb8a9854f7460a7756081006ea7cc84d7c006ad177b9c8"
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0003-eng_Latn",
+      "trial": 0,
+      "position": 16,
+      "pair": [
+        506,
+        279
+      ],
+      "prefix_tokens": 82,
+      "prefix_sha256": "e2448f1a39707e32aaf95963831af9fe02ac786828d1af7868a5b8644612e624"
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0003-zho_Hans",
+      "trial": 0,
+      "position": 3,
+      "pair": [
+        130024,
+        142432
+      ],
+      "prefix_tokens": 66,
+      "prefix_sha256": "a069f578057e92f5279aec89e666b7ee5ce56e5f557ed7bee54fa92e4b3cfa69"
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0004-eng_Latn",
+      "trial": 0,
+      "position": 2,
+      "pair": [
+        4054,
+        25773
+      ],
+      "prefix_tokens": 99,
+      "prefix_sha256": "8e0755155faa721b0d40e837877a327bc966daa4a1efd2c3f2325f2a3e51ccc0"
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0004-zho_Hans",
+      "trial": 0,
+      "position": 3,
+      "pair": [
+        108763,
+        137001
+      ],
+      "prefix_tokens": 93,
+      "prefix_sha256": "66ddc6a9baf4c5ec44efffa5600c8c3d684c2143814ce48498458764c7df0d49"
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0005-eng_Latn",
+      "trial": 0,
+      "position": 19,
+      "pair": [
+        22730,
+        8858
+      ],
+      "prefix_tokens": 90,
+      "prefix_sha256": "eff0546f5a9a35dfaacf0ec221a047504b28a74390b431d93b99aa81783cfbee"
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0005-zho_Hans",
+      "trial": 0,
+      "position": 4,
+      "pair": [
+        103894,
+        96123
+      ],
+      "prefix_tokens": 78,
+      "prefix_sha256": "dc5205b3828af1d80fa837e78c4d645423f893ae6c2526f538896427c31233a0"
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0006-eng_Latn",
+      "trial": 0,
+      "position": 13,
+      "pair": [
+        5817,
+        509
+      ],
+      "prefix_tokens": 76,
+      "prefix_sha256": "64112854d9c5737c9965d078691efcb9e4a526be6af66e8e834e896d6490d98a"
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0006-zho_Hans",
+      "trial": 0,
+      "position": 5,
+      "pair": [
+        97999,
+        101672
+      ],
+      "prefix_tokens": 76,
+      "prefix_sha256": "a6e60c798ffa1d84b721e115a89644129b32f9502cb62c30244a25d740f063cd"
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0007-eng_Latn",
+      "trial": 0,
+      "position": 10,
+      "pair": [
+        321,
+        780
+      ],
+      "prefix_tokens": 54,
+      "prefix_sha256": "f260d49b064aa7486a0f2753f462340bf4173c0cbed15498b92590507bbfd5fd"
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0007-zho_Hans",
+      "trial": 0,
+      "position": 17,
+      "pair": [
+        110048,
+        112990
+      ],
+      "prefix_tokens": 63,
+      "prefix_sha256": "777772014ef06de53cd5c70c6ec48b0f8413c345413388e88d5f09b9f890edcb"
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0008-eng_Latn",
+      "trial": 0,
+      "position": 10,
+      "pair": [
+        6414,
+        7737
+      ],
+      "prefix_tokens": 72,
+      "prefix_sha256": "528019a765ae9eb52035282a636377158febff2a41949bb341d70f1b20856dd1"
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0008-zho_Hans",
+      "trial": 0,
+      "position": 1,
+      "pair": [
+        103902,
+        104980
+      ],
+      "prefix_tokens": 72,
+      "prefix_sha256": "5e2163d3e117f59cc3c6260e90050d9fb153de50fade6802821b549ba18e3651"
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0009-eng_Latn",
+      "trial": 0,
+      "position": 21,
+      "pair": [
+        557,
+        22819
+      ],
+      "prefix_tokens": 74,
+      "prefix_sha256": "6bc6ed5a1e137fa4d02693c841b4fd903148caff68be0bf4200b90551c050059"
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0009-zho_Hans",
+      "trial": 0,
+      "position": 21,
+      "pair": [
+        142574,
+        108553
+      ],
+      "prefix_tokens": 76,
+      "prefix_sha256": "dbacb2417ba47c90ceb1a5df239850e842eaf555aafeb3b8926d28101bb07a92"
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0010-eng_Latn",
+      "trial": 0,
+      "position": 21,
+      "pair": [
+        279,
+        2107
+      ],
+      "prefix_tokens": 70,
+      "prefix_sha256": "cfbaa4fc691fc7788320807466083ee32fbcfcec5dbce163957aaba0bad4bc8c"
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0010-zho_Hans",
+      "trial": 0,
+      "position": 7,
+      "pair": [
+        109564,
+        95889
+      ],
+      "prefix_tokens": 63,
+      "prefix_sha256": "683f268f240b78704be48d88baf58c346829847b9933258df7d73da8190545e3"
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0011-eng_Latn",
+      "trial": 0,
+      "position": 1,
+      "pair": [
+        12558,
+        35916
+      ],
+      "prefix_tokens": 62,
+      "prefix_sha256": "80bc41bab158b7eff520582dd79f0641b5ad6dcc1cda4f984e26b05f0692b0c5"
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0011-zho_Hans",
+      "trial": 0,
+      "position": 4,
+      "pair": [
+        310,
+        2272
+      ],
+      "prefix_tokens": 66,
+      "prefix_sha256": "e2de2402aaff758038d7bf12b9a072fe0da4494bc98995371708544e807c394a"
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0012-eng_Latn",
+      "trial": 0,
+      "position": 9,
+      "pair": [
+        78795,
+        47978
+      ],
+      "prefix_tokens": 72,
+      "prefix_sha256": "59b073f1442f63754f4f41db6739ddbfd39e7f3e2eb26ab4cd3e6d99ef70d310"
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0012-zho_Hans",
+      "trial": 0,
+      "position": 47,
+      "pair": [
+        101673,
+        96128
+      ],
+      "prefix_tokens": 118,
+      "prefix_sha256": "1629d5c35e6c64fde913651177de0308aa447718dbc998885813962016d08f01"
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0013-eng_Latn",
+      "trial": 0,
+      "position": 11,
+      "pair": [
+        21322,
+        5129
+      ],
+      "prefix_tokens": 75,
+      "prefix_sha256": "af3b1f63b2b86239e3dba47cfdf23e9b4c96704230dec53f82d1cdff76815d60"
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0013-zho_Hans",
+      "trial": 0,
+      "position": 44,
+      "pair": [
+        100586,
+        110521
+      ],
+      "prefix_tokens": 107,
+      "prefix_sha256": "6579c525b51d063b19962b8f2cbabf1387994eb768050f9e6709b003cc6d2061"
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0014-eng_Latn",
+      "trial": 0,
+      "position": 11,
+      "pair": [
+        660,
+        279
+      ],
+      "prefix_tokens": 77,
+      "prefix_sha256": "ffce82fe88598735d2aaac1ecfd217b3d55a73ca7d03920cc4f0a966f8b42ed1"
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0014-zho_Hans",
+      "trial": 0,
+      "position": 14,
+      "pair": [
+        3709,
+        1710
+      ],
+      "prefix_tokens": 74,
+      "prefix_sha256": "441374976a5fd244c115c25b310fea25a1d61fce2510b8295c7a0e826599440b"
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0015-eng_Latn",
+      "trial": 0,
+      "position": 5,
+      "pair": [
+        14406,
+        51690
+      ],
+      "prefix_tokens": 80,
+      "prefix_sha256": "7189fb9a4e0d1954ca8d47781179a6adaff0f13af582a2a46251d456859259f2"
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0015-zho_Hans",
+      "trial": 0,
+      "position": 37,
+      "pair": [
+        117519,
+        99453
+      ],
+      "prefix_tokens": 105,
+      "prefix_sha256": "0e6fe577e04fc039bbafea131c6fd4550a9ebd378983acde7340a66d4670e156"
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0016-eng_Latn",
+      "trial": 0,
+      "position": 12,
+      "pair": [
+        28539,
+        11
+      ],
+      "prefix_tokens": 92,
+      "prefix_sha256": "496e0c3a7a7bb6e3359383bbadcd42a57b585a2d585a8713f8ef486f66bd0c8c"
+    },
+    {
+      "peer": "Tiled9600",
+      "id": "flores200-0016-zho_Hans",
+      "trial": 0,
+      "position": 4,
+      "pair": [
+        100601,
+        95954
+      ],
+      "prefix_tokens": 86,
+      "prefix_sha256": "a4aaad6d528df9095093e47df31268c22d5af8a10c69cd699e88e39d4fe9078b"
+    }
+  ]
+}

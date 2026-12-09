@@ -83,8 +83,51 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--root', type=Path, default=ROOT/'evidence/flores200')
     parser.add_argument('--primary-only', action='store_true')
+    parser.add_argument('--release', action='store_true', help='Write the separate frozen-model follow-up.')
     args = parser.parse_args()
+    if args.release:
+        from followup import NAME, WEIGHT
+        from measure_panel import CUSTOM
+        from unittest.mock import patch
+        dest = args.root / 'followup'
+        previous = MODES[:]
+        with patch.dict(CUSTOM, {NAME: WEIGHT}, clear=True), patch.dict(NAMES, {NAME: 'DFlash2-CJK'}):
+            try:
+                MODES[:] = ['ar', 'original', 'incoai', NAME]
+                primary = load(dest, 'primary')
+                zh = primary['all']['languages']['zh-Hans']
+                tps = zh[NAME]['tps'][0]
+                gain = 100*(tps/zh['original']['tps'][0]-1)
+                vs_ar = 100*(tps/zh['ar']['tps'][0]-1)
+                gap = primary['all']['gaps']['zh-Hans'][NAME]['match_english_pct'][0]
+                doc = ['# FLORES-200 continuation with the frozen DFlash2-CJK draft', '',
+                       f'On Simplified Chinese, DFlash2-CJK reaches **{tps:.2f} tokens/s**. '
+                       f'Throughput changes by {gain:+.2f}% versus RadixArk and {vs_ar:+.2f}% versus target-only '
+                       f'decoding. The Chinese speed change needed to match the English multiplier '
+                       f'at fixed English throughput is {gap:+.2f}%.', '',
+                       'The [protocol](../../../research/flores200/protocol.md) uses sentence IDs 1–100, three '
+                       'greedy trials, one request at a time, thinking disabled and natural stopping up to 128 tokens. '
+                       'The follow-up reuses byte-identical control records from the [initial study](../README.md). '
+                       'The frozen draft ran later on the same GPU and engine. The analysis resamples paired sentence IDs '
+                       '20,000 times. The intervals do not capture run-order effects.', '',
+                       'Throughput pools all emitted tokens and request seconds, including prefill. AL divides '
+                       'verified outputs by verification calls. Acceptance divides correct proposals by proposed slots. '
+                       'Deviations refer to the language and script check on the output. Full panels retain all IDs.', '',
+                       '## English and Simplified Chinese', '']
+                doc += describe(primary, 'primary')
+                if not args.primary_only:
+                    doc += ['## Traditional Chinese, Japanese and Korean', '']
+                    doc += describe(load(dest, 'auxiliary'), 'auxiliary')
+                doc += ['[First verification and later positions](../first-verify/opening.json) · '
+                        '[Position decomposition](../survival.json) · [Data credits](../../../data/benchmark-notices.md) · '
+                        '[Table generator](../../../research/flores200/summarize.py)', '']
+                (dest/'README.md').write_text('\n'.join(doc), encoding='utf-8')
+            finally:
+                MODES[:] = previous
+        return
     doc = ['# How much faster would Chinese continuation need to be?', '',
+           'See [the frozen release and its paired controls](followup/README.md) for the final draft. '
+           'The six modes below are the original diagnostic panel.', '',
            'The [protocol](../../research/flores200/protocol.md) fixes the first 100 FLORES-200 devtest sentence IDs, '
            'three trials, one client, greedy decoding, thinking off, natural EOS and a 128-token cap. '
            'All six modes used the same RTX PRO 6000 and frozen NVFP4 target. '

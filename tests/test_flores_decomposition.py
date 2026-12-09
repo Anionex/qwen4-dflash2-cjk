@@ -8,9 +8,22 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research/flores200
 import greedy_drift
 import survival
 import first_verify_audit
+import opening
 
 
 class FloresDecompositionTests(unittest.TestCase):
+    def test_trimmed_first_hits_bound_every_possible_order(self):
+        from itertools import permutations
+        for hist in ([2, 1, 2], [5], [0, 3], [1, 0, 1]):
+            states = [int(i > 0) for i, n in enumerate(hist) for _ in range(n)]
+            for cut in range(len(states) + 2):
+                options = [sum(x[cut:]) for x in permutations(states)]
+                self.assertEqual(opening.trimmed(hist, cut),
+                                 (min(options), max(options), len(states[cut:])))
+        for hist in ([], [0, 0], [-1, 2]):
+            with self.assertRaises(ValueError):
+                opening.trimmed(hist, 1)
+
     def test_first_check_retains_bare_disagreement_and_changed_prefill(self):
         rows = [dict(id=f"{lang}-{i}", lang=lang, mode=mode, trial=t, scored=[0, 1],
                      bare=[0, 1], historical=[0, 1], bare_hit=1, scored_hit=1, logprob=-.01,

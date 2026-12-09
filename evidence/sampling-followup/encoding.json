@@ -1,0 +1,58 @@
+{
+  "schema": "qwen4-comparison-symbols/v1",
+  "plan": {
+    "layout": "bench",
+    "phases": [
+      "distribution"
+    ],
+    "modes": [
+      "ar",
+      "candidate",
+      "original"
+    ],
+    "baseline": "ar",
+    "candidate": "candidate",
+    "iterations": 2000,
+    "encode_long": true
+  },
+  "ledgers": {
+    "ar/distribution": {
+      "source_raw_sha256": "f3ad92c758277bd9c4c62ad820b3d840f926b9acde76e12e8e84a1b04fb4b280",
+      "source_complete_sha256": "68495f591b8d7dad62c5a914ac89415b78f1bf35e051999804168d5ccda162b8",
+      "manifest_sha256": "ca957538cee1bb66c388dba50c97cab861357ea281041cfbbe35890af6af1a67",
+      "normalized_sha256": "4d2298ee25a5cd4181540d39c86d6ff7be40a07d8b96a3d2d6493b1eb982774b",
+      "public_requests": {}
+    },
+    "candidate/distribution": {
+      "source_raw_sha256": "c04b8568ae65984dca2c3ee4dc4b5e9b1379c374c6759d5a52e0d58bccefbeee",
+      "source_complete_sha256": "1bdad873b539b0d8a94ad07deed43d7383c03f67d594def2119e2a0e1d454e75",
+      "manifest_sha256": "dd60ebbe9d82be8c5fe406143fbc05f834cd55f8166a32a56fac53ff97ed0e38",
+      "normalized_sha256": "a70203fbc9580d8393a972d53b39fc23c70a0bab8da68d4c311b62ba4e3484aa",
+      "public_requests": {}
+    },
+    "original/distribution": {
+      "source_raw_sha256": "7cc2b9468abd2bffa03dedbb58bbc60878fadd6fd2c357518e3198f72a361b78",
+      "source_complete_sha256": "c4ed4f9bafcb0f835c546dff01803bec7c6b8a51134fbde7de36109708d7026f",
+      "manifest_sha256": "be1eee7005948c1caf915ba09ea536e278d9c4eaa561a28b153412cecb2ac6ab",
+      "normalized_sha256": "08fe0747f3c3df61337ec5732da6726021e3b9cbf52f789c25cdccf51f593011",
+      "public_requests": {}
+    }
+  },
+  "review": {},
+  "output_sha256": "SHA-256 of original signed int64 little-endian output IDs, including EOS.",
+  "output_ids": "Question-local random comparison labels for every encoded row across this export. Two reserved stop labels are exchanged. Other rows retain the original output.",
+  "equality": "Shared first-occurrence classes preserve every within-question token equality. The private symbol tables were discarded.",
+  "attribution": "data/benchmark-notices.md",
+  "files": {
+    "ar/distribution/complete.json": "83df3cbdfb9df81db5d4c2dc10226debfafeaeeeb4dd335057bb279fb75ad1a6",
+    "ar/distribution/manifest.json": "ca957538cee1bb66c388dba50c97cab861357ea281041cfbbe35890af6af1a67",
+    "ar/distribution/raw.jsonl": "3ca75915b6a65d16647ae6cc21de33fe91dcd3530ce441c021e38cf61b289c65",
+    "candidate/distribution/complete.json": "0420dbb3b640c55acb3b9528f6e87824850e220a62409d746a6c8f662f2beb94",
+    "candidate/distribution/manifest.json": "dd60ebbe9d82be8c5fe406143fbc05f834cd55f8166a32a56fac53ff97ed0e38",
+    "candidate/distribution/raw.jsonl": "ed23e08be2e629e842f33687b5e08c7a5bad7299f20100ebfc35aaaf704ba04e",
+    "original/distribution/complete.json": "5baf47f0f4ca3830c8b1922e905caa440e5231e7411a62ea2b4f1cb6c28232c3",
+    "original/distribution/manifest.json": "be1eee7005948c1caf915ba09ea536e278d9c4eaa561a28b153412cecb2ac6ab",
+    "original/distribution/raw.jsonl": "95afff535f3f3ab8980f589e846623c4c56b6e64898852cf97ec0e20bc13280d",
+    "report-distribution.json": "2e591c92d2433282aad08fa9bdaad0e906e0b61df7f3b3dfbb1f5f1df108eef3"
+  }
+}

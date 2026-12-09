@@ -1,5 +1,7 @@
 # How much faster would Chinese continuation need to be?
 
+See [the frozen release and its paired controls](followup/README.md) for the final draft. The six modes below are the original diagnostic panel.
+
 The [protocol](../../research/flores200/protocol.md) fixes the first 100 FLORES-200 devtest sentence IDs, three trials, one client, greedy decoding, thinking off, natural EOS and a 128-token cap. All six modes used the same RTX PRO 6000 and frozen NVFP4 target. The three project checkpoints were chosen before collection. This diagnostic is separate from model selection and release acceptance.
 
 Rates pool emitted tokens over end-to-end seconds. Trial SD is the sample standard deviation of the three pooled rates. AL divides outputs with at least one verification by their aggregate verification count. Acceptance counts correct proposals over all proposed slots. Brackets show paired percentile intervals from 20,000 resamples of complete sentence IDs. They describe sentence variation. All-mode measurements are serial, so time drift remains possible.

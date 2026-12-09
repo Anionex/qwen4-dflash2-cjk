@@ -1,0 +1,275 @@
+{
+  "comparisons": [
+    {
+      "conditional_tv": 0.11328125,
+      "draws_per_arm": 512,
+      "holm_p": 0.0588,
+      "left": "ar",
+      "null_mean_tv": 0.06533915110261027,
+      "overlap": 512,
+      "permutation_p": 0.0147,
+      "probe": "probe-en",
+      "right": "candidate",
+      "strata": [
+        {
+          "left": 512,
+          "prefix": 760,
+          "right": 512,
+          "tv": 0.11328125
+        }
+      ]
+    },
+    {
+      "conditional_tv": 0.109375,
+      "draws_per_arm": 512,
+      "holm_p": 0.05940000000000001,
+      "left": "ar",
+      "null_mean_tv": 0.06577903884138414,
+      "overlap": 512,
+      "permutation_p": 0.0198,
+      "probe": "probe-en",
+      "right": "original",
+      "strata": [
+        {
+          "left": 512,
+          "prefix": 760,
+          "right": 512,
+          "tv": 0.109375
+        }
+      ]
+    },
+    {
+      "conditional_tv": 0.05859375,
+      "draws_per_arm": 512,
+      "holm_p": 0.8384,
+      "left": "candidate",
+      "null_mean_tv": 0.06150478329082908,
+      "overlap": 512,
+      "permutation_p": 0.5481,
+      "probe": "probe-en",
+      "right": "original",
+      "strata": [
+        {
+          "left": 512,
+          "prefix": 760,
+          "right": 512,
+          "tv": 0.05859375
+        }
+      ]
+    },
+    {
+      "conditional_tv": 0.24987022218043548,
+      "draws_per_arm": 512,
+      "holm_p": 0.0006000000000000001,
+      "left": "ar",
+      "null_mean_tv": 0.12702804582855243,
+      "overlap": 482,
+      "permutation_p": 0.0001,
+      "probe": "probe-zh",
+      "right": "candidate",
+      "strata": [
+        {
+          "left": 4,
+          "prefix": 95948,
+          "right": 2,
+          "tv": 1.0
+        },
+        {
+          "left": 337,
+          "prefix": 96343,
+          "right": 353,
+          "tv": 0.2210304217348543
+        },
+        {
+          "left": 17,
+          "prefix": 96452,
+          "right": 28,
+          "tv": 0.0
+        },
+        {
+          "left": 62,
+          "prefix": 97575,
+          "right": 51,
+          "tv": 0.20619860847564833
+        },
+        {
+          "left": 4,
+          "prefix": 100564,
+          "right": 7,
+          "tv": 0.4642857142857143
+        },
+        {
+          "left": 2,
+          "prefix": 100613,
+          "right": 2,
+          "tv": 0.0
+        },
+        {
+          "left": 3,
+          "prefix": 101122,
+          "right": 3,
+          "tv": 0.6666666666666666
+        },
+        {
+          "left": 4,
+          "prefix": 109795,
+          "right": 3,
+          "tv": 0.6666666666666666
+        },
+        {
+          "left": 78,
+          "prefix": 134606,
+          "right": 63,
+          "tv": 0.43772893772893773
+        }
+      ]
+    },
+    {
+      "conditional_tv": 0.2409351516051268,
+      "draws_per_arm": 512,
+      "holm_p": 0.0006000000000000001,
+      "left": "ar",
+      "null_mean_tv": 0.12083847229427545,
+      "overlap": 468,
+      "permutation_p": 0.0001,
+      "probe": "probe-zh",
+      "right": "original",
+      "strata": [
+        {
+          "left": 4,
+          "prefix": 95948,
+          "right": 1,
+          "tv": 0.5
+        },
+        {
+          "left": 337,
+          "prefix": 96343,
+          "right": 372,
+          "tv": 0.21070642289652533
+        },
+        {
+          "left": 17,
+          "prefix": 96452,
+          "right": 21,
+          "tv": 0.0
+        },
+        {
+          "left": 62,
+          "prefix": 97575,
+          "right": 45,
+          "tv": 0.20967741935483872
+        },
+        {
+          "left": 4,
+          "prefix": 100564,
+          "right": 3,
+          "tv": 0.4166666666666667
+        },
+        {
+          "left": 2,
+          "prefix": 100613,
+          "right": 6,
+          "tv": 0.16666666666666666
+        },
+        {
+          "left": 3,
+          "prefix": 101122,
+          "right": 2,
+          "tv": 0.6666666666666666
+        },
+        {
+          "left": 4,
+          "prefix": 109795,
+          "right": 2,
+          "tv": 0.5
+        },
+        {
+          "left": 1,
+          "prefix": 110327,
+          "right": 2,
+          "tv": 1.0
+        },
+        {
+          "left": 78,
+          "prefix": 134606,
+          "right": 58,
+          "tv": 0.46374889478337755
+        }
+      ]
+    },
+    {
+      "conditional_tv": 0.10509553007575599,
+      "draws_per_arm": 512,
+      "holm_p": 0.8384,
+      "left": "candidate",
+      "null_mean_tv": 0.1028080242989365,
+      "overlap": 487,
+      "permutation_p": 0.4192,
+      "probe": "probe-zh",
+      "right": "original",
+      "strata": [
+        {
+          "left": 2,
+          "prefix": 95948,
+          "right": 1,
+          "tv": 1.0
+        },
+        {
+          "left": 353,
+          "prefix": 96343,
+          "right": 372,
+          "tv": 0.10346797039203144
+        },
+        {
+          "left": 28,
+          "prefix": 96452,
+          "right": 21,
+          "tv": 0.0
+        },
+        {
+          "left": 51,
+          "prefix": 97575,
+          "right": 45,
+          "tv": 0.02483660130718954
+        },
+        {
+          "left": 7,
+          "prefix": 100564,
+          "right": 3,
+          "tv": 0.2857142857142857
+        },
+        {
+          "left": 2,
+          "prefix": 100613,
+          "right": 6,
+          "tv": 0.16666666666666666
+        },
+        {
+          "left": 3,
+          "prefix": 101122,
+          "right": 2,
+          "tv": 0.0
+        },
+        {
+          "left": 3,
+          "prefix": 109795,
+          "right": 2,
+          "tv": 0.16666666666666666
+        },
+        {
+          "left": 63,
+          "prefix": 134606,
+          "right": 58,
+          "tv": 0.1899288451012589
+        }
+      ]
+    }
+  ],
+  "permutations": 9999,
+  "seed": 2026120922,
+  "source_sha256": {
+    "ar": "3ca75915b6a65d16647ae6cc21de33fe91dcd3530ce441c021e38cf61b289c65",
+    "candidate": "ed23e08be2e629e842f33687b5e08c7a5bad7299f20100ebfc35aaaf704ba04e",
+    "original": "95afff535f3f3ab8980f589e846623c4c56b6e64898852cf97ec0e20bc13280d"
+  }
+}

@@ -1,0 +1,618 @@
+{
+  "definition": "Within-prompt equality classes only. Historical cap 128, bare and scored cap 2.",
+  "driver": "f0c4706ea51aa838bd8d79be849e6da80e6036c055b1aef6a6c4f57e859a305f",
+  "greedy_tolerance": 1e-05,
+  "languages": {
+    "en": {
+      "disagreement": {
+        "bare": {
+          "Tiled9600_vs_Tiled9600": {
+            "different": 14,
+            "pairs": 300
+          },
+          "ar_vs_Tiled9600": {
+            "different": 103,
+            "pairs": 900
+          },
+          "ar_vs_ar": {
+            "different": 8,
+            "pairs": 300
+          },
+          "ar_vs_incoai": {
+            "different": 103,
+            "pairs": 900
+          },
+          "ar_vs_original": {
+            "different": 83,
+            "pairs": 900
+          },
+          "incoai_vs_Tiled9600": {
+            "different": 43,
+            "pairs": 900
+          },
+          "incoai_vs_incoai": {
+            "different": 20,
+            "pairs": 300
+          },
+          "original_vs_Tiled9600": {
+            "different": 44,
+            "pairs": 900
+          },
+          "original_vs_incoai": {
+            "different": 49,
+            "pairs": 900
+          },
+          "original_vs_original": {
+            "different": 16,
+            "pairs": 300
+          }
+        },
+        "historical": {
+          "Tiled9600_vs_Tiled9600": {
+            "different": 18,
+            "pairs": 300
+          },
+          "ar_vs_Tiled9600": {
+            "different": 131,
+            "pairs": 900
+          },
+          "ar_vs_ar": {
+            "different": 10,
+            "pairs": 300
+          },
+          "ar_vs_incoai": {
+            "different": 114,
+            "pairs": 900
+          },
+          "ar_vs_original": {
+            "different": 89,
+            "pairs": 900
+          },
+          "incoai_vs_Tiled9600": {
+            "different": 57,
+            "pairs": 900
+          },
+          "incoai_vs_incoai": {
+            "different": 16,
+            "pairs": 300
+          },
+          "original_vs_Tiled9600": {
+            "different": 60,
+            "pairs": 900
+          },
+          "original_vs_incoai": {
+            "different": 56,
+            "pairs": 900
+          },
+          "original_vs_original": {
+            "different": 14,
+            "pairs": 300
+          }
+        },
+        "scored": {
+          "Tiled9600_vs_Tiled9600": {
+            "different": 24,
+            "pairs": 300
+          },
+          "ar_vs_Tiled9600": {
+            "different": 98,
+            "pairs": 900
+          },
+          "ar_vs_ar": {
+            "different": 16,
+            "pairs": 300
+          },
+          "ar_vs_incoai": {
+            "different": 102,
+            "pairs": 900
+          },
+          "ar_vs_original": {
+            "different": 90,
+            "pairs": 900
+          },
+          "incoai_vs_Tiled9600": {
+            "different": 63,
+            "pairs": 900
+          },
+          "incoai_vs_incoai": {
+            "different": 20,
+            "pairs": 300
+          },
+          "original_vs_Tiled9600": {
+            "different": 63,
+            "pairs": 900
+          },
+          "original_vs_incoai": {
+            "different": 65,
+            "pairs": 900
+          },
+          "original_vs_original": {
+            "different": 18,
+            "pairs": 300
+          }
+        }
+      },
+      "groups": {
+        "all": {
+          "modes": {
+            "Tiled9600": {
+              "aligned": 300,
+              "bare_hit": 0.42333333333333334,
+              "changed_during_scoring": 18,
+              "mean_chosen_probability": 0.7382742199986697,
+              "nonmax_tokens": 0,
+              "rollouts": 300,
+              "scored_hit": 0.42,
+              "zero_margin": 4
+            },
+            "ar": {
+              "aligned": 300,
+              "changed_during_scoring": 9,
+              "mean_chosen_probability": 0.7386013427153046,
+              "nonmax_tokens": 0,
+              "rollouts": 300,
+              "zero_margin": 9
+            },
+            "incoai": {
+              "aligned": 300,
+              "bare_hit": 0.4266666666666667,
+              "changed_during_scoring": 25,
+              "mean_chosen_probability": 0.7409189019076884,
+              "nonmax_tokens": 0,
+              "rollouts": 300,
+              "scored_hit": 0.43,
+              "zero_margin": 9
+            },
+            "original": {
+              "aligned": 300,
+              "bare_hit": 0.43,
+              "changed_during_scoring": 11,
+              "mean_chosen_probability": 0.736424698348496,
+              "nonmax_tokens": 0,
+              "rollouts": 300,
+              "scored_hit": 0.43333333333333335,
+              "zero_margin": 8
+            }
+          },
+          "prompts": 100
+        },
+        "also_high_ar_confidence": {
+          "modes": {
+            "Tiled9600": {
+              "aligned": 123,
+              "bare_hit": 0.7317073170731707,
+              "changed_during_scoring": 0,
+              "mean_chosen_probability": 0.9910040952735197,
+              "nonmax_tokens": 0,
+              "rollouts": 123,
+              "scored_hit": 0.7317073170731707,
+              "zero_margin": 0
+            },
+            "ar": {
+              "aligned": 123,
+              "changed_during_scoring": 0,
+              "mean_chosen_probability": 0.9910512022568534,
+              "nonmax_tokens": 0,
+              "rollouts": 123,
+              "zero_margin": 0
+            },
+            "incoai": {
+              "aligned": 123,
+              "bare_hit": 0.7317073170731707,
+              "changed_during_scoring": 0,
+              "mean_chosen_probability": 0.9903315074228259,
+              "nonmax_tokens": 0,
+              "rollouts": 123,
+              "scored_hit": 0.7317073170731707,
+              "zero_margin": 0
+            },
+            "original": {
+              "aligned": 123,
+              "bare_hit": 0.7317073170731707,
+              "changed_during_scoring": 0,
+              "mean_chosen_probability": 0.9907213745707307,
+              "nonmax_tokens": 0,
+              "rollouts": 123,
+              "scored_hit": 0.7317073170731707,
+              "zero_margin": 0
+            }
+          },
+          "prompts": 41
+        },
+        "common_prefill": {
+          "modes": {
+            "Tiled9600": {
+              "aligned": 300,
+              "bare_hit": 0.42333333333333334,
+              "changed_during_scoring": 18,
+              "mean_chosen_probability": 0.7382742199986697,
+              "nonmax_tokens": 0,
+              "rollouts": 300,
+              "scored_hit": 0.42,
+              "zero_margin": 4
+            },
+            "ar": {
+              "aligned": 300,
+              "changed_during_scoring": 9,
+              "mean_chosen_probability": 0.7386013427153046,
+              "nonmax_tokens": 0,
+              "rollouts": 300,
+              "zero_margin": 9
+            },
+            "incoai": {
+              "aligned": 300,
+              "bare_hit": 0.4266666666666667,
+              "changed_during_scoring": 25,
+              "mean_chosen_probability": 0.7409189019076884,
+              "nonmax_tokens": 0,
+              "rollouts": 300,
+              "scored_hit": 0.43,
+              "zero_margin": 9
+            },
+            "original": {
+              "aligned": 300,
+              "bare_hit": 0.43,
+              "changed_during_scoring": 11,
+              "mean_chosen_probability": 0.736424698348496,
+              "nonmax_tokens": 0,
+              "rollouts": 300,
+              "scored_hit": 0.43333333333333335,
+              "zero_margin": 8
+            }
+          },
+          "prompts": 100
+        },
+        "same_untraced_second": {
+          "modes": {
+            "Tiled9600": {
+              "aligned": 243,
+              "bare_hit": 0.5061728395061729,
+              "changed_during_scoring": 1,
+              "mean_chosen_probability": 0.8147655487893206,
+              "nonmax_tokens": 0,
+              "rollouts": 243,
+              "scored_hit": 0.5061728395061729,
+              "zero_margin": 0
+            },
+            "ar": {
+              "aligned": 243,
+              "changed_during_scoring": 1,
+              "mean_chosen_probability": 0.8059243441143343,
+              "nonmax_tokens": 0,
+              "rollouts": 243,
+              "zero_margin": 0
+            },
+            "incoai": {
+              "aligned": 243,
+              "bare_hit": 0.49382716049382713,
+              "changed_during_scoring": 3,
+              "mean_chosen_probability": 0.8166958331467253,
+              "nonmax_tokens": 0,
+              "rollouts": 243,
+              "scored_hit": 0.49794238683127573,
+              "zero_margin": 0
+            },
+            "original": {
+              "aligned": 243,
+              "bare_hit": 0.49382716049382713,
+              "changed_during_scoring": 2,
+              "mean_chosen_probability": 0.8105501477834925,
+              "nonmax_tokens": 0,
+              "rollouts": 243,
+              "scored_hit": 0.49382716049382713,
+              "zero_margin": 0
+            }
+          },
+          "prompts": 81
+        }
+      }
+    },
+    "zh-Hans": {
+      "disagreement": {
+        "bare": {
+          "Tiled9600_vs_Tiled9600": {
+            "different": 13,
+            "pairs": 300
+          },
+          "ar_vs_Tiled9600": {
+            "different": 124,
+            "pairs": 900
+          },
+          "ar_vs_ar": {
+            "different": 15,
+            "pairs": 300
+          },
+          "ar_vs_incoai": {
+            "different": 125,
+            "pairs": 900
+          },
+          "ar_vs_original": {
+            "different": 113,
+            "pairs": 900
+          },
+          "incoai_vs_Tiled9600": {
+            "different": 40,
+            "pairs": 900
+          },
+          "incoai_vs_incoai": {
+            "different": 16,
+            "pairs": 300
+          },
+          "original_vs_Tiled9600": {
+            "different": 39,
+            "pairs": 900
+          },
+          "original_vs_incoai": {
+            "different": 45,
+            "pairs": 900
+          },
+          "original_vs_original": {
+            "different": 14,
+            "pairs": 300
+          }
+        },
+        "historical": {
+          "Tiled9600_vs_Tiled9600": {
+            "different": 14,
+            "pairs": 300
+          },
+          "ar_vs_Tiled9600": {
+            "different": 111,
+            "pairs": 900
+          },
+          "ar_vs_ar": {
+            "different": 12,
+            "pairs": 300
+          },
+          "ar_vs_incoai": {
+            "different": 116,
+            "pairs": 900
+          },
+          "ar_vs_original": {
+            "different": 120,
+            "pairs": 900
+          },
+          "incoai_vs_Tiled9600": {
+            "different": 39,
+            "pairs": 900
+          },
+          "incoai_vs_incoai": {
+            "different": 13,
+            "pairs": 300
+          },
+          "original_vs_Tiled9600": {
+            "different": 43,
+            "pairs": 900
+          },
+          "original_vs_incoai": {
+            "different": 40,
+            "pairs": 900
+          },
+          "original_vs_original": {
+            "different": 12,
+            "pairs": 300
+          }
+        },
+        "scored": {
+          "Tiled9600_vs_Tiled9600": {
+            "different": 16,
+            "pairs": 300
+          },
+          "ar_vs_Tiled9600": {
+            "different": 112,
+            "pairs": 900
+          },
+          "ar_vs_ar": {
+            "different": 4,
+            "pairs": 300
+          },
+          "ar_vs_incoai": {
+            "different": 107,
+            "pairs": 900
+          },
+          "ar_vs_original": {
+            "different": 114,
+            "pairs": 900
+          },
+          "incoai_vs_Tiled9600": {
+            "different": 39,
+            "pairs": 900
+          },
+          "incoai_vs_incoai": {
+            "different": 12,
+            "pairs": 300
+          },
+          "original_vs_Tiled9600": {
+            "different": 49,
+            "pairs": 900
+          },
+          "original_vs_incoai": {
+            "different": 36,
+            "pairs": 900
+          },
+          "original_vs_original": {
+            "different": 14,
+            "pairs": 300
+          }
+        }
+      },
+      "groups": {
+        "all": {
+          "modes": {
+            "Tiled9600": {
+              "aligned": 300,
+              "bare_hit": 0.58,
+              "changed_during_scoring": 15,
+              "mean_chosen_probability": 0.7740248734824638,
+              "nonmax_tokens": 0,
+              "rollouts": 300,
+              "scored_hit": 0.56,
+              "zero_margin": 1
+            },
+            "ar": {
+              "aligned": 300,
+              "changed_during_scoring": 11,
+              "mean_chosen_probability": 0.7622195329461835,
+              "nonmax_tokens": 0,
+              "rollouts": 300,
+              "zero_margin": 6
+            },
+            "incoai": {
+              "aligned": 300,
+              "bare_hit": 0.5866666666666667,
+              "changed_during_scoring": 10,
+              "mean_chosen_probability": 0.772250670888615,
+              "nonmax_tokens": 0,
+              "rollouts": 300,
+              "scored_hit": 0.5833333333333334,
+              "zero_margin": 1
+            },
+            "original": {
+              "aligned": 300,
+              "bare_hit": 0.5766666666666667,
+              "changed_during_scoring": 17,
+              "mean_chosen_probability": 0.7716731504950056,
+              "nonmax_tokens": 0,
+              "rollouts": 300,
+              "scored_hit": 0.5766666666666667,
+              "zero_margin": 1
+            }
+          },
+          "prompts": 100
+        },
+        "also_high_ar_confidence": {
+          "modes": {
+            "Tiled9600": {
+              "aligned": 150,
+              "bare_hit": 0.94,
+              "changed_during_scoring": 0,
+              "mean_chosen_probability": 0.9889767368711315,
+              "nonmax_tokens": 0,
+              "rollouts": 150,
+              "scored_hit": 0.94,
+              "zero_margin": 0
+            },
+            "ar": {
+              "aligned": 150,
+              "changed_during_scoring": 0,
+              "mean_chosen_probability": 0.9862826716926687,
+              "nonmax_tokens": 0,
+              "rollouts": 150,
+              "zero_margin": 0
+            },
+            "incoai": {
+              "aligned": 150,
+              "bare_hit": 0.94,
+              "changed_during_scoring": 0,
+              "mean_chosen_probability": 0.9874208602948383,
+              "nonmax_tokens": 0,
+              "rollouts": 150,
+              "scored_hit": 0.94,
+              "zero_margin": 0
+            },
+            "original": {
+              "aligned": 150,
+              "bare_hit": 0.94,
+              "changed_during_scoring": 0,
+              "mean_chosen_probability": 0.987592503414686,
+              "nonmax_tokens": 0,
+              "rollouts": 150,
+              "scored_hit": 0.94,
+              "zero_margin": 0
+            }
+          },
+          "prompts": 50
+        },
+        "common_prefill": {
+          "modes": {
+            "Tiled9600": {
+              "aligned": 300,
+              "bare_hit": 0.58,
+              "changed_during_scoring": 15,
+              "mean_chosen_probability": 0.7740248734824638,
+              "nonmax_tokens": 0,
+              "rollouts": 300,
+              "scored_hit": 0.56,
+              "zero_margin": 1
+            },
+            "ar": {
+              "aligned": 300,
+              "changed_during_scoring": 11,
+              "mean_chosen_probability": 0.7622195329461835,
+              "nonmax_tokens": 0,
+              "rollouts": 300,
+              "zero_margin": 6
+            },
+            "incoai": {
+              "aligned": 300,
+              "bare_hit": 0.5866666666666667,
+              "changed_during_scoring": 10,
+              "mean_chosen_probability": 0.772250670888615,
+              "nonmax_tokens": 0,
+              "rollouts": 300,
+              "scored_hit": 0.5833333333333334,
+              "zero_margin": 1
+            },
+            "original": {
+              "aligned": 300,
+              "bare_hit": 0.5766666666666667,
+              "changed_during_scoring": 17,
+              "mean_chosen_probability": 0.7716731504950056,
+              "nonmax_tokens": 0,
+              "rollouts": 300,
+              "scored_hit": 0.5766666666666667,
+              "zero_margin": 1
+            }
+          },
+          "prompts": 100
+        },
+        "same_untraced_second": {
+          "modes": {
+            "Tiled9600": {
+              "aligned": 240,
+              "bare_hit": 0.675,
+              "changed_during_scoring": 1,
+              "mean_chosen_probability": 0.8665796772142821,
+              "nonmax_tokens": 0,
+              "rollouts": 240,
+              "scored_hit": 0.6708333333333333,
+              "zero_margin": 0
+            },
+            "ar": {
+              "aligned": 240,
+              "changed_during_scoring": 0,
+              "mean_chosen_probability": 0.8568269020405327,
+              "nonmax_tokens": 0,
+              "rollouts": 240,
+              "zero_margin": 0
+            },
+            "incoai": {
+              "aligned": 240,
+              "bare_hit": 0.6875,
+              "changed_during_scoring": 1,
+              "mean_chosen_probability": 0.8613697983368096,
+              "nonmax_tokens": 0,
+              "rollouts": 240,
+              "scored_hit": 0.6833333333333333,
+              "zero_margin": 1
+            },
+            "original": {
+              "aligned": 240,
+              "bare_hit": 0.675,
+              "changed_during_scoring": 2,
+              "mean_chosen_probability": 0.8640687876937386,
+              "nonmax_tokens": 0,
+              "rollouts": 240,
+              "scored_hit": 0.675,
+              "zero_margin": 1
+            }
+          },
+          "prompts": 80
+        }
+      }
+    }
+  },
+  "ledger": "5ebe3e7dc559df9d838f2a8e56a1a04fdbf6631041ad84f65012e5a5b9ab86e0",
+  "measurements": "0bb98e14438c6245c0b70cec04d0cc9aab12f77cb1589c0ed1ef0e36e6c4d464",
+  "scope": "Untimed diagnostic at the first verification only. Stability groups condition on outcomes."
+}

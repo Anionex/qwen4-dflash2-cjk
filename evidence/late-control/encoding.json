@@ -1,0 +1,193 @@
+{
+  "schema": "qwen4-comparison-symbols/v1",
+  "plan": {
+    "layout": "bench",
+    "phases": [
+      "greedy",
+      "sample",
+      "distribution"
+    ],
+    "modes": [
+      "ar",
+      "candidate",
+      "tokspur"
+    ],
+    "baseline": "ar",
+    "candidate": "candidate",
+    "iterations": 2000,
+    "encode_long": true
+  },
+  "ledgers": {
+    "ar/greedy": {
+      "source_raw_sha256": "15418f0a2a0be9b10611f31084eb6f2e34da8393c1531d3315d7c87cfb3aaff6",
+      "source_complete_sha256": "3b3c187aadea9e590324ea4d5a953cb5d9096ea0c9cb3114658c7285834b65de",
+      "manifest_sha256": "06e1a72d9a8739617e832a3347671ac8e8b58b103f79ffdf0e5ea7b920ddbd34",
+      "normalized_sha256": "5853b0abe8681fe03558bb9137cb3907609590bb7fd4e30366bb1090e09fcc75",
+      "public_requests": {
+        "GSM8K": 36,
+        "HumanEval": 36,
+        "KMMLU": 18,
+        "MGSM": 84,
+        "MMMLU": 66,
+        "long": 60
+      }
+    },
+    "candidate/greedy": {
+      "source_raw_sha256": "7fa7b5c8a7de3df3433619692e8a5ce2ee146e8d661f5614e859df80ad0556a2",
+      "source_complete_sha256": "c3d0bb02b9260b4ec9f889d628616d6d34b014836c662cd9ac8cfd871ec87edb",
+      "manifest_sha256": "2b2d82649b42190c9fd1dd9c6dad1b38e4b18e5459b74ccf67f77b631b5d81ae",
+      "normalized_sha256": "0da4d7d769da92ce02d6cdfed6c1da27464a245dea6b7824af3b3429e7b106eb",
+      "public_requests": {
+        "GSM8K": 36,
+        "HumanEval": 36,
+        "KMMLU": 18,
+        "MGSM": 84,
+        "MMMLU": 66,
+        "long": 60
+      }
+    },
+    "tokspur/greedy": {
+      "source_raw_sha256": "c2394acef2b71d0a2de2836df0182961bf9a20187f8f3dfd2a80e4216bf6f896",
+      "source_complete_sha256": "aa0d7fad843eb833b62f8a0ee55e244d6559b2d2b521683a652dcba1e91e7825",
+      "manifest_sha256": "b10e833fac430f4816d3c83085f63a25ebadda463cb0c4d103463407b22aedf7",
+      "normalized_sha256": "2beecf54a57be4370fdf22995ffd9c2b563b51aef1b78d6c21cb2648727d0d96",
+      "public_requests": {
+        "GSM8K": 36,
+        "HumanEval": 36,
+        "KMMLU": 18,
+        "MGSM": 84,
+        "MMMLU": 66,
+        "long": 60
+      }
+    },
+    "ar/sample": {
+      "source_raw_sha256": "3b4d8cbf58d7eb08a64bd1c1f3333e8af5b9ff679e06defca2de6bf27360286e",
+      "source_complete_sha256": "ac182fcf5b7b539cd2812899098238d34729f6503d8e244ea253c031260549f1",
+      "manifest_sha256": "9a5772270bb7791ecb3493c281f76c029768d0798c2a5fb66c74d1aafdcad380",
+      "normalized_sha256": "6939c3e103e0a028e74a4bfc977aa5e294e09eae69b828a8494131b22f2261bc",
+      "public_requests": {
+        "GSM8K": 4,
+        "HumanEval": 4,
+        "KMMLU": 2,
+        "MGSM": 4,
+        "MMMLU": 6,
+        "long": 10
+      }
+    },
+    "candidate/sample": {
+      "source_raw_sha256": "89c6f4eb139e5d857a70e7fafcbbb62dbe80826fa07bc103b1abf0f2826a4d9a",
+      "source_complete_sha256": "7444fc019d40b67048c8977c5fa95cbddf5d98263e70658439776bd0587f07dc",
+      "manifest_sha256": "947dfa5bb0e88f340a830ebd6ceae1a4a1384195f76b829ba64dd8a87df382f9",
+      "normalized_sha256": "fc48e6b08da9cafcd8926685c897650dc478ce264b746384941d994f4c3d78da",
+      "public_requests": {
+        "GSM8K": 4,
+        "HumanEval": 4,
+        "KMMLU": 2,
+        "MGSM": 4,
+        "MMMLU": 6,
+        "long": 10
+      }
+    },
+    "tokspur/sample": {
+      "source_raw_sha256": "10ce26adfa13a0e32b2f021e8498a809ba54e2d18ca0bb31f0eed77e10a93e7b",
+      "source_complete_sha256": "3f541e4be0c69b70a55aa0089bb87818dbd9ed619db9627593705efe53a9d738",
+      "manifest_sha256": "6660e0cff8f9c772c1bbd969b3912d3ce723480c7fdc4e285cc339bb569058ff",
+      "normalized_sha256": "8cb702a50c6e7cf348d8c55d4c9150c17772c86102d966c7a003a844c00a62c8",
+      "public_requests": {
+        "GSM8K": 4,
+        "HumanEval": 4,
+        "KMMLU": 2,
+        "MGSM": 4,
+        "MMMLU": 6,
+        "long": 10
+      }
+    },
+    "ar/distribution": {
+      "source_raw_sha256": "1c42d8d43d09d716b1f2ba7314e31a15ebeb86416b59f916856231bdb571cc69",
+      "source_complete_sha256": "69e6ccedc548c4257a373cadd3744c4b21731674324156ee90efd07be24e2844",
+      "manifest_sha256": "29ffc4687b4b5f5bf1918057f28d43874821d95ac4f8c3a3869c9d2dc5532748",
+      "normalized_sha256": "33e325d50a23f2b44bed6e02d1c0efb08535d9e57b30d8d4df349c2fd8539651",
+      "public_requests": {}
+    },
+    "candidate/distribution": {
+      "source_raw_sha256": "2a3f8219480d249d7383f47f690615d7af9f9989829a085b2d190aa760b38917",
+      "source_complete_sha256": "4c4b152997b8cb7c7d0bf0c4e9cc60357fbe73ec49345f71e6dd9131cfdb5d47",
+      "manifest_sha256": "3f14db4a4e751d475b2d727115301f0d64d102a50d2f4dd9c4cea304f4cfd1e2",
+      "normalized_sha256": "8c6e6c6e1f3881b38c6423411949ace5ec0b4b0f3e4cf43733a1b0e6d14d19da",
+      "public_requests": {}
+    },
+    "tokspur/distribution": {
+      "source_raw_sha256": "6f8031a5b9f9c371d7e0e15aa21e6f277c8edf129bcdb91fd39b7349a3049cc8",
+      "source_complete_sha256": "dd5c3df97065acbf826d314eb1500bb119f33792753d73c319f86799b6359cfb",
+      "manifest_sha256": "adb1dfcb16bd0089b9b12ef4d4a19793c6547584b8376b6b7ae04a7117723879",
+      "normalized_sha256": "b8742e43a9f3e178cd9982d702b065fff62123ec3dc7b66558143de04c5adf68",
+      "public_requests": {}
+    }
+  },
+  "review": {
+    ".": {
+      "echo_sha256": "46c6a39ac0443af81d714fcc07eadec366b5aacca60c9b350b10d959fe6abf52",
+      "cells": {
+        "ar/greedy": "15418f0a2a0be9b10611f31084eb6f2e34da8393c1531d3315d7c87cfb3aaff6",
+        "candidate/greedy": "7fa7b5c8a7de3df3433619692e8a5ce2ee146e8d661f5614e859df80ad0556a2",
+        "tokspur/greedy": "c2394acef2b71d0a2de2836df0182961bf9a20187f8f3dfd2a80e4216bf6f896",
+        "ar/sample": "3b4d8cbf58d7eb08a64bd1c1f3333e8af5b9ff679e06defca2de6bf27360286e",
+        "candidate/sample": "89c6f4eb139e5d857a70e7fafcbbb62dbe80826fa07bc103b1abf0f2826a4d9a",
+        "tokspur/sample": "10ce26adfa13a0e32b2f021e8498a809ba54e2d18ca0bb31f0eed77e10a93e7b",
+        "ar/distribution": "1c42d8d43d09d716b1f2ba7314e31a15ebeb86416b59f916856231bdb571cc69",
+        "candidate/distribution": "2a3f8219480d249d7383f47f690615d7af9f9989829a085b2d190aa760b38917",
+        "tokspur/distribution": "6f8031a5b9f9c371d7e0e15aa21e6f277c8edf129bcdb91fd39b7349a3049cc8"
+      },
+      "recoded_sources": [
+        "GSM8K",
+        "HumanEval",
+        "KMMLU",
+        "MGSM",
+        "MMMLU",
+        "long"
+      ],
+      "echo_sources": [
+        "HumanEval",
+        "MMMLU",
+        "long"
+      ]
+    }
+  },
+  "output_sha256": "SHA-256 of original signed int64 little-endian output IDs, including EOS.",
+  "output_ids": "Question-local random comparison labels for every encoded row across this export. Two reserved stop labels are exchanged. Other rows retain the original output.",
+  "equality": "Shared first-occurrence classes preserve every within-question token equality. The private symbol tables were discarded.",
+  "attribution": "data/benchmark-notices.md",
+  "files": {
+    "ar/distribution/complete.json": "57fa4d77881e0d64e4302c6fd1f87447c4a64b602e5bccb1298dc248d21e4986",
+    "ar/distribution/manifest.json": "29ffc4687b4b5f5bf1918057f28d43874821d95ac4f8c3a3869c9d2dc5532748",
+    "ar/distribution/raw.jsonl": "70aad11bd441b21ab929ce9634365eaaa294e061f4f2a971e3628eb4a2c1e299",
+    "ar/greedy/complete.json": "06eab62d7066e5e043fca70ff2aeed77aa034a68344924200d9bd9ce86b6f885",
+    "ar/greedy/manifest.json": "06e1a72d9a8739617e832a3347671ac8e8b58b103f79ffdf0e5ea7b920ddbd34",
+    "ar/greedy/raw.jsonl": "211e94488c0014f7ad44bb010154c3bac1a7279b9a05ee917eaa7d5f14ab1cf9",
+    "ar/sample/complete.json": "4ccd06425000fc06814c51a0f6f8934235696fd0be1294d8426595e12a843844",
+    "ar/sample/manifest.json": "9a5772270bb7791ecb3493c281f76c029768d0798c2a5fb66c74d1aafdcad380",
+    "ar/sample/raw.jsonl": "1edd4f4e04a6ec7a7ef460ce0ebbd0b9c43ce9f2b11118ef51f78a7cd8c9d77b",
+    "candidate/distribution/complete.json": "b5de58aeda2f0c8ac086785bf2104b5cd18d5c162798a32fdc3e1d20738c71a5",
+    "candidate/distribution/manifest.json": "3f14db4a4e751d475b2d727115301f0d64d102a50d2f4dd9c4cea304f4cfd1e2",
+    "candidate/distribution/raw.jsonl": "db39306d81eee86bf83244730c8740740ab77789fa58d8435d92953a8085a791",
+    "candidate/greedy/complete.json": "bc3909c6be55dc8436088d3be2335dfe83d0061c1e74c4937f671471ec3f5e79",
+    "candidate/greedy/manifest.json": "2b2d82649b42190c9fd1dd9c6dad1b38e4b18e5459b74ccf67f77b631b5d81ae",
+    "candidate/greedy/raw.jsonl": "680f84c5d160464fa598e26c1c3a49a9a9f020936c986bf6fe11a902dbb76216",
+    "candidate/sample/complete.json": "6655bde33ba9e5f6fe674327ff1ad3750dd3a7bdc760cae4b67fa7efdb609e81",
+    "candidate/sample/manifest.json": "947dfa5bb0e88f340a830ebd6ceae1a4a1384195f76b829ba64dd8a87df382f9",
+    "candidate/sample/raw.jsonl": "0e68fa73caeec8857b571e58e894a2c3fdc1a829b6b942ecd1bd72fb28d6aead",
+    "echo.json": "46c6a39ac0443af81d714fcc07eadec366b5aacca60c9b350b10d959fe6abf52",
+    "report-distribution.json": "8aff1c7d07a5cbbbc0c9dac63f3ea2311385840d95d38ebec10e3050e85d20cb",
+    "report-greedy.json": "16f2ff75253114ab90aff6f4ab830be449c771abe14f827a44f25b729f487532",
+    "report-sample.json": "bdd1f6166a7b7591f845164b1814a1b33a80ddc6a044de3a4e8cfb6f8a94c7f6",
+    "tokspur/distribution/complete.json": "3db75996b19dbfbdf0dd07cf60b2895bac25bc7ba17ffa1c36e8761de6bb4014",
+    "tokspur/distribution/manifest.json": "adb1dfcb16bd0089b9b12ef4d4a19793c6547584b8376b6b7ae04a7117723879",
+    "tokspur/distribution/raw.jsonl": "eb6f54f7c62d20110cd13f56618a93de3978c3e7903746cfc691a55ab6ceaf97",
+    "tokspur/greedy/complete.json": "180d2d57d6e97ec532e218005b9b836e961187c19bb93484e45f3e86ba5b585b",
+    "tokspur/greedy/manifest.json": "b10e833fac430f4816d3c83085f63a25ebadda463cb0c4d103463407b22aedf7",
+    "tokspur/greedy/raw.jsonl": "4a6ffb8cbe44be6dedc96f7afaf998390cfa6fd398f9795c39b7010943d0b82f",
+    "tokspur/sample/complete.json": "137a47533e800c0d2d0e2b0ad37040abaeaeca3eef9d534eada9770b7d8199aa",
+    "tokspur/sample/manifest.json": "6660e0cff8f9c772c1bbd969b3912d3ce723480c7fdc4e285cc339bb569058ff",
+    "tokspur/sample/raw.jsonl": "4f7533d4e010ed9a400c251e7dab28cbde331cd15392b91a34c98bdb9eecdeb3"
+  }
+}

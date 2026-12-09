@@ -1,0 +1,102 @@
+{
+  "schema": "qwen4-comparison-symbols/v1",
+  "plan": {
+    "layout": "bench",
+    "phases": [
+      "greedy"
+    ],
+    "modes": [
+      "candidate",
+      "incoai",
+      "original"
+    ],
+    "baseline": "original",
+    "candidate": "candidate",
+    "iterations": 2000,
+    "encode_long": true
+  },
+  "ledgers": {
+    "candidate/greedy": {
+      "source_raw_sha256": "5d8154765debd57d15cfbe8c3d2b7a6b3382a3742d4397c800dd0328981159c6",
+      "source_complete_sha256": "fc369916d22d12921fe8ae232f7af68d18e8c18a397d4e7307f537c443b70fd4",
+      "manifest_sha256": "a835e09cee21daa112b1c605c4dcb3eab9a7607210768a222fd3e7fba5ff73c6",
+      "normalized_sha256": "b189316e2720a1761b927832d7defa43df4bae1c03505a1743f379fb3ddfceb6",
+      "public_requests": {
+        "GSM8K": 12,
+        "HumanEval": 12,
+        "KMMLU": 6,
+        "MGSM": 28,
+        "MMMLU": 22,
+        "long": 20
+      }
+    },
+    "incoai/greedy": {
+      "source_raw_sha256": "85fed8a8f1b55ad4ce5588f06cea880229305c2ccfa4a24c7262d2d3704f70fa",
+      "source_complete_sha256": "ca289aca8ac03581198288d39fece635efa08ae6777f7eb574cfa5a9398a3fcb",
+      "manifest_sha256": "38b94ca58e5ccdae1a7136bb2279751f9f7f4b8576ee3f5fd6dc4a0bc0902b55",
+      "normalized_sha256": "118759f910bfdc52542834e0a6fa20f1e4a215af3a06b2f7b807d27013fd9d34",
+      "public_requests": {
+        "GSM8K": 12,
+        "HumanEval": 12,
+        "KMMLU": 6,
+        "MGSM": 28,
+        "MMMLU": 22,
+        "long": 20
+      }
+    },
+    "original/greedy": {
+      "source_raw_sha256": "2bc8955b9c0f216d55993c33c37b4a1f20e0e32b339dd68048f279ad8afd9704",
+      "source_complete_sha256": "c0e99f9707649b724dc9f475ec1e58edc338d074e63df37e08c577cd49f09e75",
+      "manifest_sha256": "559e408906b4bb4f0004a8ee6346430cba6cf7e585c384079fd7becff1469ad3",
+      "normalized_sha256": "d4911305be3b87519d79bfe49cd71ba75f7e2a91f3f904a50f60ac6892bc6536",
+      "public_requests": {
+        "GSM8K": 12,
+        "HumanEval": 12,
+        "KMMLU": 6,
+        "MGSM": 28,
+        "MMMLU": 22,
+        "long": 20
+      }
+    }
+  },
+  "review": {
+    ".": {
+      "echo_sha256": "13a6e302c785d878b139e7998027d7977d540c07d24566457cba689ab773c0f0",
+      "cells": {
+        "candidate/greedy": "5d8154765debd57d15cfbe8c3d2b7a6b3382a3742d4397c800dd0328981159c6",
+        "incoai/greedy": "85fed8a8f1b55ad4ce5588f06cea880229305c2ccfa4a24c7262d2d3704f70fa",
+        "original/greedy": "2bc8955b9c0f216d55993c33c37b4a1f20e0e32b339dd68048f279ad8afd9704"
+      },
+      "recoded_sources": [
+        "GSM8K",
+        "HumanEval",
+        "KMMLU",
+        "MGSM",
+        "MMMLU",
+        "long"
+      ],
+      "echo_sources": [
+        "HumanEval",
+        "MMMLU",
+        "long"
+      ]
+    }
+  },
+  "output_sha256": "SHA-256 of original signed int64 little-endian output IDs, including EOS.",
+  "output_ids": "Question-local random comparison labels for every encoded row across this export. Two reserved stop labels are exchanged. Other rows retain the original output.",
+  "equality": "Shared first-occurrence classes preserve every within-question token equality. The private symbol tables were discarded.",
+  "attribution": "data/benchmark-notices.md",
+  "files": {
+    "candidate/greedy/complete.json": "33a6424f7bb78b2f042cf179cffdef9b9e4ff03744d05bd0dc4ae50b3321de0b",
+    "candidate/greedy/manifest.json": "a835e09cee21daa112b1c605c4dcb3eab9a7607210768a222fd3e7fba5ff73c6",
+    "candidate/greedy/raw.jsonl": "47d35db1b6fd609257ee4851012e581025bd22efc617dc68b75e51f910007e63",
+    "echo.json": "13a6e302c785d878b139e7998027d7977d540c07d24566457cba689ab773c0f0",
+    "incoai/greedy/complete.json": "cd19f87943a14d245847762d9caccd1e8f23c3332a35b0d6b2d82addab50b533",
+    "incoai/greedy/manifest.json": "38b94ca58e5ccdae1a7136bb2279751f9f7f4b8576ee3f5fd6dc4a0bc0902b55",
+    "incoai/greedy/raw.jsonl": "a3b0b203618757a38e0a8576620365d5eb9921359c40e6da62247b6bd1bd08fb",
+    "original/greedy/complete.json": "d2cbe5b4c77f859e62c95b3a19e18b20734d3ca76cc07afab066f413bf0c9f34",
+    "original/greedy/manifest.json": "559e408906b4bb4f0004a8ee6346430cba6cf7e585c384079fd7becff1469ad3",
+    "original/greedy/raw.jsonl": "c63f390b9c6c91fcb277535b81e08dd03ac62501a914957f8ba94e9d20f7aa49",
+    "report-greedy.json": "f75815f46a97ff8475a3c7f2f344f6473f2a35bf8fa1303462f06ae4ba68fdae"
+  }
+}
