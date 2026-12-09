@@ -14,5 +14,8 @@ The [checkpoint index](../../configs/finalists.json) maps each alias to a traini
 | 6 | Stream, Matched, Observed and Broad at steps 100 and 200 | How do live target states, anchor choice and answer coverage interact? |
 | 7 | FullMatched200, FullObserved200 | Does sampling actual verification starts help on the full eligible pool? |
 | 8 | MixC200, SharpEarly, SharpC200 | How sensitive is the first equal-weight result to replacing either component? |
+| 9 | LiveC200, LiveDeep | Can parameters learned on committed target states complement training on full replays? |
 
 Use `python scripts/check_selection.py --stage 5` to recompute the first ten candidates from the release ledgers. Omit `--stage` to check the full decision against the frozen release. The checker verifies the export hashes, the two source hashes of each average and the validation decision. It reads the published records on CPU. A new GPU run can generate different continuations even with the same decoding parameters.
+
+The candidate order and per-language ratios must reproduce exactly. On different CPU architectures the system math library can round a geometric average differently. The checker lists discrepancies of at most two units in the last place in aggregate ratios and their interval endpoints. Larger deviations fail the check. The original decision file and all file hashes are retained verbatim.
