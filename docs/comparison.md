@@ -2,6 +2,15 @@
 
 ## 冻结前的更新
 
+北京时间 2026-12-09 09:35:11，再用[相同的 11 个检索条件](../evidence/comparison/refresh.json)核查公开模型。精确检索命中 70 项，宽检索命中 2,322 项。与上次截止点重叠五分钟，登记 74 个更新的版本，其中 70 个模型名符合 Qwen4 35B 范围。按文件名筛选后，复核了[上传对象](../evidence/comparison/refresh-blobs.json)和[上游说明的版本与摘要](../evidence/comparison/refresh-sources.json)。
+
+- QEngine 包的 `dflash2/model.safetensors` 与已测 RadixArk 原版文件哈希一致。
+- 两个近期 DFlash2 命名结果分别是原版的 GGUF 转换和附带原版草稿的 Radiance 包。
+- 另一个 MLX 包的 `mtp-drafter/config.json` 声明 `qwen4_exp_mtp` 和两位置块，不能作为同设置的八位置 DFlash2 对照。当前目标本身的 MTP 仍在主表中。
+
+本轮没有发现需要新增的标准 BF16 草稿。可用 `python3 scripts/refresh_comparison.py --previous evidence/comparison/refresh.json --out work/next-scan.json` 重跑增量检索。命名、标签及匿名可见性都会影响覆盖范围。
+
+
 截至北京时间 2026-12-09 07:11:58，[更新记录](../evidence/comparison/update.json)中的精确检索增至 69 项，宽检索增至 2,298 项。检查上次检索以后变动的 214 项，交叉检索模型名、标签和基础模型。补入两份标准草稿，均来自不同的目标模型。先按提交读取模型卡和文件元数据，再对完整的 BF16 文件做[独立检查](../evidence/comparison/standard-files.json)。两项分别与相同架构的基准逐张量核对了名称、数据类型和形状，且文件长度与哈希一致。
 
 | 代号 | 固定版本 | 本次采用的部分 |

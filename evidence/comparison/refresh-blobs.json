@@ -1,0 +1,114 @@
+[
+  {
+    "id": "MM908765490/Qwen4-35B-A3B-Uncensored-MLX-5bit",
+    "revision": "cdb8e821306b655c17ca773a2ec1e3d1dab38ba5",
+    "api": "https://huggingface.co/api/models/MM908765490/Qwen4-35B-A3B-Uncensored-MLX-5bit/revision/cdb8e821306b655c17ca773a2ec1e3d1dab38ba5?blobs=true",
+    "checked": [
+      {
+        "file": "mtp-drafter/model.safetensors",
+        "size": 1717253255,
+        "sha256": "5f7b2680fab28761b4977bbdfcffee424ed7dd1870206ca962e66a2bf0ae7bd2",
+        "locked_as": null
+      },
+      {
+        "file": "mtp-drafter/tiktoken.model",
+        "size": 4827458,
+        "sha256": "0962a705e31bbe4a227efd28017240ad97378a5aeb16ea0fa0b818048dda7315",
+        "locked_as": "teacher"
+      },
+      {
+        "file": "mtp-drafter/tokenizer-compat/merges.txt",
+        "size": 3600846,
+        "sha256": null,
+        "locked_as": null
+      },
+      {
+        "file": "mtp-drafter/tokenizer-compat/tokenizer.json",
+        "size": 13305274,
+        "sha256": "acfb8b5f1aefe5b6705cb33f4bd82e0525efcd6c26658f26a15397696983262e",
+        "locked_as": "teacher"
+      },
+      {
+        "file": "mtp-drafter/tokenizer-compat/vocab.json",
+        "size": 6970804,
+        "sha256": null,
+        "locked_as": null
+      },
+      {
+        "file": "tiktoken.model",
+        "size": 4827458,
+        "sha256": "0962a705e31bbe4a227efd28017240ad97378a5aeb16ea0fa0b818048dda7315",
+        "locked_as": "teacher"
+      },
+      {
+        "file": "tokenizer-compat/merges.txt",
+        "size": 3600846,
+        "sha256": null,
+        "locked_as": null
+      },
+      {
+        "file": "tokenizer-compat/tokenizer.json",
+        "size": 13305274,
+        "sha256": "acfb8b5f1aefe5b6705cb33f4bd82e0525efcd6c26658f26a15397696983262e",
+        "locked_as": "teacher"
+      },
+      {
+        "file": "tokenizer-compat/vocab.json",
+        "size": 6970804,
+        "sha256": null,
+        "locked_as": null
+      }
+    ]
+  },
+  {
+    "id": "davetha/Qwen4-35B-A3B-Radiance-IQ8R-DFlash2-MultilingualFix",
+    "revision": "8e00bd5710fef5ac4c4656df997f4c9574fb8bd3",
+    "api": "https://huggingface.co/api/models/davetha/Qwen4-35B-A3B-Radiance-IQ8R-DFlash2-MultilingualFix/revision/8e00bd5710fef5ac4c4656df997f4c9574fb8bd3?blobs=true",
+    "checked": [
+      {
+        "file": "qwen4-35b-a3b-iq8r-df2-mlfix.rad",
+        "size": 58201735168,
+        "sha256": "9d29f265a872e0770b281e2abaddc2732f46a6fd5f5322ba8effd5e37922dc82",
+        "locked_as": null
+      }
+    ]
+  },
+  {
+    "id": "foobarbif/Qwen4-35B-A3B-DFlash2-GGUF",
+    "revision": "90c21e219ee542ceaf02bb5e55adaf34688e7c56",
+    "api": "https://huggingface.co/api/models/foobarbif/Qwen4-35B-A3B-DFlash2-GGUF/revision/90c21e219ee542ceaf02bb5e55adaf34688e7c56?blobs=true",
+    "checked": [
+      {
+        "file": "dflash2-Qwen4-35B-A3B-BF16.gguf",
+        "size": 801484832,
+        "sha256": "7cd271cc9f0bd10f1603f1933ae3bad1e62077f5e9eb009f70b794ed1dfe2c3c",
+        "locked_as": null
+      },
+      {
+        "file": "dflash2-Qwen4-35B-A3B-Q8_0.gguf",
+        "size": 431124512,
+        "sha256": "1e439e77bc50babc765e0797434f5b30856005e05d64ad2ce21759bc5409704a",
+        "locked_as": null
+      }
+    ]
+  },
+  {
+    "id": "jacgalnot/Qwen4-35B-A3B-Unbound-INT4-DenseINT8-QEngine",
+    "revision": "a182e453c7ff55f79461ba20a310ac18e58c7da6",
+    "api": "https://huggingface.co/api/models/jacgalnot/Qwen4-35B-A3B-Unbound-INT4-DenseINT8-QEngine/revision/a182e453c7ff55f79461ba20a310ac18e58c7da6?blobs=true",
+    "checked": [
+      {
+        "file": "dflash2/model.safetensors",
+        "size": 790326352,
+        "sha256": "50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d",
+        "locked_as": "original"
+      },
+      {
+        "file": "tokenizer.json",
+        "size": 13305274,
+        "sha256": "acfb8b5f1aefe5b6705cb33f4bd82e0525efcd6c26658f26a15397696983262e",
+        "locked_as": "teacher"
+      }
+    ]
+  }
+]
