@@ -1,0 +1,13 @@
+{
+  "engine": "3d4f0658d19e0db14c20b03f120ba74be814f361",
+  "patch_sha256": "40a137b7b5730ad023d38f300685574c97efbb22e41c99d5fe82486fe39e92f5",
+  "files": {
+    "python/sglang/kernels/ops/gemm/hc_mix.py": {
+      "before": "7d4b08d0f914fed77ed36cb3ec3ef9dccfcce31805dd3986928401c100ba791f",
+      "after": "ca2ae0f50d0be309bcbf2d2029459abca9e279cd9a772869e1ed4876a1fb6847"
+    }
+  },
+  "dependencies": {
+    "python/sglang/srt/layers/hyperconnection.py": "f87f1b54c87f6da6347d280a9ad9e537e8a58da39de7b34a682246b2c5db10b8"
+  }
+}

@@ -187,5 +187,12 @@
     "step": 200,
     "checkpoint": "pilot/prefix-1/C/step-000200",
     "evidence": "pilot/prefix-1/C/step-000200"
+  },
+  {
+    "alias": "Greedy400",
+    "stage": 11,
+    "step": 400,
+    "checkpoint": "scale/refine/C/step-000400",
+    "evidence": "scale/refine/C/step-000400"
   }
 ]

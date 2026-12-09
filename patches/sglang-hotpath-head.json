@@ -1,0 +1,13 @@
+{
+  "engine": "3d4f0658d19e0db14c20b03f120ba74be814f361",
+  "patch_sha256": "a75e23accb432886cdb183af79c582be098a5d794db68e5db55e33cc0b277130",
+  "files": {
+    "python/sglang/srt/speculative/dflash_candidate_topk.py": {
+      "before": "3bbeffaadd4f56a92317ba056e8acd90abfa3e0747236498a049fbdf896a14fd",
+      "after": "664ca73cfe6f92ed3f800b769c047c27ea74c5cfa95cdccdaf1b542fd63353ad"
+    }
+  },
+  "dependencies": {
+    "python/sglang/kernels/ops/sampling/topk.py": "db7f592541574d211e4fa94622ddc6c653ffb24235aa8c2d4ea63260f4d63d3a"
+  }
+}

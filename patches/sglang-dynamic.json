@@ -1,0 +1,11 @@
+{
+  "engine": "3d4f0658d19e0db14c20b03f120ba74be814f361",
+  "patch_sha256": "8781fbdd7b9ee603344c28f24d460563e7f8486fc342cbac6206dc1f9ef40379",
+  "files": {
+    "python/sglang/srt/speculative/dflash_worker_v2.py": {
+      "before": "e9c9f2d6cfd24b0f6b515206c359de3c2fde0a8866e655de892fc12d664fd4f3",
+      "after": "9a0c0b98c4f8e7819ccd8af12c42ca1545ec56f259c550dd524bb7777e2488af"
+    }
+  },
+  "dependencies": {}
+}

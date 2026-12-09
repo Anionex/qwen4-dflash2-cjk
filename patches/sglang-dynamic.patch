@@ -1,0 +1,209 @@
+diff --git a/python/sglang/srt/speculative/dflash_worker_v2.py b/python/sglang/srt/speculative/dflash_worker_v2.py
+--- a/python/sglang/srt/speculative/dflash_worker_v2.py
++++ b/python/sglang/srt/speculative/dflash_worker_v2.py
+@@ -376,6 +376,11 @@
+         self.draft_model = draft_model
+         self.selector = draft_model.candidate_selector
+         self.fused_select = fused_select
++        self.dynamic_mass = None
++        if os.getenv("Q4_DYNAMIC_VERIFY") and os.getenv("Q4_DYNAMIC_POLICY", "confidence") == "confidence":
++            if fused_select is not None:
++                raise RuntimeError("set SGLANG_DISABLE_DFLASH2_FUSED_SELECT=1 for confidence")
++            self.dynamic_mass = torch.empty((int(max_bs),), dtype=torch.float32, device=device)
+         self.block_size = int(block_size)
+         self.sampling_enabled = sampling_enabled
+         self.sampling_params_table = sampling_params_table
+@@ -445,6 +450,9 @@
+         self.out[: tokens.numel()].copy_(tokens.reshape(-1))
+         self.candidate_out[:bs].copy_(candidate_ids)
+         self.q_out[:bs].copy_(q_rows)
++        if self.dynamic_mass is not None:
++            from dynamic_verify import path_mass
++            self.dynamic_mass[:bs].copy_(path_mass(candidate_ids, scores, tokens))
+         if self.acceptance_estimator is not None:
+             _walked_confidence(
+                 self.acceptance_estimator,
+@@ -575,6 +583,7 @@
+     _verify_planner: Optional[DSparkVerifyPlanner] = None
+     _aux_pending: bool = False
+     _selector_sampler_cls = _SelectorDraftSampler
++    _dynamic_verify = None
+ 
+     @property
+     def has_bound_runtime(self) -> bool:
+@@ -1243,6 +1252,12 @@
+             )
+             if target_dp_enabled and not _is_npu and self.selector is not None:
+                 self._warm_eager_selector()
++
++        if os.getenv("Q4_DYNAMIC_VERIFY"):
++            if SIMULATE_ACC_LEN > 0:
++                raise RuntimeError("simulated acceptance is incompatible with dynamic verify")
++            from dynamic_verify import DynamicVerify
++            self._dynamic_verify = DynamicVerify(self)
+ 
+     def _warm_eager_selector(self) -> None:
+         # Build selector kernels before serving rather than under the watchdog.
+@@ -2123,6 +2138,9 @@
+                 temperatures=temperatures,
+                 greedy_mask=greedy_mask,
+             )
++        if self._dynamic_verify is not None and self._dynamic_verify.probe:
++            from dynamic_verify import path_mass
++            self._dynamic_verify.stage(path_mass(candidate_ids, scores, tokens))
+         if self._selector_sampling_enabled and not sampling_info.facts.all_greedy:
+             self._selector_sample = (candidate_ids, q_rows)
+         if self._acceptance_estimator is not None:
+@@ -3106,7 +3124,7 @@
+         else:
+             if target_predict is None:
+                 target_predict = torch.argmax(next_token_logits, dim=-1)
+-            target_predict = target_predict.view(bs, int(self.block_size))
++            target_predict = target_predict.view(bs, candidates.shape[1])
+             self._tp_sync.sync(SpecTpSyncSite.DFLASH_ACCEPT_GREEDY, target_predict)
+             if cutoff_verify_lens is not None:
+                 num_correct_drafts, bonus_tokens, cap_trim_lens = AcceptGreedy.execute(
+@@ -3196,6 +3214,9 @@
+         if new_seq_lens is None:
+             new_seq_lens = prefix_lens + accept_lens.to(prefix_lens.dtype)
+ 
++        # The reusable output allocation is eight wide. Only verified rows are live.
++        if candidates.shape[1] != int(self.block_size):
++            accept_tokens = accept_tokens[:, : candidates.shape[1]]
+         return BlockAccept(
+             num_correct_drafts=num_correct_drafts,
+             bonus_tokens=bonus_tokens,
+@@ -3289,6 +3310,8 @@
+             self._join_aux()
+ 
+         if batch.forward_mode.is_extend() or batch.is_extend_in_batch:
++            if self._dynamic_verify is not None:
++                self._dynamic_verify.reset()
+             self._note_non_decode_step()
+             self._wait_for_fused_hicache_load(batch)
+             # Target prefill: capture DFlash aux hidden states for prompt tokens.
+@@ -3701,6 +3724,9 @@
+         ):
+             draft_out = self.draft_model_runner.forward(forward_batch)
+         draft_logits_output = draft_out.logits_output
++        dynamic = self._dynamic_verify
++        if dynamic is not None and dynamic.probe and self._draft_sampler is not None and draft_out.can_run_graph:
++            dynamic.stage(self._draft_sampler.dynamic_mass[:bs])
+ 
+         if (
+             self.corrector is not None
+@@ -3874,6 +3900,17 @@
+             draft_tokens[:, 0].copy_(block_ids[:, 0])
+             draft_tokens[:, 1:].copy_(draft_next)
+ 
++        # The draft and its reservation stay at eight. Narrow the actual dense
++        # teacher window before binding any verification or attention metadata.
++        verify_cols = None
++        if dynamic is not None:
++            block_size = dynamic.select(batch)
++            if block_size < int(self.block_size):
++                verify_cols = slice(0, block_size)
++                draft_tokens = draft_tokens[:, verify_cols]
++                positions = positions[verify_cols]
++                verify_out_cache_loc = verify_out_cache_loc[verify_cols]
++                verify_out_cache_loc_2d = verify_out_cache_loc_2d[:, verify_cols]
+         verify = self.target_worker.model_runner.sampling_pipeline.bind_verify(
+             batch, VerifyRows.block(draft_tokens)
+         )
+@@ -3890,10 +3927,11 @@
+         verify_input = DFlashVerifyInput(
+             draft_token=verify_input_ids,
+             positions=positions,
+-            draft_token_num=int(self.block_size),
++            draft_token_num=block_size,
+             custom_mask=custom_mask,
+             capture_hidden_mode=CaptureHiddenMode.FULL,
+             iteration_ids=iteration_ids,
++            iteration_cols=verify_cols,
+         )
+ 
+         batch.out_cache_loc = verify_out_cache_loc
+@@ -3957,6 +3995,8 @@
+                 forward_batch=verify_forward_batch,
+                 is_verify=True,
+             )
++            if dynamic is not None:
++                dynamic.check(verify_forward_batch, target_out)
+             routed_experts_output = target_out.routed_experts_output
+             indexer_topk_output = target_out.indexer_topk_output
+             kv_weight_version_record = target_out.kv_weight_version_record
+@@ -4040,7 +4080,7 @@
+             sampling_info,
+             next_token_logits=logits_output.next_token_logits,
+             draft_input=draft_input,
+-            draft_token_num=int(self.block_size),
++            draft_token_num=block_size,
+             bs=bs,
+         )
+         if sampling_mask_capture is not None:
+@@ -4057,6 +4097,8 @@
+                 seq_lens_post_verify=accept.new_seq_lens,
+                 commit_lens=accept.accept_lens,
+             )
++        if dynamic is not None:
++            dynamic.finish()
+ 
+         if on_publish is not None:
+             if confidence is not None:
+@@ -4083,7 +4125,7 @@
+             raise RuntimeError(
+                 "DFLASH verify requires target hidden states, but got None."
+             )
+-        hidden = hidden.view(bs, int(self.block_size), -1)
++        hidden = hidden.view(bs, block_size, -1)
+ 
+         # Consume in this step: every decode graph size shares one aux output,
+         # which the next target forward overwrites (resolve_aux_hidden_states_width).
+@@ -4092,6 +4134,15 @@
+             if ring_block_locs is not None
+             else self._draft_write_ids(iteration_ids)
+         )
++        swa_cache_loc = (
++            None
++            if ring_block_locs is not None
++            else self._draft_write_ids(iteration_ids, IdSpaceKind.SLIDING_WINDOW)
++        )
++        if verify_cols is not None:
++            cache_loc = cache_loc[verify_cols]
++            if swa_cache_loc is not None:
++                swa_cache_loc = swa_cache_loc[verify_cols]
+         self._append_target_hidden_decode(
+             target_hidden=hidden.reshape(-1, hidden.shape[-1]),
+             cache_loc=cache_loc,
+@@ -4107,11 +4158,7 @@
+                 if self.corrector is not None
+                 else None
+             ),
+-            swa_cache_loc=(
+-                None
+-                if ring_block_locs is not None
+-                else self._draft_write_ids(iteration_ids, IdSpaceKind.SLIDING_WINDOW)
+-            ),
++            swa_cache_loc=swa_cache_loc,
+         )
+ 
+         # Avoid copying large hidden-state buffers to CPU in overlap scheduling.
+@@ -4132,7 +4179,7 @@
+             can_run_cuda_graph=can_run_cuda_graph,
+             next_draft_input=next_draft_input,
+             side_stream_done=self._aux_done if self._aux_pending else None,
+-            speculative_num_draft_tokens=int(self.block_size),
++            speculative_num_draft_tokens=block_size,
+             # The non-overlap (sync) scheduler path advances batch.seq_lens
+             # from the result; overlap carries it via next_draft_input instead.
+             new_seq_lens=accept.new_seq_lens,
+@@ -4143,7 +4190,8 @@
+                 if accept.cap_trim_lens is None
+                 else accept.num_correct_drafts + 1 + accept.cap_trim_lens
+             ),
+-            cap_lens=None if layout is None else layout.verify_lens.to(torch.int32),
++            cap_lens=(dynamic.caps[block_size] if dynamic is not None else
++                      None if layout is None else layout.verify_lens.to(torch.int32)),
+             routed_experts_output=routed_experts_output,
+             indexer_topk_output=indexer_topk_output,
+             kv_weight_version_record=kv_weight_version_record,

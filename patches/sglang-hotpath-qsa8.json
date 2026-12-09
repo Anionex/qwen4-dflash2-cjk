@@ -1,0 +1,15 @@
+{
+  "engine": "3d4f0658d19e0db14c20b03f120ba74be814f361",
+  "patch_sha256": "07f3d20f7c499775c8d4a29146a02de397bae4d567047d0347a5370f191c6840",
+  "files": {
+    "python/sglang/srt/layers/attention/qwen_sparse_attn_backend.py": {
+      "before": "e4867a3c5b9068c7a35d2de7961aeec2f377caeff4d729f9e083095e7c1a7395",
+      "after": "775784a14224c43e353d6e28f7207a4b4aee1c8d42f78105ce4e3c9d34b38691"
+    }
+  },
+  "dependencies": {
+    "python/sglang/srt/layers/attention/qsa/kernel.py": "b01ec6d172bf76022e9bd35c662e2551c434ad9f691304904b3e6912a3a295e9",
+    "python/sglang/srt/layers/attention/qsa/fused_kv.py": "984f21b92b62ed9e12e575879ce161694113f2be1f8d270a3892cd4ac93bb368",
+    "python/sglang/srt/layers/attention/qsa/sparse_attn.py": "87ebd03016ea707d7af846b14fdfef2627b4b7c1c08d283a53f64080be1c9ff0"
+  }
+}

@@ -1,0 +1,96 @@
+diff --git a/python/sglang/srt/speculative/dflash_candidate_topk.py b/python/sglang/srt/speculative/dflash_candidate_topk.py
+index 75665f7..db3854c 100644
+--- a/python/sglang/srt/speculative/dflash_candidate_topk.py
++++ b/python/sglang/srt/speculative/dflash_candidate_topk.py
+@@ -2,8 +2,14 @@
+ 
+ from __future__ import annotations
+ 
++import hashlib
++import json
+ import logging
++import os
++import struct
+ from functools import cache
++from pathlib import Path
++from types import SimpleNamespace
+ from typing import Optional, Tuple
+ 
+ import torch
+@@ -19,7 +25,7 @@ from sglang.srt.layers.quantization.unquant import (
+     bf16_gemm_dispatch,
+     get_bf16_gemm_backend,
+ )
+-from sglang.srt.runtime_context import get_parallel
++from sglang.srt.runtime_context import get_parallel, get_schedule, get_spec
+ from sglang.srt.speculative.dflash_utils import is_dense_head_weight
+ from sglang.srt.utils import is_gfx95_supported, is_hip
+ 
+@@ -48,6 +54,36 @@ if muse_gfx95_like:
+ 
+ logger = logging.getLogger(__name__)
+ 
++_Q4_VOCAB = os.environ.get("SGLANG_Q4_HOTPATH_VOCAB")
++
++
++@cache
++def _q4_proposal_rows(weight):
++    """Copy a frozen BF16 subset once before graph capture. Never change the target head."""
++    if torch.cuda.is_current_stream_capturing():
++        raise RuntimeError("Q4 proposal rows must be materialized during eager warmup")
++    raw = Path(_Q4_VOCAB).read_bytes()
++    digest = hashlib.sha256(raw).hexdigest()
++    if digest != os.environ.get("SGLANG_Q4_HOTPATH_VOCAB_SHA256"):
++        raise ValueError("incorrect or unpinned Q4 shortlist")
++    plan = json.loads(raw)
++    ids = plan["token_ids"]
++    if (
++        plan["format"] != "qwen4-dflash2-cjk/shortlist-v1"
++        or plan["vocab_size"] != 248320
++        or plan["size"] != len(ids)
++        or not (256 <= len(ids) <= 248320 and len(ids) % 256 == 0)
++        or any(type(i) is not int or not 0 <= i < 248320 for i in ids)
++        or sorted(set(ids)) != ids
++        or hashlib.sha256(struct.pack(f"<{len(ids)}q", *ids)).hexdigest()
++        != plan["token_ids_sha256"]
++    ):
++        raise ValueError("invalid Q4 shortlist encoding")
++    tokens = torch.tensor(ids, dtype=torch.long, device=weight.device)
++    head = SimpleNamespace(weight=weight.detach().index_select(0, tokens))
++    logger.warning("Q4_HOTPATH_VOCAB active rows=%d sha256=%s", len(ids), digest)
++    return tokens, head
++
+ 
+ def _project_candidate_logits(
+     hidden: torch.Tensor, lm_head: nn.Module, *, num_org: int, use_quant_head: bool
+@@ -193,6 +229,30 @@ def candidate_topk(
+         num_org = int(lm_head.org_vocab_size)
+     else:
+         num_org = int(lm_head.shard_indices.num_org_elements)
++    if _Q4_VOCAB:
++        if (
++            not tp
++            or use_quant_head
++            or with_partition
++            or merged_unary_transform is not None
++            or not hidden.is_cuda
++            or tuple(hidden.shape) != (7, 2048)
++            or hidden.dtype != torch.bfloat16
++            or weight.dtype != torch.bfloat16
++            or num_org != 248320
++            or k != 16
++            or get_spec().speculative_algorithm != "DFLASH"
++            or get_parallel().tp_size != 1
++            or get_schedule().max_running_requests != 1
++        ):
++            raise RuntimeError("Q4 proposal shortlist requires BS1 TP1 BF16 DFlash2 width 8")
++        tokens, sub_head = _q4_proposal_rows(weight)
++        logits = _project_candidate_logits(
++            hidden, sub_head, num_org=tokens.numel(), use_quant_head=False
++        )
++        vals, local = radix_topk(logits, k)
++        # Restore global IDs before the original selector reads either codebook.
++        return tokens.index_select(0, local.reshape(-1).long()).view_as(local), vals, None
+     logits = _project_candidate_logits(
+         hidden, lm_head, num_org=num_org, use_quant_head=use_quant_head
+     )

@@ -1,0 +1,111 @@
+diff --git a/python/sglang/kernels/ops/gemm/hc_mix.py b/python/sglang/kernels/ops/gemm/hc_mix.py
+index 7ef81f9..4f553de 100644
+--- a/python/sglang/kernels/ops/gemm/hc_mix.py
++++ b/python/sglang/kernels/ops/gemm/hc_mix.py
+@@ -9,6 +9,9 @@ Row counts beyond ``_FUSED_MIX_MAX_ROWS`` stay on the torch.compile path.
+ 
+ from __future__ import annotations
+ 
++import logging
++import os
++
+ import torch
+ import triton
+ import triton.language as tl
+@@ -19,6 +22,66 @@ from sglang.srt.utils import is_npu
+ _is_npu = is_npu()
+ 
+ _FUSED_MIX_MAX_ROWS = 16
++_Q4_HC8 = int(os.environ.get("SGLANG_Q4_HOTPATH_HC8", "0"))
++if _Q4_HC8 not in (0, 8, 16, 32):
++    raise ValueError("SGLANG_Q4_HOTPATH_HC8 must be 0, 8, 16 or 32")
++_q4_hc8_logged = False
++
++
++@triton.jit
++def _q4_hc8_down(X, W, PART):
++    # Same [16,256] x [256,32] tiles as the persistent kernel. Each split
++    # writes its own FP32 tile, so no global atomic add or grid barrier.
++    pid = tl.program_id(0)
++    m = tl.arange(0, 16)
++    k = (pid // 8) * 256 + tl.arange(0, 256)
++    n = (pid % 8) * 32 + tl.arange(0, 32)
++    x = tl.load(X + m[:, None] * 8192 + k[None, :], m[:, None] < 8, 0.0)
++    w = tl.load(W + n[:, None] * 8192 + k[None, :])
++    dot = tl.dot(x, tl.trans(w))
++    off = (pid // 8) * 2048 + m[:, None] * 256 + n[None, :]
++    tl.store(PART + off, dot, m[:, None] < 8)
++
++
++@triton.jit
++def _q4_hc8_reduce(PART, ACT):
++    n = tl.program_id(0) * 32 + tl.arange(0, 32)
++    split = tl.arange(0, 32)
++    partials = tl.load(PART + split[:, None] * 2048 + n[None, :])
++    a = tl.sum(partials, axis=0) * 0.25
++    tl.store(ACT + n, (a * tl.sigmoid(a)).to(tl.bfloat16))
++
++
++@triton.jit
++def _q4_hc8_up(X, ACT, W, OUT, J: tl.constexpr):
++    m = tl.arange(0, 16)
++    g = tl.arange(0, 4)
++    j = tl.program_id(0) * J + tl.arange(0, J)
++    gj = tl.reshape(g[:, None] * 2048 + j[None, :], (4 * J,))
++    acc = tl.zeros((16, 4 * J), dtype=tl.float32)
++    for r0 in tl.static_range(0, 256, 64):
++        r = r0 + tl.arange(0, 64)
++        a = tl.load(ACT + m[:, None] * 256 + r[None, :], m[:, None] < 8, 0.0)
++        w = tl.load(W + gj[:, None] * 256 + r[None, :])
++        acc = tl.dot(a, tl.trans(w), acc)
++    gate = tl.sigmoid(tl.reshape(acc, (16, 4, J)))
++    x = tl.load(
++        X + m[:, None, None] * 8192 + g[None, :, None] * 2048 + j[None, None, :],
++        m[:, None, None] < 8,
++        0.0,
++    ).to(tl.float32)
++    out = tl.sum(gate * x, axis=1) * 0.25
++    tl.store(OUT + m[:, None] * 2048 + j[None, :], out.to(tl.bfloat16), m[:, None] < 8)
++
++
++def _q4_hc8_mix(x, down, up, tile):
++    part = torch.empty((32, 8, 256), device=x.device, dtype=torch.float32)
++    act = torch.empty((8, 256), device=x.device, dtype=torch.bfloat16)
++    out = torch.empty((8, 2048), device=x.device, dtype=torch.bfloat16)
++    _q4_hc8_down[(256,)](x, down, part, num_warps=4)
++    _q4_hc8_reduce[(64,)](part, act, num_warps=1)
++    _q4_hc8_up[(2048 // tile,)](x, act, up, out, J=tile, num_warps=4)
++    return out
+ 
+ 
+ @triton.jit
+@@ -194,6 +257,29 @@ def fused_hc_mix(
+ ) -> torch.Tensor:
+     rows, k = hyper_input_normed.shape
+     lowrank = w_down.shape[0]
++    if (
++        _Q4_HC8
++        and (rows, k, lowrank, hc, hs) == (8, 8192, 256, 4, 2048)
++        and tuple(w_down.shape) == (256, 8192)
++        and tuple(w_up.shape) == (8192, 256)
++        and hyper_input_normed.dtype == torch.bfloat16
++        and hyper_input_normed.is_cuda
++        and not torch.version.hip
++    ):
++        from sglang.srt.runtime_context import get_forward, get_parallel, get_schedule, get_spec
++
++        if (
++            not get_forward().is_extend_in_batch
++            and get_parallel().tp_size == 1
++            and get_schedule().max_running_requests == 1
++            and get_spec().speculative_algorithm == "DFLASH"
++            and get_spec().speculative_num_draft_tokens == 8
++        ):
++            global _q4_hc8_logged
++            if not _q4_hc8_logged:
++                logging.getLogger(__name__).warning("Q4_HOTPATH_HC8 split tile=%d", _Q4_HC8)
++                _q4_hc8_logged = True
++            return _q4_hc8_mix(hyper_input_normed, w_down, w_up, _Q4_HC8)
+     rows_pad = 16
+     device = hyper_input_normed.device
+     num_ctas = current_arch().num_sms

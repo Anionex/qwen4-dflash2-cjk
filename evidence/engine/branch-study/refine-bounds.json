@@ -1,0 +1,95 @@
+{
+  "scope": "CPU sensitivity analysis for Greedy400. No model, training features or held-out inputs.\n\nFor each visited block consider fixing the first ranking error at position 1 or 2.\nEach correction adds one accepted proposal; the next token is the teacher bonus.\nDynamic programming follows the new anchor, including anchors the original walk skipped.\nThe oracle is an upper bound for this one-repair model only. No throughput is measured.\n",
+  "split": "validation",
+  "draft": "MixEarly",
+  "cap": 128,
+  "slots": [
+    1,
+    2
+  ],
+  "grid-replayed": {
+    "rows_sha256": "821f7c3f0b9b117af9b44dcdf508b2492512f943a21e223373e9467bdcc750c8",
+    "validation_sha256": "54b95fb04fb92ab1d1f83578ec3b4550918b3011c63c1fd99b26b71a54e3842e",
+    "prompts": 29,
+    "base_calls": 1087,
+    "sensitivity": {
+      "0.0": {
+        "expected_calls": 1087.0,
+        "al_ratio": 1.0
+      },
+      "0.1": {
+        "expected_calls": 1065.8107814579191,
+        "al_ratio": 1.0198808446214966
+      },
+      "0.2": {
+        "expected_calls": 1045.7722254704645,
+        "al_ratio": 1.039423283125528
+      },
+      "0.3": {
+        "expected_calls": 1026.7904372005985,
+        "al_ratio": 1.0586386088319584
+      },
+      "0.5": {
+        "expected_calls": 991.691162109375,
+        "al_ratio": 1.0961073785188309
+      },
+      "1.0": {
+        "expected_calls": 918.0,
+        "al_ratio": 1.1840958605664489
+      },
+      "oracle": {
+        "expected_calls": 913.0,
+        "al_ratio": 1.190580503833516
+      }
+    }
+  },
+  "grid-live": {
+    "rows_sha256": "972b72178800e5a0fade7847c3a3707f1e91bbb700e42edd66e06546c25cdce0",
+    "validation_sha256": "2a0457f8d8f1e49cc7a89552780a2f076229b60c2f8587b15b5050c531a7098f",
+    "prompts": 29,
+    "base_calls": 1097,
+    "sensitivity": {
+      "0.0": {
+        "expected_calls": 1097.0,
+        "al_ratio": 1.0
+      },
+      "0.1": {
+        "expected_calls": 1078.7758710000003,
+        "al_ratio": 1.0168933413231669
+      },
+      "0.2": {
+        "expected_calls": 1061.1255040000005,
+        "al_ratio": 1.0338079669791815
+      },
+      "0.3": {
+        "expected_calls": 1044.0773389999995,
+        "al_ratio": 1.0506884490479307
+      },
+      "0.5": {
+        "expected_calls": 1011.859375,
+        "al_ratio": 1.084142744637811
+      },
+      "1.0": {
+        "expected_calls": 942.0,
+        "al_ratio": 1.164543524416136
+      },
+      "oracle": {
+        "expected_calls": 937.0,
+        "al_ratio": 1.1707577374599787
+      }
+    }
+  },
+  "training_trajectory_comparison": {
+    "pairs": 800,
+    "zh": 481,
+    "identical_first_n": {
+      "1": 419,
+      "2": 378,
+      "4": 273,
+      "8": 169,
+      "16": 65,
+      "32": 15,
+      "128": 0
+    }
+  }
+}
