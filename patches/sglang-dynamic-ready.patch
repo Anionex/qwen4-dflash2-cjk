@@ -1,0 +1,140 @@
+diff --git a/python/sglang/srt/speculative/dflash_worker_v2.py b/python/sglang/srt/speculative/dflash_worker_v2.py
+--- a/python/sglang/srt/speculative/dflash_worker_v2.py
++++ b/python/sglang/srt/speculative/dflash_worker_v2.py
+@@ -1258,6 +1258,9 @@
+                 raise RuntimeError("simulated acceptance is incompatible with dynamic verify")
+             from dynamic_verify import DynamicVerify
+             self._dynamic_verify = DynamicVerify(self)
++            d = self._dynamic_verify
++            if (d.mode, d.policy, d.sync) != ("dual", "confidence", "current"):
++                raise RuntimeError("dynamic-ready requires dual, current-block confidence")
+ 
+     def _warm_eager_selector(self) -> None:
+         # Build selector kernels before serving rather than under the watchdog.
+@@ -3903,7 +3906,12 @@
+         # The draft and its reservation stay at eight. Narrow the actual dense
+         # teacher window before binding any verification or attention metadata.
+         verify_cols = None
++        ready = None
+         if dynamic is not None:
++            ready = self._ready_verify(
++                dynamic, batch, draft_input, draft_tokens, positions,
++                verify_out_cache_loc, iteration_ids,
++            )
+             block_size = dynamic.select(batch)
+             if block_size < int(self.block_size):
+                 verify_cols = slice(0, block_size)
+@@ -3940,6 +3948,7 @@
+         sampling_info = batch.sampling_info
+ 
+         seq_lens_pre_verify = (
++            ready[2] if ready is not None else
+             batch.seq_lens.clone() if self._need_mamba_verify_commit else None
+         )
+         confidence, verify_token_budget, layout = self._plan_verify(
+@@ -3963,24 +3972,30 @@
+             routed_experts_output = indexer_topk_output = None
+             kv_weight_version_record = None
+         else:
+-            seq_lens_cpu_backup = batch.seq_lens_cpu
+-            seq_lens_sum_backup = batch.seq_lens_sum
+-            if seq_lens_cpu_backup is not None:
+-                # Verify host bound = committed prefix + one verify block (matches draft).
+-                verify_host_seq_lens = seq_lens_cpu_backup + block_size
+-                batch.seq_lens_cpu = verify_host_seq_lens
+-                batch.seq_lens_sum = int(verify_host_seq_lens.sum())
+-            elif draft_input.nxt_kv_lens_cpu is not None:
+-                batch.seq_lens_cpu = draft_input.nxt_kv_lens_cpu
+-                batch.seq_lens_sum = int(draft_input.nxt_kv_lens_sum)
+-
+-            verify_forward_batch, _ = verify_input.prepare_for_verify(
+-                batch,
+-                self.target_worker,
+-                defer_metadata_init=get_parallel().attn_dp_enabled,
+-            )
+-            batch.seq_lens_cpu = seq_lens_cpu_backup
+-            batch.seq_lens_sum = seq_lens_sum_backup
++            if ready is not None and ready[0] == block_size:
++                # No intervening graph load has overwritten the shared inputs.
++                verify_forward_batch = ready[1]
++            else:
++                # A miss must fully restage the chosen graph on this same stream.
++                # This overwrites all shared inputs before any target replay.
++                seq_lens_cpu_backup = batch.seq_lens_cpu
++                seq_lens_sum_backup = batch.seq_lens_sum
++                if seq_lens_cpu_backup is not None:
++                    # Verify host bound = committed prefix + one verify block (matches draft).
++                    verify_host_seq_lens = seq_lens_cpu_backup + block_size
++                    batch.seq_lens_cpu = verify_host_seq_lens
++                    batch.seq_lens_sum = int(verify_host_seq_lens.sum())
++                elif draft_input.nxt_kv_lens_cpu is not None:
++                    batch.seq_lens_cpu = draft_input.nxt_kv_lens_cpu
++                    batch.seq_lens_sum = int(draft_input.nxt_kv_lens_sum)
++
++                verify_forward_batch, _ = verify_input.prepare_for_verify(
++                    batch,
++                    self.target_worker,
++                    defer_metadata_init=get_parallel().attn_dp_enabled,
++                )
++                batch.seq_lens_cpu = seq_lens_cpu_backup
++                batch.seq_lens_sum = seq_lens_sum_backup
+ 
+             # Mixed-round guard: an extend rank's raw counts disagree with the
+             # verify batch's spec-scaled counts on the DP-gather layout; run
+@@ -4196,6 +4211,56 @@
+             indexer_topk_output=indexer_topk_output,
+             kv_weight_version_record=kv_weight_version_record,
+         )
++
++    def _ready_verify(
++        self, dynamic, batch, draft_input, draft_tokens, positions, cache_loc, iteration_ids
++    ):
++        """Queue one optimistic graph load behind the draft, ahead of the host wait.
++
++        This method runs no target model, verifier, state commit or sampling.
++        The two decode runners can alias input buffers. Never load both plans and
++        then replay the first. On a miss, the normal verify path loads the winner
++        last. The previous width is only a hint for staging, never for acceptance.
++        """
++        if (len(batch.reqs) != 1 or not batch.sampling_info.facts.all_greedy
++                or batch.hisparse_coordinator is not None or batch.return_logprob
++                or batch.sampling_info.facts.grammar
++                or batch.sampling_info.facts.custom_logit_processor
++                or self.target_worker.model_runner.sampling_pipeline.watermark is not None):
++            raise RuntimeError("dynamic-ready requires a single plain greedy request")
++        width = dynamic.width if dynamic.step else 4
++        cols = slice(0, 4) if width == 4 else None
++        spec = DFlashVerifyInput(
++            draft_token=draft_tokens[:, :width].reshape(-1),
++            positions=positions[:width],
++            draft_token_num=width,
++            custom_mask=None,
++            capture_hidden_mode=CaptureHiddenMode.FULL,
++            iteration_ids=iteration_ids,
++            iteration_cols=cols,
++        )
++        prefix = batch.seq_lens.clone()
++        batch.out_cache_loc = cache_loc[:width]
++        host, total = batch.seq_lens_cpu, batch.seq_lens_sum
++        dynamic.runner.attn_backend, dynamic.runner.decode_cuda_graph_runner = (
++            dynamic.short if width == 4 else dynamic.full
++        )
++        try:
++            if host is not None:
++                batch.seq_lens_cpu = host + width
++                batch.seq_lens_sum = int(batch.seq_lens_cpu.sum())
++            elif draft_input.nxt_kv_lens_cpu is not None:
++                batch.seq_lens_cpu = draft_input.nxt_kv_lens_cpu
++                batch.seq_lens_sum = int(draft_input.nxt_kv_lens_sum)
++            # As in the native greedy path, prepare_for_verify only binds the
++            # input, tracks, host bound and per-runner metadata. No KV writes.
++            forward, graph = spec.prepare_for_verify(batch, self.target_worker)
++        finally:
++            batch.seq_lens_cpu, batch.seq_lens_sum = host, total
++            dynamic.runner.attn_backend, dynamic.runner.decode_cuda_graph_runner = dynamic.full
++        if not graph or forward.spec_info.draft_token_num != width:
++            raise RuntimeError("dynamic-ready expected an exact-width target graph")
++        return width, forward, prefix
+ 
+     def _stage_draft_sampler(self, *, bs, sampling_info):
+         self._draft_sampler.prepare_step(bs=bs, sampling_info=sampling_info)

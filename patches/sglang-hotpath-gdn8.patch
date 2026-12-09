@@ -1,0 +1,83 @@
+diff --git a/python/sglang/kernels/ops/attention/linear/fused_sigmoid_gating_recurrent.py b/python/sglang/kernels/ops/attention/linear/fused_sigmoid_gating_recurrent.py
+index ed0f1a9..3cbc655 100644
+--- a/python/sglang/kernels/ops/attention/linear/fused_sigmoid_gating_recurrent.py
++++ b/python/sglang/kernels/ops/attention/linear/fused_sigmoid_gating_recurrent.py
+@@ -1,4 +1,5 @@
+ import functools
++import os
+ from typing import Optional
+ 
+ import torch
+@@ -25,6 +26,19 @@ _is_sm103 = is_cuda() and get_device_sm() == 103
+ _is_sm107 = is_cuda() and get_device_sm() == 107
+ 
+ 
++def _q4_tile(value):
++    if value == "0":
++        return (0, False)
++    if value not in {f"{v}{suffix}" for v in (2, 4, 8, 16) for suffix in ("", "f")}:
++        raise ValueError("expected 0, 2, 4, 8 or 16 with optional f suffix for GDN8")
++    return int(value.rstrip("f")), value.endswith("f")
++
++
++_Q4_TILE = _q4_tile(os.getenv("SGLANG_Q4_HOTPATH_GDN8", "0"))
++_Q4_HITS = 0
++_Q4_SM120 = is_cuda() and get_device_sm() == 120
++
++
+ def _select_recurrent_launch_config(
+     n: int,
+     h: int,
+@@ -276,6 +290,7 @@ def fused_sigmoid_gating_delta_rule_update_kernel(
+     k_states_buffer=None,
+     g_states_buffer=None,
+     CACHE_U_TUPLES: tl.constexpr = False,
++    Q4_FORCE_FMA: tl.constexpr = False,
+ ):
+     """
+     Fused kernel that combines sigmoid gating computation with recurrent delta rule update.
+@@ -555,7 +570,7 @@ def fused_sigmoid_gating_delta_rule_update_kernel(
+         b_v *= b_beta
+ 
+         # Update hidden state: h += k[:, None] * v[None, :]
+-        if MATCH_CUTEDSL_DECODE:
++        if MATCH_CUTEDSL_DECODE or Q4_FORCE_FMA:
+             b_h = tl.fma(b_k[:, None], b_v[None, :], b_h)
+         elif (IS_KDA and V == 128) and (BV == 4 and _PTX_NARROW_KDA_ADD):
+             # The narrow KDA tile keeps the separate FP32 multiply/add rounding.
+@@ -753,6 +768,27 @@ def fused_sigmoid_gating_delta_rule_update(
+     )
+     if is_kda and _is_sm90 and envs.SGLANG_ENABLE_FP8_BLOCK_GEMV.get():
+         BV = _select_bv(V, N * HV, v.device)
++    force_fma = False
++    # Qwen4 lossless verify only. Validate all tuple bits on the target GPU
++    # before enabling a tile. Other paths retain their original launch.
++    if (
++        _Q4_TILE[0] and _Q4_SM120 and use_pdl
++        and (B, N, T, H, HV, K, V, cache_steps) == (1, 1, 8, 16, 32, 128, 128, 8)
++        and q.dtype == k.dtype == v.dtype == torch.bfloat16
++        and not (is_kda or cache_ring or match_cutedsl_decode or round_beta_to_input_dtype)
++        and disable_state_update and use_qk_l2norm_in_kernel
++        and retrieve_parent_token is None and cu_seqlens is not None
++        and intermediate_states_buffer is None and initial_state_source is not None
++        and initial_state_source.dtype == torch.float32
++        and u_states_buffer is not None and k_states_buffer is not None and g_states_buffer is not None
++        and u_states_buffer.dtype == k_states_buffer.dtype == g_states_buffer.dtype == torch.float32
++        and (BV, num_warps) == (32, 1)
++    ):
++        global _Q4_HITS
++        if not _Q4_HITS:
++            print(f"[q4-hotpath] GDN8 tile={_Q4_TILE} lossless tuple verify", flush=True)
++        _Q4_HITS += 1
++        BV, force_fma = _Q4_TILE
+     BK = triton.next_power_of_2(K)
+     NK, NV = triton.cdiv(K, BK), triton.cdiv(V, BV)
+     assert NK == 1, "NK > 1 is not supported yet"
+@@ -890,6 +926,7 @@ def fused_sigmoid_gating_delta_rule_update(
+         k_states_buffer=k_states_buffer,
+         g_states_buffer=g_states_buffer,
+         CACHE_U_TUPLES=u_states_buffer is not None,
++        Q4_FORCE_FMA=force_fma,
+         ring_indices=ring_indices
+         if ring_indices is not None
+         else initial_state_indices,

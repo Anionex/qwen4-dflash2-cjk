@@ -1,0 +1,74 @@
+{
+  "variant": "head",
+  "manifest": {
+    "engine": "3d4f0658d19e0db14c20b03f120ba74be814f361",
+    "patch_sha256": "a75e23accb432886cdb183af79c582be098a5d794db68e5db55e33cc0b277130",
+    "files": {
+      "python/sglang/srt/speculative/dflash_candidate_topk.py": {
+        "before": "3bbeffaadd4f56a92317ba056e8acd90abfa3e0747236498a049fbdf896a14fd",
+        "after": "664ca73cfe6f92ed3f800b769c047c27ea74c5cfa95cdccdaf1b542fd63353ad"
+      }
+    },
+    "dependencies": {
+      "python/sglang/kernels/ops/sampling/topk.py": "db7f592541574d211e4fa94622ddc6c653ffb24235aa8c2d4ea63260f4d63d3a"
+    }
+  },
+  "repeats": 40,
+  "seed": 20261209,
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "compute": [
+    12,
+    0
+  ],
+  "rows": 65536,
+  "file_sha256": "6087f2d0b02f0173d64bb8b1dab2f44c6b4c41b91ed4c407876cfe9c5a1a406a",
+  "numeric": [
+    {
+      "exact_fraction": 1.0,
+      "max_abs": 0.0,
+      "relative_rms": 0.0
+    },
+    {
+      "exact_fraction": 1.0,
+      "max_abs": 0.0,
+      "relative_rms": 0.0
+    },
+    {
+      "exact_fraction": 1.0,
+      "max_abs": 0.0,
+      "relative_rms": 0.0
+    },
+    {
+      "exact_fraction": 1.0,
+      "max_abs": 0.0,
+      "relative_rms": 0.0
+    }
+  ],
+  "timing": {
+    "stock": {
+      "median_us": 704.6427965164185,
+      "samples_us": [
+        705.2120208740234,
+        704.6103954315186,
+        704.7063827514648,
+        704.5328140258789,
+        704.4856071472168,
+        704.6751976013184
+      ]
+    },
+    "short": {
+      "median_us": 208.29240083694458,
+      "samples_us": [
+        208.44719409942627,
+        208.23919773101807,
+        208.66639614105225,
+        208.19520950317383,
+        208.3456039428711,
+        208.1496000289917
+      ]
+    }
+  },
+  "scope": "Synthetic BF16 matmul and original top-16 only. The proposal support changes."
+}

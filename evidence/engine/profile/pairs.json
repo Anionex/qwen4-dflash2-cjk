@@ -1,0 +1,23 @@
+{
+  "conv_gdn": {
+    "count": 56,
+    "duration_us": 30.080375,
+    "overlap_us": 2.6114107142857144,
+    "tail_us": 27.468964285714286,
+    "idle_gap_us": 0.0
+  },
+  "gdn_norm": {
+    "count": 56,
+    "duration_us": 28.58325,
+    "overlap_us": 27.145535714285714,
+    "tail_us": 1.4377142857142857,
+    "idle_gap_us": 0.0
+  },
+  "qsa_gate": {
+    "count": 18,
+    "duration_us": 9.607055555555554,
+    "overlap_us": 8.460388888888888,
+    "tail_us": 1.1466666666666667,
+    "idle_gap_us": 0.0
+  }
+}

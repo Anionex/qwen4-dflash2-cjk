@@ -1,0 +1,14 @@
+{
+  "engine": "3d4f0658d19e0db14c20b03f120ba74be814f361",
+  "patch_sha256": "93ddb4a8d7cfa6d87415277ebad0d0bd3890467a17356d92c35d67f39a87157e",
+  "files": {
+    "python/sglang/kernels/ops/elementwise/hc_combine.py": {
+      "before": "12f8df2c0ceda53425f3a9c44c39815f1c91c1eb3d8043b04cefdfc685ec1275",
+      "after": "db4696d4d2ba1ce6f911c6be42ec4f4770290f1c3eb6f6f0ab68ff7ea18e4b3e"
+    }
+  },
+  "dependencies": {
+    "python/sglang/kernels/jit/csrc/elementwise/hc_combine.cuh": "73ae2670d95a17933fd61ef41ee98463c186a3b46580d6d42095711e52a06f96",
+    "python/sglang/srt/layers/hyperconnection.py": "f87f1b54c87f6da6347d280a9ad9e537e8a58da39de7b34a682246b2c5db10b8"
+  }
+}

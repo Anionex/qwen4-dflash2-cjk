@@ -1,0 +1,13 @@
+{
+  "engine": "3d4f0658d19e0db14c20b03f120ba74be814f361",
+  "patch_sha256": "b80942ceebf0fd82f89e1abad619de9cc9f1617379add15e7c39d4f59ade420b",
+  "files": {
+    "python/sglang/kernels/ops/gemm/sm12x_bf16_gemv.py": {
+      "before": "40dac3fbac9e6f94cdda4157fcfe8dd9935ec0a937ea487faa307385cd158168",
+      "after": "8ca8feeb71deaa99530e3ef6d68660ff44ded2dd404b4e9f1c50999818448b85"
+    }
+  },
+  "dependencies": {
+    "python/sglang/srt/layers/quantization/unquant.py": "69ceecffc0584079a8f00edccb0726e71f56c5ede11ab4939c1032e4cb1a0884"
+  }
+}

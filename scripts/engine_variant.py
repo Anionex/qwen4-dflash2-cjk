@@ -91,8 +91,11 @@ def options():
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--base", type=Path, default=ROOT/"src/sglang-eval")
-    p.add_argument("--patch", choices=("dynamic", "hotpath-qsa8", "hotpath-head", "hotpath-hc8"),
+    p.add_argument("--patch", choices=("dynamic", "dynamic-ready", "hotpath-qsa8", "hotpath-head",
+                                        "hotpath-hc8", "hotpath-gdn8", "hotpath-gemv8", "hotpath-combine8"),
                    action="append", default=[])
+    p.add_argument("--full-cover", action="store_true",
+                   help="capture a second linear target graph for fully covered QSA requests")
     p.add_argument("--branch", choices=("both", "recover", "ngram", "control"))
     p.add_argument("--mode", default="MixEarly")
     p.add_argument("--draft", type=Path, default=Path("work/blends/CE-Early100/serving"))
@@ -111,6 +114,12 @@ def main():
           "invalid validation grid or repeated patch")
     ids = [r["id"] for r in read_rows(a.prompts) if r["lang"] == "zh"]
     check(len(set(ids)) == len(ids) == 29, "incorrect Chinese validation inventory")
+    check("dynamic-ready" not in a.patch or ("dynamic" in a.patch and
+          a.patch.index("dynamic") < a.patch.index("dynamic-ready")), "apply dynamic before dynamic-ready")
+    if a.full_cover:
+        check("hotpath-qsa8" in a.patch and os.getenv("SGLANG_Q4_HOTPATH_QSA8") == "strict"
+              and not a.branch and "dynamic" not in a.patch, "full coverage requires the strict linear QSA8 kernel")
+        os.environ["SGLANG_Q4_COVER_TRACE"] = str(a.out.resolve()/"coverage.jsonl")
     a.out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="q4-variant-") as td:
         stage = Path(td)
@@ -122,6 +131,8 @@ def main():
         check(not os.getenv("SGLANG_Q4_HOTPATH_HC8") or "hotpath-hc8" in a.patch, "missing HC patch")
         if "dynamic" in a.patch:
             ledger["variant/dynamic_verify.py"] = bench.sha(ROOT/"scripts/dynamic_verify.py")
+        if a.full_cover:
+            ledger["variant/cover_qsa.py"] = bench.sha(ROOT/"scripts/cover_qsa.py")
         ledger["variant/flags"] = digest(json.dumps(flags, sort_keys=True).encode())
         ledger["variant/runner"] = bench.sha(Path(__file__))
         meta = dict(patches=a.patch, flags=flags, branch=a.branch, source=ledger,
@@ -157,6 +168,12 @@ def main():
         if a.branch:
             import branch_bench
             branch_bench.main(["--policy", a.branch, *sys.argv[1:]])
+        elif a.full_cover:
+            import sglang
+            from cover_qsa import engine_class
+            from unittest.mock import patch
+            with patch.object(sglang, "Engine", engine_class(sglang.Engine)):
+                bench.main()
         else:
             bench.main()
 

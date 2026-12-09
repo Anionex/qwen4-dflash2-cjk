@@ -350,11 +350,62 @@ to the original loss. We set $c_1=c_2=2$ and $c_j=1$ thereafter. The detached po
 
 Verification-aware training~\cite{vat} and direct optimization of expected acceptance~\cite{dreal} also distinguish early failures from later errors. Our fixed continuations provide no target scores following an incorrect proposal. Equation~\eqref{eq:prefix} is a surrogate on a recorded path. We make no claim of an unbiased gradient for live decoding.
 
+The prefix term increased training time from 150 to 171 seconds for 38,400 anchors. At 100 and 200 updates the measured Chinese speed gains over Inco AI were 0.60\% and 0.09\%. The matched 200-update run without the term gained 2.07\%. Training both parts of the draft on these products failed to improve the live result.
+
+\subsection{Changing the label at the first error}
+
+The sampled continuation and the target's greedy answer can disagree at any token. We kept CE400's batches, anchor locations and learning-rate schedule. At each eligible offset we projected the saved target readout for the preceding position through the frozen output head and took the argmax. We included the first mismatch as a corrected training label. We then masked every later offset in that block because the saved target states already included the sampled token. This intervention varies both the labels and the number of supervised positions. A new anchor receives its own complete observed history.
+
 \subsection{Verification width and branching}
 
 Motivated by confidence scheduling~\cite{dspark} and fork-aware draft trees~\cite{dfork}, we simulated two changes on the 29 Chinese validation prompts. First we kept the eight-row draft forward intact and compared verifying four or eight rows. We used the product of the first four selected conditional probabilities to decide which length to retain. This score measures confidence within the truncated candidate set and can be miscalibrated. Second we allowed the runner-up at each of the first two positions and recomputed each later selector decision given its own predecessor. We merged shared prefixes and ranked complete nodes by cumulative conditional probability, breaking ties in favor of shorter prefixes. Branches share backbone logits, so an early fork may invalidate later predictions.
 
-Each simulated path advances by its own accepted prefix plus a target token. We check the unmodified path against the stored seven-position masks before counting any alternative. The fixed Qwen sparse attention ring assigns one state per logical position. Its recurrent backend also commits a contiguous prefix. A branch-aware implementation would need independent sibling states, parent-aware attention and rollback. We keep these simulations separate from measured engine results.
+Each simulated path advances by its own accepted prefix plus a target token. We check the unmodified path against the stored seven-position masks before counting any alternative. On two versions of the same recorded continuations, a threshold of 0.25 saved 27.6--28.3\% of target rows at a cost of 0.36--0.64\% more calls. Allocating two fixed leaves saved only 8 and 17 calls. Ranking a seven-node tree by path probability saved 78 and 82 calls. These calculations omit graph dispatch, cache updates and all changes in the continuation induced by fresh generation.
+
+\section{From fewer rows to faster requests}
+
+\subsection{What does one verification cost?}
+
+We isolated the 29 Chinese validation prompts and ran three interleaved-length trials with the same greedy stopping policy. The estimate for the MixEarly weight change fell from 2.13\% in the original multilingual order to 0.77\% in this rerun, with a paired 95\% interval of $[-1.51,3.03]$\%. For the following experiments we retained the Chinese-only order and the same GPU. We timed each call end to end. Kernel microbenchmarks served only to choose what to optimize.
+
+The average cost per verification, including amortized prefill and host time, is $\sum_i t_i/\sum_i v_i$. Four-row verification reduced this cost from 16.02 to 14.03\,ms but reduced AL from 2.98 to 2.52. We therefore kept the eight-row draft and built two target graphs with separate attention metadata and shared caches. The chosen width applies to the token IDs, positions, KV writes, logits and hidden states. After a verification the recurrent backend commits the accepted state before switching graphs.
+
+With a synchronous scheduler, 1,822 of 3,227 calls took the four-row graph and 1,405 took the eight-row graph. The target processed 18,528 rows, 28.2\% fewer than eight times the observed call count. All 737 width changes used captured graphs. The resulting rate was 184.00 tokens/s. Synchronizing on the current draft's confidence can consume the time saved by skipping target rows.
+
+\subsection{Committing a noncontiguous path}
+
+We implemented a greedy tree verifier for requests whose prompt, generation budget and two speculative windows fit within 2,048 positions. Each tree node uses its depth for rotary position encoding. Sparse attention sees the input prefix, ancestors and current node. The gated delta network (GDN) keeps a separate FP32 recurrent snapshot for each node. Token n-grams and convolution history follow the same ancestry. At the first disagreement the rejected subtree becomes unreachable. We gather the winning KV rows and five sets of target features into contiguous positions and commit the recurrent state at the winning endpoint.
+
+In 2,750 measured tree calls, 1,901 trees contained forks. Alternative paths won 348 times and contributed 529 accepted tokens. Of the 2,750 commits, 399 required noncontiguous rows. On these 25 prompts AL rose from 2.82 to 3.03. Throughput rose by 1.68\% with a paired interval of $[-1.08,4.37]$\%. Four longer prompts exposed a severe limitation of this implementation. Its eager linear fallback lowered their throughput from 148.16 to 43.16 tokens/s, bringing the full 29-prompt rate down to 127.55.
+
+\begin{table}[t]
+\centering
+\caption{Exploratory Chinese throughput on the same GPU and MixEarly weights. The final two rows use the same 25 short prompts. The eager fallback is included in the full tree row.}
+\label{tab:runtime}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Verifier or proposal change & $N$ & $T$ & AL \\
+\midrule
+Ordinary eight-row chain & 29 & 186.05 & 2.98 \\
+Fixed four-row chain & 29 & 179.48 & 2.52 \\
+Next-round recovery & 29 & 184.71 & 2.96 \\
+Fused KV write and gather & 29 & 189.70 & 2.99 \\
+Draft shortlist & 29 & 190.70 & 2.95 \\
+Tree with eager fallback & 29 & 127.55 & 3.19 \\
+\midrule
+Ordinary chain, short & 25 & 195.26 & 2.82 \\
+Probability tree, short & 25 & 198.54 & 3.03 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Reducing per-call overhead}
+
+A cheaper alternative stored the runner-up branches to guide the next round. We combined this signal with matches against the request's own history. Of 32 changed proposals, 31 reached verification. The new choice matched the target ten times and displaced a correct choice ten times. Table~\ref{tab:runtime} also shows two changes that leave the target verifier's decision rule intact.
+
+First, we fused cache writes with the gather for eight consecutive queries. A graph test exercised 28 prefixes, including partial groups, page transitions and a 32,768-token boundary. The visible pages, counts, cache contents and attention outputs matched the separate operators bit for bit. Second, we restricted the draft projection to 65,536 rows selected from training responses. The target retained all 248,320 rows. This approximation changes which proposals can be made. The projection and top-16 microbenchmark fell from 705 to 208\,$\mu$s. The full request improved by 2.50\%, with an unadjusted interval of $[0.68,4.44]$\%.
+
+Operator durations alone can exaggerate opportunities for fusion. In a separate instrumented run, 56 normalization kernels following GDN averaged 28.58\,$\mu$s each. Of this time, 27.15\,$\mu$s overlapped their respective predecessors. The non-overlapping segment averaged only 1.44\,$\mu$s.
 
 \section{Limitations}
 

@@ -1,0 +1,37 @@
+{
+  "schema": "dflash2-branch/v1",
+  "policy": "both",
+  "mode": "MixEarly",
+  "requests": 87,
+  "counts": {
+    "verifies": 3352,
+    "discarded_overlap": 57,
+    "eager_launched": 0,
+    "recovered_first": 390,
+    "recovered_second": 229,
+    "match3": 241,
+    "match6": 66,
+    "first_changed": 18,
+    "second_changed": 14,
+    "recovered_votes": 30,
+    "ngram_votes": 2,
+    "reached": 31,
+    "accepted": 10,
+    "original_would_match": 10
+  },
+  "overall": {
+    "outputs": 9928,
+    "seconds": 53.747967258,
+    "tokens_s": 184.71396234100905,
+    "input_tokens": 174978,
+    "stopped_eos": 28,
+    "stopped_length": 59,
+    "mean_e2e_ms": 617.7927271034483,
+    "prefill_only_requests": 0,
+    "verified_requests": 87,
+    "verified_outputs": 9928,
+    "verifies": 3352,
+    "al": 2.9618138424821003
+  },
+  "raw_sha256": "12a8ef1883a4c8c09b6608f563fc66464950a73a34e566982b3aac94017316f7"
+}

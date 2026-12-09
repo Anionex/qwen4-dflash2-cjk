@@ -1,0 +1,16 @@
+{
+  "engine": "3d4f0658d19e0db14c20b03f120ba74be814f361",
+  "patch_sha256": "87e8287f6a0aa6d15935597a282c1bfbb32684f60c2b431d28b8a8f3282447ea",
+  "files": {
+    "python/sglang/kernels/ops/attention/linear/fused_sigmoid_gating_recurrent.py": {
+      "before": "0acda921a80b509b9f1cb03b74567ac28405b052a4e2aca6afddb7a52a76961e",
+      "after": "82d1319bb238c0bff24a423e2df53858c0952667d0d667b9e6164b1750baa4c0"
+    }
+  },
+  "dependencies": {
+    "python/sglang/srt/layers/attention/linear/gdn_backend.py": "34f47c8fe03d9e6a86bea94b8ed3d4043b3f5d5b8160a4bcff1f3649ecc0f213",
+    "python/sglang/srt/layers/attention/linear/kernels/gdn_triton.py": "13f608b128eb05bd522051002426199792bfec231b2fa1cff2600eac0d90ad27",
+    "python/sglang/srt/layers/attention/hybrid_linear_attn_backend.py": "64b36222746d25ee80dcb7f126c9c44778a2e71dad67a5e5d29e4bf8679ab9f5",
+    "python/sglang/kernels/ops/attention/fla/layernorm_gated.py": "0c690ce83fd16135af8f480bc123a464a67453a2827e431c966e01e56ebb46c2"
+  }
+}

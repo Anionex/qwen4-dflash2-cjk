@@ -1,0 +1,87 @@
+diff --git a/python/sglang/kernels/ops/gemm/sm12x_bf16_gemv.py b/python/sglang/kernels/ops/gemm/sm12x_bf16_gemv.py
+index b00a1d5..c4a6de3 100644
+--- a/python/sglang/kernels/ops/gemm/sm12x_bf16_gemv.py
++++ b/python/sglang/kernels/ops/gemm/sm12x_bf16_gemv.py
+@@ -7,6 +7,8 @@ streams wide BF16 projections at ~175 GB/s on GB10 against ~240 GB/s for it; on
+ RTX PRO 6000 cuBLAS takes up to 1.4x as long at two to sixteen rows (3072 -> 2304).
+ """
+ 
++import os
++
+ import torch
+ import triton
+ import triton.language as tl
+@@ -22,6 +24,55 @@ MAX_M = 32
+ MIN_N = 2048
+ _BN, _BK = 32, 256
+ 
++# Explicitly selected (N,K) -> (tile N, warps, stages) pairs. The verify
++# projection and draft MLP shapes all fit signed 32-bit contiguous offsets.
++_Q4_SHAPES = {
++    (2048, 4096), (9216, 2048), (2048, 512), (2048, 2048),
++    (2048, 6144), (2560, 2048), (12288, 2048), (8192, 2048),
++}
++_Q4_CONFIGS = {
++    (16, 1, 2), (16, 2, 2), (16, 2, 3), (16, 4, 3),
++    (32, 2, 2), (32, 2, 3), (32, 4, 2), (32, 4, 3), (64, 4, 2),
++}
++
++
++def _q4_plan(value):
++    if value == "0":
++        return {}
++    plan = {}
++    for pair in value.split(","):
++        shape, tile = (tuple(map(int, term.split("x"))) for term in pair.split("="))
++        if shape not in _Q4_SHAPES or tile not in _Q4_CONFIGS or shape in plan:
++            raise ValueError(f"unsupported or repeated GEMV8 plan entry: {pair!r}")
++        plan[shape] = tile
++    return plan
++
++
++_Q4_GEMV8 = _q4_plan(os.getenv("SGLANG_Q4_HOTPATH_GEMV8", "0"))
++_Q4_HITS = set()
++
++
++@triton.jit
++def _q4_gemv8_kernel(X, W, Y, N: tl.constexpr, K: tl.constexpr, BN: tl.constexpr):
++    # Preserve the stock BK=256 loop, dot and FP32 addition order. Do not
++    # split K. N and K are aligned, with eight useful rows in the MMA tile.
++    cols = tl.program_id(0) * BN + tl.arange(0, BN)
++    rows = tl.arange(0, 16)
++    acc = tl.zeros((16, BN), tl.float32)
++    for start in range(0, K, 256):
++        ks = start + tl.arange(0, 256)
++        w = tl.load(W + cols[None, :] * K + ks[:, None])
++        x = tl.load(X + rows[:, None] * K + ks[None, :], rows[:, None] < 8, other=0)
++        acc += tl.dot(x, w)
++    tl.store(Y + rows[:, None] * N + cols[None, :], acc.to(Y.dtype.element_ty), rows[:, None] < 8)
++
++
++def _q4_gemv8(x, weight, out, config):
++    n, k = weight.shape
++    bn, warps, stages = config
++    _q4_gemv8_kernel[(n // bn,)](x, weight, out, n, k, bn, num_warps=warps, num_stages=stages)
++    return out
++
+ 
+ @cache_once
+ def _b12x_projection(device: int, n: int, k: int, out_dtype: torch.dtype):
+@@ -128,6 +179,17 @@ def sm12x_bf16_gemv(x, weight, bias=None, out_dtype=None, out=None):
+     n = weight.shape[0]
+     if out is None:
+         out = torch.empty((m, n), device=x.device, dtype=out_dtype or x.dtype)
++    if (
++        _Q4_GEMV8 and m == 8 and (n, k) in _Q4_GEMV8 and bias is None
++        and x2.dtype == weight.dtype == out.dtype == torch.bfloat16
++        and x2.is_contiguous() and weight.is_contiguous() and out.is_contiguous()
++        and x2.is_cuda and torch.cuda.get_device_capability(x2.device) == (12, 0)
++    ):
++        config = _Q4_GEMV8[(n, k)]
++        if (n, k) not in _Q4_HITS:
++            print(f"[q4-hotpath] GEMV8 N={n} K={k} config={config}", flush=True)
++            _Q4_HITS.add((n, k))
++        return _q4_gemv8(x2, weight, out, config).view(*lead, n)
+     if m:
+         _gemv_kernel[(triton.cdiv(n, _BN),)](
+             x2,

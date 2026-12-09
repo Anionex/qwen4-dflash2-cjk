@@ -1,0 +1,110 @@
+diff --git a/python/sglang/kernels/ops/elementwise/hc_combine.py b/python/sglang/kernels/ops/elementwise/hc_combine.py
+index ca86184..bca9291 100644
+--- a/python/sglang/kernels/ops/elementwise/hc_combine.py
++++ b/python/sglang/kernels/ops/elementwise/hc_combine.py
+@@ -1,5 +1,9 @@
+ from __future__ import annotations
+ 
++import hashlib
++import os
++from pathlib import Path
++from tempfile import TemporaryDirectory
+ from typing import TYPE_CHECKING, Optional
+ 
+ import torch
+@@ -15,6 +19,61 @@ if TYPE_CHECKING:
+     from tvm_ffi.module import Module
+ 
+ 
++_Q4_COMBINE8 = os.getenv("SGLANG_Q4_HOTPATH_COMBINE8", "0")
++if _Q4_COMBINE8 not in ("0", "branch", "split"):
++    raise ValueError("expected 0, branch or split for COMBINE8")
++_Q4_HITS = 0
++
++
++def _q4_header(raw):
++    # Specialize the pinned C++ source in memory, leaving the installed
++    # header and original JIT entry points untouched.
++    if hashlib.sha256(raw).hexdigest() != "73ae2670d95a17933fd61ef41ee98463c186a3b46580d6d42095711e52a06f96":
++        raise RuntimeError("unexpected hc_combine.cuh")
++    stock, split = raw.decode().split("struct HcCombineSplitParams {", 1)
++    # One CTA per (token, branch). Its 256 threads traverse the original
++    # 8192-element gate dot. Accumulator slot 0 belongs to blockIdx.y.
++    stock = stock.replace("c < kHcCount; ++c", "c < 1; ++c")
++    stock = stock.replace("static_cast<int64_t>(c) * kRowSize", "static_cast<int64_t>(blockIdx.y) * kRowSize")
++    stock = stock.replace("threadIdx.x < kHcCount", "threadIdx.x == 0")
++    stock = stock.replace("a_shared[branch]", "a_shared[0]")
++    stock = stock.replace(
++        "#pragma unroll\n  for (uint32_t j = 0; j < kVecsPerThread; ++j) {\n    const uint32_t vec_idx",
++        "  {\n    static_assert(kHiddenSize == 2048 && kHcCount == 4);\n"
++        "    const uint32_t j = blockIdx.y;\n    const uint32_t vec_idx",
++    )
++    stock = stock.replace(
++        "LaunchKernel(num_tokens, kBlockSize, device.unwrap())",
++        "LaunchKernel(dim3(num_tokens, 4, 1), kBlockSize, device.unwrap())",
++    )
++    # In the upstream two-kernel path each split has 8192 / 8 / 8 = 128
++    # vectors here. The original 160-thread specialization covers H=2560.
++    split = split.replace("constexpr uint32_t kApplyThreads = 160;", "constexpr uint32_t kApplyThreads = 128;")
++    code = stock + "struct HcCombineSplitParams {" + split
++    return code.replace("HcCombine", "Q4HcCombine").replace("hc_combine_", "q4_hc_combine_")
++
++
++@cache_once
++def _q4_jit_combine8():
++    import sglang.kernels.jit as jit
++
++    header = Path(next(iter(jit.__path__))) / "csrc/elementwise/hc_combine.cuh"
++    code = _q4_header(header.read_bytes())
++    digest = hashlib.sha256(code.encode()).hexdigest()
++    args = make_cpp_args(4, 2048, True, torch.bfloat16)
++    with TemporaryDirectory(prefix="q4-hc8-") as tmp:
++        derived = Path(tmp) / "q4_combine8.cuh"
++        derived.write_text(code)
++        return load_jit(
++            "q4_combine8", digest[:16], *args,
++            cuda_files=[str(derived.resolve())],
++            cuda_wrappers=[
++                ("branch", f"Q4HcCombineKernel<{args}>::run"),
++                ("split", f"Q4HcCombineSplitKernel<{args}>::run"),
++            ],
++        )
++
++
+ @cache_once
+ def _jit_hc_combine_module(
+     hc_count: int, hidden_size: int, dtype: torch.dtype
+@@ -82,13 +141,31 @@ def hc_combine(
+     y = block_output.reshape(-1, hidden_size)
+     r = residual.reshape(-1, hc_count * hidden_size)
+     n = normed_residual.reshape(-1, hc_count * hidden_size)
++    fresh_output = out is None
+     if out is None:
+         out = torch.empty_like(r)
+     else:
+         out = out.reshape(-1, hc_count * hidden_size)
+ 
+-    module = _jit_hc_combine_module(hc_count, hidden_size, residual.dtype)
+-    module.hc_combine(y, r, n, inject_weight, out)
++    if (
++        _Q4_COMBINE8 != "0" and fresh_output and (hc_count, hidden_size, r.shape[0]) == (4, 2048, 8)
++        and y.is_cuda and torch.cuda.get_device_capability(y.device) == (12, 0)
++        and is_arch_support_pdl()
++        and all(t.is_contiguous() and t.dtype == torch.bfloat16 for t in (y, r, n, inject_weight, out))
++    ):
++        global _Q4_HITS
++        if not _Q4_HITS:
++            print(f"[q4-hotpath] COMBINE8 {_Q4_COMBINE8}", flush=True)
++        _Q4_HITS += 1
++        module = _q4_jit_combine8()
++        if _Q4_COMBINE8 == "branch":
++            module.branch(y, r, n, inject_weight, out)
++        else:
++            partials = torch.empty((8, 8, 4), device=r.device, dtype=torch.float32)
++            module.split(y, r, n, inject_weight, out, partials)
++    else:
++        module = _jit_hc_combine_module(hc_count, hidden_size, residual.dtype)
++        module.hc_combine(y, r, n, inject_weight, out)
+     return out.reshape(residual.shape)
+ 
+ 

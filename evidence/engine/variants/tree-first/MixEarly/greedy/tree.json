@@ -1,0 +1,57 @@
+{
+  "schema": "qwen4-dflash2-tree/v1",
+  "policy": "mass7",
+  "mode": "MixEarly",
+  "routes": {
+    "tree": {
+      "requests": 75,
+      "counts": {
+        "verifies": 2750,
+        "discarded_overlap": 59,
+        "eager_draft_launched": 0,
+        "eager_target_launched": 0,
+        "rounds_with_forks": 1901,
+        "alternative_nodes": 5701,
+        "main_nodes": 13549,
+        "max_depth_sum": 13899,
+        "alternative_wins": 348,
+        "first_fork_wins": 248,
+        "second_fork_wins": 104,
+        "both_forks_win": 4,
+        "accepted_alternative_tokens": 529,
+        "noncontiguous_commits": 399
+      },
+      "outputs": 8339,
+      "seconds": 42.00179231,
+      "tokens_s": 198.5391465786237,
+      "input_tokens": 7131,
+      "stopped_eos": 28,
+      "stopped_length": 47,
+      "mean_e2e_ms": 560.0238974666667,
+      "prefill_only_requests": 0,
+      "verified_requests": 75,
+      "verified_outputs": 8339,
+      "verifies": 2750,
+      "al": 3.032363636363636
+    },
+    "linear_eager": {
+      "requests": 12,
+      "counts": {
+        "verifies": 347
+      },
+      "outputs": 1525,
+      "seconds": 35.332432768,
+      "tokens_s": 43.16147744519781,
+      "input_tokens": 167847,
+      "stopped_eos": 1,
+      "stopped_length": 11,
+      "mean_e2e_ms": 2944.3693973333334,
+      "prefill_only_requests": 0,
+      "verified_requests": 12,
+      "verified_outputs": 1525,
+      "verifies": 347,
+      "al": 4.394812680115273
+    }
+  },
+  "raw_sha256": "67801cf7fe753736310c27dd1251c500c032f9915a2a6f5f2717e8fcc080ec37"
+}

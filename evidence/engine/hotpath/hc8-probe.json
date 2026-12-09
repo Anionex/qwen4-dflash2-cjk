@@ -1,0 +1,277 @@
+{
+  "variant": "hc8",
+  "manifest": {
+    "engine": "3d4f0658d19e0db14c20b03f120ba74be814f361",
+    "patch_sha256": "40a137b7b5730ad023d38f300685574c97efbb22e41c99d5fe82486fe39e92f5",
+    "files": {
+      "python/sglang/kernels/ops/gemm/hc_mix.py": {
+        "before": "7d4b08d0f914fed77ed36cb3ec3ef9dccfcce31805dd3986928401c100ba791f",
+        "after": "ca2ae0f50d0be309bcbf2d2029459abca9e279cd9a772869e1ed4876a1fb6847"
+      }
+    },
+    "dependencies": {
+      "python/sglang/srt/layers/hyperconnection.py": "f87f1b54c87f6da6347d280a9ad9e537e8a58da39de7b34a682246b2c5db10b8"
+    }
+  },
+  "repeats": 40,
+  "seed": 20261209,
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "compute": [
+    12,
+    0
+  ],
+  "sites": 24,
+  "shapes": [
+    [
+      8,
+      8192
+    ],
+    [
+      256,
+      8192
+    ],
+    [
+      8192,
+      256
+    ]
+  ],
+  "numeric": [
+    {
+      "scale": 0.0,
+      "stock_repeat": {
+        "exact_fraction": 1.0,
+        "max_abs": 0.0,
+        "relative_rms": 0.0
+      },
+      "vs_fp32": {
+        "stock": {
+          "exact_fraction": 1.0,
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        },
+        "8": {
+          "exact_fraction": 1.0,
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        },
+        "16": {
+          "exact_fraction": 1.0,
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        },
+        "32": {
+          "exact_fraction": 1.0,
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        }
+      },
+      "vs_stock": {
+        "8": {
+          "exact_fraction": 1.0,
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        },
+        "16": {
+          "exact_fraction": 1.0,
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        },
+        "32": {
+          "exact_fraction": 1.0,
+          "max_abs": 0.0,
+          "relative_rms": 0.0
+        }
+      }
+    },
+    {
+      "scale": 0.5,
+      "stock_repeat": {
+        "exact_fraction": 0.9999237060546875,
+        "max_abs": 0.0009765625,
+        "relative_rms": 1.5138389244384598e-05
+      },
+      "vs_fp32": {
+        "stock": {
+          "exact_fraction": 0.9998270869255066,
+          "max_abs": 0.001953125,
+          "relative_rms": 3.6367309803608805e-05
+        },
+        "8": {
+          "exact_fraction": 0.9998143911361694,
+          "max_abs": 0.001953125,
+          "relative_rms": 3.420900975470431e-05
+        },
+        "16": {
+          "exact_fraction": 0.9998143911361694,
+          "max_abs": 0.001953125,
+          "relative_rms": 3.420900975470431e-05
+        },
+        "32": {
+          "exact_fraction": 0.9998143911361694,
+          "max_abs": 0.001953125,
+          "relative_rms": 3.43489991792012e-05
+        }
+      },
+      "vs_stock": {
+        "8": {
+          "exact_fraction": 0.9997762441635132,
+          "max_abs": 0.0009765625,
+          "relative_rms": 3.068684600293636e-05
+        },
+        "16": {
+          "exact_fraction": 0.9997762441635132,
+          "max_abs": 0.0009765625,
+          "relative_rms": 3.068684600293636e-05
+        },
+        "32": {
+          "exact_fraction": 0.9998118281364441,
+          "max_abs": 0.0009765625,
+          "relative_rms": 3.052502142963931e-05
+        }
+      }
+    },
+    {
+      "scale": 1.0,
+      "stock_repeat": {
+        "exact_fraction": 0.9997736811637878,
+        "max_abs": 0.00390625,
+        "relative_rms": 5.253790004644543e-05
+      },
+      "vs_fp32": {
+        "stock": {
+          "exact_fraction": 0.9996694326400757,
+          "max_abs": 0.00390625,
+          "relative_rms": 5.51088887732476e-05
+        },
+        "8": {
+          "exact_fraction": 0.999725341796875,
+          "max_abs": 0.00390625,
+          "relative_rms": 5.266537846182473e-05
+        },
+        "16": {
+          "exact_fraction": 0.999725341796875,
+          "max_abs": 0.00390625,
+          "relative_rms": 5.266537846182473e-05
+        },
+        "32": {
+          "exact_fraction": 0.9997279047966003,
+          "max_abs": 0.00390625,
+          "relative_rms": 5.1839528168784454e-05
+        }
+      },
+      "vs_stock": {
+        "8": {
+          "exact_fraction": 0.9999033808708191,
+          "max_abs": 0.001953125,
+          "relative_rms": 2.0894465706078336e-05
+        },
+        "16": {
+          "exact_fraction": 0.9999033808708191,
+          "max_abs": 0.001953125,
+          "relative_rms": 2.0894465706078336e-05
+        },
+        "32": {
+          "exact_fraction": 0.9999415278434753,
+          "max_abs": 0.001953125,
+          "relative_rms": 1.869901825557463e-05
+        }
+      }
+    },
+    {
+      "scale": 2.0,
+      "stock_repeat": {
+        "exact_fraction": 0.9995371699333191,
+        "max_abs": 0.0078125,
+        "relative_rms": 6.205545651027933e-05
+      },
+      "vs_fp32": {
+        "stock": {
+          "exact_fraction": 0.9993489980697632,
+          "max_abs": 0.0078125,
+          "relative_rms": 6.269307050388306e-05
+        },
+        "8": {
+          "exact_fraction": 0.9991912841796875,
+          "max_abs": 0.0078125,
+          "relative_rms": 7.233629003167152e-05
+        },
+        "16": {
+          "exact_fraction": 0.9991912841796875,
+          "max_abs": 0.0078125,
+          "relative_rms": 7.233629003167152e-05
+        },
+        "32": {
+          "exact_fraction": 0.9991938471794128,
+          "max_abs": 0.0078125,
+          "relative_rms": 7.20752650522627e-05
+        }
+      },
+      "vs_stock": {
+        "8": {
+          "exact_fraction": 0.9997686147689819,
+          "max_abs": 0.00390625,
+          "relative_rms": 3.7219062505755574e-05
+        },
+        "16": {
+          "exact_fraction": 0.9997686147689819,
+          "max_abs": 0.00390625,
+          "relative_rms": 3.7219062505755574e-05
+        },
+        "32": {
+          "exact_fraction": 0.9997991323471069,
+          "max_abs": 0.00390625,
+          "relative_rms": 3.6696936149382964e-05
+        }
+      }
+    }
+  ],
+  "timing": {
+    "stock": {
+      "median_us": 11.8947500983874,
+      "samples_us": [
+        11.92770004272461,
+        11.899600426355997,
+        11.887666583061218,
+        11.893133322397867,
+        11.886299649874369,
+        11.896366874376932
+      ]
+    },
+    "8": {
+      "median_us": 10.045033693313599,
+      "samples_us": [
+        10.055233041445414,
+        10.048499703407288,
+        10.042033592859903,
+        10.037466883659363,
+        10.048033793767294,
+        10.03980040550232
+      ]
+    },
+    "16": {
+      "median_us": 10.447683433691662,
+      "samples_us": [
+        10.448366403579712,
+        10.436466336250305,
+        10.453533132870993,
+        10.442433754603067,
+        10.457266370455423,
+        10.44700046380361
+      ]
+    },
+    "32": {
+      "median_us": 11.398616433143616,
+      "samples_us": [
+        11.40060027440389,
+        11.400167147318522,
+        11.393266916275024,
+        11.39983336130778,
+        11.393100023269653,
+        11.397399504979452
+      ]
+    }
+  },
+  "scope": "Synthetic HC mix only. The split reduction changes FP32 addition order."
+}
