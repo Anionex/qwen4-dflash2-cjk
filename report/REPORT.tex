@@ -424,6 +424,11 @@ First, we fused cache writes with the gather for eight consecutive queries. A gr
 
 Operator durations alone can exaggerate opportunities for fusion. In a separate instrumented run, 56 normalization kernels following GDN averaged 28.58\,$\mu$s each. Of this time, 27.15\,$\mu$s overlapped their respective predecessors. The non-overlapping segment averaged only 1.44\,$\mu$s.
 
+We also changed where the engine dispatches a request. The prompt length and output cap are known before decoding, so one can select a graph once per request. With a second captured chain graph for long inputs, the tree system recovered from 43.16 to 148.24 tokens/s on the four long Chinese prompts. The standard chain ran at 148.16. Across all 29 prompts, dual dispatch reached 194.79 tokens/s. Sharing the prefix pages among branches brought this figure to 196.00. A simpler chain with a specialized short-request attention graph and the draft shortlist reached 197.19, a 5.99\% improvement over the ordinary chain ($[4.06,8.06]$\%). These intervals describe an exploratory search over several implementations.
+
+\paragraph{A check on branch correctness.}
+We forced the visible path of the first tree run through the linear verifier, keeping commit boundaries. Its top token disagreed with the recording at 625 of 8,339 positions. All 75 prefill decisions matched. The mismatch rate was 271/4,987 on the main path and 69/527 on alternatives. For anchors the counts were 226/2,356 after contiguous commits and 59/394 after moves. This comparison changes the execution layout and the state update along with the path. Kernel tests of the cache gather alone cannot establish that both verifiers implement the same conditional distribution.
+
 \section{Limitations}
 
 The constructed long documents measure specific retrieval and transformation workloads. A public benchmark prompt used for timing says little about the correctness of the answer. Script detection can miss mixed-language artifacts even when it identifies the dominant language correctly. Finally, the server and Apple Silicon deployments use different target quantization and runtime implementations. Every comparison is local to its deployment.

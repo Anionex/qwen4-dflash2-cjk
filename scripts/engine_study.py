@@ -39,8 +39,8 @@ def configure(plan, arm, output):
         env["SGLANG_Q4_HOTPATH_VOCAB"] = str(PATCHES/vocab)
     cover = "SGLANG_Q4_COVER_TRACE" in env
     if cover:
-        check("hotpath-qsa8" in patches and env.get("SGLANG_Q4_HOTPATH_QSA8") == "strict"
-              and "dynamic" not in patches, "wrong coverage verifier")
+        check("hotpath-qsa8" in patches and env.get("SGLANG_Q4_HOTPATH_QSA8") == "strict",
+              "wrong coverage verifier")
         env["SGLANG_Q4_COVER_TRACE"] = str(output/"coverage.jsonl")
     if "dynamic" in patches:
         check(env.get("Q4_DYNAMIC_VERIFY") == "dual", "expected dual verification graphs")
@@ -63,6 +63,8 @@ def overlay(plan_path, arm, output):
         check(options() == flags, "runtime and selected flags differ")
         if cover:
             ledger["variant/cover_qsa.py"] = bench.sha(ROOT/"scripts/cover_qsa.py")
+            if "dynamic" in patches:
+                ledger["variant/cover_dynamic.py"] = bench.sha(ROOT/"scripts/cover_dynamic.py")
         if "dynamic" in patches:
             ledger["variant/dynamic_verify.py"] = bench.sha(ROOT/"scripts/dynamic_verify.py")
         ledger["variant/flags"] = digest(json.dumps(flags,sort_keys=True).encode())
@@ -89,7 +91,10 @@ def overlay(plan_path, arm, output):
         if cover:
             import sglang
             from sglang.srt.entrypoints.engine import Engine
-            from cover_qsa import engine_class
+            if "dynamic" in patches:
+                from cover_dynamic import engine_class
+            else:
+                from cover_qsa import engine_class
             stack.enter_context(patch.object(sglang,"Engine",engine_class(Engine)))
         yield ledger
 

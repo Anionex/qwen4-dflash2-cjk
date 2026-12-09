@@ -121,7 +121,9 @@ def main():
           a.patch.index("hotpath-gdn8") < a.patch.index("hotpath-gdn4")), "apply gdn8 before gdn4")
     if a.full_cover:
         check("hotpath-qsa8" in a.patch and os.getenv("SGLANG_Q4_HOTPATH_QSA8") == "strict"
-              and not a.branch and "dynamic" not in a.patch, "full coverage requires the strict linear QSA8 kernel")
+              and not a.branch, "full coverage requires the strict linear QSA8 kernel")
+        check("dynamic" not in a.patch or os.getenv("Q4_DYNAMIC_VERIFY") == "dual",
+              "adaptive coverage requires dual verification")
         os.environ["SGLANG_Q4_COVER_TRACE"] = str(a.out.resolve()/"coverage.jsonl")
     a.out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="q4-variant-") as td:
@@ -136,6 +138,8 @@ def main():
             ledger["variant/dynamic_verify.py"] = bench.sha(ROOT/"scripts/dynamic_verify.py")
         if a.full_cover:
             ledger["variant/cover_qsa.py"] = bench.sha(ROOT/"scripts/cover_qsa.py")
+            if "dynamic" in a.patch:
+                ledger["variant/cover_dynamic.py"] = bench.sha(ROOT/"scripts/cover_dynamic.py")
         ledger["variant/flags"] = digest(json.dumps(flags, sort_keys=True).encode())
         ledger["variant/runner"] = bench.sha(Path(__file__))
         meta = dict(patches=a.patch, flags=flags, branch=a.branch, source=ledger,
@@ -174,7 +178,10 @@ def main():
         elif a.full_cover:
             import sglang
             from sglang.srt.entrypoints.engine import Engine
-            from cover_qsa import engine_class
+            if "dynamic" in a.patch:
+                from cover_dynamic import engine_class
+            else:
+                from cover_qsa import engine_class
             from unittest.mock import patch
             with patch.object(sglang, "Engine", engine_class(Engine)):
                 bench.main()
