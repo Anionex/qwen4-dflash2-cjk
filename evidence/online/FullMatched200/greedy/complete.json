@@ -1,0 +1,13 @@
+{
+  "records": 300,
+  "measured": 294,
+  "raw_sha256": "b495aa4950271444371bb72bcc3ae7dee91ed690027b491ec57fad41393e20fb",
+  "manifest_sha256": "274b1f68b164fcca0d49ffbe4daaacd6e53e8865e7a25306b3db395081eb0989",
+  "redaction": {
+    "omitted_fields": [
+      "input_ids"
+    ],
+    "source_raw_sha256": "7b1c7d081f577984d03ad2f08e8a54d9073a150a91c538f93841f46df06836e7",
+    "source_complete_sha256": "a8cc70dd421b7af2f50bbe177a9a0710bafa33799e3e32367e6a56f6b2fa0ecf"
+  }
+}

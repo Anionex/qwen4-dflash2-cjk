@@ -1,0 +1,4059 @@
+{
+  "plan": {
+    "modes": [
+      "ar",
+      "MixEarly"
+    ],
+    "split": "validation",
+    "counts": {
+      "MixEarly": {
+        "token_mismatch_rows": 282,
+        "length_only_rows": 0,
+        "eligible_prompts": 97
+      }
+    },
+    "repeat_stability": {
+      "ar": {
+        "prompts": 98,
+        "varying_prompts": 95
+      },
+      "MixEarly": {
+        "prompts": 98,
+        "varying_prompts": 96
+      }
+    },
+    "complete_sha256": {
+      "ar": "414a1deb26011e207367a9d8fd2ad535d298850906dacc762fe7139a3632e9ae",
+      "MixEarly": "90fd94210f7697db118994b29cae96d17329408df3182b3f0e4dd413214da430"
+    },
+    "cases": [
+      {
+        "peer": "MixEarly",
+        "id": "01e7033a8e197d20ffb2",
+        "trial": 0,
+        "position": 20,
+        "pair": [
+          96336,
+          97552
+        ],
+        "prefix_tokens": 104,
+        "prefix_sha256": "f81a9e73d67b7022e6259ddd5952c8d34fd92c9aba0f4ae99ef94074ef156549"
+      },
+      {
+        "peer": "MixEarly",
+        "id": "02050d62faba743860a8",
+        "trial": 0,
+        "position": 13,
+        "pair": [
+          103998,
+          96847
+        ],
+        "prefix_tokens": 76,
+        "prefix_sha256": "dbcde343fef38509783a4547029f68950d8290f49bb2ead75a1d04854dcf6ea8"
+      },
+      {
+        "peer": "MixEarly",
+        "id": "046f6b88074b0b79069a",
+        "trial": 0,
+        "position": 27,
+        "pair": [
+          4570,
+          279
+        ],
+        "prefix_tokens": 9167,
+        "prefix_sha256": "1f676ce36da575937ade7520feb24b122366e84f7b57c54ca7a36cc192b8b2dc"
+      },
+      {
+        "peer": "MixEarly",
+        "id": "06a56a5b92901bad081c",
+        "trial": 0,
+        "position": 8,
+        "pair": [
+          16,
+          11
+        ],
+        "prefix_tokens": 62,
+        "prefix_sha256": "d1385bb86a337ccda100d42eeedda8adec701ce4697105d818bf90fc4eda215f"
+      },
+      {
+        "peer": "MixEarly",
+        "id": "0b3d60b6a926d97b26bc",
+        "trial": 0,
+        "position": 14,
+        "pair": [
+          49338,
+          550
+        ],
+        "prefix_tokens": 74,
+        "prefix_sha256": "10c2c2aa250414f31b75f9879843da30e4473199b03c23c5b259ed4c30514cf7"
+      },
+      {
+        "peer": "MixEarly",
+        "id": "0e200576f51998374d9e",
+        "trial": 0,
+        "position": 38,
+        "pair": [
+          149408,
+          11
+        ],
+        "prefix_tokens": 143,
+        "prefix_sha256": "b5caa7cc8f6ab7ec0945163c2dd2b95e2df00b10eee757ed751528f99ff079af"
+      },
+      {
+        "peer": "MixEarly",
+        "id": "0ea8e9e7195cdb771034",
+        "trial": 0,
+        "position": 5,
+        "pair": [
+          10679,
+          491
+        ],
+        "prefix_tokens": 63,
+        "prefix_sha256": "be64c9f9a635871e026b1a1299f68cf64233e7cab1bf296de5073f1108d4a716"
+      },
+      {
+        "peer": "MixEarly",
+        "id": "107921bdcdaa7facd10a",
+        "trial": 0,
+        "position": 1,
+        "pair": [
+          99469,
+          101318
+        ],
+        "prefix_tokens": 53,
+        "prefix_sha256": "06ebc8da81abc67ba5b6436c440206f3d360a11eb05e6f2db0d1930655f62187"
+      },
+      {
+        "peer": "MixEarly",
+        "id": "15173dc29e9d14c11ea2",
+        "trial": 0,
+        "position": 8,
+        "pair": [
+          2972,
+          220
+        ],
+        "prefix_tokens": 69,
+        "prefix_sha256": "09dcacd78b24db7bc01c343c5df23750617ce3d094236f66054e2b219fd145fa"
+      },
+      {
+        "peer": "MixEarly",
+        "id": "16307691959502eb5e0f",
+        "trial": 1,
+        "position": 24,
+        "pair": [
+          307,
+          27396
+        ],
+        "prefix_tokens": 79,
+        "prefix_sha256": "8ae2f387a68e301b91ee827a5468e94ae15798e8aea38084be0d2a98710d0a2e"
+      },
+      {
+        "peer": "MixEarly",
+        "id": "1c23c7916f68bb4b49c5",
+        "trial": 0,
+        "position": 8,
+        "pair": [
+          6943,
+          7145
+        ],
+        "prefix_tokens": 134,
+        "prefix_sha256": "69faf0880477794cda0564c4566598832d8965fb2e0b5f0990fab3b98b3e74d9"
+      },
+      {
+        "peer": "MixEarly",
+        "id": "1d32ee79edb703da2998",
+        "trial": 0,
+        "position": 0,
+        "pair": [
+          8160,
+          332
+        ],
+        "prefix_tokens": 11042,
+        "prefix_sha256": "6225db42923fdf0d5356e0a1064e1ddc3d4bbb095943ed83c86e6e30a7d76557"
+      },
+      {
+        "peer": "MixEarly",
+        "id": "1e5db05858934bf01512",
+        "trial": 0,
+        "position": 15,
+        "pair": [
+          138235,
+          113244
+        ],
+        "prefix_tokens": 63,
+        "prefix_sha256": "250afd489710d76c7651b3addcc6551b1aa5f975c68002eaf5ec1ae9ba0b7533"
+      },
+      {
+        "peer": "MixEarly",
+        "id": "23c65d149199647dde66",
+        "trial": 0,
+        "position": 22,
+        "pair": [
+          1754,
+          318
+        ],
+        "prefix_tokens": 80,
+        "prefix_sha256": "34bf9a8e5b16d4caf0131cfd35809254acc7a0e3eceeaadd496732c1df5410f4"
+      },
+      {
+        "peer": "MixEarly",
+        "id": "31e682efd1cc82b8be25",
+        "trial": 0,
+        "position": 8,
+        "pair": [
+          245342,
+          109746
+        ],
+        "prefix_tokens": 77,
+        "prefix_sha256": "e39ff0e14e786a28f1875409e99f8be4c895e6e4a3453c9db8d709f0e970ca7a"
+      },
+      {
+        "peer": "MixEarly",
+        "id": "3470e3524bc0dfff95f1",
+        "trial": 0,
+        "position": 14,
+        "pair": [
+          55118,
+          51181
+        ],
+        "prefix_tokens": 72,
+        "prefix_sha256": "4552f4cef805d9f005952bc26980821ee2ad7c500d924d37a34ae1f0a9fc6aef"
+      },
+      {
+        "peer": "MixEarly",
+        "id": "354a4130b61f74dc42b6",
+        "trial": 0,
+        "position": 25,
+        "pair": [
+          160744,
+          233792
+        ],
+        "prefix_tokens": 81,
+        "prefix_sha256": "88005d10629e58e166576339027be301cff8a46d15a918b18b3f6311e03b9c30"
+      },
+      {
+        "peer": "MixEarly",
+        "id": "3557d014cbb7e46e63ce",
+        "trial": 0,
+        "position": 14,
+        "pair": [
+          10620,
+          42911
+        ],
+        "prefix_tokens": 18950,
+        "prefix_sha256": "74a13dd057f25f827a068365355db6abeeaa3508a266d7f2799ad68af2456937"
+      },
+      {
+        "peer": "MixEarly",
+        "id": "37fe3bb8fbe0a5b01c31",
+        "trial": 0,
+        "position": 10,
+        "pair": [
+          5205,
+          109476
+        ],
+        "prefix_tokens": 92,
+        "prefix_sha256": "de4cbd14e0857f37e13099210cbd3719ab2bc7ef4ae6b1ec3638664cc293757e"
+      },
+      {
+        "peer": "MixEarly",
+        "id": "3a222d8cfa6f334c3f54",
+        "trial": 0,
+        "position": 7,
+        "pair": [
+          328,
+          198
+        ],
+        "prefix_tokens": 101,
+        "prefix_sha256": "9cb21bbc63de8b1d7824a777c7b770b296079d5180df5bc8962f154708fdc5fa"
+      },
+      {
+        "peer": "MixEarly",
+        "id": "3acf495bc731ee8c71b2",
+        "trial": 0,
+        "position": 5,
+        "pair": [
+          20,
+          54932
+        ],
+        "prefix_tokens": 96,
+        "prefix_sha256": "5c3643e78e1500545b3f2a844242ce985f80a959984d2e33f53f7aeb0d52c983"
+      },
+      {
+        "peer": "MixEarly",
+        "id": "3d18d6b573a5001c4242",
+        "trial": 0,
+        "position": 1,
+        "pair": [
+          15303,
+          95905
+        ],
+        "prefix_tokens": 56,
+        "prefix_sha256": "1c11b529168b8e0b8ac0e1a160ac146a7e8a7a1524c2c6048266c4eaf6fb9e3f"
+      },
+      {
+        "peer": "MixEarly",
+        "id": "3ed745fca36b34d10d11",
+        "trial": 0,
+        "position": 12,
+        "pair": [
+          95999,
+          100626
+        ],
+        "prefix_tokens": 78,
+        "prefix_sha256": "1e4d66fb663c139d4f00ac984602d73d00d6decb167e366bc9f659927c3b9e7e"
+      },
+      {
+        "peer": "MixEarly",
+        "id": "42c87e6e122f4166275c",
+        "trial": 1,
+        "position": 7,
+        "pair": [
+          103762,
+          101779
+        ],
+        "prefix_tokens": 80,
+        "prefix_sha256": "463e0c979c05586fede663b6f64a477aa52e1d382f6b1b154be8dfaac952ea99"
+      },
+      {
+        "peer": "MixEarly",
+        "id": "439dc7d8587dfe58b50c",
+        "trial": 0,
+        "position": 9,
+        "pair": [
+          109746,
+          97036
+        ],
+        "prefix_tokens": 103,
+        "prefix_sha256": "815f1dd7150107d9e4747005366f101904542bbc4d415513c67632319fef4b0f"
+      },
+      {
+        "peer": "MixEarly",
+        "id": "4513ced7cf26a1dcbbbd",
+        "trial": 0,
+        "position": 22,
+        "pair": [
+          11,
+          25
+        ],
+        "prefix_tokens": 86,
+        "prefix_sha256": "129e8800a088a69faa3013fab2ce7e433d54833e177f47f8ceda990496a02da6"
+      },
+      {
+        "peer": "MixEarly",
+        "id": "45f0cee6066774a58a40",
+        "trial": 0,
+        "position": 25,
+        "pair": [
+          1698,
+          3627
+        ],
+        "prefix_tokens": 19978,
+        "prefix_sha256": "c34a6b2f2340e7bcabcf28145832f9d760ad893b4f6af7db7f02842b41c4036c"
+      },
+      {
+        "peer": "MixEarly",
+        "id": "497e788908e1fe32cb14",
+        "trial": 0,
+        "position": 3,
+        "pair": [
+          97989,
+          108972
+        ],
+        "prefix_tokens": 20252,
+        "prefix_sha256": "cdc51fd8c66f846eba0604bab38e0e43e7d750cfae37ed82405f031e25c478e2"
+      },
+      {
+        "peer": "MixEarly",
+        "id": "49a68f1a664190064ffa",
+        "trial": 0,
+        "position": 55,
+        "pair": [
+          151396,
+          271
+        ],
+        "prefix_tokens": 173,
+        "prefix_sha256": "d176532b39d15879bc327e545c917f4b1ae917e80a65f52121598684aa76939c"
+      },
+      {
+        "peer": "MixEarly",
+        "id": "4e85410c7b6ecbe595e3",
+        "trial": 0,
+        "position": 0,
+        "pair": [
+          550,
+          4277
+        ],
+        "prefix_tokens": 8811,
+        "prefix_sha256": "1eb2fdc7f08af9aca3057d8ec6b04abfc68f9d17459954b174388885e5d9215a"
+      }
+    ]
+  },
+  "mode": "MixEarly",
+  "repeats": 2,
+  "completed": true,
+  "results": {
+    "0": {
+      "control": {
+        "output_sha256": "e0c7186c2bfcf2a8d74ad52bffb10ab538c7673ec5224039eb56af7707656afe",
+        "output_tokens": 99,
+        "audit": {
+          "verify": 19,
+          "al": 5.2105263157894735,
+          "truncated_tail": 0,
+          "decode_only_tokens_per_verify": 5.157894736842105
+        },
+        "first_change": null,
+        "aligned": true,
+        "reproduced": true
+      },
+      "traced": [
+        {
+          "output_sha256": "b9461dcd7b41491a99bad38461db1343991678e79593650f645637c2860633ca",
+          "output_tokens": 108,
+          "audit": {
+            "verify": 21,
+            "al": 5.142857142857143,
+            "truncated_tail": 0,
+            "decode_only_tokens_per_verify": 5.095238095238095
+          },
+          "first_change": 20,
+          "aligned": true,
+          "reproduced": false,
+          "focus": {
+            "emitted": 96336,
+            "logprob": -0.6396123170852661,
+            "top2": [
+              {
+                "id": 96336,
+                "logprob": -0.6396123170852661
+              },
+              {
+                "id": 97552,
+                "logprob": -0.8896123170852661
+              }
+            ],
+            "top2_gap": 0.25,
+            "pair_logprobs": [
+              -0.6396123170852661,
+              -0.8896123170852661
+            ],
+            "baseline_minus_peer": 0.25,
+            "deficit": 0.0
+          },
+          "near_ties": 0,
+          "nonmax": []
+        },
+        {
+          "output_sha256": "3e99840eecb4fedff9aae814bcb881afe0484e9d16c448626587cfd823feff1a",
+          "output_tokens": 99,
+          "audit": {
+            "verify": 19,
+            "al": 5.2105263157894735,
+            "truncated_tail": 0,
+            "decode_only_tokens_per_verify": 5.157894736842105
+          },
+          "first_change": 41,
+          "aligned": true,
+          "reproduced": true,
+          "focus": {
+            "emitted": 97552,
+            "logprob": -0.41109609603881836,
+            "top2": [
+              {
+                "id": 97552,
+                "logprob": -0.41109609603881836
+              },
+              {
+                "id": 96336,
+                "logprob": -1.1610960960388184
+              }
+            ],
+            "top2_gap": 0.75,
+            "pair_logprobs": [
+              -1.1610960960388184,
+              -0.41109609603881836
+            ],
+            "baseline_minus_peer": -0.75,
+            "deficit": 0.0
+          },
+          "near_ties": 0,
+          "nonmax": []
+        }
+      ],
+      "prefix_prefill": {
+        "output_sha256": "1822e60afb65f316d68fed3dba97cba61971b94211650e69cebb86c4a7753767",
+        "output_tokens": 1,
+        "audit": {
+          "verify": 0,
+          "al": null,
+          "truncated_tail": 0
+        },
+        "focus": {
+          "emitted": 97552,
+          "logprob": -0.09250485152006149,
+          "top2": [
+            {
+              "id": 97552,
+              "logprob": -0.09250485152006149
+            },
+            {
+              "id": 96336,
+              "logprob": -2.7175047397613525
+            }
+          ],
+          "top2_gap": 2.624999888241291,
+          "pair_logprobs": [
+            -2.7175047397613525,
+            -0.09250485152006149
+          ],
+          "baseline_minus_peer": -2.624999888241291,
+          "deficit": 0.0
+        },
+        "near_ties": 0,
+        "nonmax": []
+      }
+    },
+    "1": {
+      "control": {
+        "output_sha256": "9236494c09f0571e7deace19db8d26f114f4b5d64bd6d0548cdb7987cc36b469",
+        "output_tokens": 128,
+        "audit": {
+          "verify": 37,
+          "al": 3.4594594594594597,
+          "truncated_tail": 1,
+          "decode_only_tokens_per_verify": 3.4324324324324325
+        },
+        "first_change": 20,
+        "aligned": true,
+        "reproduced": true
+      },
+      "traced": [
+        {
+          "output_sha256": "b3aa87c17f141b8a6080c711eab986cbb102b024235607cbcef6db3eeb793531",
+          "output_tokens": 128,
+          "audit": {
+            "verify": 38,
+            "al": 3.3684210526315788,
+            "truncated_tail": 5,
+            "decode_only_tokens_per_verify": 3.3421052631578947
+          },
+          "first_change": 15,
+          "aligned": true,
+          "reproduced": true,
+          "focus": {
+            "emitted": 96847,
+            "logprob": -0.6859699487686157,
+            "top2": [
+              {
+                "id": 96847,
+                "logprob": -0.6859699487686157
+              },
+              {
+                "id": 103998,
+                "logprob": -2.185969829559326
+              }
+            ],
+            "top2_gap": 1.4999998807907104,
+            "pair_logprobs": [
+              -2.185969829559326,
+              -0.6859699487686157
+            ],
+            "baseline_minus_peer": -1.4999998807907104,
+            "deficit": 0.0
+          },
+          "near_ties": 3,
+          "nonmax": []
+        },
+        {
+          "output_sha256": "5bbb59e9dc1fca61a6a35a8a9087bdb83e29b9fad0bb63e0f6232f6848ef18b5",
+          "output_tokens": 128,
+          "audit": {
+            "verify": 47,
+            "al": 2.723404255319149,
+            "truncated_tail": 7,
+            "decode_only_tokens_per_verify": 2.702127659574468
+          },
+          "first_change": 15,
+          "aligned": true,
+          "reproduced": true,
+          "focus": {
+            "emitted": 96847,
+            "logprob": -1.0383366346359253,
+            "top2": [
+              {
+                "id": 96847,
+                "logprob": -1.0383366346359253
+              },
+              {
+                "id": 96181,
+                "logprob": -1.5383366346359253
+              }
+            ],
+            "top2_gap": 0.5,
+            "pair_logprobs": [
+              -2.163336753845215,
+              -1.0383366346359253
+            ],
+            "baseline_minus_peer": -1.1250001192092896,
+            "deficit": 0.0
+          },
+          "near_ties": 1,
+          "nonmax": []
+        }
+      ],
+      "prefix_prefill": {
+        "output_sha256": "4cb3492e93647441eeac19f3cdcc4cb6adfc902541cc47f35e9ad50c4e329c5d",
+        "output_tokens": 1,
+        "audit": {
+          "verify": 0,
+          "al": null,
+          "truncated_tail": 0
+        },
+        "focus": {
+          "emitted": 103998,
+          "logprob": -1.360969066619873,
+          "top2": [
+            {
+              "id": 103998,
+              "logprob": -1.360969066619873
+            },
+            {
+              "id": 96181,
+              "logprob": -1.860969066619873
+            }
+          ],
+          "top2_gap": 0.5,
+          "pair_logprobs": [
+            -1.360969066619873,
+            -1.985969066619873
+          ],
+          "baseline_minus_peer": 0.625,
+          "deficit": 0.0
+        },
+        "near_ties": 0,
+        "nonmax": []
+      }
+    },
+    "2": {
+      "control": {
+        "output_sha256": "19e661c3b5b990c4974abb97f7e0ba567ccb2cb778f74b9502093eb8efb1d60e",
+        "output_tokens": 128,
+        "audit": {
+          "verify": 35,
+          "al": 3.657142857142857,
+          "truncated_tail": 3,
+          "decode_only_tokens_per_verify": 3.6285714285714286
+        },
+        "first_change": 38,
+        "aligned": true,
+        "reproduced": true
+      },
+      "traced": [
+        {
+          "output_sha256": "dfbf36e640f0983c83df037233531d02bd038839bf1479e9d1ec8d82483e6e35",
+          "output_tokens": 128,
+          "audit": {
+            "verify": 35,
+            "al": 3.657142857142857,
+            "truncated_tail": 1,
+            "decode_only_tokens_per_verify": 3.6285714285714286
+          },
+          "first_change": 46,
+          "aligned": true,
+          "reproduced": true,
+          "focus": {
+            "emitted": 279,
+            "logprob": -0.5824049115180969,
+            "top2": [
+              {
+                "id": 279,
+                "logprob": -0.5824049115180969
+              },
+              {
+                "id": 4570,
+                "logprob": -0.8324049115180969
+              }
+            ],
+            "top2_gap": 0.25,
+            "pair_logprobs": [
+              -0.8324049115180969,
+              -0.5824049115180969
+            ],
+            "baseline_minus_peer": -0.25,
+            "deficit": 0.0
+          },
+          "near_ties": 1,
+          "nonmax": []
+        },
+        {
+          "output_sha256": "80da21857c60868a64d45673545ee32eb7f7c551fb097922ce611670c053f5f1",
+          "output_tokens": 128,
+          "audit": {
+            "verify": 30,
+            "al": 4.266666666666667,
+            "truncated_tail": 1,
+            "decode_only_tokens_per_verify": 4.233333333333333
+          },
+          "first_change": 38,
+          "aligned": true,
+          "reproduced": true,
+          "focus": {
+            "emitted": 279,
+            "logprob": -0.4011593163013458,
+            "top2": [
+              {
+                "id": 279,
+                "logprob": -0.4011593163013458
+              },
+              {
+                "id": 4570,
+                "logprob": -1.1511592864990234
+              }
+            ],
+            "top2_gap": 0.7499999701976776,
+            "pair_logprobs": [
+              -1.1511592864990234,
+              -0.4011593163013458
+            ],
+            "baseline_minus_peer": -0.7499999701976776,
+            "deficit": 0.0
+          },
+          "near_ties": 1,
+          "nonmax": []
+        }
+      ],
+      "prefix_prefill": {
+        "output_sha256": "16675586dccaf7bfc6a78671c0132abfcee5b518e5df6b6ec5ad513b4a80b2b3",
+        "output_tokens": 1,
+        "audit": {
+          "verify": 0,
+          "al": null,
+          "truncated_tail": 0
+        },
+        "focus": {
+          "emitted": 279,
+          "logprob": -0.27415376901626587,
+          "top2": [
+            {
+              "id": 279,
+              "logprob": -0.27415376901626587
+            },
+            {
+              "id": 4570,
+              "logprob": -1.524153709411621
+            }
+          ],
+          "top2_gap": 1.2499999403953552,
+          "pair_logprobs": [
+            -1.524153709411621,
+            -0.27415376901626587
+          ],
+          "baseline_minus_peer": -1.2499999403953552,
+          "deficit": 0.0
+        },
+        "near_ties": 0,
+        "nonmax": []
+      }
+    },
+    "3": {
+      "control": {
+        "output_sha256": "250d097d3d50f2c6f93121f2a4aca65df9d38742283bcb0a72a3a4abf03abc4d",
+        "output_tokens": 128,
+        "audit": {
+          "verify": 23,
+          "al": 5.565217391304348,
+          "truncated_tail": 0,
+          "decode_only_tokens_per_verify": 5.521739130434782
+        },
+        "first_change": 8,
+        "aligned": true,
+        "reproduced": false
+      },
+      "traced": [
+        {
+          "output_sha256": "250d097d3d50f2c6f93121f2a4aca65df9d38742283bcb0a72a3a4abf03abc4d",
+          "output_tokens": 128,
+          "audit": {
+            "verify": 23,
+            "al": 5.565217391304348,
+            "truncated_tail": 3,
+            "decode_only_tokens_per_verify": 5.521739130434782
+          },
+          "first_change": 8,
+          "aligned": true,
+          "reproduced": false,
+          "focus": {
+            "emitted": 16,
+            "logprob": -0.1430673599243164,
+            "top2": [
+              {
+                "id": 16,
+                "logprob": -0.1430673599243164
+              },
+              {
+                "id": 11,
+                "logprob": -2.0180673599243164
+              }
+            ],
+            "top2_gap": 1.875,
+            "pair_logprobs": [
+              -0.1430673599243164,
+              -2.0180673599243164
+            ],
+            "baseline_minus_peer": 1.875,
+            "deficit": 0.0
+          },
+          "near_ties": 0,
+          "nonmax": []
+        },
+        {
+          "output_sha256": "ebf6847b005ea2363ffe18e29880166a7fc09cb728fdb7143bf7ca76035c74e4",
+          "output_tokens": 128,
+          "audit": {
+            "verify": 24,
+            "al": 5.333333333333333,
+            "truncated_tail": 0,
+            "decode_only_tokens_per_verify": 5.291666666666667
+          },
+          "first_change": 8,
+          "aligned": true,
+          "reproduced": false,
+          "focus": {
+            "emitted": 16,
+            "logprob": -0.5770399570465088,
+            "top2": [
+              {
+                "id": 16,
+                "logprob": -0.5770399570465088
+              },
+              {
+                "id": 11,
+                "logprob": -0.8270399570465088
+              }
+            ],
+            "top2_gap": 0.25,
+            "pair_logprobs": [
+              -0.5770399570465088,
+              -0.8270399570465088
+            ],
+            "baseline_minus_peer": 0.25,
+            "deficit": 0.0
+          },
+          "near_ties": 0,
+          "nonmax": []
+        }
+      ],
+      "prefix_prefill": {
+        "output_sha256": "5eb6da0e0e522104c6d50b0748e6893762f7f2c00a7163a46ccbb535bfd61a0d",
+        "output_tokens": 1,
+        "audit": {
+          "verify": 0,
+          "al": null,
+          "truncated_tail": 0
+        },
+        "focus": {
+          "emitted": 16,
+          "logprob": -0.576244592666626,
+          "top2": [
+            {
+              "id": 16,
+              "logprob": -0.576244592666626
+            },
+            {
+              "id": 11,
+              "logprob": -0.826244592666626
+            }
+          ],
+          "top2_gap": 0.25,
+          "pair_logprobs": [
+            -0.576244592666626,
+            -0.826244592666626
+          ],
+          "baseline_minus_peer": 0.25,
+          "deficit": 0.0
+        },
+        "near_ties": 0,
+        "nonmax": []
+      }
+    },
+    "4": {
+      "control": {
+        "output_sha256": "7bf37045acec73f99b1cc51771f25cb768e269dbe70ca5b1319b52201538c8d2",
+        "output_tokens": 128,
+        "audit": {
+          "verify": 47,
+          "al": 2.723404255319149,
+          "truncated_tail": 1,
+          "decode_only_tokens_per_verify": 2.702127659574468
+        },
+        "first_change": 30,
+        "aligned": true,
+        "reproduced": true
+      },
+      "traced": [
+        {
+          "output_sha256": "ec5877309cb7e7285f774b42d2fc1e1c14e74a9893ff4ed649c8210b07961619",
+          "output_tokens": 128,
+          "audit": {
+            "verify": 51,
+            "al": 2.5098039215686274,
+            "truncated_tail": 3,
+            "decode_only_tokens_per_verify": 2.4901960784313726
+          },
+          "first_change": 30,
+          "aligned": true,
+          "reproduced": true,
+          "focus": {
+            "emitted": 550,
+            "logprob": -0.9417273998260498,
+            "top2": [
+              {
+                "id": 550,
+                "logprob": -0.9417273998260498
+              },
+              {
+                "id": 49338,
+                "logprob": -1.3167273998260498
+              }
+            ],
+            "top2_gap": 0.375,
+            "pair_logprobs": [
+              -1.3167273998260498,
+              -0.9417273998260498
+            ],
+            "baseline_minus_peer": -0.375,
+            "deficit": 0.0
+          },
+          "near_ties": 3,
+          "nonmax": []
+        },
+        {
+          "output_sha256": "ca39d561e377d5b057bf3f9abae268445d0ded96f994f51129a2d2227d0debc1",
+          "output_tokens": 128,
+          "audit": {
+            "verify": 48,
+            "al": 2.6666666666666665,
+            "truncated_tail": 2,
+            "decode_only_tokens_per_verify": 2.6458333333333335
+          },
+          "first_change": 16,
+          "aligned": true,
+          "reproduced": true,
+          "focus": {
+            "emitted": 550,
+            "logprob": -0.6516052484512329,
+            "top2": [
+              {
+                "id": 550,
+                "logprob": -0.6516052484512329
+              },
+              {
+                "id": 49338,
+                "logprob": -1.651605248451233
+              }
+            ],
+            "top2_gap": 1.0,
+            "pair_logprobs": [
+              -1.651605248451233,
+              -0.6516052484512329
+            ],
+            "baseline_minus_peer": -1.0,
+            "deficit": 0.0
+          },
+          "near_ties": 1,
+          "nonmax": []
+        }
+      ],
+      "prefix_prefill": {
+        "output_sha256": "6d393e87da82a55a0ade1c90036c073600ab01eff1972d57e0fe177b8aaf2248",
+        "output_tokens": 1,
+        "audit": {
+          "verify": 0,
+          "al": null,
+          "truncated_tail": 0
+        },
+        "focus": {
+          "emitted": 550,
+          "logprob": -0.9048969149589539,
+          "top2": [
+            {
+              "id": 550,
+              "logprob": -0.9048969149589539
+            },
+            {
+              "id": 37405,
+              "logprob": -1.4048969745635986
+            }
+          ],
+          "top2_gap": 0.5000000596046448,
+          "pair_logprobs": [
+            -2.1548969745635986,
+            -0.9048969149589539
+          ],
+          "baseline_minus_peer": -1.2500000596046448,
+          "deficit": 0.0
+        },
+        "near_ties": 0,
+        "nonmax": []
+      }
+    },
+    "5": {
+      "control": {
+        "output_sha256": "a6e3c2b7eed3e26bf4f5cc7ba783e5bb8c736d7740dc518ce8aa666205037554",
+        "output_tokens": 128,
+        "audit": {
+          "verify": 35,
+          "al": 3.657142857142857,
+          "truncated_tail": 0,
+          "decode_only_tokens_per_verify": 3.6285714285714286
+        },
+        "first_change": 38,
+        "aligned": true,
+        "reproduced": false
+      },
+      "traced": [
+        {
+          "output_sha256": "1598e4f3869a4843858d13aefd5026b8699f6d40bfd671a214527889ec7758d1",
+          "output_tokens": 128,
+          "audit": {
+            "verify": 34,
+            "al": 3.764705882352941,
+            "truncated_tail": 6,
+            "decode_only_tokens_per_verify": 3.735294117647059
+          },
+          "first_change": 6,
+          "aligned": false,
+          "reproduced": false,
+          "focus": {
+            "emitted": 11,
+            "logprob": -0.11435645073652267,
+            "top2": [
+              {
+                "id": 11,
+                "logprob": -0.11435645073652267
+              },
+              {
+                "id": 149408,
+                "logprob": -2.489356517791748
+              }
+            ],
+            "top2_gap": 2.3750000670552254,
+            "pair_logprobs": [
+              -2.489356517791748,
+              -0.11435645073652267
+            ],
+            "baseline_minus_peer": -2.3750000670552254,
+            "deficit": 0.0
+          },
+          "near_ties": 0,
+          "nonmax": []
+        },
+        {
+          "output_sha256": "dbbf5bab2f5cd9c55215d9c5824c486f4e71a50ced1316568ac21c81b116aa1d",
+          "output_tokens": 128,
+          "audit": {
+            "verify": 32,
+            "al": 4.0,
+            "truncated_tail": 6,
+            "decode_only_tokens_per_verify": 3.96875
+          },
+          "first_change": 6,
+          "aligned": false,
+          "reproduced": false,
+          "focus": {
+            "emitted": 149408,
+            "logprob": -0.3627162277698517,
+            "top2": [
+              {
+                "id": 149408,
+                "logprob": -0.3627162277698517
+              },
+              {
+                "id": 2972,
+                "logprob": -1.8627161979675293
+              }
+            ],
+            "top2_gap": 1.4999999701976776,
+            "pair_logprobs": [
+              -0.3627162277698517,
+              -1.9877161979675293
+            ],
+            "baseline_minus_peer": 1.6249999701976776,
+            "deficit": 0.0
+          },
+          "near_ties": 0,
+          "nonmax": []
+        }
+      ],
+      "prefix_prefill": {
+        "output_sha256": "7955559730455f9254f4309d33ee812ecbdb491013dd7b8c92015b70461306d5",
+        "output_tokens": 1,
+        "audit": {
+          "verify": 0,
+          "al": null,
+          "truncated_tail": 0
+        },
+        "focus": {
+          "emitted": 149408,
+          "logprob": -0.4953414797782898,
+          "top2": [
+            {
+              "id": 149408,
+              "logprob": -0.4953414797782898
+            },
+            {
+              "id": 11,
+              "logprob": -1.1203415393829346
+            }
+          ],
+          "top2_gap": 0.6250000596046448,
+          "pair_logprobs": [
+            -0.4953414797782898,
+            -1.1203415393829346
+          ],
+          "baseline_minus_peer": 0.6250000596046448,
+          "deficit": 0.0
+        },
+        "near_ties": 0,
+        "nonmax": []
+      }
+    },
+    "6": {
+      "control": {
+        "output_sha256": "1c54c176951f77ed51597b01209ac00bea06e2628b135cd669f263fbc4a546d3",
+        "output_tokens": 128,
+        "audit": {
+          "verify": 61,
+          "al": 2.098360655737705,
+          "truncated_tail": 0,
+          "decode_only_tokens_per_verify": 2.081967213114754
+        },
+        "first_change": 10,
+        "aligned": true,
+        "reproduced": true
+      },
+      "traced": [
+        {
+          "output_sha256": "fe4083cd30d33cc058abb1d7b8e56115ff4b8a52ebad772db2045fc7cfb4c27c",
+          "output_tokens": 128,
+          "audit": {
+            "verify": 69,
+            "al": 1.855072463768116,
+            "truncated_tail": 0,
+            "decode_only_tokens_per_verify": 1.8405797101449275
+          },
+          "first_change": 14,
+          "aligned": true,
+          "reproduced": true,
+          "focus": {
+            "emitted": 491,
+            "logprob": -0.9145860075950623,
+            "top2": [
+              {
+                "id": 491,
+                "logprob": -0.9145860075950623
+              },
+              {
+                "id": 10679,
+                "logprob": -1.539586067199707
+              }
+            ],
+            "top2_gap": 0.6250000596046448,
+            "pair_logprobs": [
+              -1.539586067199707,
+              -0.9145860075950623
+            ],
+            "baseline_minus_peer": -0.6250000596046448,
+            "deficit": 0.0
+          },
+          "near_ties": 3,
+          "nonmax": []
+        },
+        {
+          "output_sha256": "7c6a856f1577ba4148a49e33a9eadeb3d6337e759735410459e584f71fed5a51",
+          "output_tokens": 128,
+          "audit": {
+            "verify": 69,
+            "al": 1.855072463768116,
+            "truncated_tail": 1,
+            "decode_only_tokens_per_verify": 1.8405797101449275
+          },
+          "first_change": 10,
+          "aligned": true,
+          "reproduced": true,
+          "focus": {
+            "emitted": 491,
+            "logprob": -0.9145860075950623,
+            "top2": [
+              {
+                "id": 491,
+                "logprob": -0.9145860075950623
+              },
+              {
+                "id": 10679,
+                "logprob": -1.539586067199707
+              }
+            ],
+            "top2_gap": 0.6250000596046448,
+            "pair_logprobs": [
+              -1.539586067199707,
+              -0.9145860075950623
+            ],
+            "baseline_minus_peer": -0.6250000596046448,
+            "deficit": 0.0
+          },
+          "near_ties": 4,
+          "nonmax": []
+        }
+      ],
+      "prefix_prefill": {
+        "output_sha256": "709173ae08e48c2ea5ad1dcf6b0a64c15fabc58899a60b16238fac719ad1aeb3",
+        "output_tokens": 1,
+        "audit": {
+          "verify": 0,
+          "al": null,
+          "truncated_tail": 0
+        },
+        "focus": {
+          "emitted": 491,
+          "logprob": -0.9653511047363281,
+          "top2": [
+            {
+              "id": 491,
+              "logprob": -0.9653511047363281
+            },
+            {
+              "id": 10679,
+              "logprob": -1.0903511047363281
+            }
+          ],
+          "top2_gap": 0.125,
+          "pair_logprobs": [
+            -1.0903511047363281,
+            -0.9653511047363281
+          ],
+          "baseline_minus_peer": -0.125,
+          "deficit": 0.0
+        },
+        "near_ties": 0,
+        "nonmax": []
+      }
+    },
+    "7": {
+      "control": {
+        "output_sha256": "7ea60a3dbfd1d81b2e99254388d3be3819581464d67e08cf0e61557bed22824f",
+        "output_tokens": 67,
+        "audit": {
+          "verify": 37,
+          "al": 1.8108108108108107,
+          "truncated_tail": 0,
+          "decode_only_tokens_per_verify": 1.7837837837837838
+        },
+        "first_change": 7,
+        "aligned": true,
+        "reproduced": true
+      },
+      "traced": [
+        {
+          "output_sha256": "926fdd7e53d18ac6e3ad274c269ac9c83f83f8a9ceed28418778dd809c9744cd",
+          "output_tokens": 53,
+          "audit": {
+            "verify": 35,
+            "al": 1.5142857142857142,
+            "truncated_tail": 0,
+            "decode_only_tokens_per_verify": 1.4857142857142858
+          },
+          "first_change": 11,
+          "aligned": true,
+          "reproduced": true,
+          "focus": {
+            "emitted": 101318,
+            "logprob": -0.8085323572158813,
+            "top2": [
+              {
+                "id": 101318,
+                "logprob": -0.8085323572158813
+              },
+              {
+                "id": 99469,
+                "logprob": -1.5585323572158813
+              }
+            ],
+            "top2_gap": 0.75,
+            "pair_logprobs": [
+              -1.5585323572158813,
+              -0.8085323572158813
+            ],
+            "baseline_minus_peer": -0.75,
+            "deficit": 0.0
+          },
+          "near_ties": 1,
+          "nonmax": []
+        },
+        {
+          "output_sha256": "e0d6587eec3218b81680fee55800f449f26938da4ba9a4f50abdbb19a71025b6",
+          "output_tokens": 57,
+          "audit": {
+            "verify": 36,
+            "al": 1.5833333333333333,
+            "truncated_tail": 0,
+            "decode_only_tokens_per_verify": 1.5555555555555556
+          },
+          "first_change": 1,
+          "aligned": true,
+          "reproduced": false,
+          "focus": {
+            "emitted": 99469,
+            "logprob": -1.6577595472335815,
+            "top2": [
+              {
+                "id": 99469,
+                "logprob": -1.6577595472335815
+              },
+              {
+                "id": 101318,
+                "logprob": -1.9077595472335815
+              }
+            ],
+            "top2_gap": 0.25,
+            "pair_logprobs": [
+              -1.6577595472335815,
+              -1.9077595472335815
+            ],
+            "baseline_minus_peer": 0.25,
+            "deficit": 0.0
+          },
+          "near_ties": 1,
+          "nonmax": []
+        }
+      ],
+      "prefix_prefill": {
+        "output_sha256": "591758bb3282bb8e8422c939c0cfdfe67fbe501c49ea8ba754feff0d34bf14f9",
+        "output_tokens": 1,
+        "audit": {
+          "verify": 0,
+          "al": null,
+          "truncated_tail": 0
+        },
+        "focus": {
+          "emitted": 99469,
+          "logprob": -1.1496142148971558,
+          "top2": [
+            {
+              "id": 101318,
+              "logprob": -1.1496142148971558
+            },
+            {
+              "id": 99469,
+              "logprob": -1.1496142148971558
+            }
+          ],
+          "top2_gap": 0.0,
+          "pair_logprobs": [
+            -1.1496142148971558,
+            -1.1496142148971558
+          ],
+          "baseline_minus_peer": 0.0,
+          "deficit": 0.0
+        },
+        "near_ties": 1,
+        "nonmax": []
+      }
+    },
+    "8": {
+      "control": {
+        "output_sha256": "7f1828cad267c3d44aa3ca5b98292b8663092c985b0695a68cb00e2402e363dc",
+        "output_tokens": 69,
+        "audit": {
+          "verify": 22,
+          "al": 3.1363636363636362,
+          "truncated_tail": 2,
+          "decode_only_tokens_per_verify": 3.090909090909091
+        },
+        "first_change": 6,
+        "aligned": false,
+        "reproduced": false
+      },
+      "traced": [
+        {
+          "output_sha256": "98c729f8bfc095973ad758aefe851a666981d2f20e7691bb15ed8a4dcc8597a5",
+          "output_tokens": 50,
+          "audit": {
+            "verify": 12,
+            "al": 4.166666666666667,
+            "truncated_tail": 1,
+            "decode_only_tokens_per_verify": 4.083333333333333
+          },
+          "first_change": 8,
+          "aligned": true,
+          "reproduced": false,
+          "focus": {
+            "emitted": 2972,
+            "logprob": -0.7509782314300537,
+            "top2": [
+              {
+                "id": 2972,
+                "logprob": -0.7509782314300537
+              },
+              {
+                "id": 220,
+                "logprob": -1.0009782314300537
+              }
+            ],
+            "top2_gap": 0.25,
+            "pair_logprobs": [
+              -0.7509782314300537,
+              -1.0009782314300537
+            ],
+            "baseline_minus_peer": 0.25,
+            "deficit": 0.0
+          },
+          "near_ties": 1,
+          "nonmax": []
+        },
+        {
+          "output_sha256": "e50b41dc10e5f8cbbe6a5e4c12418429c03e83bf440f7fabffa72413536f6ece",
+          "output_tokens": 48,
+          "audit": {
+            "verify": 11,
+            "al": 4.363636363636363,
+            "truncated_tail": 2,
+            "decode_only_tokens_per_verify": 4.2727272727272725
+          },
+          "first_change": 4,
+          "aligned": false,
+          "reproduced": false,
+          "focus": {
+            "emitted": 18,
+            "logprob": -2.7418097943154862e-06,
+            "top2": [
+              {
+                "id": 18,
+                "logprob": -2.7418097943154862e-06
+              },
+              {
+                "id": 19,
+                "logprob": -14.93750286102295
+              }
+            ],
+            "top2_gap": 14.937500119213155,
+            "pair_logprobs": [
+              -21.375001907348633,
+              -16.000001907348633
+            ],
+            "baseline_minus_peer": -5.375,
+            "deficit": 0.0
+          },
+          "near_ties": 1,
+          "nonmax": []
+        }
+      ],
+      "prefix_prefill": {
+        "output_sha256": "208f45d59307710a095d496c672e3eaee6fc698cbe03e3f020d4fa9b63f113e1",
+        "output_tokens": 1,
+        "audit": {
+          "verify": 0,
+          "al": null,
+          "truncated_tail": 0
+        },
+        "focus": {
+          "emitted": 2972,
+          "logprob": -0.7601653933525085,
+          "top2": [
+            {
+              "id": 2972,
+              "logprob": -0.7601653933525085
+            },
+            {
+              "id": 220,
+              "logprob": -1.0101654529571533
+            }
+          ],
+          "top2_gap": 0.2500000596046448,
+          "pair_logprobs": [
+            -0.7601653933525085,
+            -1.0101654529571533
+          ],
+          "baseline_minus_peer": 0.2500000596046448,
+          "deficit": 0.0
+        },
+        "near_ties": 0,
+        "nonmax": []
+      }
+    },
+    "9": {
+      "control": {
+        "output_sha256": "f7d3986c974a13ca53638bb4452ec89f234a914302bfe1cb388ce3d422968426",
+        "output_tokens": 128,
+        "audit": {
+          "verify": 23,
+          "al": 5.565217391304348,
+          "truncated_tail": 6,
+          "decode_only_tokens_per_verify": 5.521739130434782
+        },
+        "first_change": 57,
+        "aligned": true,
+        "reproduced": true
+      },
+      "traced": [
+        {
+          "output_sha256": "5fbb9d55493def686e84ea9604dbfdf7d6a05b61570917dd41bba286d1763c58",
+          "output_tokens": 128,
+          "audit": {
+            "verify": 21,
+            "al": 6.095238095238095,
+            "truncated_tail": 7,
+            "decode_only_tokens_per_verify": 6.0476190476190474
+          },
+          "first_change": null,
+          "aligned": true,
+          "reproduced": true,
+          "focus": {
+            "emitted": 27396,
+            "logprob": -0.9036527276039124,
+            "top2": [
+              {
+                "id": 61368,
+                "logprob": -0.9036527276039124
+              },
+              {
+                "id": 27396,
+                "logprob": -0.9036527276039124
+              }
+            ],
+            "top2_gap": 0.0,
+            "pair_logprobs": [
+              -1.7786526679992676,
+              -0.9036527276039124
+            ],
+            "baseline_minus_peer": -0.8749999403953552,
+            "deficit": 0.0
+          },
+          "near_ties": 1,
+          "nonmax": []
+        },
+        {
+          "output_sha256": "5fbb9d55493def686e84ea9604dbfdf7d6a05b61570917dd41bba286d1763c58",
+          "output_tokens": 128,
+          "audit": {
+            "verify": 21,
+            "al": 6.095238095238095,
+            "truncated_tail": 7,
+            "decode_only_tokens_per_verify": 6.0476190476190474
+          },
+          "first_change": null,
+          "aligned": true,
+          "reproduced": true,
+          "focus": {
+            "emitted": 27396,
+            "logprob": -0.6235365271568298,
+            "top2": [
+              {
+                "id": 27396,
+                "logprob": -0.6235365271568298
+              },
+              {
+                "id": 307,
+                "logprob": -1.2485365867614746
+              }
+            ],
+            "top2_gap": 0.6250000596046448,
+            "pair_logprobs": [
+              -1.2485365867614746,
+              -0.6235365271568298
+            ],
+            "baseline_minus_peer": -0.6250000596046448,
+            "deficit": 0.0
+          },
+          "near_ties": 0,
+          "nonmax": []
+        }
+      ],
+      "prefix_prefill": {
+        "output_sha256": "3a8f3a27e2ad6a730275c60eca68bfb49b0b0d036496e2df7bfa20950970bf6c",
+        "output_tokens": 1,
+        "audit": {
+          "verify": 0,
+          "al": null,
+          "truncated_tail": 0
+        },
+        "focus": {
+          "emitted": 27396,
+          "logprob": -0.46815285086631775,
+          "top2": [
+            {
+              "id": 27396,
+              "logprob": -0.46815285086631775
+            },
+            {
+              "id": 61368,
+              "logprob": -1.7181528806686401
+            }
+          ],
+          "top2_gap": 1.2500000298023224,
+          "pair_logprobs": [
+            -1.8431528806686401,
+            -0.46815285086631775
+          ],
+          "baseline_minus_peer": -1.3750000298023224,
+          "deficit": 0.0
+        },
+        "near_ties": 0,
+        "nonmax": []
+      }
+    },
+    "10": {
+      "control": {
+        "output_sha256": "de948d6117e1854c3e252d7df5a273093dce4bafe557c1bb67723530534bb513",
+        "output_tokens": 128,
+        "audit": {
+          "verify": 24,
+          "al": 5.333333333333333,
+          "truncated_tail": 0,
+          "decode_only_tokens_per_verify": 5.291666666666667
+        },
+        "first_change": 8,
+        "aligned": true,
+        "reproduced": false
+      },
+      "traced": [
+        {
+          "output_sha256": "1c4d60e8f85e8b903731cf11884b2b6af079769c1e40b180faf05955f4214505",
+          "output_tokens": 128,
+          "audit": {
+            "verify": 22,
+            "al": 5.818181818181818,
+            "truncated_tail": 1,
+            "decode_only_tokens_per_verify": 5.7727272727272725
+          },
+          "first_change": 8,
+          "aligned": true,
+          "reproduced": false,
+          "focus": {
+            "emitted": 6943,
+            "logprob": -1.0288015604019165,
+            "top2": [
+              {
+                "id": 6943,
+                "logprob": -1.0288015604019165
+              },
+              {
+                "id": 7145,
+                "logprob": -1.2788015604019165
+              }
+            ],
+            "top2_gap": 0.25,
+            "pair_logprobs": [
+              -1.0288015604019165,
+              -1.2788015604019165
+            ],
+            "baseline_minus_peer": 0.25,
+            "deficit": 0.0
+          },
+          "near_ties": 0,
+          "nonmax": []
+        },
+        {
+          "output_sha256": "de948d6117e1854c3e252d7df5a273093dce4bafe557c1bb67723530534bb513",
+          "output_tokens": 128,
+          "audit": {
+            "verify": 24,
+            "al": 5.333333333333333,
+            "truncated_tail": 2,
+            "decode_only_tokens_per_verify": 5.291666666666667
+          },
+          "first_change": 8,
+          "aligned": true,
+          "reproduced": false,
+          "focus": {
+            "emitted": 6943,
+            "logprob": -1.1599419116973877,
+            "top2": [
+              {
+                "id": 7145,
+                "logprob": -1.1599419116973877
+              },
+              {
+                "id": 6943,
+                "logprob": -1.1599419116973877
+              }
+            ],
+            "top2_gap": 0.0,
+            "pair_logprobs": [
+              -1.1599419116973877,
+              -1.1599419116973877
+            ],
+            "baseline_minus_peer": 0.0,
+            "deficit": 0.0
+          },
+          "near_ties": 1,
+          "nonmax": []
+        }
+      ],
+      "prefix_prefill": {
+        "output_sha256": "c39ff1034f6d017b4dc7688c3657221940813ade5017ccb58a377ca5d54feca7",
+        "output_tokens": 1,
+        "audit": {
+          "verify": 0,
+          "al": null,
+          "truncated_tail": 0
+        },
+        "focus": {
+          "emitted": 7145,
+          "logprob": -1.1796233654022217,
+          "top2": [
+            {
+              "id": 7145,
+              "logprob": -1.1796233654022217
+            },
+            {
+              "id": 6943,
+              "logprob": -1.4296233654022217
+            }
+          ],
+          "top2_gap": 0.25,
+          "pair_logprobs": [
+            -1.4296233654022217,
+            -1.1796233654022217
+          ],
+          "baseline_minus_peer": -0.25,
+          "deficit": 0.0
+        },
+        "near_ties": 0,
+        "nonmax": []
+      }
+    },
+    "11": {
+      "control": {
+        "output_sha256": "523e67186753acff7e556514b1eb4a11ab45a507abcc19c41ea06dd4601ab0d5",
+        "output_tokens": 128,
+        "audit": {
+          "verify": 34,
+          "al": 3.764705882352941,
+          "truncated_tail": 0,
+          "decode_only_tokens_per_verify": 3.735294117647059
+        },
+        "first_change": 8,
+        "aligned": true,
+        "reproduced": true
+      },
+      "traced": [
+        {
+          "output_sha256": "883988eaecd2da3be2871c8859cbcce819291af5333eb5551ade7a335b3fe906",
+          "output_tokens": 128,
+          "audit": {
+            "verify": 30,
+            "al": 4.266666666666667,
+            "truncated_tail": 7,
+            "decode_only_tokens_per_verify": 4.233333333333333
+          },
+          "first_change": 1,
+          "aligned": true,
+          "reproduced": true,
+          "focus": {
+            "emitted": 332,
+            "logprob": -0.29446959495544434,
+            "top2": [
+              {
+                "id": 332,
+                "logprob": -0.29446959495544434
+              },
+              {
+                "id": 8160,
+                "logprob": -1.4194695949554443
+              }
+            ],
+            "top2_gap": 1.125,
+            "pair_logprobs": [
+              -1.4194695949554443,
+              -0.29446959495544434
+            ],
+            "baseline_minus_peer": -1.125,
+            "deficit": 0.0
+          },
+          "near_ties": 1,
+          "nonmax": []
+        },
+        {
+          "output_sha256": "7227f0ce101ab8d88d7e82c9c55892b5acfd73147a68f938dd0b78560048ec59",
+          "output_tokens": 128,
+          "audit": {
+            "verify": 32,
+            "al": 4.0,
+            "truncated_tail": 0,
+            "decode_only_tokens_per_verify": 3.96875
+          },
+          "first_change": 8,
+          "aligned": true,
+          "reproduced": true,
+          "focus": {
+            "emitted": 332,
+            "logprob": -0.4486943483352661,
+            "top2": [
+              {
+                "id": 332,
+                "logprob": -0.4486943483352661
+              },
+              {
+                "id": 8160,
+                "logprob": -1.0736943483352661
+              }
+            ],
+            "top2_gap": 0.625,
+            "pair_logprobs": [
+              -1.0736943483352661,
+              -0.4486943483352661
+            ],
+            "baseline_minus_peer": -0.625,
+            "deficit": 0.0
+          },
+          "near_ties": 1,
+          "nonmax": []
+        }
+      ],
+      "prefix_prefill": {
+        "output_sha256": "3f81dfbb5943701046476045c46376c7609915beb046993baa73e4b7063bbd61",
+        "output_tokens": 1,
+        "audit": {
+          "verify": 0,
+          "al": null,
+          "truncated_tail": 0
+        },
+        "focus": {
+          "emitted": 332,
+          "logprob": -0.25500842928886414,
+          "top2": [
+            {
+              "id": 332,
+              "logprob": -0.25500842928886414
+            },
+            {
+              "id": 8160,
+              "logprob": -1.5050084590911865
+            }
+          ],
+          "top2_gap": 1.2500000298023224,
+          "pair_logprobs": [
+            -1.5050084590911865,
+            -0.25500842928886414
+          ],
+          "baseline_minus_peer": -1.2500000298023224,
+          "deficit": 0.0
+        },
+        "near_ties": 0,
+        "nonmax": []
+      }
+    },
+    "12": {
+      "control": {
+        "output_sha256": "1362a644f196bc6191ae82f0ee86c4739fd8dc59c5c3819d8085ee4a91514134",
+        "output_tokens": 128,
+        "audit": {
+          "verify": 60,
+          "al": 2.1333333333333333,
+          "truncated_tail": 0,
+          "decode_only_tokens_per_verify": 2.1166666666666667
+        },
+        "first_change": 2,
+        "aligned": false,
+        "reproduced": false
+      },
+      "traced": [
+        {
+          "output_sha256": "fe0831e57fa13d46cde7513677a59f8b2477e0411be23a69da3694e96fdc3590",
+          "output_tokens": 128,
+          "audit": {
+            "verify": 64,
+            "al": 2.0,
+            "truncated_tail": 2,
+            "decode_only_tokens_per_verify": 1.984375
+          },
+          "first_change": 12,
+          "aligned": false,
+          "reproduced": false,
+          "focus": {
+            "emitted": 1,
+            "logprob": -0.5205029249191284,
+            "top2": [
+              {
+                "id": 1,
+                "logprob": -0.5205029249191284
+              },
+              {
+                "id": 110646,
+                "logprob": -1.2705029249191284
+              }
+            ],
+            "top2_gap": 0.75,
+            "pair_logprobs": [
+              -19.5205020904541,
+              -17.0205020904541
+            ],
+            "baseline_minus_peer": -2.5,
+            "deficit": 0.0
+          },
+          "near_ties": 1,
+          "nonmax": []
+        },
+        {
+          "output_sha256": "855a9af179621d2bb2b7877bad1531c9126d845d499fef78b269c06ccd7e8c9f",
+          "output_tokens": 128,
+          "audit": {
+            "verify": 52,
+            "al": 2.4615384615384617,
+            "truncated_tail": 1,
+            "decode_only_tokens_per_verify": 2.4423076923076925
+          },
+          "first_change": 28,
+          "aligned": true,
+          "reproduced": true,
+          "focus": {
+            "emitted": 113244,
+            "logprob": -0.654364824295044,
+            "top2": [
+              {
+                "id": 113244,
+                "logprob": -0.654364824295044
+              },
+              {
+                "id": 138235,
+                "logprob": -1.154364824295044
+              }
+            ],
+            "top2_gap": 0.5,
+            "pair_logprobs": [
+              -1.154364824295044,
+              -0.654364824295044
+            ],
+            "baseline_minus_peer": -0.5,
+            "deficit": 0.0
+          },
+          "near_ties": 6,
+          "nonmax": []
+        }
+      ],
+      "prefix_prefill": {
+        "output_sha256": "1122baf3e90c88657f423aeaf83118ccc2b3a196b6feae2d4569ba3829514e12",
+        "output_tokens": 1,
+        "audit": {
+          "verify": 0,
+          "al": null,
+          "truncated_tail": 0
+        },
+        "focus": {
+          "emitted": 113244,
+          "logprob": -0.616049587726593,
+          "top2": [
+            {
+              "id": 113244,
+              "logprob": -0.616049587726593
+            },
+            {
+              "id": 138235,
+              "logprob": -1.3660495281219482
+            }
+          ],
+          "top2_gap": 0.7499999403953552,
+          "pair_logprobs": [
+            -1.3660495281219482,
+            -0.616049587726593
+          ],
+          "baseline_minus_peer": -0.7499999403953552,
+          "deficit": 0.0
+        },
+        "near_ties": 0,
+        "nonmax": []
+      }
+    },
+    "13": {
+      "control": {
+        "output_sha256": "90e5032970a797b85f2c0ea754c14e4648c1f629445eb1f6fc79f281822e1360",
+        "output_tokens": 128,
+        "audit": {
+          "verify": 67,
+          "al": 1.9104477611940298,
+          "truncated_tail": 0,
+          "decode_only_tokens_per_verify": 1.8955223880597014
+        },
+        "first_change": 22,
+        "aligned": true,
+        "reproduced": false
+      },
+      "traced": [
+        {
+          "output_sha256": "b0168aa51bbe6b2033e98b3f9930448abc8026c284dc4269acd6fbd12dc95b08",
+          "output_tokens": 128,
+          "audit": {
+            "verify": 66,
+            "al": 1.9393939393939394,
+            "truncated_tail": 2,
+            "decode_only_tokens_per_verify": 1.9242424242424243
+          },
+          "first_change": 30,
+          "aligned": true,
+          "reproduced": true,
+          "focus": {
+            "emitted": 318,
+            "logprob": -1.1640138626098633,
+            "top2": [
+              {
+                "id": 318,
+                "logprob": -1.1640138626098633
+              },
+              {
+                "id": 1754,
+                "logprob": -1.2890138626098633
+              }
+            ],
+            "top2_gap": 0.125,
+            "pair_logprobs": [
+              -1.2890138626098633,
+              -1.1640138626098633
+            ],
+            "baseline_minus_peer": -0.125,
+            "deficit": 0.0
+          },
+          "near_ties": 0,
+          "nonmax": []
+        },
+        {
+          "output_sha256": "37596a542840c715ccebf6d7fa07d696b933510ed9263094a675d033a0c60c82",
+          "output_tokens": 128,
+          "audit": {
+            "verify": 63,
+            "al": 2.0317460317460316,
+            "truncated_tail": 0,
+            "decode_only_tokens_per_verify": 2.015873015873016
+          },
+          "first_change": 22,
+          "aligned": true,
+          "reproduced": false,
+          "focus": {
+            "emitted": 1754,
+            "logprob": -0.9358607530593872,
+            "top2": [
+              {
+                "id": 1754,
+                "logprob": -0.9358607530593872
+              },
+              {
+                "id": 668,
+                "logprob": -1.5608607530593872
+              }
+            ],
+            "top2_gap": 0.625,
+            "pair_logprobs": [
+              -0.9358607530593872,
+              -1.9358607530593872
+            ],
+            "baseline_minus_peer": 1.0,
+            "deficit": 0.0
+          },
+          "near_ties": 3,
+          "nonmax": []
+        }
+      ],
+      "prefix_prefill": {
+        "output_sha256": "5512f98fb3867877db85810118d46a7dff4763f04922c11883ea198239ea12ec",
+        "output_tokens": 1,
+        "audit": {
+          "verify": 0,
+          "al": null,
+          "truncated_tail": 0
+        },
+        "focus": {
+          "emitted": 318,
+          "logprob": -0.982374370098114,
+          "top2": [
+            {
+              "id": 318,
+              "logprob": -0.982374370098114
+            },
+            {
+              "id": 48893,
+              "logprob": -1.8573744297027588
+            }
+          ],
+          "top2_gap": 0.8750000596046448,
+          "pair_logprobs": [
+            -2.107374429702759,
+            -0.982374370098114
+          ],
+          "baseline_minus_peer": -1.1250000596046448,
+          "deficit": 0.0
+        },
+        "near_ties": 0,
+        "nonmax": []
+      }
+    },
+    "14": {
+      "control": {
+        "output_sha256": "49befba8f77413189735e4ba52524435321de834546a3252b05b57c166275e41",
+        "output_tokens": 122,
+        "audit": {
+          "verify": 30,
+          "al": 4.066666666666666,
+          "truncated_tail": 2,
+          "decode_only_tokens_per_verify": 4.033333333333333
+        },
+        "first_change": 13,
+        "aligned": true,
+        "reproduced": true
+      },
+      "traced": [
+        {
+          "output_sha256": "16f2f5ed13a6f7a3b2835c19ad096f54e0f9cf63b51f1a03e3b449c4f5cefaf6",
+          "output_tokens": 114,
+          "audit": {
+            "verify": 26,
+            "al": 4.384615384615385,
+            "truncated_tail": 2,
+            "decode_only_tokens_per_verify": 4.346153846153846
+          },
+          "first_change": 13,
+          "aligned": true,
+          "reproduced": true,
+          "focus": {
+            "emitted": 109746,
+            "logprob": -0.5419334769248962,
+            "top2": [
+              {
+                "id": 109746,
+                "logprob": -0.5419334769248962
+              },
+              {
+                "id": 245342,
+                "logprob": -1.541933536529541
+              }
+            ],
+            "top2_gap": 1.0000000596046448,
+            "pair_logprobs": [
+              -1.541933536529541,
+              -0.5419334769248962
+            ],
+            "baseline_minus_peer": -1.0000000596046448,
+            "deficit": 0.0
+          },
+          "near_ties": 0,
+          "nonmax": []
+        },
+        {
+          "output_sha256": "e16c8b4053aa67c8bbf27131556a30831a1b8ca68390841bc4269c75acedecbf",
+          "output_tokens": 123,
+          "audit": {
+            "verify": 28,
+            "al": 4.392857142857143,
+            "truncated_tail": 2,
+            "decode_only_tokens_per_verify": 4.357142857142857
+          },
+          "first_change": 17,
+          "aligned": true,
+          "reproduced": true,
+          "focus": {
+            "emitted": 109746,
+            "logprob": -0.4856930375099182,
+            "top2": [
+              {
+                "id": 109746,
+                "logprob": -0.4856930375099182
+              },
+              {
+                "id": 245342,
+                "logprob": -1.6106929779052734
+              }
+            ],
+            "top2_gap": 1.1249999403953552,
+            "pair_logprobs": [
+              -1.6106929779052734,
+              -0.4856930375099182
+            ],
+            "baseline_minus_peer": -1.1249999403953552,
+            "deficit": 0.0
+          },
+          "near_ties": 1,
+          "nonmax": []
+        }
+      ],
+      "prefix_prefill": {
+        "output_sha256": "00e532bc4196f89c3fbdf90d7c7fb6f00346acba5cf034bdb71abb22b7d342a9",
+        "output_tokens": 1,
+        "audit": {
+          "verify": 0,
+          "al": null,
+          "truncated_tail": 0
+        },
+        "focus": {
+          "emitted": 109746,
+          "logprob": -0.7745672464370728,
+          "top2": [
+            {
+              "id": 109746,
+              "logprob": -0.7745672464370728
+            },
+            {
+              "id": 245342,
+              "logprob": -1.2745672464370728
+            }
+          ],
+          "top2_gap": 0.5,
+          "pair_logprobs": [
+            -1.2745672464370728,
+            -0.7745672464370728
+          ],
+          "baseline_minus_peer": -0.5,
+          "deficit": 0.0
+        },
+        "near_ties": 0,
+        "nonmax": []
+      }
+    },
+    "15": {
+      "control": {
+        "output_sha256": "21754f217282fee1ff3f2d333fa7aebe1ac2566d6e2385a2e270f996be9c2c52",
+        "output_tokens": 128,
+        "audit": {
+          "verify": 78,
+          "al": 1.641025641025641,
+          "truncated_tail": 1,
+          "decode_only_tokens_per_verify": 1.6282051282051282
+        },
+        "first_change": 25,
+        "aligned": true,
+        "reproduced": true
+      },
+      "traced": [
+        {
+          "output_sha256": "cc999599cd7b6024292a4af23406e577a81e78454967965de5ddc6d97a2acf4f",
+          "output_tokens": 128,
+          "audit": {
+            "verify": 81,
+            "al": 1.5802469135802468,
+            "truncated_tail": 0,
+            "decode_only_tokens_per_verify": 1.5679012345679013
+          },
+          "first_change": 8,
+          "aligned": false,
+          "reproduced": false,
+          "focus": {
+            "emitted": 271,
+            "logprob": -0.003743190551176667,
+            "top2": [
+              {
+                "id": 271,
+                "logprob": -0.003743190551176667
+              },
+              {
+                "id": 198,
+                "logprob": -6.3162431716918945
+              }
+            ],
+            "top2_gap": 6.312499981140718,
+            "pair_logprobs": [
+              -14.566243171691895,
+              -17.48811912536621
+            ],
+            "baseline_minus_peer": 2.9218759536743164,
+            "deficit": 0.0
+          },
+          "near_ties": 1,
+          "nonmax": []
+        },
+        {
+          "output_sha256": "5f0e0c300e7d9dbda49cfabfe241f423f8b45d792c55652d62dfde39dbaec86e",
+          "output_tokens": 128,
+          "audit": {
+            "verify": 77,
+            "al": 1.6623376623376624,
+            "truncated_tail": 0,
+            "decode_only_tokens_per_verify": 1.6493506493506493
+          },
+          "first_change": 14,
+          "aligned": true,
+          "reproduced": false,
+          "focus": {
+            "emitted": 55118,
+            "logprob": -0.5444254875183105,
+            "top2": [
+              {
+                "id": 55118,
+                "logprob": -0.5444254875183105
+              },
+              {
+                "id": 24896,
+                "logprob": -1.7944254875183105
+              }
+            ],
+            "top2_gap": 1.25,
+            "pair_logprobs": [
+              -0.5444254875183105,
+              -2.4819254875183105
+            ],
+            "baseline_minus_peer": 1.9375,
+            "deficit": 0.0
+          },
+          "near_ties": 0,
+          "nonmax": []
+        }
+      ],
+      "prefix_prefill": {
+        "output_sha256": "a7c1017e7ead5195f92c1f1fff4a17e318c7e77acf300e03c331d0dd581399aa",
+        "output_tokens": 1,
+        "audit": {
+          "verify": 0,
+          "al": null,
+          "truncated_tail": 0
+        },
+        "focus": {
+          "emitted": 55118,
+          "logprob": -0.6405348777770996,
+          "top2": [
+            {
+              "id": 55118,
+              "logprob": -0.6405348777770996
+            },
+            {
+              "id": 51181,
+              "logprob": -1.7030348777770996
+            }
+          ],
+          "top2_gap": 1.0625,
+          "pair_logprobs": [
+            -0.6405348777770996,
+            -1.7030348777770996
+          ],
+          "baseline_minus_peer": 1.0625,
+          "deficit": 0.0
+        },
+        "near_ties": 0,
+        "nonmax": []
+      }
+    },
+    "16": {
+      "control": {
+        "output_sha256": "fff6cadba36ef6c4e92a1416bd6dd5267674c637629c079af625f75f19e4ba04",
+        "output_tokens": 128,
+        "audit": {
+          "verify": 72,
+          "al": 1.7777777777777777,
+          "truncated_tail": 0,
+          "decode_only_tokens_per_verify": 1.7638888888888888
+        },
+        "first_change": 18,
+        "aligned": false,
+        "reproduced": false
+      },
+      "traced": [
+        {
+          "output_sha256": "6119f3075fbaaf838ae6463e02fc238f96fb9010113755f00594548282329bcc",
+          "output_tokens": 128,
+          "audit": {
+            "verify": 70,
+            "al": 1.8285714285714285,
+            "truncated_tail": 0,
+            "decode_only_tokens_per_verify": 1.8142857142857143
+          },
+          "first_change": 28,
+          "aligned": true,
+          "reproduced": true,
+          "focus": {
+            "emitted": 233792,
+            "logprob": -0.07319393754005432,
+            "top2": [
+              {
+                "id": 233792,
+                "logprob": -0.07319393754005432
+              },
+              {
+                "id": 160744,
+                "logprob": -2.9481940269470215
+              }
+            ],
+            "top2_gap": 2.875000089406967,
+            "pair_logprobs": [
+              -2.9481940269470215,
+              -0.07319393754005432
+            ],
+            "baseline_minus_peer": -2.875000089406967,
+            "deficit": 0.0
+          },
+          "near_ties": 1,
+          "nonmax": []
+        },
+        {
+          "output_sha256": "672686bd1f34971e70a6c410ad2e40a5ac36521c62880b89bc61d9eb264e13b2",
+          "output_tokens": 128,
+          "audit": {
+            "verify": 66,
+            "al": 1.9393939393939394,
+            "truncated_tail": 1,
+            "decode_only_tokens_per_verify": 1.9242424242424243
+          },
+          "first_change": 11,
+          "aligned": false,
+          "reproduced": false,
+          "focus": {
+            "emitted": 233792,
+            "logprob": -0.5814781188964844,
+            "top2": [
+              {
+                "id": 233792,
+                "logprob": -0.5814781188964844
+              },
+              {
+                "id": 179626,
+                "logprob": -1.4564781188964844
+              }
+            ],
+            "top2_gap": 0.875,
+            "pair_logprobs": [
+              -2.3314781188964844,
+              -0.5814781188964844
+            ],
+            "baseline_minus_peer": -1.75,
+            "deficit": 0.0
+          },
+          "near_ties": 1,
+          "nonmax": []
+        }
+      ],
+      "prefix_prefill": {
+        "output_sha256": "944544971d74ba14770d9182fd7b59f3f416fffa0f0ea48c29e54691ccaeeac1",
+        "output_tokens": 1,
+        "audit": {
+          "verify": 0,
+          "al": null,
+          "truncated_tail": 0
+        },
+        "focus": {
+          "emitted": 160744,
+          "logprob": -0.8865808248519897,
+          "top2": [
+            {
+              "id": 160744,
+              "logprob": -0.8865808248519897
+            },
+            {
+              "id": 155180,
+              "logprob": -1.3865808248519897
+            }
+          ],
+          "top2_gap": 0.5,
+          "pair_logprobs": [
+            -0.8865808248519897,
+            -2.5115809440612793
+          ],
+          "baseline_minus_peer": 1.6250001192092896,
+          "deficit": 0.0
+        },
+        "near_ties": 0,
+        "nonmax": []
+      }
+    },
+    "17": {
+      "control": {
+        "output_sha256": "3ffaaa247c088fd338863117ac5ad26e9e31fe647e921d2e677a23a5ffd97b1d",
+        "output_tokens": 128,
+        "audit": {
+          "verify": 23,
+          "al": 5.565217391304348,
+          "truncated_tail": 4,
+          "decode_only_tokens_per_verify": 5.521739130434782
+        },
+        "first_change": 3,
+        "aligned": false,
+        "reproduced": false
+      },
+      "traced": [
+        {
+          "output_sha256": "293da08106f8c4e2f1f07bb273b1c21e2935f5c9caccbd42ecf140d5881148b8",
+          "output_tokens": 128,
+          "audit": {
+            "verify": 26,
+            "al": 4.923076923076923,
+            "truncated_tail": 0,
+            "decode_only_tokens_per_verify": 4.884615384615385
+          },
+          "first_change": 103,
+          "aligned": true,
+          "reproduced": true,
+          "focus": {
+            "emitted": 42911,
+            "logprob": -0.49551329016685486,
+            "top2": [
+              {
+                "id": 42911,
+                "logprob": -0.49551329016685486
+              },
+              {
+                "id": 10620,
+                "logprob": -0.9955133199691772
+              }
+            ],
+            "top2_gap": 0.5000000298023224,
+            "pair_logprobs": [
+              -0.9955133199691772,
+              -0.49551329016685486
+            ],
+            "baseline_minus_peer": -0.5000000298023224,
+            "deficit": 0.0
+          },
+          "near_ties": 0,
+          "nonmax": []
+        },
+        {
+          "output_sha256": "0228d8f8111205aa9c4fb55487a0fc66f1f3f3ea764a94b569e287d975d004f2",
+          "output_tokens": 128,
+          "audit": {
+            "verify": 25,
+            "al": 5.12,
+            "truncated_tail": 4,
+            "decode_only_tokens_per_verify": 5.08
+          },
+          "first_change": 12,
+          "aligned": false,
+          "reproduced": false,
+          "focus": {
+            "emitted": 8,
+            "logprob": -0.0021146810613572598,
+            "top2": [
+              {
+                "id": 8,
+                "logprob": -0.0021146810613572598
+              },
+              {
+                "id": 11,
+                "logprob": -6.377114772796631
+              }
+            ],
+            "top2_gap": 6.375000091735274,
+            "pair_logprobs": [
+              -24.06461524963379,
+              -25.73649024963379
+            ],
+            "baseline_minus_peer": 1.671875,
+            "deficit": 0.0
+          },
+          "near_ties": 1,
+          "nonmax": []
+        }
+      ],
+      "prefix_prefill": {
+        "output_sha256": "5bcbcfdfcb2ac77ec914fa2a7aee2a291846f361431765e663ba792ccef3e5ac",
+        "output_tokens": 1,
+        "audit": {
+          "verify": 0,
+          "al": null,
+          "truncated_tail": 0
+        },
+        "focus": {
+          "emitted": 42911,
+          "logprob": -0.40780529379844666,
+          "top2": [
+            {
+              "id": 42911,
+              "logprob": -0.40780529379844666
+            },
+            {
+              "id": 10620,
+              "logprob": -1.157805323600769
+            }
+          ],
+          "top2_gap": 0.7500000298023224,
+          "pair_logprobs": [
+            -1.157805323600769,
+            -0.40780529379844666
+          ],
+          "baseline_minus_peer": -0.7500000298023224,
+          "deficit": 0.0
+        },
+        "near_ties": 0,
+        "nonmax": []
+      }
+    },
+    "18": {
+      "control": {
+        "output_sha256": "d6932eee365ef981d485f5dc00c557f616f485cdb06dfb58022ea4cd4e9eca87",
+        "output_tokens": 94,
+        "audit": {
+          "verify": 20,
+          "al": 4.7,
+          "truncated_tail": 1,
+          "decode_only_tokens_per_verify": 4.65
+        },
+        "first_change": 10,
+        "aligned": true,
+        "reproduced": false
+      },
+      "traced": [
+        {
+          "output_sha256": "4c24ecd9c4d78e896b936caae7f5d1ada5becabd3a9995a8b71073b07e254a88",
+          "output_tokens": 90,
+          "audit": {
+            "verify": 17,
+            "al": 5.294117647058823,
+            "truncated_tail": 0,
+            "decode_only_tokens_per_verify": 5.235294117647059
+          },
+          "first_change": 15,
+          "aligned": true,
+          "reproduced": true,
+          "focus": {
+            "emitted": 109476,
+            "logprob": -1.2769979238510132,
+            "top2": [
+              {
+                "id": 109476,
+                "logprob": -1.2769979238510132
+              },
+              {
+                "id": 5205,
+                "logprob": -1.4019979238510132
+              }
+            ],
+            "top2_gap": 0.125,
+            "pair_logprobs": [
+              -1.4019979238510132,
+              -1.2769979238510132
+            ],
+            "baseline_minus_peer": -0.125,
+            "deficit": 0.0
+          },
+          "near_ties": 0,
+          "nonmax": []
+        },
+        {
+          "output_sha256": "eae135ca0b1f0475ec3e72802c409016c9dc958a60a9046932c9815829742ac9",
+          "output_tokens": 94,
+          "audit": {
+            "verify": 19,
+            "al": 4.947368421052632,
+            "truncated_tail": 2,
+            "decode_only_tokens_per_verify": 4.894736842105263
+          },
+          "first_change": 10,
+          "aligned": true,
+          "reproduced": false,
+          "focus": {
+            "emitted": 5205,
+            "logprob": -0.5467993021011353,
+            "top2": [
+              {
+                "id": 5205,
+                "logprob": -0.5467993021011353
+              },
+              {
+                "id": 109476,
+                "logprob": -1.9217993021011353
+              }
+            ],
+            "top2_gap": 1.375,
+            "pair_logprobs": [
+              -0.5467993021011353,
+              -1.9217993021011353
+            ],
+            "baseline_minus_peer": 1.375,
+            "deficit": 0.0
+          },
+          "near_ties": 0,
+          "nonmax": []
+        }
+      ],
+      "prefix_prefill": {
+        "output_sha256": "1900d13c38b7dbdb90d1f818837d9455687e37c93ba203103b36f1e19eef2620",
+        "output_tokens": 1,
+        "audit": {
+          "verify": 0,
+          "al": null,
+          "truncated_tail": 0
+        },
+        "focus": {
+          "emitted": 96256,
+          "logprob": -1.5028187036514282,
+          "top2": [
+            {
+              "id": 109476,
+              "logprob": -1.5028187036514282
+            },
+            {
+              "id": 96256,
+              "logprob": -1.5028187036514282
+            }
+          ],
+          "top2_gap": 0.0,
+          "pair_logprobs": [
+            -1.6278187036514282,
+            -1.5028187036514282
+          ],
+          "baseline_minus_peer": -0.125,
+          "deficit": 0.0
+        },
+        "near_ties": 1,
+        "nonmax": []
+      }
+    },
+    "19": {
+      "control": {
+        "output_sha256": "3d9addfe7a1fed04bc5f7226c55045a8253b9775f1db21eef9adcd3d873b61f3",
+        "output_tokens": 128,
+        "audit": {
+          "verify": 23,
+          "al": 5.565217391304348,
+          "truncated_tail": 3,
+          "decode_only_tokens_per_verify": 5.521739130434782
+        },
+        "first_change": 7,
+        "aligned": true,
+        "reproduced": false
+      },
+      "traced": [
+        {
+          "output_sha256": "d12b201d8393531427df4a04dc2933757c4893f920ab4dd4ee08c727a285441c",
+          "output_tokens": 128,
+          "audit": {
+            "verify": 18,
+            "al": 7.111111111111111,
+            "truncated_tail": 1,
+            "decode_only_tokens_per_verify": 7.055555555555555
+          },
+          "first_change": null,
+          "aligned": true,
+          "reproduced": true,
+          "focus": {
+            "emitted": 198,
+            "logprob": -0.6326181292533875,
+            "top2": [
+              {
+                "id": 198,
+                "logprob": -0.6326181292533875
+              },
+              {
+                "id": 328,
+                "logprob": -0.7576181292533875
+              }
+            ],
+            "top2_gap": 0.125,
+            "pair_logprobs": [
+              -0.7576181292533875,
+              -0.6326181292533875
+            ],
+            "baseline_minus_peer": -0.125,
+            "deficit": 0.0
+          },
+          "near_ties": 0,
+          "nonmax": []
+        },
+        {
+          "output_sha256": "d12b201d8393531427df4a04dc2933757c4893f920ab4dd4ee08c727a285441c",
+          "output_tokens": 128,
+          "audit": {
+            "verify": 17,
+            "al": 7.529411764705882,
+            "truncated_tail": 3,
+            "decode_only_tokens_per_verify": 7.470588235294118
+          },
+          "first_change": null,
+          "aligned": true,
+          "reproduced": true,
+          "focus": {
+            "emitted": 198,
+            "logprob": -0.6931593418121338,
+            "top2": [
+              {
+                "id": 328,
+                "logprob": -0.6931593418121338
+              },
+              {
+                "id": 198,
+                "logprob": -0.6931593418121338
+              }
+            ],
+            "top2_gap": 0.0,
+            "pair_logprobs": [
+              -0.6931593418121338,
+              -0.6931593418121338
+            ],
+            "baseline_minus_peer": 0.0,
+            "deficit": 0.0
+          },
+          "near_ties": 1,
+          "nonmax": []
+        }
+      ],
+      "prefix_prefill": {
+        "output_sha256": "76cffeb15a93e87fa6708252d99de47aebd38ca1be8616697566e9845ef83858",
+        "output_tokens": 1,
+        "audit": {
+          "verify": 0,
+          "al": null,
+          "truncated_tail": 0
+        },
+        "focus": {
+          "emitted": 198,
+          "logprob": -0.6326456069946289,
+          "top2": [
+            {
+              "id": 198,
+              "logprob": -0.6326456069946289
+            },
+            {
+              "id": 328,
+              "logprob": -0.7576456069946289
+            }
+          ],
+          "top2_gap": 0.125,
+          "pair_logprobs": [
+            -0.7576456069946289,
+            -0.6326456069946289
+          ],
+          "baseline_minus_peer": -0.125,
+          "deficit": 0.0
+        },
+        "near_ties": 0,
+        "nonmax": []
+      }
+    },
+    "20": {
+      "control": {
+        "output_sha256": "33766537b3f2cca8ce769d6d5aa6ce3998c1a2201f6bb13fe8b7ebe19c7feb56",
+        "output_tokens": 76,
+        "audit": {
+          "verify": 28,
+          "al": 2.7142857142857144,
+          "truncated_tail": 2,
+          "decode_only_tokens_per_verify": 2.6785714285714284
+        },
+        "first_change": 15,
+        "aligned": true,
+        "reproduced": true
+      },
+      "traced": [
+        {
+          "output_sha256": "ec9113bad389435b777c5fc376d88311302b4f17e9dc3678d133d723a27ef886",
+          "output_tokens": 86,
+          "audit": {
+            "verify": 31,
+            "al": 2.774193548387097,
+            "truncated_tail": 2,
+            "decode_only_tokens_per_verify": 2.7419354838709675
+          },
+          "first_change": 25,
+          "aligned": true,
+          "reproduced": true,
+          "focus": {
+            "emitted": 54932,
+            "logprob": -0.5771114230155945,
+            "top2": [
+              {
+                "id": 54932,
+                "logprob": -0.5771114230155945
+              },
+              {
+                "id": 20,
+                "logprob": -0.8271114230155945
+              }
+            ],
+            "top2_gap": 0.25,
+            "pair_logprobs": [
+              -0.8271114230155945,
+              -0.5771114230155945
+            ],
+            "baseline_minus_peer": -0.25,
+            "deficit": 0.0
+          },
+          "near_ties": 0,
+          "nonmax": []
+        },
+        {
+          "output_sha256": "036ce6309f3a3ab39d2d503a1e99879babee0f7cd3b64202864b194317f884f3",
+          "output_tokens": 88,
+          "audit": {
+            "verify": 29,
+            "al": 3.0344827586206895,
+            "truncated_tail": 2,
+            "decode_only_tokens_per_verify": 3.0
+          },
+          "first_change": 25,
+          "aligned": true,
+          "reproduced": true,
+          "focus": {
+            "emitted": 54932,
+            "logprob": -0.3506913483142853,
+            "top2": [
+              {
+                "id": 54932,
+                "logprob": -0.3506913483142853
+              },
+              {
+                "id": 20,
+                "logprob": -1.225691318511963
+              }
+            ],
+            "top2_gap": 0.8749999701976776,
+            "pair_logprobs": [
+              -1.225691318511963,
+              -0.3506913483142853
+            ],
+            "baseline_minus_peer": -0.8749999701976776,
+            "deficit": 0.0
+          },
+          "near_ties": 0,
+          "nonmax": []
+        }
+      ],
+      "prefix_prefill": {
+        "output_sha256": "5c7566ef1bf88ed3259e5a5f96e239ded845db874b5cff8fef7c881e2db28f34",
+        "output_tokens": 1,
+        "audit": {
+          "verify": 0,
+          "al": null,
+          "truncated_tail": 0
+        },
+        "focus": {
+          "emitted": 54932,
+          "logprob": -0.22576405107975006,
+          "top2": [
+            {
+              "id": 54932,
+              "logprob": -0.22576405107975006
+            },
+            {
+              "id": 20,
+              "logprob": -1.6007640361785889
+            }
+          ],
+          "top2_gap": 1.3749999850988388,
+          "pair_logprobs": [
+            -1.6007640361785889,
+            -0.22576405107975006
+          ],
+          "baseline_minus_peer": -1.3749999850988388,
+          "deficit": 0.0
+        },
+        "near_ties": 0,
+        "nonmax": []
+      }
+    },
+    "21": {
+      "control": {
+        "output_sha256": "f74d5726a8877ab036df238d93822846e25bbf1c31d18959c2bfb0cbf5a97a2b",
+        "output_tokens": 128,
+        "audit": {
+          "verify": 78,
+          "al": 1.641025641025641,
+          "truncated_tail": 0,
+          "decode_only_tokens_per_verify": 1.6282051282051282
+        },
+        "first_change": 7,
+        "aligned": true,
+        "reproduced": true
+      },
+      "traced": [
+        {
+          "output_sha256": "0b143bcf180c2efeed230cee689d3f3ad37cfee235a82a38fe6565a2200cb2ff",
+          "output_tokens": 128,
+          "audit": {
+            "verify": 81,
+            "al": 1.5802469135802468,
+            "truncated_tail": 0,
+            "decode_only_tokens_per_verify": 1.5679012345679013
+          },
+          "first_change": 7,
+          "aligned": true,
+          "reproduced": true,
+          "focus": {
+            "emitted": 95905,
+            "logprob": -1.1978847980499268,
+            "top2": [
+              {
+                "id": 95905,
+                "logprob": -1.1978847980499268
+              },
+              {
+                "id": 19073,
+                "logprob": -1.3228847980499268
+              }
+            ],
+            "top2_gap": 0.125,
+            "pair_logprobs": [
+              -3.8228847980499268,
+              -1.1978847980499268
+            ],
+            "baseline_minus_peer": -2.625,
+            "deficit": 0.0
+          },
+          "near_ties": 3,
+          "nonmax": []
+        },
+        {
+          "output_sha256": "8f1ac9e7b1c8d4f30621c57b1da37f6019cfc80b0253398d3c99b678747cc86a",
+          "output_tokens": 128,
+          "audit": {
+            "verify": 82,
+            "al": 1.5609756097560976,
+            "truncated_tail": 0,
+            "decode_only_tokens_per_verify": 1.548780487804878
+          },
+          "first_change": 30,
+          "aligned": true,
+          "reproduced": true,
+          "focus": {
+            "emitted": 95905,
+            "logprob": -1.1978847980499268,
+            "top2": [
+              {
+                "id": 95905,
+                "logprob": -1.1978847980499268
+              },
+              {
+                "id": 19073,
+                "logprob": -1.3228847980499268
+              }
+            ],
+            "top2_gap": 0.125,
+            "pair_logprobs": [
+              -3.8228847980499268,
+              -1.1978847980499268
+            ],
+            "baseline_minus_peer": -2.625,
+            "deficit": 0.0
+          },
+          "near_ties": 1,
+          "nonmax": []
+        }
+      ],
+      "prefix_prefill": {
+        "output_sha256": "d32b0f25f7208f5e15ccfcbf60fce476d980df572ec79cac500322cf067a9516",
+        "output_tokens": 1,
+        "audit": {
+          "verify": 0,
+          "al": null,
+          "truncated_tail": 0
+        },
+        "focus": {
+          "emitted": 19073,
+          "logprob": -0.47894102334976196,
+          "top2": [
+            {
+              "id": 19073,
+              "logprob": -0.47894102334976196
+            },
+            {
+              "id": 15303,
+              "logprob": -1.7289409637451172
+            }
+          ],
+          "top2_gap": 1.2499999403953552,
+          "pair_logprobs": [
+            -1.7289409637451172,
+            -5.291440963745117
+          ],
+          "baseline_minus_peer": 3.5625,
+          "deficit": 0.0
+        },
+        "near_ties": 0,
+        "nonmax": []
+      }
+    },
+    "22": {
+      "control": {
+        "output_sha256": "2e0d13711beefea2aa915bc10a003e0dfa989bbbfa963541e6c4c07c97d81db9",
+        "output_tokens": 128,
+        "audit": {
+          "verify": 36,
+          "al": 3.5555555555555554,
+          "truncated_tail": 7,
+          "decode_only_tokens_per_verify": 3.5277777777777777
+        },
+        "first_change": 12,
+        "aligned": true,
+        "reproduced": false
+      },
+      "traced": [
+        {
+          "output_sha256": "bdc71d1bb69fa5927aa9057bd519e4455c1a27ed17ae4c3c9514c055d07a5119",
+          "output_tokens": 128,
+          "audit": {
+            "verify": 40,
+            "al": 3.2,
+            "truncated_tail": 1,
+            "decode_only_tokens_per_verify": 3.175
+          },
+          "first_change": 8,
+          "aligned": false,
+          "reproduced": false,
+          "focus": {
+            "emitted": 550,
+            "logprob": -0.005847845692187548,
+            "top2": [
+              {
+                "id": 550,
+                "logprob": -0.005847845692187548
+              },
+              {
+                "id": 332,
+                "logprob": -5.755847930908203
+              }
+            ],
+            "top2_gap": 5.750000085216016,
+            "pair_logprobs": [
+              -7.505847930908203,
+              -10.130847930908203
+            ],
+            "baseline_minus_peer": 2.625,
+            "deficit": 0.0
+          },
+          "near_ties": 2,
+          "nonmax": []
+        },
+        {
+          "output_sha256": "8a49a905fa78c2f7a285373d5f3d88279140f9601b1e0a11b28e006bda1f00a1",
+          "output_tokens": 128,
+          "audit": {
+            "verify": 40,
+            "al": 3.2,
+            "truncated_tail": 3,
+            "decode_only_tokens_per_verify": 3.175
+          },
+          "first_change": 12,
+          "aligned": true,
+          "reproduced": false,
+          "focus": {
+            "emitted": 97382,
+            "logprob": -0.8394532799720764,
+            "top2": [
+              {
+                "id": 97382,
+                "logprob": -0.8394532799720764
+              },
+              {
+                "id": 95999,
+                "logprob": -1.2144532203674316
+              }
+            ],
+            "top2_gap": 0.3749999403953552,
+            "pair_logprobs": [
+              -1.2144532203674316,
+              -1.5894532203674316
+            ],
+            "baseline_minus_peer": 0.375,
+            "deficit": 0.0
+          },
+          "near_ties": 0,
+          "nonmax": []
+        }
+      ],
+      "prefix_prefill": {
+        "output_sha256": "8b96f0bf72e038e88a14edb57c5929e71b0c39494674aa74dae441bee34a51a4",
+        "output_tokens": 1,
+        "audit": {
+          "verify": 0,
+          "al": null,
+          "truncated_tail": 0
+        },
+        "focus": {
+          "emitted": 97382,
+          "logprob": -0.7404727935791016,
+          "top2": [
+            {
+              "id": 97382,
+              "logprob": -0.7404727935791016
+            },
+            {
+              "id": 100626,
+              "logprob": -0.9904727935791016
+            }
+          ],
+          "top2_gap": 0.25,
+          "pair_logprobs": [
+            -2.4904727935791016,
+            -0.9904727935791016
+          ],
+          "baseline_minus_peer": -1.5,
+          "deficit": 0.0
+        },
+        "near_ties": 0,
+        "nonmax": []
+      }
+    },
+    "23": {
+      "control": {
+        "output_sha256": "1917042fdad00eb11c7dbaac22d0fafe800c7f54a7381dd562c4978fa4888f43",
+        "output_tokens": 81,
+        "audit": {
+          "verify": 17,
+          "al": 4.764705882352941,
+          "truncated_tail": 2,
+          "decode_only_tokens_per_verify": 4.705882352941177
+        },
+        "first_change": 7,
+        "aligned": true,
+        "reproduced": false
+      },
+      "traced": [
+        {
+          "output_sha256": "7129e9f54761b8d715737772c0b617214e144614e0b006ef983c9e298badc3e8",
+          "output_tokens": 95,
+          "audit": {
+            "verify": 21,
+            "al": 4.523809523809524,
+            "truncated_tail": 2,
+            "decode_only_tokens_per_verify": 4.476190476190476
+          },
+          "first_change": 7,
+          "aligned": true,
+          "reproduced": false,
+          "focus": {
+            "emitted": 103762,
+            "logprob": -0.8040443658828735,
+            "top2": [
+              {
+                "id": 103762,
+                "logprob": -0.8040443658828735
+              },
+              {
+                "id": 101779,
+                "logprob": -1.0540443658828735
+              }
+            ],
+            "top2_gap": 0.25,
+            "pair_logprobs": [
+              -0.8040443658828735,
+              -1.0540443658828735
+            ],
+            "baseline_minus_peer": 0.25,
+            "deficit": 0.0
+          },
+          "near_ties": 0,
+          "nonmax": []
+        },
+        {
+          "output_sha256": "44ba516f9b15bcd3c370b8734271ee72eb4c8a37ddd39431fac33a6ef0e55ff8",
+          "output_tokens": 88,
+          "audit": {
+            "verify": 20,
+            "al": 4.4,
+            "truncated_tail": 2,
+            "decode_only_tokens_per_verify": 4.35
+          },
+          "first_change": 9,
+          "aligned": true,
+          "reproduced": true,
+          "focus": {
+            "emitted": 101779,
+            "logprob": -1.1190869808197021,
+            "top2": [
+              {
+                "id": 103762,
+                "logprob": -1.1190869808197021
+              },
+              {
+                "id": 101779,
+                "logprob": -1.1190869808197021
+              }
+            ],
+            "top2_gap": 0.0,
+            "pair_logprobs": [
+              -1.1190869808197021,
+              -1.1190869808197021
+            ],
+            "baseline_minus_peer": 0.0,
+            "deficit": 0.0
+          },
+          "near_ties": 1,
+          "nonmax": []
+        }
+      ],
+      "prefix_prefill": {
+        "output_sha256": "5761dde4437e721d15175cbf9e0829c88e0b278e0f560296d161a2a4daad1a16",
+        "output_tokens": 1,
+        "audit": {
+          "verify": 0,
+          "al": null,
+          "truncated_tail": 0
+        },
+        "focus": {
+          "emitted": 103762,
+          "logprob": -0.6044185757637024,
+          "top2": [
+            {
+              "id": 103762,
+              "logprob": -0.6044185757637024
+            },
+            {
+              "id": 101779,
+              "logprob": -1.4794185161590576
+            }
+          ],
+          "top2_gap": 0.8749999403953552,
+          "pair_logprobs": [
+            -0.6044185757637024,
+            -1.4794185161590576
+          ],
+          "baseline_minus_peer": 0.8749999403953552,
+          "deficit": 0.0
+        },
+        "near_ties": 0,
+        "nonmax": []
+      }
+    },
+    "24": {
+      "control": {
+        "output_sha256": "2634dc323d3337092684ca438d4b07e9223b8bac20c388a96cbcb2178bb52289",
+        "output_tokens": 128,
+        "audit": {
+          "verify": 24,
+          "al": 5.333333333333333,
+          "truncated_tail": 7,
+          "decode_only_tokens_per_verify": 5.291666666666667
+        },
+        "first_change": 2,
+        "aligned": false,
+        "reproduced": false
+      },
+      "traced": [
+        {
+          "output_sha256": "47f233f39f7ab8f24f6fb9b98d6d28c836d0ee273604818c7e23870aba7a972a",
+          "output_tokens": 128,
+          "audit": {
+            "verify": 25,
+            "al": 5.12,
+            "truncated_tail": 5,
+            "decode_only_tokens_per_verify": 5.08
+          },
+          "first_change": 9,
+          "aligned": true,
+          "reproduced": false,
+          "focus": {
+            "emitted": 112278,
+            "logprob": -1.2786672115325928,
+            "top2": [
+              {
+                "id": 112278,
+                "logprob": -1.2786672115325928
+              },
+              {
+                "id": 112364,
+                "logprob": -1.7786672115325928
+              }
+            ],
+            "top2_gap": 0.5,
+            "pair_logprobs": [
+              -1.9036672115325928,
+              -2.9036672115325928
+            ],
+            "baseline_minus_peer": 1.0,
+            "deficit": 0.0
+          },
+          "near_ties": 3,
+          "nonmax": []
+        },
+        {
+          "output_sha256": "8f8072741181f646034c6203f0cbef1997b5a374a182d63ca132dcee80baa27e",
+          "output_tokens": 128,
+          "audit": {
+            "verify": 31,
+            "al": 4.129032258064516,
+            "truncated_tail": 3,
+            "decode_only_tokens_per_verify": 4.096774193548387
+          },
+          "first_change": 70,
+          "aligned": true,
+          "reproduced": true,
+          "focus": {
+            "emitted": 97036,
+            "logprob": -1.4814571142196655,
+            "top2": [
+              {
+                "id": 97036,
+                "logprob": -1.4814571142196655
+              },
+              {
+                "id": 112278,
+                "logprob": -1.6064571142196655
+              }
+            ],
+            "top2_gap": 0.125,
+            "pair_logprobs": [
+              -3.231457233428955,
+              -1.4814571142196655
+            ],
+            "baseline_minus_peer": -1.7500001192092896,
+            "deficit": 0.0
+          },
+          "near_ties": 0,
+          "nonmax": []
+        }
+      ],
+      "prefix_prefill": {
+        "output_sha256": "8c6a76d9f6298d9167dc817e5f3de0ad8b21397f34b03ad439709de8a26c9414",
+        "output_tokens": 1,
+        "audit": {
+          "verify": 0,
+          "al": null,
+          "truncated_tail": 0
+        },
+        "focus": {
+          "emitted": 112364,
+          "logprob": -1.5602346658706665,
+          "top2": [
+            {
+              "id": 112364,
+              "logprob": -1.5602346658706665
+            },
+            {
+              "id": 129523,
+              "logprob": -1.6852346658706665
+            }
+          ],
+          "top2_gap": 0.125,
+          "pair_logprobs": [
+            -3.997734546661377,
+            -2.060234546661377
+          ],
+          "baseline_minus_peer": -1.9375,
+          "deficit": 0.0
+        },
+        "near_ties": 0,
+        "nonmax": []
+      }
+    },
+    "25": {
+      "control": {
+        "output_sha256": "1ea7cdd32190b929412f009727f8d8ad3b842bb1ff77b2affb809c4f60fdb301",
+        "output_tokens": 128,
+        "audit": {
+          "verify": 41,
+          "al": 3.1219512195121952,
+          "truncated_tail": 1,
+          "decode_only_tokens_per_verify": 3.097560975609756
+        },
+        "first_change": 18,
+        "aligned": false,
+        "reproduced": false
+      },
+      "traced": [
+        {
+          "output_sha256": "165ea628f1c6bdf53f92906cc9fabc78333769f5fc555ee53f3e16950e2f4d8c",
+          "output_tokens": 128,
+          "audit": {
+            "verify": 39,
+            "al": 3.282051282051282,
+            "truncated_tail": 0,
+            "decode_only_tokens_per_verify": 3.2564102564102564
+          },
+          "first_change": 13,
+          "aligned": false,
+          "reproduced": false,
+          "focus": {
+            "emitted": 77991,
+            "logprob": -0.01573433354496956,
+            "top2": [
+              {
+                "id": 77991,
+                "logprob": -0.01573433354496956
+              },
+              {
+                "id": 10811,
+                "logprob": -4.2657341957092285
+              }
+            ],
+            "top2_gap": 4.249999862164259,
+            "pair_logprobs": [
+              -17.07823371887207,
+              -22.29698371887207
+            ],
+            "baseline_minus_peer": 5.21875,
+            "deficit": 0.0
+          },
+          "near_ties": 0,
+          "nonmax": []
+        },
+        {
+          "output_sha256": "13bd16053e33ae2c6386ee7239ab7c8c69932eca655d638f1a8a9fca70f795a9",
+          "output_tokens": 128,
+          "audit": {
+            "verify": 36,
+            "al": 3.5555555555555554,
+            "truncated_tail": 2,
+            "decode_only_tokens_per_verify": 3.5277777777777777
+          },
+          "first_change": 3,
+          "aligned": false,
+          "reproduced": false,
+          "focus": {
+            "emitted": 12,
+            "logprob": -0.04580008611083031,
+            "top2": [
+              {
+                "id": 12,
+                "logprob": -0.04580008611083031
+              },
+              {
+                "id": 31997,
+                "logprob": -3.545799970626831
+              }
+            ],
+            "top2_gap": 3.4999998845160007,
+            "pair_logprobs": [
+              -17.108299255371094,
+              -18.983299255371094
+            ],
+            "baseline_minus_peer": 1.875,
+            "deficit": 0.0
+          },
+          "near_ties": 1,
+          "nonmax": []
+        }
+      ],
+      "prefix_prefill": {
+        "output_sha256": "5fd1b79ebdef9619a57916a3bfc264b54d37a792659b3693f8ab36ec3ebce448",
+        "output_tokens": 1,
+        "audit": {
+          "verify": 0,
+          "al": null,
+          "truncated_tail": 0
+        },
+        "focus": {
+          "emitted": 11,
+          "logprob": -0.6414123773574829,
+          "top2": [
+            {
+              "id": 11,
+              "logprob": -0.6414123773574829
+            },
+            {
+              "id": 25,
+              "logprob": -0.8914123773574829
+            }
+          ],
+          "top2_gap": 0.25,
+          "pair_logprobs": [
+            -0.6414123773574829,
+            -0.8914123773574829
+          ],
+          "baseline_minus_peer": 0.25,
+          "deficit": 0.0
+        },
+        "near_ties": 0,
+        "nonmax": []
+      }
+    },
+    "26": {
+      "control": {
+        "output_sha256": "46f1081aa8609f5e561af5f1586f30460561d68557c8f436666b848f9dd7d437",
+        "output_tokens": 128,
+        "audit": {
+          "verify": 33,
+          "al": 3.878787878787879,
+          "truncated_tail": 4,
+          "decode_only_tokens_per_verify": 3.8484848484848486
+        },
+        "first_change": 25,
+        "aligned": true,
+        "reproduced": false
+      },
+      "traced": [
+        {
+          "output_sha256": "59bb09adf70e59d7c7836885c673e73116a7ee1b62e24255fae4cc4e9489fada",
+          "output_tokens": 128,
+          "audit": {
+            "verify": 34,
+            "al": 3.764705882352941,
+            "truncated_tail": 2,
+            "decode_only_tokens_per_verify": 3.735294117647059
+          },
+          "first_change": 25,
+          "aligned": true,
+          "reproduced": false,
+          "focus": {
+            "emitted": 1698,
+            "logprob": -0.21189121901988983,
+            "top2": [
+              {
+                "id": 1698,
+                "logprob": -0.21189121901988983
+              },
+              {
+                "id": 3627,
+                "logprob": -1.7118911743164062
+              }
+            ],
+            "top2_gap": 1.4999999552965164,
+            "pair_logprobs": [
+              -0.21189121901988983,
+              -1.7118911743164062
+            ],
+            "baseline_minus_peer": 1.4999999552965164,
+            "deficit": 0.0
+          },
+          "near_ties": 1,
+          "nonmax": []
+        },
+        {
+          "output_sha256": "0694702bd17648185b3cd1f317b350e7c20db99de1237500a59b06fcc24f61dd",
+          "output_tokens": 128,
+          "audit": {
+            "verify": 32,
+            "al": 4.0,
+            "truncated_tail": 1,
+            "decode_only_tokens_per_verify": 3.96875
+          },
+          "first_change": 20,
+          "aligned": false,
+          "reproduced": false,
+          "focus": {
+            "emitted": 9006,
+            "logprob": -1.3232143828645349e-05,
+            "top2": [
+              {
+                "id": 9006,
+                "logprob": -1.3232143828645349e-05
+              },
+              {
+                "id": 55933,
+                "logprob": -12.25001335144043
+              }
+            ],
+            "top2_gap": 12.250000119296601,
+            "pair_logprobs": [
+              -22.62501335144043,
+              -22.37501335144043
+            ],
+            "baseline_minus_peer": -0.25,
+            "deficit": 0.0
+          },
+          "near_ties": 0,
+          "nonmax": []
+        }
+      ],
+      "prefix_prefill": {
+        "output_sha256": "9fe555aefd01c2824f8b7aec1ddc61b4290b96f6fe9d91dac14405859272891d",
+        "output_tokens": 1,
+        "audit": {
+          "verify": 0,
+          "al": null,
+          "truncated_tail": 0
+        },
+        "focus": {
+          "emitted": 1698,
+          "logprob": -0.3639146387577057,
+          "top2": [
+            {
+              "id": 1698,
+              "logprob": -0.3639146387577057
+            },
+            {
+              "id": 3627,
+              "logprob": -1.2389146089553833
+            }
+          ],
+          "top2_gap": 0.8749999701976776,
+          "pair_logprobs": [
+            -0.3639146387577057,
+            -1.2389146089553833
+          ],
+          "baseline_minus_peer": 0.8749999701976776,
+          "deficit": 0.0
+        },
+        "near_ties": 0,
+        "nonmax": []
+      }
+    },
+    "27": {
+      "control": {
+        "output_sha256": "039cbdaffad67bf3a45409d057681ba909785c3f49cc2a223ee770ca7fa02c7f",
+        "output_tokens": 128,
+        "audit": {
+          "verify": 25,
+          "al": 5.12,
+          "truncated_tail": 6,
+          "decode_only_tokens_per_verify": 5.08
+        },
+        "first_change": 2,
+        "aligned": false,
+        "reproduced": false
+      },
+      "traced": [
+        {
+          "output_sha256": "039cbdaffad67bf3a45409d057681ba909785c3f49cc2a223ee770ca7fa02c7f",
+          "output_tokens": 128,
+          "audit": {
+            "verify": 24,
+            "al": 5.333333333333333,
+            "truncated_tail": 3,
+            "decode_only_tokens_per_verify": 5.291666666666667
+          },
+          "first_change": 2,
+          "aligned": false,
+          "reproduced": false,
+          "focus": {
+            "emitted": 99543,
+            "logprob": -0.5492908358573914,
+            "top2": [
+              {
+                "id": 99543,
+                "logprob": -0.5492908358573914
+              },
+              {
+                "id": 96301,
+                "logprob": -1.0492908954620361
+              }
+            ],
+            "top2_gap": 0.5000000596046448,
+            "pair_logprobs": [
+              -15.205540657043457,
+              -13.893040657043457
+            ],
+            "baseline_minus_peer": -1.3125,
+            "deficit": 0.0
+          },
+          "near_ties": 0,
+          "nonmax": []
+        },
+        {
+          "output_sha256": "039cbdaffad67bf3a45409d057681ba909785c3f49cc2a223ee770ca7fa02c7f",
+          "output_tokens": 128,
+          "audit": {
+            "verify": 24,
+            "al": 5.333333333333333,
+            "truncated_tail": 3,
+            "decode_only_tokens_per_verify": 5.291666666666667
+          },
+          "first_change": 2,
+          "aligned": false,
+          "reproduced": false,
+          "focus": {
+            "emitted": 99543,
+            "logprob": -0.5314137935638428,
+            "top2": [
+              {
+                "id": 99543,
+                "logprob": -0.5314137935638428
+              },
+              {
+                "id": 96301,
+                "logprob": -1.0314137935638428
+              }
+            ],
+            "top2_gap": 0.5,
+            "pair_logprobs": [
+              -15.218914031982422,
+              -13.968914031982422
+            ],
+            "baseline_minus_peer": -1.25,
+            "deficit": 0.0
+          },
+          "near_ties": 0,
+          "nonmax": []
+        }
+      ],
+      "prefix_prefill": {
+        "output_sha256": "bc6599cb573f89cf319e0cf9fb4c1601c0166642f874ccf4e5008188153f2c1c",
+        "output_tokens": 1,
+        "audit": {
+          "verify": 0,
+          "al": null,
+          "truncated_tail": 0
+        },
+        "focus": {
+          "emitted": 108972,
+          "logprob": -0.49512267112731934,
+          "top2": [
+            {
+              "id": 108972,
+              "logprob": -0.49512267112731934
+            },
+            {
+              "id": 97989,
+              "logprob": -0.9951226711273193
+            }
+          ],
+          "top2_gap": 0.5,
+          "pair_logprobs": [
+            -0.9951226711273193,
+            -0.49512267112731934
+          ],
+          "baseline_minus_peer": -0.5,
+          "deficit": 0.0
+        },
+        "near_ties": 0,
+        "nonmax": []
+      }
+    },
+    "28": {
+      "control": {
+        "output_sha256": "92812d050b30a7f0dcd1ebcae5c880819bb0c98b7024d45b32c8d8e700921c6a",
+        "output_tokens": 128,
+        "audit": {
+          "verify": 28,
+          "al": 4.571428571428571,
+          "truncated_tail": 7,
+          "decode_only_tokens_per_verify": 4.535714285714286
+        },
+        "first_change": 63,
+        "aligned": true,
+        "reproduced": true
+      },
+      "traced": [
+        {
+          "output_sha256": "92812d050b30a7f0dcd1ebcae5c880819bb0c98b7024d45b32c8d8e700921c6a",
+          "output_tokens": 128,
+          "audit": {
+            "verify": 28,
+            "al": 4.571428571428571,
+            "truncated_tail": 7,
+            "decode_only_tokens_per_verify": 4.535714285714286
+          },
+          "first_change": 63,
+          "aligned": true,
+          "reproduced": true,
+          "focus": {
+            "emitted": 271,
+            "logprob": -0.4570251405239105,
+            "top2": [
+              {
+                "id": 271,
+                "logprob": -0.4570251405239105
+              },
+              {
+                "id": 151396,
+                "logprob": -1.082025170326233
+              }
+            ],
+            "top2_gap": 0.6250000298023224,
+            "pair_logprobs": [
+              -1.082025170326233,
+              -0.4570251405239105
+            ],
+            "baseline_minus_peer": -0.6250000298023224,
+            "deficit": 0.0
+          },
+          "near_ties": 0,
+          "nonmax": []
+        },
+        {
+          "output_sha256": "c224b984073757721bf384ffa0a9a0c58875e798c01ee28a09427333806a61bf",
+          "output_tokens": 128,
+          "audit": {
+            "verify": 25,
+            "al": 5.12,
+            "truncated_tail": 2,
+            "decode_only_tokens_per_verify": 5.08
+          },
+          "first_change": 55,
+          "aligned": true,
+          "reproduced": false,
+          "focus": {
+            "emitted": 151396,
+            "logprob": -0.31792891025543213,
+            "top2": [
+              {
+                "id": 151396,
+                "logprob": -0.31792891025543213
+              },
+              {
+                "id": 271,
+                "logprob": -1.3179289102554321
+              }
+            ],
+            "top2_gap": 1.0,
+            "pair_logprobs": [
+              -0.31792891025543213,
+              -1.3179289102554321
+            ],
+            "baseline_minus_peer": 1.0,
+            "deficit": 0.0
+          },
+          "near_ties": 0,
+          "nonmax": []
+        }
+      ],
+      "prefix_prefill": {
+        "output_sha256": "09150e88e4d57a5dea018180fcca7a334a620078532f09e63a81befb1ad79d3a",
+        "output_tokens": 1,
+        "audit": {
+          "verify": 0,
+          "al": null,
+          "truncated_tail": 0
+        },
+        "focus": {
+          "emitted": 271,
+          "logprob": -0.08749013394117355,
+          "top2": [
+            {
+              "id": 271,
+              "logprob": -0.08749013394117355
+            },
+            {
+              "id": 151396,
+              "logprob": -2.7124900817871094
+            }
+          ],
+          "top2_gap": 2.624999947845936,
+          "pair_logprobs": [
+            -2.7124900817871094,
+            -0.08749013394117355
+          ],
+          "baseline_minus_peer": -2.624999947845936,
+          "deficit": 0.0
+        },
+        "near_ties": 0,
+        "nonmax": []
+      }
+    },
+    "29": {
+      "control": {
+        "output_sha256": "9e31f528d2525ecce46d0591d3ea9d6cf793d1475e436ddcb96e309bd2b4cce0",
+        "output_tokens": 128,
+        "audit": {
+          "verify": 31,
+          "al": 4.129032258064516,
+          "truncated_tail": 7,
+          "decode_only_tokens_per_verify": 4.096774193548387
+        },
+        "first_change": 0,
+        "aligned": true,
+        "reproduced": false
+      },
+      "traced": [
+        {
+          "output_sha256": "930227c2cb51fbc1911d12d4ae94cc3a70cbab83e5ab2a4056e197d902959194",
+          "output_tokens": 128,
+          "audit": {
+            "verify": 29,
+            "al": 4.413793103448276,
+            "truncated_tail": 2,
+            "decode_only_tokens_per_verify": 4.379310344827586
+          },
+          "first_change": 0,
+          "aligned": true,
+          "reproduced": false,
+          "focus": {
+            "emitted": 27775,
+            "logprob": -0.22351884841918945,
+            "top2": [
+              {
+                "id": 27775,
+                "logprob": -0.22351884841918945
+              },
+              {
+                "id": 8160,
+                "logprob": -2.4735188484191895
+              }
+            ],
+            "top2_gap": 2.25,
+            "pair_logprobs": [
+              -2.5985188484191895,
+              -8.161018371582031
+            ],
+            "baseline_minus_peer": 5.562499523162842,
+            "deficit": 0.0
+          },
+          "near_ties": 0,
+          "nonmax": []
+        },
+        {
+          "output_sha256": "2a4a7f90c3321bcf48ee19127af51be944bf33e1bf415c246a37e47122a5a888",
+          "output_tokens": 128,
+          "audit": {
+            "verify": 28,
+            "al": 4.571428571428571,
+            "truncated_tail": 6,
+            "decode_only_tokens_per_verify": 4.535714285714286
+          },
+          "first_change": 0,
+          "aligned": true,
+          "reproduced": false,
+          "focus": {
+            "emitted": 550,
+            "logprob": -0.15138030052185059,
+            "top2": [
+              {
+                "id": 550,
+                "logprob": -0.15138030052185059
+              },
+              {
+                "id": 8160,
+                "logprob": -2.7763803005218506
+              }
+            ],
+            "top2_gap": 2.625,
+            "pair_logprobs": [
+              -0.15138030052185059,
+              -9.27638053894043
+            ],
+            "baseline_minus_peer": 9.125000238418579,
+            "deficit": 0.0
+          },
+          "near_ties": 1,
+          "nonmax": []
+        }
+      ],
+      "prefix_prefill": {
+        "output_sha256": "9fa3848c79f67991b64dd50ec13d529c6bac58df50649e6a93415c42c2abfb01",
+        "output_tokens": 1,
+        "audit": {
+          "verify": 0,
+          "al": null,
+          "truncated_tail": 0
+        },
+        "focus": {
+          "emitted": 27775,
+          "logprob": -0.4713268280029297,
+          "top2": [
+            {
+              "id": 27775,
+              "logprob": -0.4713268280029297
+            },
+            {
+              "id": 550,
+              "logprob": -1.4713268280029297
+            }
+          ],
+          "top2_gap": 1.0,
+          "pair_logprobs": [
+            -1.4713268280029297,
+            -7.78382682800293
+          ],
+          "baseline_minus_peer": 6.3125,
+          "deficit": 0.0
+        },
+        "near_ties": 0,
+        "nonmax": []
+      }
+    }
+  },
+  "hardware": {
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "gpu_uuid_hash": "8d2a75f14dfeddc24d08547e8488f1558590f62ca8aa54dd0bb9c2610282f227",
+    "memory_bytes": 101975851008,
+    "compute": [
+      12,
+      0
+    ],
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "engine_source": {
+      "arg_groups/speculative_hook.py": "58ca93b4e87d12c485a91ccb4636019fb19fd0b446630f8b408adeda877580c9",
+      "layers/attention/qsa/graph_metadata.py": "34c663ca1534dcc2fae53ec23c338623107fd84b1b7fa0e493d630fae185cbb9",
+      "layers/attention/qsa/metadata.py": "f85056c2f1bdf758450dc1f94bf9f2b9020384f62edbad31b77c8f3cc82af84d",
+      "layers/attention/qsa/qsa_indexer.py": "774acd898f42dd9d8a92199594e8c81ff729ed044d2a3d5eb4e1da13fd832314",
+      "layers/attention/qwen_sparse_attn_backend.py": "e4867a3c5b9068c7a35d2de7961aeec2f377caeff4d729f9e083095e7c1a7395",
+      "mem_cache/kv_cache_configurator.py": "9381f0e81f97daeb5ab51d6cdbe45d0a7a694c80f6cb24e85929b00620c2ea99",
+      "mem_cache/qsa_kv_pool.py": "c67311a984433baa7047f680343cc03cfbd544e4e5324bee41dbdd38f43b0f8f",
+      "model_executor/pool_configurator.py": "789e8443195155baa511de02f33a9d6bfeec1309c6e023d708f3e3d62c26ab5b",
+      "models/dflash.py": "a374b90799e710bf62f7cb4b19c5ef49445f715dd33cad98c55d69a382517b62",
+      "models/qwen4_exp.py": "50da4a045651a34699dfc99f83b6804b18ff2e727704ddb8a11bd6a616f684e3",
+      "models/qwen4_exp_mtp.py": "ce27a3106f08a09807c559c837593115e75a3921d0afa506584e27d826753f73",
+      "speculative/dflash_draft_l2_prefetch.py": "ab03896233a60680c8e402a773715b4904bca74302ae14f69a7b3653081854f5",
+      "speculative/dflash_utils.py": "9a6a7046f1e4a7b3b674fde0287e9d9bdf2fd1626d49b5513cd221a1c9c0dd19",
+      "speculative/dflash_worker_v2.py": "e9c9f2d6cfd24b0f6b515206c359de3c2fde0a8866e655de892fc12d664fd4f3",
+      "speculative/dmtp_worker.py": "16ed12f61310cfea63c94585445f8d1e5af0f82f58e457a9435338bf1f3e1bba",
+      "speculative/eagle_worker_v2.py": "47efa1b1189ea6edda18e5796521dd3b87e88de9dfa2c9d6c9d5e82c12128c1b",
+      "speculative/spec_decoding_metrics.py": "693489e43f995486ca92b00426bdfcb10753b95f0a296ca0dd5e2ac578073fab",
+      "speculative/spec_info.py": "5a2f755174c22324d085f493983690fcb8f567a2ee6623ae08a98f45ad6a5544"
+    }
+  },
+  "same_hardware_and_source": true
+}

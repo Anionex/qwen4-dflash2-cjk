@@ -327,6 +327,35 @@ We compared these arms directly during live validation. On the small pool, obser
 
 Greater coverage alone did not yield higher throughput. With ordinary sampling, the full pool covered three times as many distinct target positions as the small pool. At step 200 its speed fell 0.27\% below the unmodified draft, while the small pool improved speed by 1.61\%. Changes in answer mix and reuse accompany this change in coverage.
 
+\section{Improving the first two proposals}
+
+\subsection{Averaging independently trained weights}
+
+We averaged pairs of drafts with the same initialization and frozen target tables. For each of their 81 tensors, we computed the mean in FP32 and rounded once to BF16. The exported model has the original architecture. Inference requires a single draft pass. The two runs contribute separate optimizer histories.
+
+We first paired two larger-pool drafts, ordinary cross-entropy at step 400 (CE400) and sharpened token KL at step 500 (Sharp500), with two pilot drafts. Early100 restricts anchor starts to the first 128 eligible answer positions and stops halfway through a 200-step schedule. C200 uses all eligible positions and completes that schedule. With CE400, the two combinations improved the validation score in Eq.~\eqref{eq:choose} by 1.75\% and 0.75\%, respectively. With Sharp500 the gains were 0.03\% and 0.72\%. Only the first pair, which we call MixEarly, exceeded both of its individual components. Its advantage over C200 alone was 0.05 percentage points.
+
+We then paired the small-pool live-state checkpoint at step 200 with C200 and with the 1,000-update early-anchor model. These combinations scored 0.32\% and 1.54\% above Inco AI. The latter increased AL by 2.07\% but speed by just 1.02\%. This gap illustrates the cost of using acceptance as a surrogate for speed.
+
+\subsection{A differentiable prefix term}
+
+On Chinese validation requests, MixEarly accepted zero proposals in 1,130 verification calls and one proposal in 709. Together these account for 57.63\% of 3,191 calls. To test whether a direct learning signal at these positions helps, we repeated the C200 schedule with one extra loss. Let $p_{bi}$ denote the probability of the recorded successor at position $i$ in block $b$, conditional on its recorded predecessor. We normalize the 16 selector scores at temperature 0.5. If the successor is absent or masked, we set $p_{bi}=0$. We add
+\begin{equation}
+L_{\mathrm{prefix}} =
+\frac{1}{D}\sum_{b,j} w_{bj} c_j
+\left(1-\prod_{i=1}^j p_{bi}\right)
+\label{eq:prefix}
+\end{equation}
+to the original loss. We set $c_1=c_2=2$ and $c_j=1$ thereafter. The detached position weights $w_{bj}$ and normalization $D$ are those of the original D-PACE loss. The product sends gradients to the conditional selector and backbone through each reachable prefix. The vocabulary loss still supervises labels outside the candidate set.
+
+Verification-aware training~\cite{vat} and direct optimization of expected acceptance~\cite{dreal} also distinguish early failures from later errors. Our fixed continuations provide no target scores following an incorrect proposal. Equation~\eqref{eq:prefix} is a surrogate on a recorded path. We make no claim of an unbiased gradient for live decoding.
+
+\subsection{Verification width and branching}
+
+Motivated by confidence scheduling~\cite{dspark} and fork-aware draft trees~\cite{dfork}, we simulated two changes on the 29 Chinese validation prompts. First we kept the eight-row draft forward intact and compared verifying four or eight rows. We used the product of the first four selected conditional probabilities to decide which length to retain. This score measures confidence within the truncated candidate set and can be miscalibrated. Second we allowed the runner-up at each of the first two positions and recomputed each later selector decision given its own predecessor. We merged shared prefixes and ranked complete nodes by cumulative conditional probability, breaking ties in favor of shorter prefixes. Branches share backbone logits, so an early fork may invalidate later predictions.
+
+Each simulated path advances by its own accepted prefix plus a target token. We check the unmodified path against the stored seven-position masks before counting any alternative. The fixed Qwen sparse attention ring assigns one state per logical position. Its recurrent backend also commits a contiguous prefix. A branch-aware implementation would need independent sibling states, parent-aware attention and rollback. We keep these simulations separate from measured engine results.
+
 \section{Limitations}
 
 The constructed long documents measure specific retrieval and transformation workloads. A public benchmark prompt used for timing says little about the correctness of the answer. Script detection can miss mixed-language artifacts even when it identifies the dominant language correctly. Finally, the server and Apple Silicon deployments use different target quantization and runtime implementations. Every comparison is local to its deployment.
@@ -344,5 +373,9 @@ The constructed long documents measure specific retrieval and transformation wor
 \bibitem{dpace} T. Wu et al. \emph{D-PACE: Dynamic Position-Aware Cross-Entropy for Parallel Speculative Drafting}. 2026. \url{https://arxiv.org/abs/2605.18810}
 \bibitem{sglang} L. Zheng et al. \emph{SGLang: Efficient Execution of Structured Language Model Programs}. 2023. \url{https://arxiv.org/abs/2312.07104}
 \bibitem{block} Z. Sun et al. \emph{Block Verification Accelerates Speculative Decoding}. 2024. \url{https://arxiv.org/abs/2403.10444}
+\bibitem{vat} G. Gu et al. \emph{Verification-Aware Training for Speculative Decoding}. 2026. \url{https://arxiv.org/abs/2608.30135}
+\bibitem{dreal} M. Wei et al. \emph{D-REAL: Acceptance-Length Optimization with Unbiased Gradients for Speculative Decoding}. 2026. \url{https://arxiv.org/abs/2611.10432}
+\bibitem{dspark} X. Cheng et al. \emph{DSpark: Confidence-Scheduled Speculative Decoding with Semi-Autoregressive Generation}. 2026. \url{https://arxiv.org/abs/2607.05147}
+\bibitem{dfork} Z. Zheng, C. Cheng, C. Tang, and T. Zhao. \emph{DForkTree: Accelerating Speculative Decoding with Fork-Aware Block Diffusion Draft Trees}. 2026. \url{https://arxiv.org/abs/2611.12356}
 \end{thebibliography}
 \end{document}
