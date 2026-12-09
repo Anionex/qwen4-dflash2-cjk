@@ -1,0 +1,762 @@
+{
+  "test": [
+    {
+      "benchmark": "MGSM",
+      "id": "0e13e6155397a4393600",
+      "lang": "zh",
+      "source_group": "gsm8k/74e1c07ee07f892d5129409cb8d8655eeb8c817ce453674078febc5d5e6f142e",
+      "source_id": "zh/test/224"
+    },
+    {
+      "benchmark": "HumanEval",
+      "id": "6b0dd29a82b686ce5a68",
+      "lang": "code",
+      "source_group": "humaneval/HumanEval/99",
+      "source_id": "test/HumanEval/99"
+    },
+    {
+      "benchmark": "MMMLU",
+      "id": "b05c2d88a33c9c6ffe2b",
+      "lang": "ko",
+      "source_group": "mmmlu/elementary_mathematics/10",
+      "source_id": "KO-KR/test/elementary_mathematics/10"
+    },
+    {
+      "benchmark": "MT-Bench",
+      "id": "daf4cfe33393c0e3d2ab",
+      "lang": "en",
+      "source_group": "mtbench/89",
+      "source_id": "89/turn1"
+    },
+    {
+      "benchmark": "MMMLU",
+      "id": "0ef4c5cfbc4b9b51b6db",
+      "lang": "zh",
+      "source_group": "mmmlu/elementary_mathematics/193",
+      "source_id": "ZH-CN/test/elementary_mathematics/193"
+    },
+    {
+      "benchmark": "HumanEval",
+      "id": "df3c74ad58d813bbf2f1",
+      "lang": "code",
+      "source_group": "humaneval/HumanEval/137",
+      "source_id": "test/HumanEval/137"
+    },
+    {
+      "benchmark": "KMMLU",
+      "id": "8bc6cdf261ca9a44bfd1",
+      "lang": "ko",
+      "source_group": "kmmlu/math/test/4",
+      "source_id": "math/test/4"
+    },
+    {
+      "benchmark": "MGSM",
+      "id": "98864c36e11a0a5a602a",
+      "lang": "zh",
+      "source_group": "gsm8k/cf81991586716dbed83e23e2cdaaaefbba3657860f643a7825ee2c170bc59b35",
+      "source_id": "zh/test/60"
+    },
+    {
+      "benchmark": "GSM8K",
+      "id": "2914de3403ed570577f4",
+      "lang": "en",
+      "source_group": "gsm8k/033b94eb04c2e39ee419349fdf0e366a8b7ec83bff9ac575a854eb7ed1d02348",
+      "source_id": "main/test/441"
+    },
+    {
+      "benchmark": "MMMLU",
+      "id": "195256c692abeb792e0a",
+      "lang": "zh",
+      "source_group": "mmmlu/elementary_mathematics/13",
+      "source_id": "ZH-CN/test/elementary_mathematics/13"
+    },
+    {
+      "benchmark": "MGSM",
+      "id": "66d88dc1c64e1aebad96",
+      "lang": "zh",
+      "source_group": "gsm8k/7b93808dd492b673104f7d4829fed43d5b7c1b980d90bdc2c55857d45439e17f",
+      "source_id": "zh/test/209"
+    },
+    {
+      "benchmark": "MMMLU",
+      "id": "10bd454db35f8016f57c",
+      "lang": "ko",
+      "source_group": "mmmlu/elementary_mathematics/124",
+      "source_id": "KO-KR/test/elementary_mathematics/124"
+    },
+    {
+      "benchmark": "MMMLU",
+      "id": "024942a4ba2aefd541ee",
+      "lang": "zh",
+      "source_group": "mmmlu/elementary_mathematics/17",
+      "source_id": "ZH-CN/test/elementary_mathematics/17"
+    },
+    {
+      "benchmark": "MGSM",
+      "id": "e3b7660579ebfcf5b2a5",
+      "lang": "zh",
+      "source_group": "gsm8k/1d3928d5f090d1220c698b24781b3ac995c9f016e0d6fe03c90e43e0153c0fab",
+      "source_id": "zh/test/121"
+    },
+    {
+      "benchmark": "MGSM",
+      "id": "f57c14a5618e404f2e71",
+      "lang": "zh",
+      "source_group": "gsm8k/ef2c5306e498d2df48ca76aaf28e1f889cfb0fcd30d0bf2a0f1cf63b390bf91c",
+      "source_id": "zh/test/198"
+    },
+    {
+      "benchmark": "MGSM",
+      "id": "51a9ce3a2dd3c9a88dd5",
+      "lang": "zh",
+      "source_group": "gsm8k/49af33088bde470c9fedbafc6411fa675a6cd02a4a5758c5cb256fb881c3ab68",
+      "source_id": "zh/test/27"
+    },
+    {
+      "benchmark": "MMMLU",
+      "id": "ff37d53838a2375ff678",
+      "lang": "ja",
+      "source_group": "mmmlu/elementary_mathematics/82",
+      "source_id": "JA-JP/test/elementary_mathematics/82"
+    },
+    {
+      "benchmark": "KMMLU",
+      "id": "856b6d3b2c8ef3d854a9",
+      "lang": "ko",
+      "source_group": "kmmlu/math/test/175",
+      "source_id": "math/test/175"
+    },
+    {
+      "benchmark": "MMMLU",
+      "id": "64dcd8f2e92f60fcbcf8",
+      "lang": "zh",
+      "source_group": "mmmlu/elementary_mathematics/104",
+      "source_id": "ZH-CN/test/elementary_mathematics/104"
+    },
+    {
+      "benchmark": "HumanEval",
+      "id": "035892e91c4f924faf63",
+      "lang": "code",
+      "source_group": "humaneval/HumanEval/1",
+      "source_id": "test/HumanEval/1"
+    },
+    {
+      "benchmark": "HumanEval",
+      "id": "161294cb91f95fefcbfe",
+      "lang": "code",
+      "source_group": "humaneval/HumanEval/105",
+      "source_id": "test/HumanEval/105"
+    },
+    {
+      "benchmark": "MMMLU",
+      "id": "0d0c9792000a7c394393",
+      "lang": "zh",
+      "source_group": "mmmlu/elementary_mathematics/60",
+      "source_id": "ZH-CN/test/elementary_mathematics/60"
+    },
+    {
+      "benchmark": "GSM8K",
+      "id": "a53057fa8b03c7e58ae3",
+      "lang": "en",
+      "source_group": "gsm8k/f3cf53a6e1e3519b477efc685d7722d207607749ccf2f21dd3ae43e685e4dda1",
+      "source_id": "main/test/754"
+    },
+    {
+      "benchmark": "MGSM",
+      "id": "02cc0b542ac647333817",
+      "lang": "ja",
+      "source_group": "gsm8k/6b3b428da9a0ed59386a83b836128ab052a79d9af8ef62348ec32f7bf1b5a531",
+      "source_id": "ja/test/208"
+    },
+    {
+      "benchmark": "MMMLU",
+      "id": "9955fa19c20d42aeb2b4",
+      "lang": "zh",
+      "source_group": "mmmlu/elementary_mathematics/138",
+      "source_id": "ZH-CN/test/elementary_mathematics/138"
+    },
+    {
+      "benchmark": "MMMLU",
+      "id": "4f3607c268587ce60e89",
+      "lang": "zh",
+      "source_group": "mmmlu/elementary_mathematics/243",
+      "source_id": "ZH-CN/test/elementary_mathematics/243"
+    },
+    {
+      "benchmark": "MGSM",
+      "id": "3d7177898aae24a95ec2",
+      "lang": "zh",
+      "source_group": "gsm8k/3cd86d4950488de079093e87e2e48caf76065577d59e69e36fa61166374350f5",
+      "source_id": "zh/test/243"
+    },
+    {
+      "benchmark": "HumanEval",
+      "id": "9be692c82f618740f27f",
+      "lang": "code",
+      "source_group": "humaneval/HumanEval/124",
+      "source_id": "test/HumanEval/124"
+    },
+    {
+      "benchmark": "MT-Bench",
+      "id": "c7efbb034f245ac19156",
+      "lang": "en",
+      "source_group": "mtbench/90",
+      "source_id": "90/turn1"
+    },
+    {
+      "benchmark": "MGSM",
+      "id": "936e6d87dfe529601804",
+      "lang": "ja",
+      "source_group": "gsm8k/1b6fdf53f66b45ec02154e6b58a9468f49069a4a0a54066f0f6c646f533a8207",
+      "source_id": "ja/test/171"
+    },
+    {
+      "benchmark": "KMMLU",
+      "id": "0295b09bf8e9ed938e90",
+      "lang": "ko",
+      "source_group": "kmmlu/math/test/50",
+      "source_id": "math/test/50"
+    },
+    {
+      "benchmark": "MGSM",
+      "id": "275734d4f36efcfac53a",
+      "lang": "zh",
+      "source_group": "gsm8k/fb201447179b5a19b679ac7d04c6d47910b964bf5c77e7b8f910acfa3473f0c3",
+      "source_id": "zh/test/139"
+    },
+    {
+      "benchmark": "MGSM",
+      "id": "03ad4c5f10838c26bce2",
+      "lang": "zh",
+      "source_group": "gsm8k/e463f15ca42d3641992238fa5a2f5bc4a5cd389e867266adae8619d38dbaa1c5",
+      "source_id": "zh/test/230"
+    },
+    {
+      "benchmark": "MMMLU",
+      "id": "144a4e938edb25757338",
+      "lang": "ko",
+      "source_group": "mmmlu/elementary_mathematics/40",
+      "source_id": "KO-KR/test/elementary_mathematics/40"
+    },
+    {
+      "benchmark": "MGSM",
+      "id": "a34cb2c5aa533b775468",
+      "lang": "zh",
+      "source_group": "gsm8k/5d01f592b00e715d528400efd123350cf29b9da982abdda41a408746baca7278",
+      "source_id": "zh/test/29"
+    },
+    {
+      "benchmark": "MGSM",
+      "id": "f7264bf25caf4a0b764f",
+      "lang": "ja",
+      "source_group": "gsm8k/f422cba9c778380cb99b9fdc2f8be034e37abaa5e6468e41506a45b0d303ffb0",
+      "source_id": "ja/test/180"
+    },
+    {
+      "benchmark": "GSM8K",
+      "id": "86290223e4a68f687d11",
+      "lang": "en",
+      "source_group": "gsm8k/872821bcf7f70fe6baa8ab4a7d2ebf46cfbba7a7b086248f4f8840044ff6eb41",
+      "source_id": "main/test/1033"
+    },
+    {
+      "benchmark": "MMMLU",
+      "id": "9d9ddb5ed53fdfc0ce6b",
+      "lang": "zh",
+      "source_group": "mmmlu/elementary_mathematics/145",
+      "source_id": "ZH-CN/test/elementary_mathematics/145"
+    },
+    {
+      "benchmark": "HumanEval",
+      "id": "9a7edcb698305caa6829",
+      "lang": "code",
+      "source_group": "humaneval/HumanEval/162",
+      "source_id": "test/HumanEval/162"
+    },
+    {
+      "benchmark": "MMMLU",
+      "id": "905e751c556d694aaa63",
+      "lang": "ja",
+      "source_group": "mmmlu/elementary_mathematics/185",
+      "source_id": "JA-JP/test/elementary_mathematics/185"
+    },
+    {
+      "benchmark": "HumanEval",
+      "id": "6455d4e3767c33fa13e6",
+      "lang": "code",
+      "source_group": "humaneval/HumanEval/20",
+      "source_id": "test/HumanEval/20"
+    },
+    {
+      "benchmark": "MGSM",
+      "id": "1a41f0c02974137057d5",
+      "lang": "zh",
+      "source_group": "gsm8k/be1b97dbc39fe735d1bcefe36c5066ecd97e61f56fbfde85821e1c858ac415d2",
+      "source_id": "zh/test/143"
+    },
+    {
+      "benchmark": "MGSM",
+      "id": "0475e6478bda18c483b1",
+      "lang": "zh",
+      "source_group": "gsm8k/9cb9ce810df9291cf302e7727e349cc2f6fdceb7080740f3488626dca87e3c27",
+      "source_id": "zh/test/92"
+    },
+    {
+      "benchmark": "MGSM",
+      "id": "b130fa471971b6a5e3ba",
+      "lang": "zh",
+      "source_group": "gsm8k/97230fd41a0b0c2ea61a8cbaf0f1ee255bcaecea1dc1033ec0761d0223dfb271",
+      "source_id": "zh/test/40"
+    },
+    {
+      "benchmark": "MGSM",
+      "id": "9139540e9a70aaef855c",
+      "lang": "ja",
+      "source_group": "gsm8k/e51702ec77472514da409a2cae347152ef786cb8225e9ae3fbba6d7f89f580a3",
+      "source_id": "ja/test/97"
+    },
+    {
+      "benchmark": "MMMLU",
+      "id": "4a7f37a27000a8ef5a55",
+      "lang": "ko",
+      "source_group": "mmmlu/elementary_mathematics/90",
+      "source_id": "KO-KR/test/elementary_mathematics/90"
+    },
+    {
+      "benchmark": "MGSM",
+      "id": "00dc95ec4a0644826547",
+      "lang": "zh",
+      "source_group": "gsm8k/c21e5e61ac7134ce18632b8dfc1e83474fb2b66bba3ea21f096d0bc27ff23f4d",
+      "source_id": "zh/test/55"
+    },
+    {
+      "benchmark": "KMMLU",
+      "id": "3bce9165643507e712e6",
+      "lang": "ko",
+      "source_group": "kmmlu/math/test/95",
+      "source_id": "math/test/95"
+    },
+    {
+      "benchmark": "MGSM",
+      "id": "da42c39cd64360eaa532",
+      "lang": "ja",
+      "source_group": "gsm8k/b5bc0c472a58deaa6d1a52b7b4a14454087ac033127eab4eab3e5bff54573177",
+      "source_id": "ja/test/247"
+    },
+    {
+      "benchmark": "MGSM",
+      "id": "1dd7050f306530feba77",
+      "lang": "ja",
+      "source_group": "gsm8k/de738e326f0e646f464cb760987e6cc767ecf05e579d1ccf2aa1754b76c6c100",
+      "source_id": "ja/test/135"
+    },
+    {
+      "benchmark": "MT-Bench",
+      "id": "5b9ed9f841805e931419",
+      "lang": "en",
+      "source_group": "mtbench/85",
+      "source_id": "85/turn1"
+    },
+    {
+      "benchmark": "MGSM",
+      "id": "2780fc991b9865371d68",
+      "lang": "ja",
+      "source_group": "gsm8k/5bfd2189032c15d3e482a95e062dca0cfe5ab2e23d49cee12f5797a4628e0c1c",
+      "source_id": "ja/test/0"
+    },
+    {
+      "benchmark": "KMMLU",
+      "id": "3afca9eea78073ef978a",
+      "lang": "ko",
+      "source_group": "kmmlu/math/test/104",
+      "source_id": "math/test/104"
+    },
+    {
+      "benchmark": "MMMLU",
+      "id": "639244ca30b5a1cc42dc",
+      "lang": "zh",
+      "source_group": "mmmlu/elementary_mathematics/48",
+      "source_id": "ZH-CN/test/elementary_mathematics/48"
+    },
+    {
+      "benchmark": "MGSM",
+      "id": "398c8305fc562a51dc1e",
+      "lang": "ja",
+      "source_group": "gsm8k/e28dbdfe418e2a35a076406a3afc8f16548bba39c2a106ca38be3b6e1365b469",
+      "source_id": "ja/test/239"
+    },
+    {
+      "benchmark": "MMMLU",
+      "id": "f091a22e8b12616ca778",
+      "lang": "ko",
+      "source_group": "mmmlu/elementary_mathematics/308",
+      "source_id": "KO-KR/test/elementary_mathematics/308"
+    },
+    {
+      "benchmark": "MGSM",
+      "id": "415d1c2d80d1a195fbfd",
+      "lang": "ja",
+      "source_group": "gsm8k/03c74ead9e0bbd0b974e2ac54b462aa8859194c0f1d4355f900872d277f28310",
+      "source_id": "ja/test/90"
+    },
+    {
+      "benchmark": "MGSM",
+      "id": "ce4c537d4fe4763c5425",
+      "lang": "zh",
+      "source_group": "gsm8k/21c2443b3e23f0b49123108164642c6f6c788040cbf60b1765e05238db9d4e40",
+      "source_id": "zh/test/79"
+    },
+    {
+      "benchmark": "MMMLU",
+      "id": "229fc327928f6e4f0ddb",
+      "lang": "ko",
+      "source_group": "mmmlu/elementary_mathematics/5",
+      "source_id": "KO-KR/test/elementary_mathematics/5"
+    },
+    {
+      "benchmark": "MGSM",
+      "id": "3e0726aa965e05ddd448",
+      "lang": "zh",
+      "source_group": "gsm8k/78e0d460c77c65e855213fd1e7dda308c1e772186f77a3a4f49549b38b4171e8",
+      "source_id": "zh/test/241"
+    },
+    {
+      "benchmark": "MMMLU",
+      "id": "0d9df09aed9c07d44d36",
+      "lang": "ja",
+      "source_group": "mmmlu/elementary_mathematics/340",
+      "source_id": "JA-JP/test/elementary_mathematics/340"
+    },
+    {
+      "benchmark": "HumanEval",
+      "id": "5eb0b985f220193a97e5",
+      "lang": "code",
+      "source_group": "humaneval/HumanEval/127",
+      "source_id": "test/HumanEval/127"
+    },
+    {
+      "benchmark": "GSM8K",
+      "id": "fb056e41d252c46aadd2",
+      "lang": "en",
+      "source_group": "gsm8k/b679cafd063dd1c095a66f08079c92ef1c93033ad3f2631c64f76ff7f6c0ea9f",
+      "source_id": "main/test/901"
+    },
+    {
+      "benchmark": "HumanEval",
+      "id": "0032a6515d1fcc9ef668",
+      "lang": "code",
+      "source_group": "humaneval/HumanEval/81",
+      "source_id": "test/HumanEval/81"
+    },
+    {
+      "benchmark": "MGSM",
+      "id": "090b78177844251ae9bb",
+      "lang": "zh",
+      "source_group": "gsm8k/f0a207358892806f4e54f1429c9a6be306f18a62758828dd99bef9e20d6bddf8",
+      "source_id": "zh/test/109"
+    },
+    {
+      "benchmark": "GSM8K",
+      "id": "b8f75dc51f2618681c6d",
+      "lang": "en",
+      "source_group": "gsm8k/2d73725258bb38b16f664ff5200709f4d56493c0efef341403e1d44b176a0f03",
+      "source_id": "main/test/1008"
+    },
+    {
+      "benchmark": "MMMLU",
+      "id": "afc1f28f15ad6fc30bb9",
+      "lang": "zh",
+      "source_group": "mmmlu/elementary_mathematics/320",
+      "source_id": "ZH-CN/test/elementary_mathematics/320"
+    },
+    {
+      "benchmark": "GSM8K",
+      "id": "4d343dc4004b43c0ad0d",
+      "lang": "en",
+      "source_group": "gsm8k/4f44d0802a3d1ca9b2b232177fecc62504647b53ad91b80b2cd24bfb8822bf85",
+      "source_id": "main/test/368"
+    },
+    {
+      "benchmark": "MMMLU",
+      "id": "da9f8272501c46ddb0af",
+      "lang": "ko",
+      "source_group": "mmmlu/elementary_mathematics/130",
+      "source_id": "KO-KR/test/elementary_mathematics/130"
+    },
+    {
+      "benchmark": "HumanEval",
+      "id": "27e9c560110bb1b79bcc",
+      "lang": "code",
+      "source_group": "humaneval/HumanEval/77",
+      "source_id": "test/HumanEval/77"
+    },
+    {
+      "benchmark": "HumanEval",
+      "id": "112d297020090f02d0ef",
+      "lang": "code",
+      "source_group": "humaneval/HumanEval/98",
+      "source_id": "test/HumanEval/98"
+    },
+    {
+      "benchmark": "GSM8K",
+      "id": "75b474ad5425d2e85c6a",
+      "lang": "en",
+      "source_group": "gsm8k/6f710f5c57d1ba65203b1a6fbba7fac3b89c8cac3c29b61b42b7bd26de5807ac",
+      "source_id": "main/test/709"
+    },
+    {
+      "benchmark": "MGSM",
+      "id": "4a6542c089716ce8b14d",
+      "lang": "ja",
+      "source_group": "gsm8k/9c6f3b912b5d609ef552a0dfee8d401a6afd80fdab155e11de7bf649968b0551",
+      "source_id": "ja/test/184"
+    },
+    {
+      "benchmark": "MT-Bench",
+      "id": "dbb8fbd4c10e8892a884",
+      "lang": "en",
+      "source_group": "mtbench/86",
+      "source_id": "86/turn1"
+    },
+    {
+      "benchmark": "MMMLU",
+      "id": "8d92874e2843276d5b4a",
+      "lang": "ja",
+      "source_group": "mmmlu/elementary_mathematics/293",
+      "source_id": "JA-JP/test/elementary_mathematics/293"
+    },
+    {
+      "benchmark": "KMMLU",
+      "id": "bafcfd62fd4d2ef6e59b",
+      "lang": "ko",
+      "source_group": "kmmlu/math/test/144",
+      "source_id": "math/test/144"
+    },
+    {
+      "benchmark": "MGSM",
+      "id": "f3bdc74681e075e4bd8b",
+      "lang": "zh",
+      "source_group": "gsm8k/7d63319430ac2877f276b220dd800cf90db3366545a86c1e0a000cf66dc98929",
+      "source_id": "zh/test/35"
+    },
+    {
+      "benchmark": "HumanEval",
+      "id": "3c3d72968c966833748f",
+      "lang": "code",
+      "source_group": "humaneval/HumanEval/95",
+      "source_id": "test/HumanEval/95"
+    },
+    {
+      "benchmark": "MMMLU",
+      "id": "00318199a65194624976",
+      "lang": "ko",
+      "source_group": "mmmlu/elementary_mathematics/303",
+      "source_id": "KO-KR/test/elementary_mathematics/303"
+    },
+    {
+      "benchmark": "GSM8K",
+      "id": "2aa0769a02a7c14de937",
+      "lang": "en",
+      "source_group": "gsm8k/12c929b02aa327be73018765e66e68242492ae4e26030001611361d2817bf242",
+      "source_id": "main/test/445"
+    }
+  ],
+  "validation": [
+    {
+      "benchmark": "MBPP",
+      "id": "bca2e553e4978e1fd131",
+      "lang": "code",
+      "source_group": "mbpp/538",
+      "source_id": "full/validation/538"
+    },
+    {
+      "benchmark": "GSM8K",
+      "id": "1c23c7916f68bb4b49c5",
+      "lang": "en",
+      "source_group": "gsm8k/4b62e421d7d10e9bb7b7a8f0f14936a35b3c1f8190af9877b764186a3a0ae124",
+      "source_id": "main/train/4349"
+    },
+    {
+      "benchmark": "MBPP",
+      "id": "16307691959502eb5e0f",
+      "lang": "code",
+      "source_group": "mbpp/548",
+      "source_id": "full/validation/548"
+    },
+    {
+      "benchmark": "GSM8K",
+      "id": "bc02946c3c041beb4ef4",
+      "lang": "en",
+      "source_group": "gsm8k/a8ce42e07abed0bdfbcaab464ca6ef17fa029c77282e53af1b524df87b7a315a",
+      "source_id": "main/train/5533"
+    },
+    {
+      "benchmark": "GSM8K",
+      "id": "a8fa269fc0bcdecfa157",
+      "lang": "en",
+      "source_group": "gsm8k/bc9b555b222c713bbaacb1924a30e37e3d84a2395c1a97e59f1351074c94ca14",
+      "source_id": "main/train/5141"
+    },
+    {
+      "benchmark": "MGSM",
+      "id": "9ef3cee06ad015c8dbf4",
+      "lang": "zh",
+      "source_group": "gsm8k/6f0f56a953c17589a520f44c0fd2682543ea3d3f385493d6e93104dba8900a83",
+      "source_id": "zh/train/6"
+    },
+    {
+      "benchmark": "GSM8K",
+      "id": "c128c81394b099c9c79f",
+      "lang": "en",
+      "source_group": "gsm8k/803ed9fc517543095c6e6003f19780429b6acfd3e55c5d6e0574d8962b25bad4",
+      "source_id": "main/train/2743"
+    },
+    {
+      "benchmark": "KMMLU",
+      "id": "c0464adce5507d35cae6",
+      "lang": "ko",
+      "source_group": "kmmlu/math/dev/3",
+      "source_id": "math/dev/3"
+    },
+    {
+      "benchmark": "MGSM",
+      "id": "8791342d3eabfc735bfa",
+      "lang": "ja",
+      "source_group": "gsm8k/3dc838da20fd013c5ba6c8d7bb2544c631236f5a5bd9170e2932611c2ad9566d",
+      "source_id": "ja/train/1"
+    },
+    {
+      "benchmark": "GSM8K",
+      "id": "acdd432419ddd0429439",
+      "lang": "en",
+      "source_group": "gsm8k/d6b006f43ade5cb5a512f51731e5be88540058c18827fbea1f0226b1a74d009e",
+      "source_id": "main/train/5950"
+    },
+    {
+      "benchmark": "MGSM",
+      "id": "4fbbc5b54d80fe367447",
+      "lang": "ja",
+      "source_group": "gsm8k/cd8c640ac65e8e91f990c1a242b634533f701babe2627cc656e6b571a0d48ce4",
+      "source_id": "ja/train/3"
+    },
+    {
+      "benchmark": "MGSM",
+      "id": "9b0dab2a95b1c49bda40",
+      "lang": "zh",
+      "source_group": "gsm8k/f041aeecf36540ddb38afd4f69b63a1d5fd8b532119b867989f721616a731b47",
+      "source_id": "zh/train/2"
+    },
+    {
+      "benchmark": "KMMLU",
+      "id": "0e200576f51998374d9e",
+      "lang": "ko",
+      "source_group": "kmmlu/math/dev/2",
+      "source_id": "math/dev/2"
+    },
+    {
+      "benchmark": "MGSM",
+      "id": "42c87e6e122f4166275c",
+      "lang": "zh",
+      "source_group": "gsm8k/6c27de595e7b2ec8fac20dadca85a7c69f20e101eb528b00174aae6d738fc2e4",
+      "source_id": "zh/train/0"
+    },
+    {
+      "benchmark": "MBPP",
+      "id": "97cc4546fe7cc6378a1b",
+      "lang": "code",
+      "source_group": "mbpp/516",
+      "source_id": "full/validation/516"
+    },
+    {
+      "benchmark": "MGSM",
+      "id": "3acf495bc731ee8c71b2",
+      "lang": "ja",
+      "source_group": "gsm8k/6c27de595e7b2ec8fac20dadca85a7c69f20e101eb528b00174aae6d738fc2e4",
+      "source_id": "ja/train/0"
+    },
+    {
+      "benchmark": "MGSM",
+      "id": "37fe3bb8fbe0a5b01c31",
+      "lang": "ja",
+      "source_group": "gsm8k/f041aeecf36540ddb38afd4f69b63a1d5fd8b532119b867989f721616a731b47",
+      "source_id": "ja/train/2"
+    },
+    {
+      "benchmark": "KMMLU",
+      "id": "66451126e5121544a2e6",
+      "lang": "ko",
+      "source_group": "kmmlu/math/dev/1",
+      "source_id": "math/dev/1"
+    },
+    {
+      "benchmark": "MGSM",
+      "id": "b9cad74ced5ef8398316",
+      "lang": "zh",
+      "source_group": "gsm8k/e56c8074f60f116b843931f750067df87118aaae3d8b71b982beef33056d02e9",
+      "source_id": "zh/train/4"
+    },
+    {
+      "benchmark": "MGSM",
+      "id": "15173dc29e9d14c11ea2",
+      "lang": "zh",
+      "source_group": "gsm8k/9025127d029b284333272f1216548e4c5ebddfed4fd0805c17a7b648564df531",
+      "source_id": "zh/train/7"
+    },
+    {
+      "benchmark": "MBPP",
+      "id": "06a56a5b92901bad081c",
+      "lang": "code",
+      "source_group": "mbpp/576",
+      "source_id": "full/validation/576"
+    },
+    {
+      "benchmark": "MGSM",
+      "id": "c6556bf22f7b86ce4ed8",
+      "lang": "ja",
+      "source_group": "gsm8k/e56c8074f60f116b843931f750067df87118aaae3d8b71b982beef33056d02e9",
+      "source_id": "ja/train/4"
+    },
+    {
+      "benchmark": "GSM8K",
+      "id": "8b25727be95b6794c581",
+      "lang": "en",
+      "source_group": "gsm8k/e3e415fe434db69826475226e67bd28ffadd13850af34738ef99ad9228656b7c",
+      "source_id": "main/train/7248"
+    },
+    {
+      "benchmark": "MBPP",
+      "id": "764e9b78d407e7b72214",
+      "lang": "code",
+      "source_group": "mbpp/550",
+      "source_id": "full/validation/550"
+    },
+    {
+      "benchmark": "MGSM",
+      "id": "31e682efd1cc82b8be25",
+      "lang": "zh",
+      "source_group": "gsm8k/3dc838da20fd013c5ba6c8d7bb2544c631236f5a5bd9170e2932611c2ad9566d",
+      "source_id": "zh/train/1"
+    },
+    {
+      "benchmark": "MGSM",
+      "id": "82e4cea22832ffb96d64",
+      "lang": "zh",
+      "source_group": "gsm8k/4558a3fbcfa83ae43b8f57e39a4e393cf8ed132dc971d2f051882130ffdd723d",
+      "source_id": "zh/train/5"
+    },
+    {
+      "benchmark": "KMMLU",
+      "id": "49a68f1a664190064ffa",
+      "lang": "ko",
+      "source_group": "kmmlu/math/dev/0",
+      "source_id": "math/dev/0"
+    },
+    {
+      "benchmark": "KMMLU",
+      "id": "69638f3bcddc2a9e869f",
+      "lang": "ko",
+      "source_group": "kmmlu/math/dev/4",
+      "source_id": "math/dev/4"
+    }
+  ]
+}
